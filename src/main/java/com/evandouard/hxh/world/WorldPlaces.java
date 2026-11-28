@@ -109,8 +109,9 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
 
     public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         if (PENDING.isEmpty()) return;
-        for (java.util.Iterator<Pending> it = PENDING.iterator(); it.hasNext(); ) {
-            Pending p = it.next();
+        // copie : bâtir un lieu peut en mettre un autre en attente (sinon ConcurrentModificationException, plantage
+        // du serveur vu en CI au voyage en dirigeable)
+        for (Pending p : new java.util.ArrayList<>(PENDING)) {
             if (!p.requested) {
                 for (var c : p.chunks) p.level.setChunkForced(c.x, c.z, true);
                 p.requested = true;
@@ -120,7 +121,7 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
                 if (ready) build(p.level, p.place, p.place.x(), p.place.z());
                 else HxHMod.LOGGER.warn("Lieu {} : zone non chargée à temps, abandonné", p.place.id());
                 for (var c : p.chunks) p.level.setChunkForced(c.x, c.z, false);
-                it.remove();
+                PENDING.remove(p);
             }
         }
     }
