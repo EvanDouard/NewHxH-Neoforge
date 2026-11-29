@@ -1,0 +1,238 @@
+package com.evandouard.hxh.gametest;
+
+import com.evandouard.hxh.HxHMod;
+import com.evandouard.hxh.data.HunterData;
+import com.evandouard.hxh.hatsu.Hatsu;
+import com.evandouard.hxh.hatsu.HatsuKit;
+import com.evandouard.hxh.hatsu.HatsuKits;
+import com.evandouard.hxh.hatsu.KitBars;
+import com.evandouard.hxh.hatsu.NenTasks;
+import com.evandouard.hxh.hatsu.Technique;
+import com.evandouard.hxh.hatsu.Techniques;
+import com.evandouard.hxh.nen.NenModes;
+import com.evandouard.hxh.stats.HunterStats;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Audit de toutes les techniques de tous les personnages jouables (docs/hatsu-et-techniques.md) : chacune est lancée
+ * par un mob sur une cible placée devant lui, et doit produire un effet <b>mesurable</b> — dégâts, soin, effet de
+ * statut, déplacement, feu, entité apparue (projectile, invocation, statue…), blocs modifiés, ou changement d'état
+ * du lanceur (jauge, posture, forme). Les techniques à charger sont maintenues puis relâchées.
+ * <p>
+ * Chaque technique écrit une ligne {@code AUDIT kit/technique : effets} dans le journal des tests : c'est le tableau
+ * de contrôle remis à Evan. Le test échoue en listant les techniques sans aucun effet ou qui plantent.
+ */
+@GameTestHolder(HxHMod.MODID)
+@PrefixGameTestTemplate(false)
+public final class TechniqueAuditTests {
+
+    /** Ticks laissés à chaque technique (charge, vol du projectile, effets différés). */
+    private static final int SLOT = 24;
+    /** Techniques maintenues : relâchées après ce délai. */
+    private static final int HOLD = 8;
+
+    private record Case(HatsuKit kit, Technique technique) {}
+
+    /** Photo de l'état d'une entité avant le lancer. */
+    private record Snap(float health, Vec3 pos, Vec3 motion, Map<String, Integer> effects, int fire, String data,
+                        String persistent) {
+        static Snap of(LivingEntity e) {
+            Map<String, Integer> fx = new HashMap<>();
+            for (MobEffectInstance i : e.getActiveEffects()) fx.put(i.getEffect().getRegisteredName(), i.getAmplifier());
+            String d = e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)
+                    ? stateOf(e.getData(com.evandouard.hxh.data.ModAttachments.HUNTER)) : "";
+            return new Snap(e.getHealth(), e.position(), e.getDeltaMovement(), fx, e.getRemainingFireTicks(), d,
+                    e.getPersistentData().toString());
+        }
+    }
+
+    /** Données Hunter sans ce que tout lancer change (aura, recharges, XP) : jauges, mode, posture, sceaux… */
+    private static String stateOf(HunterData d) {
+        var all = d.writeAll();
+        var aura = all.getCompound("aura").copy();
+        aura.remove("value");
+        var hatsu = all.getCompound("hatsu").copy();
+        hatsu.remove("readyAt");
+        hatsu.remove("clanXp");
+        return aura + "|" + hatsu + "|" + all.getCompound("kit_res") + "|" + all.getCompound("meditation");
+    }
+
+    private static Mob mob(GameTestHelper helper, int x, float yaw) {
+        Mob m = helper.spawnWithNoFreeWill(EntityType.VINDICATOR, new BlockPos(x, 2, 2));
+        m.setNoGravity(true);
+        m.setYRot(yaw);
+        m.setYHeadRot(yaw);
+        m.yBodyRot = yaw;
+        m.setXRot(0f);
+        return m;
+    }
+
+    private static HunterData prepare(Mob caster, HatsuKit kit) {
+        HunterData d = HunterStats.get(caster);
+        d.setNenType(kit.type());
+        NenModes.unlock(caster);
+        d.setNenRevealed(true);
+        d.setNenLevel(100);
+        d.setKit(kit.id());
+        d.setAura(d.auraMax());
+        for (var bar : KitBars.of(kit.id())) d.setKitValue(bar.key(), bar.max());
+        return d;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 4000)
+    public static void everyTechniqueOfEveryCharacterHasAnEffect(GameTestHelper helper) {
+        List<Case> cases = new ArrayList<>();
+        StringBuilder failures = new StringBuilder();
+        for (HatsuKit kit : HatsuKits.playable()) {
+            for (String id : kit.techniques()) {
+                Technique t = Techniques.get(id);
+                if (t == null) failures.append(kit.id()).append('/').append(id).append(" : technique inconnue ; ");
+                else if (!t.implemented()) failures.append(kit.id()).append('/').append(id).append(" : pas jouable ; ");
+                else cases.add(new Case(kit, t));
+            }
+        }
+        List<String> silent = new ArrayList<>();
+        int[] done = {0};
+        for (int i = 0; i < cases.size(); i++) {
+            Case c = cases.get(i);
+            int start = 5 + i * SLOT;
+            Object[] state = new Object[6]; // lanceur, cible, photos, entités présentes, blocs, retour
+            helper.runAtTickTime(start, () -> {
+                // place nette : les entités du coup précédent disparaissent
+                AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
+                for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !(e instanceof net.minecraft.world.entity.player.Player)))
+                    e.discard();
+                Mob caster = mob(helper, 1, -90f);   // regarde vers +X
+                Mob target = mob(helper, 4, 90f);
+                caster.setHealth(caster.getMaxHealth() * 0.6f);   // un soin se voit
+                target.setHealth(target.getMaxHealth() * 0.8f);
+                HunterData d = prepare(caster, c.kit());
+                state[0] = caster;
+                state[1] = target;
+                state[2] = new Snap[]{Snap.of(caster), Snap.of(target)};
+                Set<UUID> present = new HashSet<>();
+                for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> true)) present.add(e.getUUID());
+                state[3] = present;
+                state[4] = blocks(helper);
+                try {
+                    state[5] = c.technique().perform(caster, Hatsu.powerFor(caster, d, c.technique()));
+                    NenTasks.flushForTests();
+                } catch (RuntimeException ex) {
+                    state[5] = ex;
+                }
+            });
+            helper.runAtTickTime(start + HOLD, () -> {
+                if (state[0] instanceof LivingEntity caster && !(state[5] instanceof RuntimeException)) {
+                    try {
+                        Hatsu.releaseCast(caster);
+                        NenTasks.flushForTests();
+                    } catch (RuntimeException ex) {
+                        state[5] = ex;
+                    }
+                }
+            });
+            helper.runAtTickTime(start + SLOT - 2, () -> {
+                String label = c.kit().id() + "/" + c.technique().id();
+                if (state[5] instanceof RuntimeException ex) {
+                    failures.append(label).append(" plante : ").append(ex).append(" ; ");
+                    HxHMod.LOGGER.info("AUDIT {} : PLANTE {}", label, ex.toString());
+                    return;
+                }
+                List<String> fx = effects(helper, (LivingEntity) state[0], (LivingEntity) state[1], (Snap[]) state[2],
+                        (Set<UUID>) state[3], (Map<BlockPos, BlockState>) state[4]);
+                boolean returned = Boolean.TRUE.equals(state[5]);
+                HxHMod.LOGGER.info("AUDIT {} : {}{}", label, fx.isEmpty() ? "AUCUN EFFET" : String.join(", ", fx),
+                        returned ? "" : " (a renvoyé « raté »)");
+                if (fx.isEmpty()) silent.add(label + (returned ? "" : " (raté)"));
+                done[0]++;
+            });
+        }
+        helper.runAtTickTime(5 + cases.size() * SLOT + 5, () -> {
+            HxHMod.LOGGER.info("AUDIT bilan : {} techniques lancées, {} sans effet mesurable, échecs : {}",
+                    done[0], silent.size(), failures);
+            if (!silent.isEmpty()) failures.append("sans effet mesurable : ").append(String.join(", ", silent));
+            helper.assertTrue(failures.isEmpty(), failures.toString());
+            helper.succeed();
+        });
+    }
+
+    private static Map<BlockPos, BlockState> blocks(GameTestHelper helper) {
+        Map<BlockPos, BlockState> map = new HashMap<>();
+        BlockPos o = helper.absolutePos(BlockPos.ZERO);
+        for (BlockPos p : BlockPos.betweenClosed(o.offset(-6, -2, -6), o.offset(12, 6, 10)))
+            map.put(p.immutable(), helper.getLevel().getBlockState(p));
+        return map;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static List<String> effects(GameTestHelper helper, LivingEntity caster, LivingEntity target, Snap[] before,
+                                        Set<UUID> present, Map<BlockPos, BlockState> blocksBefore) {
+        List<String> out = new ArrayList<>();
+        Snap c0 = before[0], t0 = before[1];
+        if (target.isRemoved() || target.isDeadOrDying()) out.add("cible vaincue");
+        else {
+            float dh = target.getHealth() - t0.health();
+            if (dh < -0.05f) out.add(String.format("cible −%.1f PV", -dh));
+            if (dh > 0.05f) out.add(String.format("cible +%.1f PV", dh));
+            diffEffects(target, t0, "cible", out);
+            if (target.position().distanceTo(t0.pos()) > 0.3) out.add("cible déplacée");
+            else if (target.getDeltaMovement().subtract(t0.motion()).length() > 0.05) out.add("cible poussée");
+            if (target.getRemainingFireTicks() > t0.fire()) out.add("cible en feu");
+            if (!target.getPersistentData().toString().equals(t0.persistent())) out.add("cible marquée");
+            if (target.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)
+                    && !stateOf(target.getData(com.evandouard.hxh.data.ModAttachments.HUNTER)).equals(t0.data()))
+                out.add("état Nen de la cible");
+        }
+        if (!caster.isRemoved()) {
+            float dh = caster.getHealth() - c0.health();
+            if (dh > 0.05f) out.add(String.format("lanceur +%.1f PV", dh));
+            if (dh < -0.05f) out.add(String.format("lanceur −%.1f PV", -dh));
+            diffEffects(caster, c0, "lanceur", out);
+            if (caster.position().distanceTo(c0.pos()) > 0.3) out.add("lanceur déplacé");
+            if (!stateOf(HunterStats.get(caster)).equals(c0.data())) out.add("état du lanceur");
+            if (!caster.getPersistentData().toString().equals(c0.persistent())) out.add("lanceur marqué");
+        }
+        AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
+        Map<String, Integer> spawned = new HashMap<>();
+        for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !present.contains(e.getUUID())))
+            spawned.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
+        // une entité apparue puis disparue (projectile qui a touché) a laissé d'autres traces ; on note ce qui reste
+        spawned.forEach((k, n) -> out.add("apparu : " + k + (n > 1 ? " ×" + n : "")));
+        int changed = 0;
+        for (var e : blocksBefore.entrySet())
+            if (!helper.getLevel().getBlockState(e.getKey()).equals(e.getValue())) changed++;
+        if (changed > 0) out.add(changed + " blocs modifiés");
+        return out;
+    }
+
+    private static void diffEffects(LivingEntity e, Snap before, String who, List<String> out) {
+        for (MobEffectInstance i : e.getActiveEffects()) {
+            Holder<MobEffect> fx = i.getEffect();
+            Integer amp = before.effects().get(fx.getRegisteredName());
+            if (amp == null || amp < i.getAmplifier())
+                out.add(who + " : " + fx.getRegisteredName().replace("minecraft:", "").replace("hxh:", "") + " " + (i.getAmplifier() + 1));
+        }
+    }
+}
