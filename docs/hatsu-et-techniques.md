@@ -9,6 +9,14 @@ Hatsu des mobs, combattants de la Tour Céleste), puis les **pistes pas encore c
 - La partie « Pas encore dans le jeu » s'écrit à la main : Evan y dit ce qu'on fait ou non. Pour changer une
   technique qui existe, écrire la demande en partie 8 bis ou 9 (une modification dans les tableaux générés est
   écrasée à la régénération).
+- Chaque tableau de techniques a trois colonnes de suivi :
+  - **Catégorie** : sur quoi la technique repose (Nen pur, propriété, objet de Nen, contrôle, capacité spéciale,
+    corps, arme, soutien). Ging ne copie que le Nen pur. Table : `src/main/resources/data/hxh/technique_categories.json`.
+  - **Evan a vérifié** : à remplir à la main en jeu (`[x]`, ou une remarque). Cette colonne est gardée telle quelle
+    quand la partie générée est régénérée.
+  - **Claude a vérifié** : verdict de Claude d'après la capture CI de la technique (galerie `zg_…` du scénario) :
+    elle part, elle fait ce qu'elle dit, et son rendu est propre et propre à elle. Fichier :
+    `tools/docs/verifications-claude.json`.
 
 Remplace les anciens `kits-personnages.md` (fiche de conception des 36 personnages, tous jouables aujourd'hui :
 leurs descriptions à jour sont ci-dessous) et `propositions-techniques.md` (repris en partie 8).
@@ -41,11 +49,11 @@ Wing enseigne les bases (Ten → In → Ren → Hatsu). Le reste se débloque **
 
 Disponibles dès le début, gratuits, à la fin de la liste des techniques. Type Physique : 100 % pour tout le monde. La recharge baisse avec l'Endurance.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Attaque basique** <br>*Basic attack* | Physique | 0 | 0,6 s | — | Un coup de poing, droit puis gauche. Sans Nen. L'Endurance réduit la recharge. |
-| **Coup de pied** <br>*Kick* | Physique | 0 | 1,5 s | — | Projette la cible selon ta Force. Sans Nen. L'Endurance réduit la recharge. |
-| **Frappe chargée** <br>*Charged strike* | Physique | 0 | 2 s | — | Maintiens la touche : la barre monte et redescend ; relâche dans le vert pour une frappe parfaite. L'Endurance réduit la recharge. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Attaque basique** <br>*Basic attack* | Physique | Coup de base | 0 | 0,6 s | — | Un coup de poing, droit puis gauche. Sans Nen. L'Endurance réduit la recharge. | [ ] | à vérifier |
+| **Coup de pied** <br>*Kick* | Physique | Coup de base | 0 | 1,5 s | — | Projette la cible selon ta Force. Sans Nen. L'Endurance réduit la recharge. | [ ] | à vérifier |
+| **Frappe chargée** <br>*Charged strike* | Physique | Coup de base | 0 | 2 s | — | Maintiens la touche : la barre monte et redescend ; relâche dans le vert pour une frappe parfaite. L'Endurance réduit la recharge. | [ ] | à vérifier |
 
 ## 3. Familles (clans) et coups secrets
 
@@ -59,12 +67,12 @@ La famille est tirée à la création du personnage (poids ci-dessous). Chaque f
 | **Paladiknight** | poids 8 | Famille de Leorio, tournée vers la médecine : Endurance et Vitalité s'entraînent plus vite. Coup secret : Premiers soins. | Premiers soins |
 | **Zoldyck** | poids 8 | Famille d'assassins de la montagne Kukuro : immunisé au poison, la foudre ne fait que la moitié des dégâts, Vitesse et Endurance s'entraînent plus vite. Coup secret : Main-griffe. | Main-griffe |
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Instinct du chasseur** <br>*Hunter's Instinct* | Physique | 0 | 40 s | — | Coup secret des Freecss : l'odorat et l'ouïe de Gon. Toutes les créatures à 32 blocs sont repérées 12 s, à travers les murs, et tu gagnes Vitesse I. Sans Nen. |
-| **Colère écarlate** <br>*Scarlet Wrath* | Physique | 0 | 90 s | — | Coup secret des Kurta : tes yeux virent à l'écarlate. Ton Nen devient Spécialisation et toutes les catégories passent à 100 % d'efficacité. Dure 15 s au niveau de clan 0, jusqu'à 5 min au niveau 100 ; la recharge part après. Sans Nen. |
-| **Premiers soins** <br>*First Aid* | Physique | 0 | 45 s | — | Coup secret des Paladiknight : soigne l'allié devant toi (4 blocs) ou toi-même, 4 PV + un peu selon la Vitalité, et retire poison et faiblesse. Sans Nen. |
-| **Main-griffe** <br>*Claw Hand* | Physique | 0 | 15 s | — | Coup secret des Zoldyck : la main se raidit en griffe, tu fonds sur la cible (8 blocs) et la lacères. Dégâts selon la Force et la Vitesse, saignement 3 s. Sans Nen. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Instinct du chasseur** <br>*Hunter's Instinct* | Physique | Coup de base | 0 | 40 s | — | Coup secret des Freecss : l'odorat et l'ouïe de Gon. Toutes les créatures à 32 blocs sont repérées 12 s, à travers les murs, et tu gagnes Vitesse I. Sans Nen. | [ ] | à vérifier |
+| **Colère écarlate** <br>*Scarlet Wrath* | Physique | Coup de base | 0 | 90 s | — | Coup secret des Kurta : tes yeux virent à l'écarlate. Ton Nen devient Spécialisation et toutes les catégories passent à 100 % d'efficacité. Dure 15 s au niveau de clan 0, jusqu'à 5 min au niveau 100 ; la recharge part après. Sans Nen. | [ ] | à vérifier |
+| **Premiers soins** <br>*First Aid* | Physique | Coup de base | 0 | 45 s | — | Coup secret des Paladiknight : soigne l'allié devant toi (4 blocs) ou toi-même, 4 PV + un peu selon la Vitalité, et retire poison et faiblesse. Sans Nen. | [ ] | à vérifier |
+| **Main-griffe** <br>*Claw Hand* | Physique | Coup de base | 0 | 15 s | — | Coup secret des Zoldyck : la main se raidit en griffe, tu fonds sur la cible (8 blocs) et la lacères. Dégâts selon la Force et la Vitesse, saignement 3 s. Sans Nen. | [ ] | à vérifier |
 
 ## 4. Personnages jouables (43)
 
@@ -79,12 +87,12 @@ Garçon de l'île de la Baleine, pur Renforcement. Son Jajanken décline la pier
 
 - **Passif — Instinct sauvage** : +10 % de dégâts au corps à corps.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Jajanken : Pierre** <br>*Jajanken: Rock* | Renforcement | 100 | 8 s | — | Gon charge son aura dans le poing, immobile : une boule d'une demi-taille de joueur brille et change de couleur à chaque palier tant qu'on maintient la touche. Relâcher la lance tout droit : elle creuse sa route, emporte la cible et explose. Plus on charge, plus c'est destructeur. Le Ryu tourné vers l'attaque la rend plus grosse. |
-| **Jajanken : Ciseaux** <br>*Jajanken: Scissors* | Transformation + Renforcement | 250 | 5 s | Nen 5 | L'aura prend la forme d'une lame qui file tout droit jusqu'à toucher un bloc ou un ennemi. |
-| **Jajanken : Papier** <br>*Jajanken: Paper* | Émission + Renforcement | 300 | 6 s | Nen 10 | Gon ouvre la main et libère son aura d'un coup : un cône d'émission qui frappe tout ce qui est devant lui et le projette loin (catégorie Émission : 80 % pour Gon). |
-| **Jajanken : Pierre sans retenue** ★ <br>*Jajanken: Rock, all out* | Renforcement | 400 | 20 s | Nen 60 | Gon met tout dans le poing : la boule enfle jusqu'à deux fois sa taille, puis se recondense, minuscule et aveuglante. Ceux qui la regardent sont éblouis. Coûte deux fois plus d'aura, frappe bien plus fort et creuse un cratère énorme. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Jajanken : Pierre** <br>*Jajanken: Rock* | Renforcement | Nen pur | 100 | 8 s | — | Gon charge son aura dans le poing, immobile : une boule d'une demi-taille de joueur brille et change de couleur à chaque palier tant qu'on maintient la touche. Relâcher la lance tout droit : elle creuse sa route, emporte la cible et explose. Plus on charge, plus c'est destructeur. Le Ryu tourné vers l'attaque la rend plus grosse. | [ ] | à vérifier |
+| **Jajanken : Ciseaux** <br>*Jajanken: Scissors* | Transformation + Renforcement | Nen pur | 250 | 5 s | Nen 5 | L'aura prend la forme d'une lame qui file tout droit jusqu'à toucher un bloc ou un ennemi. | [ ] | à vérifier |
+| **Jajanken : Papier** <br>*Jajanken: Paper* | Émission + Renforcement | Nen pur | 300 | 6 s | Nen 10 | Gon ouvre la main et libère son aura d'un coup : un cône d'émission qui frappe tout ce qui est devant lui et le projette loin (catégorie Émission : 80 % pour Gon). | [ ] | à vérifier |
+| **Jajanken : Pierre sans retenue** ★ <br>*Jajanken: Rock, all out* | Renforcement | Nen pur | 400 | 20 s | Nen 60 | Gon met tout dans le poing : la boule enfle jusqu'à deux fois sa taille, puis se recondense, minuscule et aveuglante. Ceux qui la regardent sont éblouis. Coûte deux fois plus d'aura, frappe bien plus fort et creuse un cratère énorme. | [ ] | à vérifier |
 
 #### Killua Zoldyck — Transformation
 
@@ -94,13 +102,13 @@ Héritier des Zoldyck : il transforme son aura en électricité.
 - **Passif — Corps Zoldyck** : Immunisé à la foudre et au poison.
 - **Passif — Aura électrique** : Jauge d'électricité : chaque technique en consomme (Foudre 15, Godspeed 40, yoyo 10, poing électrique 25) et chaque coup 2, pour +15 % de dégâts. Il faut se recharger au taser.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Foudre** <br>*Thunderbolt* | Transformation + Émission | 100 + 15 electricity | 6 s | — | Décharge électrique qui paralyse presque complètement la cible. |
-| **Godspeed** | Transformation + Manipulation | 500 + 40 electricity | 30 s | Nen 10 | Son corps réagit par réflexe électrique : vitesse III pendant 10 s, et le monde autour de Killua se ralentit (50 blocs), sauf ceux qui sont en Godspeed ou dont la Vitesse est de 90 ou plus. |
-| **Coup de yoyo** <br>*Yo-yo Strike* | Transformation | 100 + 10 electricity | 3 s | — | Le yoyo file et frappe à 5 blocs. |
-| **Poing électrique** <br>*Electric Fist* | Transformation | 200 + 25 electricity | 7 s | — | Seulement en Godspeed : un coup chargé d'électricité qui paralyse presque l'ennemi 2 s. |
-| **Taser** | Transformation | 0 | 10 s | — | Killua se décharge son taser dans le corps (2 PV) : la jauge d'électricité se remplit. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Foudre** <br>*Thunderbolt* | Transformation + Émission | Propriété | 100 + 15 electricity | 6 s | — | Décharge électrique qui paralyse presque complètement la cible. | [ ] | à vérifier |
+| **Godspeed** | Transformation + Manipulation | Propriété | 500 + 40 electricity | 30 s | Nen 10 | Son corps réagit par réflexe électrique : vitesse III pendant 10 s, et le monde autour de Killua se ralentit (50 blocs), sauf ceux qui sont en Godspeed ou dont la Vitesse est de 90 ou plus. | [ ] | à vérifier |
+| **Coup de yoyo** <br>*Yo-yo Strike* | Transformation | Propriété | 100 + 10 electricity | 3 s | — | Le yoyo file et frappe à 5 blocs. | [ ] | à vérifier |
+| **Poing électrique** <br>*Electric Fist* | Transformation | Propriété | 200 + 25 electricity | 7 s | — | Seulement en Godspeed : un coup chargé d'électricité qui paralyse presque l'ennemi 2 s. | [ ] | à vérifier |
+| **Taser** | Transformation | Propriété | 0 | 10 s | — | Killua se décharge son taser dans le corps (2 PV) : la jauge d'électricité se remplit. | [ ] | à vérifier |
 
 #### Kurapika — Matérialisation
 
@@ -110,13 +118,13 @@ Dernier survivant du clan Kurta : chaînes matérialisées.
 - **Passif — Chaîne radiesthésique** : Les monstres à moins de 12 blocs brillent et se voient à travers les murs.
 - **Serment — Chaîne-prison : la Brigade seulement** : Comme Kurapika : la Chaîne-prison ×3, mais seulement contre la Brigade Fantôme (joueurs de la Brigade, mobs avec le personnage d'un de ses membres). La lancer sur quelqu'un d'autre : le coup ne porte pas, le serment est rompu et tu meurs.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Prison de chaînes** <br>*Chain Jail* | Matérialisation + Manipulation | 450 | 20 s | Nen 5 | La chaîne immobilise la cible (lenteur VII) et l'affaiblit pendant 5 s. |
-| **Chaîne sacrée** <br>*Holy Chain* | Matérialisation + Renforcement | 350 | 15 s | — | La chaîne du pouce soigne 8 PV. |
-| **Lancer de chaîne** <br>*Chain Throw* | Matérialisation | 200 | 6 s | — | La chaîne file à 10 blocs et entrave la cible. |
-| **Chaîne voleuse** <br>*Stealing Chain* | Matérialisation | 400 | 30 s | Nen 20 | Aspire la moitié de l'aura de la cible (8 blocs) pour te la donner ; elle est affaiblie 5 s. |
-| **Chaîne du jugement** ★ <br>*Judgment Chain* | Matérialisation | 600 | 60 s | Nen 40 | Sur une cible à 20 % de vie ou moins (8 blocs) : la chaîne se plante dans son cœur et lui impose une règle pendant 60 s. Si elle frappe ou lance une technique, la chaîne l'écrase et elle meurt. Sur une cible encore vaillante, la chaîne ne prend pas. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Prison de chaînes** <br>*Chain Jail* | Matérialisation + Manipulation | Objet de Nen | 450 | 20 s | Nen 5 | La chaîne immobilise la cible (lenteur VII) et l'affaiblit pendant 5 s. | [ ] | à vérifier |
+| **Chaîne sacrée** <br>*Holy Chain* | Matérialisation + Renforcement | Objet de Nen | 350 | 15 s | — | La chaîne du pouce soigne 8 PV. | [ ] | à vérifier |
+| **Lancer de chaîne** <br>*Chain Throw* | Matérialisation | Objet de Nen | 200 | 6 s | — | La chaîne file à 10 blocs et entrave la cible. | [ ] | à vérifier |
+| **Chaîne voleuse** <br>*Stealing Chain* | Matérialisation | Objet de Nen | 400 | 30 s | Nen 20 | Aspire la moitié de l'aura de la cible (8 blocs) pour te la donner ; elle est affaiblie 5 s. | [ ] | à vérifier |
+| **Chaîne du jugement** ★ <br>*Judgment Chain* | Matérialisation | Capacité spéciale | 600 | 60 s | Nen 40 | Sur une cible à 20 % de vie ou moins (8 blocs) : la chaîne se plante dans son cœur et lui impose une règle pendant 60 s. Si elle frappe ou lance une technique, la chaîne l'écrase et elle meurt. Sur une cible encore vaillante, la chaîne ne prend pas. | [ ] | à vérifier |
 
 #### Neferpitou — Spécialisation
 
@@ -126,13 +134,13 @@ Garde royal du roi des fourmis-chimères, spécialiste félin.
 - **Passif — Agilité féline** : Aucun dégât de chute.
 - **Passif — Garde royal** : Aura max +20 %, Vitesse +20 %, aura qui remonte de 1,5 par seconde en plus, En ×1,5, dégâts physiques −10 %. Nen post mortem : à sa première mort, Terpsichora reprend son corps (pleine vie, Force, Vitesse et Résistance, plus aucun Hatsu) ; il faut l'abattre une seconde fois.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Terpsichora** | Spécialisation + Manipulation | 600 | 30 s | Nen 10 | Le corps manipulé comme une marionnette : force II, vitesse II et saut II pendant 10 s. |
-| **Doctor Blythe** | Spécialisation + Matérialisation | 200 | 20 s | — | La poupée-chirurgienne apparaît au-dessus du blessé devant toi (ou de toi-même) et le recoud : 16 PV en 4 s. Tu restes immobile pendant l'opération. |
-| **Griffure** <br>*Claws* | Spécialisation | 150 | 3 s | — | Trois coups de griffe rapides qui font saigner. |
-| **Bond** <br>*Pounce* | Spécialisation | 200 | 7 s | — | Un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. |
-| **Marionnette** <br>*Puppeteering* | Spécialisation | 450 | 40 s | Nen 20 | Relève le dernier ennemi que Pitou vient de tuer (dans les 20 s) et le fait combattre pour lui pendant 30 s, suspendu à des fils d'aura. Il se défait quand le contrôle prend fin. Sans cadavre récent, rien ne se relève. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Terpsichora** | Spécialisation + Manipulation | Contrôle | 600 | 30 s | Nen 10 | Le corps manipulé comme une marionnette : force II, vitesse II et saut II pendant 10 s. | [ ] | à vérifier |
+| **Doctor Blythe** | Spécialisation + Matérialisation | Objet de Nen | 200 | 20 s | — | La poupée-chirurgienne apparaît au-dessus du blessé devant toi (ou de toi-même) et le recoud : 16 PV en 4 s. Tu restes immobile pendant l'opération. | [ ] | à vérifier |
+| **Griffure** <br>*Claws* | Spécialisation | Corps | 150 | 3 s | — | Trois coups de griffe rapides qui font saigner. | [ ] | à vérifier |
+| **Bond** <br>*Pounce* | Spécialisation | Corps | 200 | 7 s | — | Un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. | [ ] | à vérifier |
+| **Marionnette** <br>*Puppeteering* | Spécialisation | Contrôle | 450 | 40 s | Nen 20 | Relève le dernier ennemi que Pitou vient de tuer (dans les 20 s) et le fait combattre pour lui pendant 30 s, suspendu à des fils d'aura. Il se défait quand le contrôle prend fin. Sans cadavre récent, rien ne se relève. | [ ] | à vérifier |
 
 #### Illumi Zoldyck — Manipulation
 
@@ -141,11 +149,11 @@ Aîné des Zoldyck : aiguilles qui manipulent les corps.
 
 - **Passif — Entraînement Zoldyck** : Immunisé au poison.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Aiguille** <br>*Needle* | Manipulation | 250 | 5 s | — | Une aiguille qui dérègle le corps : lenteur III et nausée pendant 2 s. |
-| **Aiguille de métamorphose** <br>*Transformation Needle* | Manipulation + Transformation | 500 | 30 s | Nen 10 | Se plante des aiguilles pour remodeler son corps : résistance et force pendant 15 s. |
-| **Pluie d'aiguilles** <br>*Needle Barrage* | Manipulation | 350 | 12 s | — | Une salve d'aiguilles devant toi (16 blocs) qui ralentit. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Aiguille** <br>*Needle* | Manipulation | Contrôle | 250 | 5 s | — | Une aiguille qui dérègle le corps : lenteur III et nausée pendant 2 s. | [ ] | à vérifier |
+| **Aiguille de métamorphose** <br>*Transformation Needle* | Manipulation + Transformation | Contrôle | 500 | 30 s | Nen 10 | Se plante des aiguilles pour remodeler son corps : résistance et force pendant 15 s. | [ ] | à vérifier |
+| **Pluie d'aiguilles** <br>*Needle Barrage* | Manipulation | Contrôle | 350 | 12 s | — | Une salve d'aiguilles devant toi (16 blocs) qui ralentit. | [ ] | à vérifier |
 
 #### Leorio Paladiknight — Émission
 
@@ -154,12 +162,12 @@ Futur médecin : il fait voyager ses coups de poing à distance.
 
 - **Passif — Médecin** : Récupère 1 PV toutes les 5 secondes.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Coup à distance** <br>*Remote Punch* | Émission | 300 | 6 s | — | Le poing frappe le sol et ressort sous la cible, jusqu'à 12 blocs. |
-| **Onde de choc** <br>*Shockwave* | Émission | 400 | 10 s | Nen 5 | Frappe le sol : onde qui blesse et repousse tout autour. |
-| **Percussion interne** <br>*Inner Blow* | Émission | 200 | 6 s | — | Un coup qui donne la nausée et affaiblit. |
-| **Détection par ultrasons** <br>*Ultrasound Detection* | Émission | 150 | 20 s | — | Révèle les êtres vivants dans 16 blocs (Lueur 6 s). |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Coup à distance** <br>*Remote Punch* | Émission | Nen pur | 300 | 6 s | — | Le poing frappe le sol et ressort sous la cible, jusqu'à 12 blocs. | [ ] | à vérifier |
+| **Onde de choc** <br>*Shockwave* | Émission | Nen pur | 400 | 10 s | Nen 5 | Frappe le sol : onde qui blesse et repousse tout autour. | [ ] | à vérifier |
+| **Percussion interne** <br>*Inner Blow* | Émission | Nen pur | 200 | 6 s | — | Un coup qui donne la nausée et affaiblit. | [ ] | à vérifier |
+| **Détection par ultrasons** <br>*Ultrasound Detection* | Émission | Nen pur | 150 | 20 s | — | Révèle les êtres vivants dans 16 blocs (Lueur 6 s). | [ ] | à vérifier |
 
 #### Isaac Netero — Renforcement
 
@@ -168,15 +176,15 @@ Président de l'Association, maître absolu du Renforcement. Sa force vient de l
 
 - **Passif — Prière** : Une jauge de Prière propre à Netero. « Méditer » devient « Prière » : immobile, mains jointes, la jauge se remplit (pleine en 20 s). Chaque technique de Kannon en consomme une partie.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Bodhisattva aux mille mains** <br>*Hundred-Type Guanyin Bodhisattva* | Renforcement + Émission | 300 + 10 Prière | 10 s | Nen 10 | L'immense statue de Kannon surgit derrière Netero et frappe d'une paume géante tout ce qui est devant (12 blocs). Coûte 10 de Prière. |
-| **Hyakushiki Kannon : Première main** ★ <br>*Hyakushiki Kannon: First Hand* | Renforcement | 300 + 3 Prière | 4 s | Nen 30 | Une main géante de Kannon frappe instantanément la cible (10 blocs, 14 dégâts). Recharge courte. |
-| **Hyakushiki Kannon : 99e main** ★ <br>*Hyakushiki Kannon: 99th Hand* | Renforcement | 400 + 50 Prière | 12 s | Nen 30 | Deux mains géantes se referment sur la cible (12 blocs) : 18 dégâts et cible immobilisée 2,5 s. |
-| **Hyakushiki Kannon : Troisième main** ★ <br>*Hyakushiki Kannon: Third Hand* | Renforcement | 200 | 20 s | Nen 30 | Les mains jointes, Netero rassemble sa prière : +50 de Prière d'un coup. |
-| **Prière rapide** ★ <br>*Quick Prayer* | Renforcement | 200 | 60 s | Nen 30 | Une prière éclair : +50 de Prière et toutes les autres techniques de Netero sont de nouveau prêtes. |
-| **Prière et attaque** ★ <br>*Pray and Strike* | Renforcement | 300 | 10 s | Nen 70 | La prière et la frappe en un seul geste, trop vite pour être vus : une main de Kannon frappe la cible devant Netero (12 blocs, 22 dégâts, gros recul). Contre une cible très rapide (Vitesse 90 ou plus), le temps se fige autour de Netero : tout ralentit, puis la statue frappe. |
-| **Main zéro** ★ <br>*Zero Hand* | Renforcement + Émission | 600 + 100 Prière | 60 s | Nen 40 | Prière pleine : toute l'aura qui reste est dépensée. Un rayon d'aura pure jaillit de la statue (24 blocs) : de 15 à 60 dégâts selon l'aura dépensée, et il détruit les blocs sur son passage. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Bodhisattva aux mille mains** <br>*Hundred-Type Guanyin Bodhisattva* | Renforcement + Émission | Aura façonnée | 300 + 10 Prière | 10 s | Nen 10 | L'immense statue de Kannon surgit derrière Netero et frappe d'une paume géante tout ce qui est devant (12 blocs). Coûte 10 de Prière. | [ ] | à vérifier |
+| **Hyakushiki Kannon : Première main** ★ <br>*Hyakushiki Kannon: First Hand* | Renforcement | Aura façonnée | 300 + 3 Prière | 4 s | Nen 30 | Une main géante de Kannon frappe instantanément la cible (10 blocs, 14 dégâts). Recharge courte. | [ ] | à vérifier |
+| **Hyakushiki Kannon : 99e main** ★ <br>*Hyakushiki Kannon: 99th Hand* | Renforcement | Aura façonnée | 400 + 50 Prière | 12 s | Nen 30 | Deux mains géantes se referment sur la cible (12 blocs) : 18 dégâts et cible immobilisée 2,5 s. | [ ] | à vérifier |
+| **Hyakushiki Kannon : Troisième main** ★ <br>*Hyakushiki Kannon: Third Hand* | Renforcement | Capacité spéciale | 200 | 20 s | Nen 30 | Les mains jointes, Netero rassemble sa prière : +50 de Prière d'un coup. | [ ] | à vérifier |
+| **Prière rapide** ★ <br>*Quick Prayer* | Renforcement | Capacité spéciale | 200 | 60 s | Nen 30 | Une prière éclair : +50 de Prière et toutes les autres techniques de Netero sont de nouveau prêtes. | [ ] | à vérifier |
+| **Prière et attaque** ★ <br>*Pray and Strike* | Renforcement | Aura façonnée | 300 | 10 s | Nen 70 | La prière et la frappe en un seul geste, trop vite pour être vus : une main de Kannon frappe la cible devant Netero (12 blocs, 22 dégâts, gros recul). Contre une cible très rapide (Vitesse 90 ou plus), le temps se fige autour de Netero : tout ralentit, puis la statue frappe. | [ ] | à vérifier |
+| **Main zéro** ★ <br>*Zero Hand* | Renforcement + Émission | Aura façonnée | 600 + 100 Prière | 60 s | Nen 40 | Prière pleine : toute l'aura qui reste est dépensée. Un rayon d'aura pure jaillit de la statue (24 blocs) : de 15 à 60 dégâts selon l'aura dépensée, et il détruit les blocs sur son passage. | [ ] | à vérifier |
 
 #### Hisoka Morow — Transformation
 
@@ -185,14 +193,14 @@ Magicien imprévisible, amoureux des combats.
 
 - **Passif — Frisson du combat** : Plus l'adversaire est robuste (vie max), plus tes coups font mal : +1 % par PV au-delà de 20, jusqu'à +30 %.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Bungee Gum** | Transformation | 200 | 1,5 s | — | Colle une aura élastique sur la cible devant toi. Tant que le lien tient (10 s), elle est ramenée vers toi dès qu'elle s'éloigne. Relance la technique : l'élastique se contracte d'un coup et la projette contre toi. |
-| **Cartes renforcées** <br>*Reinforced cards* | Transformation + Émission | 100 | 1,5 s | — | Une carte à jouer renforcée par le Nen, lancée comme une lame. Elle tranche tout ce qu'elle touche. |
-| **Texture surprise** <br>*Texture Surprise* | Transformation | 400 | 25 s | Nen 10 | Tu recouvres ton corps d'une fausse texture : tu disparais 8 s dans une gerbe de cartes, et les monstres te perdent de vue. |
-| **Poing élastique** <br>*Elastic Fist* | Transformation | 400 | 25 s | Nen 10 | Le poing part à 6 blocs au bout d'un fil de Bungee Gum et ramène l'ennemi vers toi. |
-| **Piège élastique** <br>*Elastic Trap* | Transformation | 400 | 25 s | Nen 10 | Un fil de Bungee Gum sur l'ennemi devant toi (10 blocs) : il est entravé 3 s et tiré vers toi. Sans cible, le fil reste tendu au sol 10 s et prend le premier ennemi qui passe. |
-| **Renvoi de projectile** <br>*Projectile Return* | Transformation | 400 | 25 s | Nen 10 | Un écran d'aura élastique devant toi pendant 3 s (Résistance I) : les projectiles qui arrivent sur toi repartent vers leur lanceur. Une boule de Jajanken est trop puissante pour être renvoyée. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Bungee Gum** | Transformation | Propriété | 200 | 1,5 s | — | Colle une aura élastique sur la cible devant toi. Tant que le lien tient (10 s), elle est ramenée vers toi dès qu'elle s'éloigne. Relance la technique : l'élastique se contracte d'un coup et la projette contre toi. | [ ] | à vérifier |
+| **Cartes renforcées** <br>*Reinforced cards* | Transformation + Émission | Arme | 100 | 1,5 s | — | Une carte à jouer renforcée par le Nen, lancée comme une lame. Elle tranche tout ce qu'elle touche. | [ ] | à vérifier |
+| **Texture surprise** <br>*Texture Surprise* | Transformation | Propriété | 400 | 25 s | Nen 10 | Tu recouvres ton corps d'une fausse texture : tu disparais 8 s dans une gerbe de cartes, et les monstres te perdent de vue. | [ ] | à vérifier |
+| **Poing élastique** <br>*Elastic Fist* | Transformation | Propriété | 400 | 25 s | Nen 10 | Le poing part à 6 blocs au bout d'un fil de Bungee Gum et ramène l'ennemi vers toi. | [ ] | à vérifier |
+| **Piège élastique** <br>*Elastic Trap* | Transformation | Propriété | 400 | 25 s | Nen 10 | Un fil de Bungee Gum sur l'ennemi devant toi (10 blocs) : il est entravé 3 s et tiré vers toi. Sans cible, le fil reste tendu au sol 10 s et prend le premier ennemi qui passe. | [ ] | à vérifier |
+| **Renvoi de projectile** <br>*Projectile Return* | Transformation | Propriété | 400 | 25 s | Nen 10 | Un écran d'aura élastique devant toi pendant 3 s (Résistance I) : les projectiles qui arrivent sur toi repartent vers leur lanceur. Une boule de Jajanken est trop puissante pour être renvoyée. | [ ] | à vérifier |
 
 ### Association Hunter et examinateurs
 
@@ -203,20 +211,20 @@ Vice-président de l'Association, manipulateur souriant.
 
 - **Passif — Charisme** : Un monstre qui te prend pour cible a une chance sur trois de t'oublier (toutes les 3 s). Un débiteur (Dette d'amour) se blesse de la moitié des coups qu'il te porte.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Dette d'amour** <br>*Love Debt* | Spécialisation | 250 | 15 s | — | Marque une cible (10 blocs) pendant 10 s : la moitié des coups qu'elle te porte lui revient. Un cœur rose la désigne. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Dette d'amour** <br>*Love Debt* | Spécialisation | Capacité spéciale | 250 | 15 s | — | Marque une cible (10 blocs) pendant 10 s : la moitié des coups qu'elle te porte lui revient. Un cœur rose la désigne. | [ ] | à vérifier |
 
 #### Ging Freecss — Émission
 
 *aura #E4E4E4, aura calme*  
 Le père de Gon, Hunter de légende et archéologue.
 
-- **Passif — Archéologue** : Imite les frappes simples de Nen qu'il a reçues (coups, ondes, balayages ; ni charges ni ultimes) avec « Copie », à 80 % de leur puissance. Toutes les 10 s, indique aussi le coffre le plus proche (24 blocs).
+- **Passif — Archéologue** : Imite les techniques de Nen pur qu'il a reçues (Jajanken, ondes, boules d'aura ; ni propriété, ni objet, ni règle propre, ni ultime) avec « Copie », à 80 % de leur puissance. Toutes les 10 s, indique aussi le coffre le plus proche (24 blocs).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Copie** <br>*Copy* | Émission + Spécialisation | 200 | 10 s | Nen 20 | Garde pour de bon la dernière frappe simple de Nen que Ging a reçue (coup, onde, balayage) : elle entre dans sa liste, à 80 % de sa puissance. 2 copies au début, jusqu'à 8. « /hunter ging forget » oublie une copie et la met sur liste noire. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Copie** <br>*Copy* | Émission + Spécialisation | Capacité spéciale | 200 | 10 s | Nen 20 | Garde pour de bon la dernière technique de Nen pur que Ging a reçue (Jajanken, ondes, boules d'aura… ni propriété, ni objet, ni règle propre, ni ultime) : elle entre dans sa liste, à 80 % de sa puissance. 2 copies au début, jusqu'à 8. Le menu des techniques (K) les retire (liste noire) ou les reprend. | [ ] | à vérifier |
 
 #### Cheadle Yorkshire — Manipulation
 
@@ -225,11 +233,11 @@ Secrétaire puis présidente de l'Association.
 
 - **Passif — Secrétaire** : Recharges des techniques −10 %.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Protocole de quarantaine** ★ <br>*Quarantine Protocol* | Manipulation | 600 | 45 s | Nen 30 | Cheadle s'enferme 15 s avec l'ennemi devant elle (10 blocs) dans un cube de Nen de 4 blocs de rayon. Personne n'en sort, la cible ne peut pas se téléporter, et Cheadle y gagne Force I et Résistance I. |
-| **Soins renforcés** <br>*Enhanced Care* | Manipulation | 300 | 20 s | Nen 15 | Cheadle se soigne (8 PV) et reprend un peu d'aura (15). |
-| **Instruments chirurgicaux** <br>*Surgical Tools* | Manipulation | 150 | 6 s | Nen 5 | Cheadle lance un outil de chirurgie en Nen, qui file tout droit et tranche le premier ennemi touché. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Protocole de quarantaine** ★ <br>*Quarantine Protocol* | Manipulation | Capacité spéciale | 600 | 45 s | Nen 30 | Cheadle s'enferme 15 s avec l'ennemi devant elle (10 blocs) dans un cube de Nen de 4 blocs de rayon. Personne n'en sort, la cible ne peut pas se téléporter, et Cheadle y gagne Force I et Résistance I. | [ ] | à vérifier |
+| **Soins renforcés** <br>*Enhanced Care* | Manipulation | Soutien | 300 | 20 s | Nen 15 | Cheadle se soigne (8 PV) et reprend un peu d'aura (15). | [ ] | à vérifier |
+| **Instruments chirurgicaux** <br>*Surgical Tools* | Manipulation | Objet de Nen | 150 | 6 s | Nen 5 | Cheadle lance un outil de chirurgie en Nen, qui file tout droit et tranche le premier ennemi touché. | [ ] | à vérifier |
 
 #### Botobai Gigante — Renforcement
 
@@ -238,9 +246,9 @@ Membre du Zodiaque, vétéran imposant.
 
 - **Passif — Vétéran** : Résiste au recul ; tant que ses PV sont hauts (70 % ou plus), bonus de résistance et de puissance.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Pression** <br>*Pressure* | Renforcement | 300 | 12 s | — | Une onde de 6 blocs écrase les ennemis : lenteur et faiblesse. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Pression** <br>*Pressure* | Renforcement | Nen pur | 300 | 12 s | — | Une onde de 6 blocs écrase les ennemis : lenteur et faiblesse. | [ ] | à vérifier |
 
 #### Biscuit Krueger — Transformation
 
@@ -249,11 +257,11 @@ Maîtresse du Shingen-ryu, experte en pierres précieuses.
 
 - **Passif — Deux formes** : Biscuit alterne entre deux formes : la grande (2,5 blocs, très musclée) frappe ×1,5 mais est plus lente (Lenteur légère) et son aura s'use ; la petite (1,5 bloc) frappe ×0,8 mais son aura remonte plus vite. Elle enseigne les bases du Nen : toutes les 30 s, ses alliés à 8 blocs gagnent un peu d'expérience de Nen.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Changer de forme** <br>*Switch Form* | Transformation | 0 | 2 s | — | Passe de la petite à la grande forme, ou l'inverse. |
-| **Cookie, la masseuse** <br>*Cookie, the Masseuse* | Transformation + Matérialisation | 300 | 20 s | — | Cookie soigne Biscuit et ses alliés à 3 blocs : régénération, un peu de satiété et un petit bonus de dégâts. |
-| **Gros coup de poing** <br>*Big Punch* | Transformation | 300 | 10 s | — | Un seul coup, énorme. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Changer de forme** <br>*Switch Form* | Transformation | Corps | 0 | 2 s | — | Passe de la petite à la grande forme, ou l'inverse. | [ ] | à vérifier |
+| **Cookie, la masseuse** <br>*Cookie, the Masseuse* | Transformation + Matérialisation | Objet de Nen | 300 | 20 s | — | Cookie soigne Biscuit et ses alliés à 3 blocs : régénération, un peu de satiété et un petit bonus de dégâts. | [ ] | à vérifier |
+| **Gros coup de poing** <br>*Big Punch* | Transformation | Nen pur | 300 | 10 s | — | Un seul coup, énorme. | [ ] | à vérifier |
 
 #### Menchi — Transformation
 
@@ -262,9 +270,9 @@ Hunter gastronome, examinatrice de l'Examen Hunter.
 
 - **Passif — Gastronome** : La nourriture te rassasie deux fois plus.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Repas de gourmet** <br>*Gourmet Meal* | Transformation | 300 | 30 s | — | Un plat partagé avec les alliés à 6 blocs : soin, régénération, Force. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Repas de gourmet** <br>*Gourmet Meal* | Transformation | Soutien | 300 | 30 s | — | Un plat partagé avec les alliés à 6 blocs : soin, régénération, Force. | [ ] | à vérifier |
 
 #### Bushidora Ambitious — Renforcement
 
@@ -273,9 +281,9 @@ Membre du Zodiaque, sabreur.
 
 - **Passif — Bretteur** : +20 % de dégâts à l'épée.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Lame d'aura** <br>*Aura Blade* | Renforcement + Transformation | 250 | 6 s | — | La lame s'allonge et tranche en arc tout ce qui est devant (6 blocs). |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Lame d'aura** <br>*Aura Blade* | Renforcement + Transformation | Aura façonnée | 250 | 6 s | — | La lame s'allonge et tranche en arc tout ce qui est devant (6 blocs). | [ ] | à vérifier |
 
 #### Tsezguerra — Renforcement
 
@@ -284,10 +292,10 @@ Hunter chasseur de primes, chef d'équipe à Greed Island.
 
 - **Passif — Meneur** : Les alliés à 8 blocs gagnent Force I. Saute en l'air : 1 saut de plus par tranche de 20 de Volonté (5 au plus).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Frappe chargée** <br>*Charged Strike* | Renforcement | 250 | 8 s | — | Un coup de poing très puissant au corps à corps. |
-| **Défense instantanée** <br>*Instant Guard* | Renforcement | 200 | 12 s | — | Résistance II pendant 3 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Frappe chargée** <br>*Charged Strike* | Renforcement | Nen pur | 250 | 8 s | — | Un coup de poing très puissant au corps à corps. | [ ] | à vérifier |
+| **Défense instantanée** <br>*Instant Guard* | Renforcement | Soutien | 200 | 12 s | — | Résistance II pendant 3 s. | [ ] | à vérifier |
 
 ### Famille Zoldyck
 
@@ -298,11 +306,11 @@ Chef de la famille d'assassins Zoldyck.
 
 - **Passif — Corps d'assassin** : Immunisé à la foudre et au poison ; +25 % de dégâts au corps à corps sur une cible isolée (rien d'autre à 6 blocs d'elle).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Grande boule** <br>*Great Orb* | Émission + Transformation | 100 | 8 s | — | Silva forme en une seconde une grosse boule d'aura et la propulse : elle emporte la cible et explose, sans creuser le terrain. |
-| **Orbes explosifs** <br>*Explosive Orbs* | Émission + Transformation | 350 | 10 s | — | Trois sphères d'aura violettes, l'une après l'autre, vers la cible (16 blocs). |
-| **Frappe du patriarche** <br>*Patriarch's Strike* | Émission | 200 | 5 s | — | Un coup de poing sec et lourd. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Grande boule** <br>*Great Orb* | Émission + Transformation | Nen pur | 100 | 8 s | — | Silva forme en une seconde une grosse boule d'aura et la propulse : elle emporte la cible et explose, sans creuser le terrain. | [ ] | à vérifier |
+| **Orbes explosifs** <br>*Explosive Orbs* | Émission + Transformation | Nen pur | 350 | 10 s | — | Trois sphères d'aura violettes, l'une après l'autre, vers la cible (16 blocs). | [ ] | à vérifier |
+| **Frappe du patriarche** <br>*Patriarch's Strike* | Émission | Nen pur | 200 | 5 s | — | Un coup de poing sec et lourd. | [ ] | à vérifier |
 
 #### Zeno Zoldyck — Émission
 
@@ -311,13 +319,13 @@ Grand-père de Killua, assassin légendaire.
 
 - **Passif — Corps d'assassin** : Immunisé à la foudre et au poison ; +25 % de dégâts au corps à corps sur une cible isolée (rien d'autre à 6 blocs d'elle).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Tête de dragon** <br>*Dragon Head* | Émission + Transformation | 300 | 8 s | — | Un dragon d'aura doré jaillit de la main (14 blocs) : il mord la cible, la repousse et la retient un instant (immobilisée environ 2 s). |
-| **Plongée du dragon** ★ <br>*Dragon Dive* | Émission + Transformation | 600 | 30 s | Nen 30 | Le dragon se scinde en dizaines de petits dragons qui pleuvent autour du point visé. |
-| **Aura Blast** | Émission | 300 | 13 s | — | Une explosion d'aura devant toi (7 blocs). |
-| **Lance du dragon** <br>*Dragon Lance* | Émission | 400 | 15 s | Nen 20 | Le dragon d'aura file vers la cible visée (24 blocs), la poursuit si elle bouge et la saisit dans ses mâchoires : 12 dégâts, tenue 3 s. |
-| **Monture du dragon** ★ <br>*Dragon Rider* | Émission | 500 | 60 s | Nen 35 | Zeno chevauche un grand dragon d'aura : il vole, vite (Vitesse III), pendant 30 s, puis redescend en douceur. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Tête de dragon** <br>*Dragon Head* | Émission + Transformation | Aura façonnée | 300 | 8 s | — | Un dragon d'aura doré jaillit de la main (14 blocs) : il mord la cible, la repousse et la retient un instant (immobilisée environ 2 s). | [ ] | à vérifier |
+| **Plongée du dragon** ★ <br>*Dragon Dive* | Émission + Transformation | Aura façonnée | 600 | 30 s | Nen 30 | Le dragon se scinde en dizaines de petits dragons qui pleuvent autour du point visé. | [ ] | à vérifier |
+| **Aura Blast** | Émission | Nen pur | 300 | 13 s | — | Une explosion d'aura devant toi (7 blocs). | [ ] | à vérifier |
+| **Lance du dragon** <br>*Dragon Lance* | Émission | Aura façonnée | 400 | 15 s | Nen 20 | Le dragon d'aura file vers la cible visée (24 blocs), la poursuit si elle bouge et la saisit dans ses mâchoires : 12 dégâts, tenue 3 s. | [ ] | à vérifier |
+| **Monture du dragon** ★ <br>*Dragon Rider* | Émission | Aura façonnée | 500 | 60 s | Nen 35 | Zeno chevauche un grand dragon d'aura : il vole, vite (Vitesse III), pendant 30 s, puis redescend en douceur. | [ ] | à vérifier |
 
 #### Kalluto Zoldyck — Manipulation
 
@@ -326,10 +334,10 @@ Le plus jeune Zoldyck, danse des papiers.
 
 - **Passif — Corps d'assassin** : Immunisé à la foudre et au poison ; +25 % de dégâts au corps à corps sur une cible isolée (rien d'autre à 6 blocs d'elle).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Danse des papiers** <br>*Paper Dance* | Manipulation | 350 | 15 s | — | Un tourbillon de papiers coupants balaie l'avant pendant 2 s. |
-| **Éventail de papier** <br>*Razor Fan* | Manipulation | 200 | 6 s | — | Une gerbe de lames de papier devant toi (5 blocs) : affaiblit. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Danse des papiers** <br>*Paper Dance* | Manipulation | Contrôle | 350 | 15 s | — | Un tourbillon de papiers coupants balaie l'avant pendant 2 s. | [ ] | à vérifier |
+| **Éventail de papier** <br>*Razor Fan* | Manipulation | Contrôle | 200 | 6 s | — | Une gerbe de lames de papier devant toi (5 blocs) : affaiblit. | [ ] | à vérifier |
 
 ### Brigade Fantôme
 
@@ -340,9 +348,9 @@ Chef de la Brigade fantôme.
 
 - **Passif — Tête** : La tête de l'araignée : +5 % de dégâts par membre de la Brigade à 16 blocs (40 % au plus).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Chasseur de compétences** <br>*Skill Hunter* | Spécialisation + Matérialisation | 300 | 10 s | Nen 20 | Livre vide : vole la dernière technique lancée par la cible (10 blocs). Page pleine : la lance une fois, puis la page s'efface. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Chasseur de compétences** <br>*Skill Hunter* | Spécialisation + Matérialisation | Capacité spéciale | 300 | 10 s | Nen 20 | Livre vide : vole la dernière technique lancée par la cible (10 blocs). Page pleine : la lance une fois, puis la page s'efface. | [ ] | à vérifier |
 
 #### Feitan Portor — Transformation
 
@@ -352,12 +360,12 @@ Membre de la Brigade, tortionnaire.
 - **Passif — Douleur** : Chaque PV perdu remplit la jauge de Douleur ; elle redescend hors combat. Jusqu'à +50 % de dégâts quand elle est pleine.
 - **Serment — Soleil levant : seulement blessé** : Comme Feitan : le Soleil levant ×1,8, mais il ne se déclenche que sous la moitié de ta vie (refusé sinon). Le serment ne se rompt pas.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Soleil levant** <br>*Rising Sun* | Transformation + Matérialisation | 400 + 100 Douleur | 30 s | Nen 20 | Douleur pleine : un soleil de feu surgit au-dessus de Feitan et brûle tout à 8 blocs. Sa puissance dépend des dégâts reçus depuis le début du combat (de 8 à 48 au total). |
-| **Vague de chaleur** <br>*Heat Wave* | Transformation | 200 | 10 s | — | Une onde brûlante (6 blocs) qui enflamme les ennemis. |
-| **Éclat solaire** <br>*Solar Burst* | Transformation | 300 | 15 s | Nen 15 | Une boule de feu explosive devant toi. |
-| **Pas fantôme** <br>*Phantom Step* | Transformation | 200 | 12 s | — | Vitesse III et invisibilité pendant 3 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Soleil levant** <br>*Rising Sun* | Transformation + Matérialisation | Propriété | 400 + 100 Douleur | 30 s | Nen 20 | Douleur pleine : un soleil de feu surgit au-dessus de Feitan et brûle tout à 8 blocs. Sa puissance dépend des dégâts reçus depuis le début du combat (de 8 à 48 au total). | [ ] | à vérifier |
+| **Vague de chaleur** <br>*Heat Wave* | Transformation | Propriété | 200 | 10 s | — | Une onde brûlante (6 blocs) qui enflamme les ennemis. | [ ] | à vérifier |
+| **Éclat solaire** <br>*Solar Burst* | Transformation | Propriété | 300 | 15 s | Nen 15 | Une boule de feu explosive devant toi. | [ ] | à vérifier |
+| **Pas fantôme** <br>*Phantom Step* | Transformation | Soutien | 200 | 12 s | — | Vitesse III et invisibilité pendant 3 s. | [ ] | à vérifier |
 
 #### Nobunaga Hazama — Renforcement
 
@@ -366,12 +374,12 @@ Membre de la Brigade, samouraï.
 
 - **Passif — En** : Un petit En permanent : les ennemis à 4 blocs brillent. Son En ne dépasse jamais 4 blocs : chaque bloc d'En au-delà donne +10 % de dégâts à son Iai.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Iai** | Renforcement | 250 | 7 s | — | Une coupe instantanée sur tout ce qui est dans ton En (4 blocs). |
-| **Coupe instantanée** <br>*Quick Cut* | Renforcement | 150 | 3 s | — | Un coup de sabre sec et rapide devant toi. |
-| **Posture du samouraï** <br>*Samurai Stance* | Renforcement | 200 | 15 s | — | Concentré et immobile : Résistance et Force pendant 8 s. |
-| **Pas du sabreur** <br>*Swordsman's Step* | Renforcement | 150 | 10 s | — | Une fente rapide : Vitesse III pendant 4 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Iai** | Renforcement | Arme | 250 | 7 s | — | Une coupe instantanée sur tout ce qui est dans ton En (4 blocs). | [ ] | à vérifier |
+| **Coupe instantanée** <br>*Quick Cut* | Renforcement | Arme | 150 | 3 s | — | Un coup de sabre sec et rapide devant toi. | [ ] | à vérifier |
+| **Posture du samouraï** <br>*Samurai Stance* | Renforcement | Soutien | 200 | 15 s | — | Concentré et immobile : Résistance et Force pendant 8 s. | [ ] | à vérifier |
+| **Pas du sabreur** <br>*Swordsman's Step* | Renforcement | Soutien | 150 | 10 s | — | Une fente rapide : Vitesse III pendant 4 s. | [ ] | à vérifier |
 
 #### Phinks Magcub — Renforcement
 
@@ -380,10 +388,10 @@ Membre de la Brigade, bagarreur.
 
 - **Passif — Bagarreur** : Chaque tour de bras accumulé ajoute +2,5 dégâts au prochain coup de poing. À mains nues : +15 % de dégâts. Résiste mieux au recul.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Ripper Cyclotron** | Renforcement | 40 | 0,3 s | — | Un tour de bras de plus. Maximum : 1 tour par tranche de 10 niveaux de Nen (10 au plus). |
-| **Coup de bélier** <br>*Ram* | Renforcement | 200 | 6 s | — | Un coup d'épaule qui projette et ralentit. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Ripper Cyclotron** | Renforcement | Capacité spéciale | 40 | 0,3 s | — | Un tour de bras de plus. Maximum : 1 tour par tranche de 10 niveaux de Nen (10 au plus). | [ ] | à vérifier |
+| **Coup de bélier** <br>*Ram* | Renforcement | Nen pur | 200 | 6 s | — | Un coup d'épaule qui projette et ralentit. | [ ] | à vérifier |
 
 #### Uvogin — Renforcement
 
@@ -392,10 +400,10 @@ Membre de la Brigade, force brute pure.
 
 - **Passif — Corps d'acier** : Dégâts physiques reçus −25 %.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Big Bang Impact** | Renforcement | 300 | 20 s | Nen 20 | Uvogin charge son poing (maintenir jusqu'à 2 s) puis frappe le sol devant lui : plus la charge est pleine, plus le cratère est grand (1 à 6 blocs), plus il fait mal et projette loin. |
-| **Charge** | Renforcement | 250 | 14 s | — | Vitesse II et Force II pendant 5 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Big Bang Impact** | Renforcement | Nen pur | 300 | 20 s | Nen 20 | Uvogin charge son poing (maintenir jusqu'à 2 s) puis frappe le sol devant lui : plus la charge est pleine, plus le cratère est grand (1 à 6 blocs), plus il fait mal et projette loin. | [ ] | à vérifier |
+| **Charge** | Renforcement | Soutien | 250 | 14 s | — | Vitesse II et Force II pendant 5 s. | [ ] | à vérifier |
 
 #### Franklin Bordeau — Émission
 
@@ -404,11 +412,11 @@ Membre de la Brigade, colosse.
 
 - **Passif — Robuste** : Tous les dégâts reçus −15 %.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Double mitrailleuse** <br>*Double Machine Gun* | Émission | 400 | 15 s | — | Ses dix doigts tirent une rafale d'aura sur la cible (18 blocs). |
-| **Tir concentré** <br>*Focused Shot* | Émission | 250 | 8 s | Nen 10 | Une seule balle d'aura, fine et lourde (24 blocs). |
-| **Tir perforant** <br>*Piercing Shot* | Émission | 350 | 12 s | Nen 20 | Un tir plus large qui traverse tout sur 16 blocs. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Double mitrailleuse** <br>*Double Machine Gun* | Émission | Nen pur | 400 | 15 s | — | Ses dix doigts tirent une rafale d'aura sur la cible (18 blocs). | [ ] | à vérifier |
+| **Tir concentré** <br>*Focused Shot* | Émission | Nen pur | 250 | 8 s | Nen 10 | Une seule balle d'aura, fine et lourde (24 blocs). | [ ] | à vérifier |
+| **Tir perforant** <br>*Piercing Shot* | Émission | Nen pur | 350 | 12 s | Nen 20 | Un tir plus large qui traverse tout sur 16 blocs. | [ ] | à vérifier |
 
 #### Shalnark — Manipulation
 
@@ -417,10 +425,10 @@ Membre de la Brigade, manipulateur par antenne.
 
 - **Passif — Technicien** : Un mob vaincu lâche parfois un objet de plus (une chance sur quatre).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Voix noire** <br>*Black Voice* | Manipulation | 350 | 20 s | Nen 10 | Une antenne plantée dans un mob (8 blocs) : pendant 30 s il attaque tes ennemis. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi. |
-| **Pilote automatique** ★ <br>*Autopilot* | Manipulation | 450 | 45 s | Nen 30 | Il se contrôle lui-même : 15 s surpuissant, puis 10 s épuisé. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Voix noire** <br>*Black Voice* | Manipulation | Contrôle | 350 | 20 s | Nen 10 | Une antenne plantée dans un mob (8 blocs) : pendant 30 s il attaque tes ennemis. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi. | [ ] | à vérifier |
+| **Pilote automatique** ★ <br>*Autopilot* | Manipulation | Contrôle | 450 | 45 s | Nen 30 | Il se contrôle lui-même : 15 s surpuissant, puis 10 s épuisé. | [ ] | à vérifier |
 
 #### Machi Komacine — Transformation
 
@@ -430,11 +438,11 @@ Membre de la Brigade, maîtresse des fils.
 - **Passif — Suture** : Se soigne d'1 PV toutes les 4 s, et ses alliés à 3 blocs aussi.
 - **Passif — Sens du fil** : Les ennemis pris dans ses fils (ralentis) à 16 blocs brillent. Un ennemi à 4 blocs lui donne des réflexes (Vitesse I).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Fils de Nen** <br>*Nen Threads* | Transformation + Manipulation | 250 | 10 s | — | Des fils fins enserrent la cible (10 blocs) : très ralentie, ne peut plus sauter. |
-| **Fil étrangleur** <br>*Strangling Thread* | Transformation | 250 | 9 s | — | Un fil d'aura qui ralentit et affaiblit à 8 blocs. |
-| **Toile invisible** <br>*Invisible Web* | Transformation | 300 | 16 s | — | Des fils tendus autour de toi (5 blocs) ralentissent fortement. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Fils de Nen** <br>*Nen Threads* | Transformation + Manipulation | Propriété | 250 | 10 s | — | Des fils fins enserrent la cible (10 blocs) : très ralentie, ne peut plus sauter. | [ ] | à vérifier |
+| **Fil étrangleur** <br>*Strangling Thread* | Transformation | Propriété | 250 | 9 s | — | Un fil d'aura qui ralentit et affaiblit à 8 blocs. | [ ] | à vérifier |
+| **Toile invisible** <br>*Invisible Web* | Transformation | Propriété | 300 | 16 s | — | Des fils tendus autour de toi (5 blocs) ralentissent fortement. | [ ] | à vérifier |
 
 #### Shizuku Murasaki — Matérialisation
 
@@ -443,9 +451,9 @@ Membre de la Brigade, distraite.
 
 - **Passif — Ménage** : Attire les objets au sol à 5 blocs.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Blinky** | Matérialisation | 300 | 12 s | — | L'aspirateur aspire devant toi : projectiles détruits, objets ramassés, ennemis attirés. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Blinky** | Matérialisation | Objet de Nen | 300 | 12 s | — | L'aspirateur aspire devant toi : projectiles détruits, objets ramassés, ennemis attirés. | [ ] | à vérifier |
 
 #### Pakunoda — Spécialisation
 
@@ -454,9 +462,9 @@ Membre de la Brigade, lit les souvenirs.
 
 - **Passif — Liseuse de pensées** : Un coup au corps à corps révèle la vie, le Nen et l'aura de la cible.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Bombe de mémoire** <br>*Memory Bomb* | Spécialisation | 300 | 12 s | — | Une balle d'aura (16 blocs) : la cible est désorientée, ralentie, aveuglée un instant. 6 balles se tirent sans recharge, puis la capacité se recharge (12 s) ; elle se recharge aussi après 60 s sans tirer. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Bombe de mémoire** <br>*Memory Bomb* | Spécialisation | Capacité spéciale | 300 | 12 s | — | Une balle d'aura (16 blocs) : la cible est désorientée, ralentie, aveuglée un instant. 6 balles se tirent sans recharge, puis la capacité se recharge (12 s) ; elle se recharge aussi après 60 s sans tirer. | [ ] | à vérifier |
 
 ### York Shin et Greed Island
 
@@ -467,9 +475,9 @@ Fille de chef mafieux, voyante.
 
 - **Passif — Divination** : Une petite chance en permanence (Chance I).
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Lovely Ghostwriter** | Spécialisation | 200 | 30 s | — | Un poème annonce les dangers à 32 blocs (nombre, direction) et les fait briller 10 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Lovely Ghostwriter** | Spécialisation | Capacité spéciale | 200 | 30 s | — | Un poème annonce les dangers à 32 blocs (nombre, direction) et les fait briller 10 s. | [ ] | à vérifier |
 
 #### Razor — Émission
 
@@ -478,11 +486,11 @@ Maître du jeu à Greed Island.
 
 - **Passif — Maître du jeu** : +10 % de dégâts au corps à corps.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Balle d'aura** <br>*Aura Ball* | Émission | 250 | 7 s | — | Un ballon d'aura frappé très fort vers la cible (18 blocs), gros recul. |
-| **Quatorze démons** ★ <br>*Fourteen Devils* | Émission + Matérialisation | 600 | 30 s | Nen 30 | Quatorze démons d'aura bombardent la zone autour du point visé. |
-| **Smash** | Émission | 300 | 8 s | — | Un coup écrasant qui ralentit l'ennemi. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Balle d'aura** <br>*Aura Ball* | Émission | Nen pur | 250 | 7 s | — | Un ballon d'aura frappé très fort vers la cible (18 blocs), gros recul. | [ ] | à vérifier |
+| **Quatorze démons** ★ <br>*Fourteen Devils* | Émission + Matérialisation | Aura façonnée | 600 | 30 s | Nen 30 | Quatorze démons d'aura bombardent la zone autour du point visé. | [ ] | à vérifier |
+| **Smash** | Émission | Nen pur | 300 | 8 s | — | Un coup écrasant qui ralentit l'ennemi. | [ ] | à vérifier |
 
 #### Genthru (le Bombardier) — Matérialisation
 
@@ -491,10 +499,10 @@ Le Bombardier de Greed Island.
 
 - **Passif — Bombardier** : Dégâts d'explosion reçus −50 %.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Petite fleur** <br>*Little Flower* | Matérialisation | 300 | 10 s | — | Il saisit la cible et lui explose au visage (sa main encaisse un peu). |
-| **Compte à rebours** <br>*Countdown* | Matérialisation + Émission | 400 | 30 s | Nen 20 | Pose une bombe sur la cible : le compte à rebours suit son rythme cardiaque (de 1 à 5 s, au hasard), puis elle explose, extrêmement puissante. Si la cible touche Genthru trois fois avant l'explosion (coups ou techniques), la bombe est désamorcée. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Petite fleur** <br>*Little Flower* | Matérialisation | Capacité spéciale | 300 | 10 s | — | Il saisit la cible et lui explose au visage (sa main encaisse un peu). | [ ] | à vérifier |
+| **Compte à rebours** <br>*Countdown* | Matérialisation + Émission | Capacité spéciale | 400 | 30 s | Nen 20 | Pose une bombe sur la cible : le compte à rebours suit son rythme cardiaque (de 1 à 5 s, au hasard), puis elle explose, extrêmement puissante. Si la cible touche Genthru trois fois avant l'explosion (coups ou techniques), la bombe est désamorcée. | [ ] | à vérifier |
 
 ### Hunters de l'arc des Fourmis
 
@@ -505,9 +513,9 @@ Disciple de Ging, Hunter des espèces.
 
 - **Passif — Chasseur** : +15 % de dégâts contre les bêtes et les monstres.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Crazy Slot** <br>*Crazy Slots* | Matérialisation + Spécialisation | 350 | 12 s | — | La roulette tire une arme au hasard : faux, fusil, bâton ou clown. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Crazy Slot** <br>*Crazy Slots* | Matérialisation + Spécialisation | Objet de Nen | 350 | 12 s | — | La roulette tire une arme au hasard : faux, fusil, bâton ou clown. | [ ] | à vérifier |
 
 #### Knov — Émission
 
@@ -516,10 +524,10 @@ Hunter stratège de l'équipe d'extermination.
 
 - **Passif — Stratège** : Prévenu quand un monstre le prend pour cible. Au Gyo, il voit ses portes marquées.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Marquer une porte** <br>*Mark a Door* | Émission + Matérialisation | 100 | 2 s | — | Marque la porte visée (5 blocs). Nombre de marques : 1, plus 1 par tranche de 20 niveaux de Nen (6 au plus) ; la plus ancienne s'efface. |
-| **Cache-cache** <br>*Hide and Seek* | Émission + Matérialisation | 300 | 10 s | Nen 10 | Un portail vers la pièce-refuge (abri, régénération). Dans le refuge : choisir par quelle porte marquée ressortir. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Marquer une porte** <br>*Mark a Door* | Émission + Matérialisation | Objet de Nen | 100 | 2 s | — | Marque la porte visée (5 blocs). Nombre de marques : 1, plus 1 par tranche de 20 niveaux de Nen (6 au plus) ; la plus ancienne s'efface. | [ ] | à vérifier |
+| **Cache-cache** <br>*Hide and Seek* | Émission + Matérialisation | Objet de Nen | 300 | 10 s | Nen 10 | Un portail vers la pièce-refuge (abri, régénération). Dans le refuge : choisir par quelle porte marquée ressortir. | [ ] | à vérifier |
 
 #### Knuckle Bine — Matérialisation
 
@@ -528,11 +536,11 @@ Hunter au grand cœur, élève de Morel.
 
 - **Passif — Hakoware** : Pot-Clean suit une cible à la fois : chaque coup de Knuckle lui prête la moitié des dégâts (12 → +6), intérêts composés +10 % toutes les 10 s. Les attaques de Nen du débiteur contre Knuckle remboursent la dette au lieu de le blesser. Dette = aura max de la cible : banqueroute, 20 s de Zetsu forcé, plus aucune protection contre le Nen.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Activer Pot-Clean** <br>*Activate Pot-Clean* | Matérialisation + Renforcement | 150 | 3 s | — | Pot-Clean s'attache à la cible devant toi (10 blocs) ; une seule à la fois. |
-| **Annuler Pot-Clean** <br>*Cancel Pot-Clean* | Matérialisation | 0 | 1 s | — | Pot-Clean se retire, la dette est effacée. |
-| **Toritaten** | Matérialisation | 200 | 7 s | — | Un coup de poing franc qui étourdit. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Activer Pot-Clean** <br>*Activate Pot-Clean* | Matérialisation + Renforcement | Capacité spéciale | 150 | 3 s | — | Pot-Clean s'attache à la cible devant toi (10 blocs) ; une seule à la fois. | [ ] | à vérifier |
+| **Annuler Pot-Clean** <br>*Cancel Pot-Clean* | Matérialisation | Capacité spéciale | 0 | 1 s | — | Pot-Clean se retire, la dette est effacée. | [ ] | à vérifier |
+| **Toritaten** | Matérialisation | Nen pur | 200 | 7 s | — | Un coup de poing franc qui étourdit. | [ ] | à vérifier |
 
 #### Morel Mackernasey — Manipulation
 
@@ -541,11 +549,11 @@ Hunter de l'équipe d'extermination, fumeur de pipe.
 
 - **Passif — Fumée** : Touché, une chance sur cinq de disparaître 2 s dans un nuage. Maître de la fumée : quand ses constructions se dissipent, il récupère 30 % de l'aura investie. Capacité pulmonaire : respire sous l'eau.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Deep Purple** | Manipulation + Transformation | 450 | 20 s | Nen 20 | Des soldats de fumée assaillent l'avant : coups et aveuglement. |
-| **Nuage aveuglant** <br>*Blinding Cloud* | Manipulation | 300 | 15 s | — | Un nuage de fumée (6 blocs) qui aveugle et ralentit. |
-| **Prison de fumée** ★ <br>*Smoky Jail* | Manipulation | 700 | 60 s | Nen 35 | Un dôme de fumée (5 blocs de rayon) se referme autour de la cible visée pendant 10 s : ce qui est dedans ne peut pas sortir, ce qui est dehors ne peut pas entrer. Morel et ses alliés passent. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Deep Purple** | Manipulation + Transformation | Contrôle | 450 | 20 s | Nen 20 | Des soldats de fumée assaillent l'avant : coups et aveuglement. | [ ] | à vérifier |
+| **Nuage aveuglant** <br>*Blinding Cloud* | Manipulation | Contrôle | 300 | 15 s | — | Un nuage de fumée (6 blocs) qui aveugle et ralentit. | [ ] | à vérifier |
+| **Prison de fumée** ★ <br>*Smoky Jail* | Manipulation | Contrôle | 700 | 60 s | Nen 35 | Un dôme de fumée (5 blocs de rayon) se referme autour de la cible visée pendant 10 s : ce qui est dedans ne peut pas sortir, ce qui est dehors ne peut pas entrer. Morel et ses alliés passent. | [ ] | à vérifier |
 
 #### Palm Siberia — Renforcement
 
@@ -554,9 +562,9 @@ Hunter de l'équipe d'extermination, fumeur de pipe.
 
 - **Passif — Wink Blue** : Suit jusqu'à 3 ennemis observés de l'œil droit (regardés 2 s, ou frappés) : ils brillent à distance. Un nouveau remplace le plus ancien.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Veuve noire** <br>*Black Widow* | Renforcement + Transformation | 500 | 30 s | Nen 20 | Armure noire, cheveux en lames : Force II, Résistance, vitesse pendant 20 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Veuve noire** <br>*Black Widow* | Renforcement + Transformation | Corps | 500 | 30 s | Nen 20 | Armure noire, cheveux en lames : Force II, Résistance, vitesse pendant 20 s. | [ ] | à vérifier |
 
 ### Fourmis-Chimères
 
@@ -567,16 +575,16 @@ Le roi des fourmis-chimères.
 
 - **Passif — Roi** : Chaque ennemi vaincu le renforce (+0,5 % de dégâts, 25 % au plus). Corps du Roi : 1 PV / 2 s, physiques −15 %. Génie du combat : +5 % par coup déjà porté au même ennemi (20 % au plus). Synthèse d'aura : achever un utilisateur du Nen rend 25 % d'aura.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Rafale de rage** <br>*Rage Blast* | Émission + Renforcement | 400 | 15 s | — | Une onde d'aura sombre dévastatrice autour de lui (7 blocs). |
-| **Photon** ★ | Émission + Renforcement | 500 | 20 s | Nen 30 | Un rayon d'aura blanc concentré (20 blocs). |
-| **Frappe du Roi** <br>*King's Strike* | Émission | 200 | 5 s | — | Un coup de poing royal, lourd et précis. |
-| **Queue du Roi** <br>*King's Tail* | Émission | 250 | 8 s | — | Un coup de queue qui projette et ralentit l'ennemi. |
-| **Accélération royale** <br>*Royal Acceleration* | Émission | 300 | 15 s | — | Vitesse III et Force pendant 6 s. |
-| **Pression royale** <br>*Royal Pressure* | Émission | 300 | 13 s | — | Une onde d'aura écrasante : ralentit et affaiblit tout autour (8 blocs). |
-| **Métamorphose** ★ <br>*Metamorphosis* | Émission | 500 | 30 s | Nen 30 | Grâce aux capacités absorbées, des ailes poussent dans le dos du Roi : il vole à très grande vitesse pendant 30 s. |
-| **En du Roi** ★ <br>*King's En* | Émission | 600 | 45 s | Nen 35 | Le Roi déploie un En immense (48 blocs) pendant 30 s : tout être vivant qui y entre est repéré. S'il vient de lancer Photon, chacun est en plus marqué. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Rafale de rage** <br>*Rage Blast* | Émission + Renforcement | Nen pur | 400 | 15 s | — | Une onde d'aura sombre dévastatrice autour de lui (7 blocs). | [ ] | à vérifier |
+| **Photon** ★ | Émission + Renforcement | Nen pur | 500 | 20 s | Nen 30 | Un rayon d'aura blanc concentré (20 blocs). | [ ] | à vérifier |
+| **Frappe du Roi** <br>*King's Strike* | Émission | Nen pur | 200 | 5 s | — | Un coup de poing royal, lourd et précis. | [ ] | à vérifier |
+| **Queue du Roi** <br>*King's Tail* | Émission | Corps | 250 | 8 s | — | Un coup de queue qui projette et ralentit l'ennemi. | [ ] | à vérifier |
+| **Accélération royale** <br>*Royal Acceleration* | Émission | Soutien | 300 | 15 s | — | Vitesse III et Force pendant 6 s. | [ ] | à vérifier |
+| **Pression royale** <br>*Royal Pressure* | Émission | Nen pur | 300 | 13 s | — | Une onde d'aura écrasante : ralentit et affaiblit tout autour (8 blocs). | [ ] | à vérifier |
+| **Métamorphose** ★ <br>*Metamorphosis* | Émission | Corps | 500 | 30 s | Nen 30 | Grâce aux capacités absorbées, des ailes poussent dans le dos du Roi : il vole à très grande vitesse pendant 30 s. | [ ] | à vérifier |
+| **En du Roi** ★ <br>*King's En* | Émission | Nen pur | 600 | 45 s | Nen 35 | Le Roi déploie un En immense (48 blocs) pendant 30 s : tout être vivant qui y entre est repéré. S'il vient de lancer Photon, chacun est en plus marqué. | [ ] | à vérifier |
 
 #### Shaiapouf — Manipulation
 
@@ -587,15 +595,15 @@ Garde royal du roi, manipulateur.
 - **Passif — Esprit calculateur** : Un ennemi qu'il a observé (frappé ou frappeur) lui fait 15 % de dégâts en moins ensuite. Retient 8 ennemis.
 - **Passif — Régénération cellulaire** : Pouf reconstitue son corps : 1 PV par seconde en combat, 2 hors combat, tant qu'il lui reste plus de 10 % de sa vie.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Message spirituel** <br>*Spiritual Message* | Manipulation | 300 | 15 s | — | Une poudre dorée à 8 blocs : les ennemis brillent, ralentis et désorientés. |
-| **Belzébuth** <br>*Beelzebub* | Manipulation + Transformation | 450 | 30 s | Nen 20 | Il se divise en nuée : invisible et rapide 6 s, les mini-Pouf harcèlent les ennemis proches. |
-| **Cocon de renaissance** ★ <br>*Rebirth Cocoon* | Manipulation | 700 | 90 s | Nen 30 | Enferme la cible à 3 blocs dans un cocon : immobile, protégée et régénérée 8 s (incubation). |
-| **Hypnose des écailles** <br>*Scale Hypnosis* | Manipulation | 400 | 25 s | Nen 15 | Les ennemis à 8 blocs, envoûtés par les écailles, sont désorientés, ralentis et affaiblis 6 s ; un mob oublie sa cible. Un utilisateur du Nen résiste selon sa Volonté (une chance sur deux à 50). |
-| **Reconstruction corporelle** <br>*Body Reconstruction* | Manipulation | 350 | 20 s | Nen 25 | Pouf réorganise ses cellules pour recoudre un allié blessé devant lui, ou lui-même : 10 PV et régénération 5 s. |
-| **Nuée espionne** <br>*Spy Swarm* | Manipulation | 200 | 15 s | Nen 15 | De minuscules fragments de Pouf se dispersent : les ennemis à 40 blocs sont repérés (ils brillent) pendant 10 s. |
-| **En du papillon** <br>*Butterfly En* | Manipulation | 350 | 30 s | Nen 20 | Pouf étend son aura : un En de 24 blocs tenu 30 s. Tout ennemi qui y entre est repéré. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Message spirituel** <br>*Spiritual Message* | Manipulation | Contrôle | 300 | 15 s | — | Une poudre dorée à 8 blocs : les ennemis brillent, ralentis et désorientés. | [ ] | à vérifier |
+| **Belzébuth** <br>*Beelzebub* | Manipulation + Transformation | Corps | 450 | 30 s | Nen 20 | Il se divise en nuée : invisible et rapide 6 s, les mini-Pouf harcèlent les ennemis proches. | [ ] | à vérifier |
+| **Cocon de renaissance** ★ <br>*Rebirth Cocoon* | Manipulation | Corps | 700 | 90 s | Nen 30 | Enferme la cible à 3 blocs dans un cocon : immobile, protégée et régénérée 8 s (incubation). | [ ] | à vérifier |
+| **Hypnose des écailles** <br>*Scale Hypnosis* | Manipulation | Contrôle | 400 | 25 s | Nen 15 | Les ennemis à 8 blocs, envoûtés par les écailles, sont désorientés, ralentis et affaiblis 6 s ; un mob oublie sa cible. Un utilisateur du Nen résiste selon sa Volonté (une chance sur deux à 50). | [ ] | à vérifier |
+| **Reconstruction corporelle** <br>*Body Reconstruction* | Manipulation | Corps | 350 | 20 s | Nen 25 | Pouf réorganise ses cellules pour recoudre un allié blessé devant lui, ou lui-même : 10 PV et régénération 5 s. | [ ] | à vérifier |
+| **Nuée espionne** <br>*Spy Swarm* | Manipulation | Corps | 200 | 15 s | Nen 15 | De minuscules fragments de Pouf se dispersent : les ennemis à 40 blocs sont repérés (ils brillent) pendant 10 s. | [ ] | à vérifier |
+| **En du papillon** <br>*Butterfly En* | Manipulation | Nen pur | 350 | 30 s | Nen 20 | Pouf étend son aura : un En de 24 blocs tenu 30 s. Tout ennemi qui y entre est repéré. | [ ] | à vérifier |
 
 #### Menthuthuyoupi — Transformation
 
@@ -605,18 +613,18 @@ Garde royal du roi, monstre de puissance.
 - **Passif — Vitalité** : +20 PV max. Corps monstrueux : dégâts physiques −15 %, explosions −50 %.
 - **Passif — Colère grandissante** : Plus Youpi encaisse de dégâts, plus sa jauge de rage monte (elle retombe lentement). Dès 20/50/80 : poings +10/+25/+40 %. La Rafale de rage consomme la jauge : jusqu'à ×2 de puissance.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Métamorphose** <br>*Metamorphosis* | Transformation | 400 | 25 s | — | Bras en armes : Force II et Résistance pendant 15 s. |
-| **Rafale de rage** <br>*Rage Blast* | Transformation + Émission | 450 | 20 s | Nen 20 | Une explosion de colère autour de lui (6 blocs). |
-| **Poing colossal** <br>*Giant Fist* | Transformation | 250 | 7 s | — | Le bras enfle et écrase l'ennemi devant toi. |
-| **Lames organiques** <br>*Organic Blades* | Transformation | 200 | 5 s | — | Le bras devient lame : entaille et empoisonne. |
-| **Ailes monstrueuses** <br>*Monstrous Wings* | Transformation | 250 | 15 s | — | Chute lente et Vitesse II pendant 8 s. |
-| **Bras tentaculaires** <br>*Tentacle Arms* | Transformation | 250 | 8 s | Nen 10 | Quatre bras de plus poussent et fouettent tout autour de Youpi (5 blocs) : 9 dégâts à chacun. |
-| **Pointes dorsales** <br>*Dorsal Spikes* | Transformation | 350 | 18 s | Nen 20 | Des pointes jaillissent de son dos dans toutes les directions (6 blocs) : 11 dégâts, recul et lenteur. |
-| **Rage incarnée** ★ <br>*Rage Incarnate* | Transformation | 600 | 45 s | Nen 30 | Youpi prend sa forme de centaure monstrueux pendant 30 s : Vitesse II, Force III, Résistance. Ouvre la Faux du Roi et l'Explosion concentrée. |
-| **Faux du Roi** <br>*King's Scythe* | Transformation | 300 | 7 s | Nen 25 | Forme de Rage incarnée seulement : la faux balaie tout autour (6 blocs), 16 dégâts et gros recul. |
-| **Explosion concentrée** ★ <br>*Focused Blast* | Transformation | 550 | 30 s | Nen 35 | Forme de Rage incarnée seulement : la rage part en rayon destructeur vers l'avant (30 blocs, 30 dégâts). |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Métamorphose** <br>*Metamorphosis* | Transformation | Corps | 400 | 25 s | — | Bras en armes : Force II et Résistance pendant 15 s. | [ ] | à vérifier |
+| **Rafale de rage** <br>*Rage Blast* | Transformation + Émission | Nen pur | 450 | 20 s | Nen 20 | Une explosion de colère autour de lui (6 blocs). | [ ] | à vérifier |
+| **Poing colossal** <br>*Giant Fist* | Transformation | Corps | 250 | 7 s | — | Le bras enfle et écrase l'ennemi devant toi. | [ ] | à vérifier |
+| **Lames organiques** <br>*Organic Blades* | Transformation | Corps | 200 | 5 s | — | Le bras devient lame : entaille et empoisonne. | [ ] | à vérifier |
+| **Ailes monstrueuses** <br>*Monstrous Wings* | Transformation | Corps | 250 | 15 s | — | Chute lente et Vitesse II pendant 8 s. | [ ] | à vérifier |
+| **Bras tentaculaires** <br>*Tentacle Arms* | Transformation | Corps | 250 | 8 s | Nen 10 | Quatre bras de plus poussent et fouettent tout autour de Youpi (5 blocs) : 9 dégâts à chacun. | [ ] | à vérifier |
+| **Pointes dorsales** <br>*Dorsal Spikes* | Transformation | Corps | 350 | 18 s | Nen 20 | Des pointes jaillissent de son dos dans toutes les directions (6 blocs) : 11 dégâts, recul et lenteur. | [ ] | à vérifier |
+| **Rage incarnée** ★ <br>*Rage Incarnate* | Transformation | Corps | 600 | 45 s | Nen 30 | Youpi prend sa forme de centaure monstrueux pendant 30 s : Vitesse II, Force III, Résistance. Ouvre la Faux du Roi et l'Explosion concentrée. | [ ] | à vérifier |
+| **Faux du Roi** <br>*King's Scythe* | Transformation | Corps | 300 | 7 s | Nen 25 | Forme de Rage incarnée seulement : la faux balaie tout autour (6 blocs), 16 dégâts et gros recul. | [ ] | à vérifier |
+| **Explosion concentrée** ★ <br>*Focused Blast* | Transformation | Nen pur | 550 | 30 s | Nen 35 | Forme de Rage incarnée seulement : la rage part en rayon destructeur vers l'avant (30 blocs, 30 dégâts). | [ ] | à vérifier |
 
 ### Autres
 
@@ -627,9 +635,9 @@ Garde royal du roi, monstre de puissance.
 
 - **Passif — Assidu** : +25 % d'expérience à l'entraînement.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Poing de Ren** <br>*Ren Punch* | Manipulation | 150 | 4 s | — | Un coup renforcé par le Ren au corps à corps. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Poing de Ren** <br>*Ren Punch* | Manipulation | Nen pur | 150 | 4 s | — | Un coup renforcé par le Ren au corps à corps. | [ ] | à vérifier |
 
 #### Senritsu — Émission
 
@@ -638,9 +646,9 @@ Musicienne, entend les battements de cœur.
 
 - **Passif — Battement de cœur** : Elle entend les ennemis cachés (Zetsu, invisibles) à 20 blocs : ils brillent.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Mélodie** <br>*Melody* | Émission + Manipulation | 350 | 20 s | — | Sa flûte soigne les alliés à 8 blocs, ralentit et affaiblit les ennemis. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Mélodie** <br>*Melody* | Émission + Manipulation | Soutien | 350 | 20 s | — | Sa flûte soigne les alliés à 8 blocs, ralentit et affaiblit les ennemis. | [ ] | à vérifier |
 
 #### Wing — Renforcement
 
@@ -649,9 +657,9 @@ Maître de Gon et Killua, Shingen-ryu.
 
 - **Passif — Professeur** : Les alliés à 8 blocs gagnent un peu de Nen avec le temps.
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Shingen-ryû** <br>*Shingen-ryu* | Renforcement | 250 | 15 s | — | 10 s en garde : coups reçus divisés par deux, chaque assaillant reçoit 4 dégâts. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Shingen-ryû** <br>*Shingen-ryu* | Renforcement | Soutien | 250 | 15 s | — | 10 s en garde : coups reçus divisés par deux, chaque assaillant reçoit 4 dégâts. | [ ] | à vérifier |
 
 ## 5. Serments communs
 
@@ -713,48 +721,48 @@ Au-delà du 200e étage, selon l'étage du combat. Leurs Hatsu ne sont pas propo
 
 **Gido** — Manipulation, étages 200–209
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Toupies tourbillon** <br>*Whirlwind Tops* | Manipulation | 250 | 6 s | — | Une nuée de toupies d'aura balaie tout autour (3,5 blocs) et repousse. |
-| **Danse de la tornade** <br>*Tornado Dance* | Manipulation | 300 | 20 s | — | Gido tourne sur sa jambe de bois : Résistance et Vitesse 6 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Toupies tourbillon** <br>*Whirlwind Tops* | Manipulation | Contrôle | 250 | 6 s | — | Une nuée de toupies d'aura balaie tout autour (3,5 blocs) et repousse. | [ ] | à vérifier |
+| **Danse de la tornade** <br>*Tornado Dance* | Manipulation | Contrôle | 300 | 20 s | — | Gido tourne sur sa jambe de bois : Résistance et Vitesse 6 s. | [ ] | à vérifier |
 
 **Sadaso** — Émission, étages 210–219
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Main fantôme** <br>*Phantom Hand* | Émission | 250 | 7 s | — | Son bras gauche invisible agrippe la cible à 9 blocs et l'immobilise 3 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Main fantôme** <br>*Phantom Hand* | Émission | Nen pur | 250 | 7 s | — | Son bras gauche invisible agrippe la cible à 9 blocs et l'immobilise 3 s. | [ ] | à vérifier |
 
 **Riehlvelt** — Transformation, étages 220–224
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Fouet électrique** <br>*Electric Whip* | Transformation | 200 | 5 s | — | Fouet chargé d'électricité (7 blocs) : dégâts et lenteur. |
-| **Canon à air** <br>*Air Cannon* | Transformation + Émission | 300 | 8 s | — | Air comprimé tiré depuis le fauteuil (14 blocs) : gros recul. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Fouet électrique** <br>*Electric Whip* | Transformation | Propriété | 200 | 5 s | — | Fouet chargé d'électricité (7 blocs) : dégâts et lenteur. | [ ] | à vérifier |
+| **Canon à air** <br>*Air Cannon* | Transformation + Émission | Propriété | 300 | 8 s | — | Air comprimé tiré depuis le fauteuil (14 blocs) : gros recul. | [ ] | à vérifier |
 
 **Kastro** — Renforcement, étages 225–234
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Morsure du tigre** <br>*Tiger Bite* | Renforcement | 200 | 4,5 s | — | Mains en gueule de tigre, au corps à corps : très gros dégâts. |
-| **Double** | Renforcement | 400 | 25 s | — | Son double attire les coups pendant que le vrai Kastro disparaît : Invisibilité et Force 4 s. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Morsure du tigre** <br>*Tiger Bite* | Renforcement | Nen pur | 200 | 4,5 s | — | Mains en gueule de tigre, au corps à corps : très gros dégâts. | [ ] | à vérifier |
+| **Double** | Renforcement | Nen pur | 400 | 25 s | — | Son double attire les coups pendant que le vrai Kastro disparaît : Invisibilité et Force 4 s. | [ ] | à vérifier |
 - **Hisoka Morow** (étages 235–240) : son vrai kit de personnage (voir sa fiche).
 
 ## Techniques présentes dans le code mais rangées nulle part
 
-| Technique | Type | Aura | Recharge | Niveau requis | Ce qu'elle fait |
-|---|---|---|---|---|---|
-| **Cœur du séisme** <br>*Heart of the Quake* | Renforcement | 400 | 12 s | — | Il frappe le sol : une onde circulaire (7 blocs) projette et ralentit les ennemis. |
-| **Poing à distance** <br>*Remote Punch* | Émission | 200 | 4 s | — | Un poing d'aura jaillit d'un portail à côté de la cible (10 blocs). |
-| **Règlement** <br>*Rules* | Manipulation | 350 | 25 s | Nen 10 | Zone de 8 blocs pendant 8 s : les ennemis sont ralentis et ne peuvent plus se téléporter. |
-| **Pièce lancée** <br>*Coin toss* | Émission | 150 | 3 s | — | Une pièce d'aura file à 16 blocs et perce. |
-| **Réflexes du majordome** <br>*Butler's reflexes* | Émission | 200 | 15 s | — | Vitesse et Hâte 6 s. |
-| **Coup de bâton** <br>*Staff strike* | Renforcement | 120 | 3 s | — | 4 blocs, gros recul. |
-| **Lame cachée** <br>*Hidden blade* | Transformation | 120 | 2,5 s | — | Coupe rapide à 3,5 blocs, Faiblesse. |
-| **Art ninja** <br>*Ninja art* | Transformation | 250 | 18 s | — | Invisibilité et Vitesse 4 s. |
-| **Marathon** | Renforcement | 200 | 20 s | — | Vitesse II et Saut 10 s. |
-| **Jus amical** <br>*Friendly juice* | Manipulation | 150 | 10 s | — | Boisson piégée : Nausée et Poison 6 s. |
-| **Vœu de Nanika** <br>*Nanika's wish* | Spécialisation | 400 | 30 s | — | Régénération III et Absorption 6 s. |
-| **Rayon de Nanika** <br>*Nanika's beam* | Spécialisation | 400 | 20 s | — | Trait d'énergie noire à 12 blocs. |
+| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
+|---|---|---|---|---|---|---|---|---|
+| **Cœur du séisme** <br>*Heart of the Quake* | Renforcement | Nen pur | 400 | 12 s | — | Il frappe le sol : une onde circulaire (7 blocs) projette et ralentit les ennemis. | [ ] | à vérifier |
+| **Poing à distance** <br>*Remote Punch* | Émission | Nen pur | 200 | 4 s | — | Un poing d'aura jaillit d'un portail à côté de la cible (10 blocs). | [ ] | à vérifier |
+| **Règlement** <br>*Rules* | Manipulation | Contrôle | 350 | 25 s | Nen 10 | Zone de 8 blocs pendant 8 s : les ennemis sont ralentis et ne peuvent plus se téléporter. | [ ] | à vérifier |
+| **Pièce lancée** <br>*Coin toss* | Émission | Nen pur | 150 | 3 s | — | Une pièce d'aura file à 16 blocs et perce. | [ ] | à vérifier |
+| **Réflexes du majordome** <br>*Butler's reflexes* | Émission | Nen pur | 200 | 15 s | — | Vitesse et Hâte 6 s. | [ ] | à vérifier |
+| **Coup de bâton** <br>*Staff strike* | Renforcement | Nen pur | 120 | 3 s | — | 4 blocs, gros recul. | [ ] | à vérifier |
+| **Lame cachée** <br>*Hidden blade* | Transformation | Propriété | 120 | 2,5 s | — | Coupe rapide à 3,5 blocs, Faiblesse. | [ ] | à vérifier |
+| **Art ninja** <br>*Ninja art* | Transformation | Propriété | 250 | 18 s | — | Invisibilité et Vitesse 4 s. | [ ] | à vérifier |
+| **Marathon** | Renforcement | Nen pur | 200 | 20 s | — | Vitesse II et Saut 10 s. | [ ] | à vérifier |
+| **Jus amical** <br>*Friendly juice* | Manipulation | Contrôle | 150 | 10 s | — | Boisson piégée : Nausée et Poison 6 s. | [ ] | à vérifier |
+| **Vœu de Nanika** <br>*Nanika's wish* | Spécialisation | Capacité spéciale | 400 | 30 s | — | Régénération III et Absorption 6 s. | [ ] | à vérifier |
+| **Rayon de Nanika** <br>*Nanika's beam* | Spécialisation | Capacité spéciale | 400 | 20 s | — | Trait d'énergie noire à 12 blocs. | [ ] | à vérifier |
 <!-- FIN-GENERE -->
 
 # Pas encore dans le jeu

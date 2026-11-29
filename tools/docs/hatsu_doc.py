@@ -152,13 +152,53 @@ def type_label(tid, st):
     return t
 
 
+# Catégories des techniques (même table que le jeu) et vérifications
+CATS = json.load(open(os.path.join(RES, 'data', 'hxh', 'technique_categories.json'), encoding='utf-8'))['categories']
+CLAUDE_CHECKS_FILE = os.path.join(ROOT, 'tools', 'docs', 'verifications-claude.json')
+CLAUDE_CHECKS = json.load(open(CLAUDE_CHECKS_FILE, encoding='utf-8')) if os.path.exists(CLAUDE_CHECKS_FILE) else {}
+
+
+def evan_checks():
+    """Colonne « Evan a vérifié » du doc actuel, par nom de technique : elle s'écrit à la main et survit à la régénération."""
+    out = {}
+    if not os.path.exists(DOC):
+        return out
+    head = None
+    for line in open(DOC, encoding='utf-8'):
+        if line.startswith('| Technique |'):
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            head = cells.index('Evan a vérifié') if 'Evan a vérifié' in cells else None
+            continue
+        if head is None or not line.startswith('| **'):
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        m = re.match(r'\*\*(.+?)\*\*', cells[0])
+        if m and len(cells) > head:
+            out[m.group(1)] = cells[head]
+    return out
+
+
+EVAN = evan_checks()
+
+
+BY_TYPE = {'ENHANCER': 'pure_nen', 'EMITTER': 'pure_nen', 'TRANSMUTER': 'property', 'CONJURER': 'conjuration',
+           'MANIPULATOR': 'manipulation', 'SPECIALIST': 'special'}
+
+
+def category(tid):
+    """Catégorie de la table, sinon déduite du type comme en jeu (TechniqueCategory.of)."""
+    c = CATS.get(tid) or BY_TYPE.get(STATS.get(tid, {}).get('type'))
+    return fr(f'category.hxh.{c}', c) if c else '—'
+
+
 def technique_line(tid):
     st = STATS.get(tid)
     name = fr(f'technique.hxh.{tid}', tid)
     en = EN.get(f'technique.hxh.{tid}', '')
     desc = clean(fr(f'technique.hxh.{tid}.desc', ''))
+    checks = f' | {EVAN.get(name, "[ ]") or "[ ]"} | {CLAUDE_CHECKS.get(tid, "à vérifier")}'
     if st is None:
-        return f'| **{name}**{" (" + en + ")" if en and en != name else ""} | ? | ? | ? | — | {desc} |'
+        return f'| **{name}**{" (" + en + ")" if en and en != name else ""} | ? | {category(tid)} | ? | ? | — | {desc}{checks} |'
     cost = st['cost']
     c = num(cost)
     cost = ('0' if c == 0 else f'{c * AURA_DISPLAY:g}') if c is not None else cost
@@ -168,10 +208,12 @@ def technique_line(tid):
     lvl = f'Nen {st["level"]}' if st['level'] else '—'
     ult = ' ★' if st['level'] >= 30 else ''
     label = f'**{name}**{ult}' + (f' <br>*{en}*' if en and en != name else '')
-    return f'| {label} | {type_label(tid, st)} | {cost} | {seconds(st["cd"])} | {lvl} | {desc} |'
+    cat = 'Coup de base' if st['type'] == 'PHYSICAL' and tid not in CATS else category(tid)
+    return f'| {label} | {type_label(tid, st)} | {cat} | {cost} | {seconds(st["cd"])} | {lvl} | {desc}{checks} |'
 
 
-TABLE_HEAD = '| Technique | Type | Aura | Recharge | Niveau requis | Ce qu\'elle fait |\n|---|---|---|---|---|---|'
+TABLE_HEAD = ('| Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu\'elle fait | Evan a vérifié | Claude a vérifié |\n'
+              '|---|---|---|---|---|---|---|---|---|')
 
 
 # ---------------------------------------------------------------------------------------------------------------
