@@ -99,13 +99,6 @@ public class NenProjectile extends Entity {
         return kind() == ORB ? 0.6f + Math.min(2.4f, power() / 45f) : 0.6f;
     }
 
-    /** Journal de diagnostic (audit des techniques). */
-    public static boolean trace;
-
-    private void log(String what) {
-        if (trace) com.evandouard.hxh.HxHMod.LOGGER.info("AUDIT-TRACE projectile {} : {} à {}", kind(), what, position());
-    }
-
     @Override
     public void tick() {
         super.tick();
@@ -140,7 +133,6 @@ public class NenProjectile extends Entity {
                 return;
             }
         } else if (!level.getBlockState(BlockPos.containing(next)).getCollisionShape(level, BlockPos.containing(next)).isEmpty()) {
-            log("bloc " + level.getBlockState(BlockPos.containing(next)));
             NenFx.slashAt(level, next, 1.4f, color());
             discard();
             return;
@@ -156,8 +148,7 @@ public class NenProjectile extends Entity {
                 level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1f, 0.6f);
             } else {
                 target.invulnerableTime = 0;
-                boolean hurt = target.hurt(level.damageSources().indirectMagic(this, caster), damage);
-                log("touche " + target.getType() + " dégâts " + damage + " → " + hurt + " PV " + target.getHealth());
+                target.hurt(level.damageSources().indirectMagic(this, caster), damage);
                 target.knockback(0.5, -dir.x, -dir.z);
                 NenFx.slashAt(level, target.getBoundingBox().getCenter(), 1.8f, color());
                 discard();
@@ -170,7 +161,7 @@ public class NenProjectile extends Entity {
         double range = kind() == ORB ? ORB_RANGE : kind() == CARD ? CARD_RANGE : BLADE_RANGE;
         if (traveled >= range) {
             if (kind() == ORB) explode(level, caster);
-            else { log("épuisée"); discard(); } // la lame s'épuise
+            else discard(); // la lame s'épuise
         }
     }
 

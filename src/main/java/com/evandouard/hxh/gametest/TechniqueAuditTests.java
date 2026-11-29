@@ -155,26 +155,12 @@ public final class TechniqueAuditTests {
                 state[3] = present;
                 state[4] = blocks(helper);
                 try {
-                    com.evandouard.hxh.hatsu.NenProjectile.trace = true;
                     state[5] = c.technique().perform(caster, Hatsu.powerFor(caster, d, c.technique()));
                     NenTasks.flushForTests();
-                    for (var p : helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class, zone, e -> true))
-                        HxHMod.LOGGER.info("AUDIT-TRACE {} t+0 : projectile {} vitesse {} | cible {} | lanceur {}", c.technique().id(),
-                                p.position(), p.getDeltaMovement(), target.getBoundingBox(), caster.getLookAngle());
                 } catch (RuntimeException ex) {
                     state[5] = ex;
                 }
             });
-            for (int k = 1; k <= 4; k++) {
-                int kk = k;
-                helper.runAtTickTime(start + k, () -> {
-                    if (!(state[1] instanceof LivingEntity target)) return;
-                    AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
-                    for (var p : helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class, zone, e -> true))
-                        HxHMod.LOGGER.info("AUDIT-TRACE {} t+{} : projectile {} vitesse {} | cible {}", c.technique().id(), kk,
-                                p.position(), p.getDeltaMovement(), target.getBoundingBox());
-                });
-            }
             helper.runAtTickTime(start + HOLD, () -> {
                 if (state[0] instanceof LivingEntity caster && !(state[5] instanceof RuntimeException)) {
                     try {
