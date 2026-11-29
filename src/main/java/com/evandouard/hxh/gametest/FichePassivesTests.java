@@ -260,7 +260,8 @@ public final class FichePassivesTests {
     }
 
     /** Prière et attaque contre une cible très rapide : le temps ralentit, la main ne frappe qu'après le ralenti. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    // lot à part : le ralenti touche tous les ennemis à 16 blocs, y compris ceux des tests voisins
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "netero_ralenti")
     public static void neteroSlowsTimeAgainstAFastTarget(GameTestHelper helper) {
         Mob netero = mob(helper, EntityType.VINDICATOR, 1, -90f);
         Mob fast = mob(helper, EntityType.PILLAGER, 4, 90f);
