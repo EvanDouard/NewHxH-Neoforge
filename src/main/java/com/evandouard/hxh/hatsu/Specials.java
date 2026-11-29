@@ -623,7 +623,7 @@ public final class Specials {
     public static final String HAKO_OWNER = "hxh_hakoware_owner", HAKO_DEBT = "hxh_hakoware_debt", BANKRUPT_UNTIL = "hxh_bankrupt_until";
     /** Ressource de Knuckle : dette de sa cible en % de la limite (jauge). */
     public static final String DEBT = "debt";
-    static final float INTEREST = 0.05f, BANKRUPT_SECONDS = 20;
+    static final float INTEREST = 0.10f, BANKRUPT_SECONDS = 20;
 
     /** Limite de la dette : l'aura max de la cible (50 pour une cible sans Nen). */
     public static float debtLimit(LivingEntity target) {
@@ -649,7 +649,7 @@ public final class Specials {
                 return;
             }
             float debt = t.getPersistentData().getFloat(HAKO_DEBT);
-            // intérêts : +5 % toutes les 10 s, sans jamais dépasser la limite d'eux-mêmes
+            // intérêts composés : +10 % toutes les 10 s, sans jamais dépasser la limite d'eux-mêmes
             if (owner.tickCount % 200 == 0 && debt > 0) debt = Math.min(debtLimit(t) * 0.99f, debt * (1 + INTEREST));
             t.getPersistentData().putFloat(HAKO_DEBT, debt);
             data(owner).setKitValue(DEBT, Math.min(100f, debt / debtLimit(t) * 100f));
@@ -671,7 +671,28 @@ public final class Specials {
             if (debt >= debtLimit(target)) bankrupt(owner, target);
             return amount;
         }
+
+        /** Une attaque de Nen du débiteur contre Knuckle rembourse sa dette au lieu de le blesser. */
+        @Override
+        public float modifyIncoming(LivingEntity owner, DamageSource source, float amount) {
+            LivingEntity t = hakoTarget(owner);
+            if (t == null || source.getEntity() != t || !isNenAttack(t, source)) return amount;
+            float debt = t.getPersistentData().getFloat(HAKO_DEBT);
+            if (debt <= 0) return amount;
+            float repaid = Math.min(debt, amount);
+            t.getPersistentData().putFloat(HAKO_DEBT, debt - repaid);
+            data(owner).setKitValue(DEBT, Math.min(100f, (debt - repaid) / debtLimit(t) * 100f));
+            return amount - repaid;
+        }
     };
+
+    /** Attaque de Nen : technique (dégâts magiques) ou coup porté avec l'aura active. */
+    static boolean isNenAttack(LivingEntity attacker, DamageSource source) {
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)
+                || source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC)) return true;
+        HunterData d = data(attacker);
+        return d.nenUnlocked() && d.mode() != NenMode.ZETSU;
+    }
 
     /**
      * Pot-Clean (modèle GeckoLib) flotte au-dessus de la cible de Knuckle et affiche la dette sur sa pancarte ; il reste

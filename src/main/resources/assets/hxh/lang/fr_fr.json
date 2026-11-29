@@ -1083,7 +1083,7 @@
   "technique.hxh.knov_mark_door": "Marquer une porte",
   "technique.hxh.knov_mark_door.desc": "Marque la porte visée (5 blocs). Nombre de marques : 1, plus 1 par tranche de 20 niveaux de Nen (6 au plus) ; la plus ancienne s'efface.",
   "passive.hxh.knuckle_hakoware": "Hakoware",
-  "passive.hxh.knuckle_hakoware.desc": "Pot-Clean suit une cible à la fois : chaque coup de Knuckle lui prête la moitié des dégâts (12 → +6), intérêts +5 % toutes les 10 s. Dette = aura max de la cible : banqueroute, 20 s de Zetsu forcé, plus aucune protection contre le Nen.",
+  "passive.hxh.knuckle_hakoware.desc": "Pot-Clean suit une cible à la fois : chaque coup de Knuckle lui prête la moitié des dégâts (12 → +6), intérêts composés +10 % toutes les 10 s. Les attaques de Nen du débiteur contre Knuckle remboursent la dette au lieu de le blesser. Dette = aura max de la cible : banqueroute, 20 s de Zetsu forcé, plus aucune protection contre le Nen.",
   "technique.hxh.knuckle_pot_clean": "Activer Pot-Clean",
   "technique.hxh.knuckle_pot_clean.desc": "Pot-Clean s'attache à la cible devant toi (10 blocs) ; une seule à la fois.",
   "technique.hxh.knuckle_cancel": "Annuler Pot-Clean",

@@ -130,6 +130,9 @@ public final class TechniqueAuditTests {
                 for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !(e instanceof net.minecraft.world.entity.player.Player)
                         && e.getTags().contains(AUDIT_TAG)))
                     e.discard();
+                // la porte de Knov ne reste pas entre les combattants suivants
+                for (int y = 2; y <= 3; y++) if (helper.getBlockState(new BlockPos(2, y, 2)).is(net.minecraft.tags.BlockTags.DOORS))
+                    helper.getLevel().setBlock(helper.absolutePos(new BlockPos(2, y, 2)), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
                 // deux espèces différentes : deux mobs de la même espèce sont alliés (techniques de zone qui épargnent)
                 Mob caster = mob(helper, EntityType.VINDICATOR, 1, -90f);   // regarde vers +X
                 Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
@@ -148,8 +151,12 @@ public final class TechniqueAuditTests {
                 state[3] = present;
                 state[4] = blocks(helper);
                 try {
+                    com.evandouard.hxh.hatsu.NenProjectile.trace = true;
                     state[5] = c.technique().perform(caster, Hatsu.powerFor(caster, d, c.technique()));
                     NenTasks.flushForTests();
+                    for (var p : helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class, zone, e -> true))
+                        HxHMod.LOGGER.info("AUDIT-TRACE {} t+0 : projectile {} vitesse {} | cible {} | lanceur {}", c.technique().id(),
+                                p.position(), p.getDeltaMovement(), target.getBoundingBox(), caster.getLookAngle());
                 } catch (RuntimeException ex) {
                     state[5] = ex;
                 }
@@ -216,10 +223,13 @@ public final class TechniqueAuditTests {
             case "chrollo_skill_hunter" -> target.getPersistentData().putString(com.evandouard.hxh.hatsu.Specials.LAST_TECHNIQUE, "gon_paper");
             case "knov_mark_door" -> {
                 // une porte juste devant Knov (entre lui et la cible)
+                // tournée vers +X : le battant fermé barre le regard de Knov (porte vers le nord = battant sur le côté)
                 BlockPos door = caster.blockPosition().east();
-                caster.level().setBlockAndUpdate(door, net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState());
-                caster.level().setBlockAndUpdate(door.above(), net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+                var state = net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.EAST);
+                caster.level().setBlock(door, state, 2);
+                caster.level().setBlock(door.above(), state.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                        net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
             }
             default -> { }
         }

@@ -22,7 +22,7 @@ public final class LingeringNen {
     private record Gum(LivingEntity owner, LivingEntity target, long until) {}
 
     /** {@code drain} > 0 : poupée maintenue (aura par tick, recharge de {@code technique} à la fin). */
-    private record Doll(LivingEntity caster, LivingEntity patient, long until, float perPulse, float drain,
+    private record Doll(LivingEntity caster, LivingEntity patient, long start, long until, float perPulse, float drain,
                         @org.jetbrains.annotations.Nullable Technique technique) {}
 
     private static final List<Gum> GUMS = new ArrayList<>();
@@ -73,7 +73,7 @@ public final class LingeringNen {
 
     public static void startDoll(LivingEntity caster, LivingEntity patient, int ticks, float total) {
         DOLLS.removeIf(d -> d.caster == caster);
-        DOLLS.add(new Doll(caster, patient, caster.level().getGameTime() + ticks, total / Math.max(1, ticks / 10), 0f, null));
+        DOLLS.add(new Doll(caster, patient, caster.level().getGameTime(), caster.level().getGameTime() + ticks, total / Math.max(1, ticks / 10), 0f, null));
         NenFx.doll(caster, patient, ticks);
     }
 
@@ -87,7 +87,8 @@ public final class LingeringNen {
     public static void startHeldDoll(LivingEntity caster, LivingEntity patient, Technique technique, float perPulse, float drain) {
         DOLLS.removeIf(d -> d.caster == caster);
         int ticks = caster instanceof net.minecraft.world.entity.player.Player ? DOLL_MAX_HOLD : DOLL_MOB_HOLD;
-        DOLLS.add(new Doll(caster, patient, caster.level().getGameTime() + ticks, perPulse, drain, technique));
+        DOLLS.add(new Doll(caster, patient, caster.level().getGameTime(), caster.level().getGameTime() + ticks, perPulse, drain, technique));
+        patient.heal(perPulse); // premier soin dès la pose de la poupée
         NenFx.doll(caster, patient, ticks);
     }
 
@@ -157,7 +158,8 @@ public final class LingeringNen {
             // Pitou ne bouge pas tant que la poupée opère
             d.caster.setDeltaMovement(0, Math.min(0, d.caster.getDeltaMovement().y), 0);
             d.caster.hurtMarked = true;
-            if (now % 10 == 0) d.patient.heal(d.perPulse);
+            // toutes les 10 ticks depuis la pose (le soin maintenu a déjà donné le premier)
+            if (now > d.start && (now - d.start) % 10 == 0) d.patient.heal(d.perPulse);
         }
     }
 }

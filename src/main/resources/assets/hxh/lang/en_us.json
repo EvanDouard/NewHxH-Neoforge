@@ -1083,7 +1083,7 @@
   "technique.hxh.knov_mark_door": "Mark a Door",
   "technique.hxh.knov_mark_door.desc": "Marks the door you look at (5 blocks). Marks: 1, plus 1 per 20 Nen levels (up to 6); the oldest fades.",
   "passive.hxh.knuckle_hakoware": "Hakoware",
-  "passive.hxh.knuckle_hakoware.desc": "Pot-Clean follows one target at a time: each of Knuckle's blows lends it half the damage (12 → +6), interest +5% every 10 s. Debt = target's max aura: bankruptcy, 20 s of forced Zetsu, no more protection against Nen.",
+  "passive.hxh.knuckle_hakoware.desc": "Pot-Clean follows one target at a time: each of Knuckle's blows lends it half the damage (12 → +6), compound interest +10% every 10 s. The debtor's Nen attacks on Knuckle repay the debt instead of hurting him. Debt = target's max aura: bankruptcy, 20 s of forced Zetsu, no more protection against Nen.",
   "technique.hxh.knuckle_pot_clean": "Activate Pot-Clean",
   "technique.hxh.knuckle_pot_clean.desc": "Pot-Clean attaches to the target in front of you (10 blocks); one at a time.",
   "technique.hxh.knuckle_cancel": "Cancel Pot-Clean",
