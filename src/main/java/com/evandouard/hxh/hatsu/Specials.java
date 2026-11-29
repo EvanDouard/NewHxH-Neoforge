@@ -113,6 +113,8 @@ public final class Specials {
                 // grande forme : l'aura s'use un peu ; petite forme : elle remonte plus vite
                 d.setAura(Math.max(0, Math.min(d.auraMax(), d.aura() + (big ? -0.5f : 1f))));
             }
+            // maîtresse de Gon et Killua : elle enseigne les bases du Nen aux alliés proches
+            if (owner.tickCount % 600 == 0) Characters.teachNen(owner);
         }
 
         @Override
@@ -507,7 +509,7 @@ public final class Specials {
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            HitResult hit = caster.pick(5, 0, false);
+            HitResult hit = caster.pick(5, 1f, false); // rotation actuelle (0 = celle du tick précédent : fausse pour un mob)
             if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK
                     || !caster.level().getBlockState(bh.getBlockPos()).is(BlockTags.DOORS)) {
                 if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.knov_no_door"), true);

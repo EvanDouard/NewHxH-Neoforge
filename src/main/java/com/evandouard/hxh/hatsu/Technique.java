@@ -76,9 +76,19 @@ public abstract class Technique {
         return resourceCost;
     }
 
+    /**
+     * La ressource ne compte que pour le personnage qui a la jauge : une copie (Ging, Chrollo) lance le Godspeed sans
+     * l'électricité de Killua.
+     */
+    public boolean usesResource(com.evandouard.hxh.data.HunterData data) {
+        if (resource == null) return false;
+        for (KitBars.Bar b : KitBars.of(data.kit())) if (b.key().equals(resource)) return true;
+        return false;
+    }
+
     /** Refus propre à la technique (au-delà de l'aura, de la recharge…), ou null. */
     public String extraRefusal(com.evandouard.hxh.data.HunterData data) {
-        if (resource != null && data.kitValue(resource) + 1e-3f < resourceCost) return "message.hxh.no_" + resource;
+        if (usesResource(data) && data.kitValue(resource) + 1e-3f < resourceCost) return "message.hxh.no_" + resource;
         return null;
     }
 

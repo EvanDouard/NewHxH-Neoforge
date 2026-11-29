@@ -64,7 +64,7 @@ public final class FichePassivesTests {
         helper.succeed();
     }
 
-    /** Doctor Blythe : soigne dès la pose, et jamais l'adversaire qui se trouve devant Pitou. */
+    /** Doctor Blythe : soigne toutes les 10 ticks, et jamais l'adversaire qui se trouve devant Pitou. */
     @GameTest(template = "empty")
     public static void doctorBlytheHealsPitouNotTheEnemy(GameTestHelper helper) {
         Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
@@ -74,9 +74,122 @@ public final class FichePassivesTests {
         enemy.setHealth(enemy.getMaxHealth() * 0.5f);
         float p0 = pitou.getHealth(), e0 = enemy.getHealth();
         helper.assertTrue(Techniques.PITOU_DOCTOR_BLYTHE.perform(pitou, 1f), "La poupée se pose");
-        helper.assertTrue(pitou.getHealth() > p0, "Pitou est soignée tout de suite");
-        helper.assertTrue(enemy.getHealth() <= e0, "L'adversaire n'est pas soigné");
-        com.evandouard.hxh.hatsu.LingeringNen.releaseDoll(pitou);
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(pitou.getHealth() > p0, "Pitou est soignée (un soin toutes les 10 ticks)");
+            helper.assertTrue(enemy.getHealth() <= e0, "L'adversaire n'est pas soigné");
+            com.evandouard.hxh.hatsu.LingeringNen.releaseDoll(pitou);
+            helper.succeed();
+        });
+    }
+
+    /** Garde royale : +20 % d'aura max, En ×1,5 ; Nen post mortem : la première mort relève Pitou, sans Hatsu. */
+    @GameTest(template = "empty")
+    public static void pitouRoyalGuardAndPostMortem(GameTestHelper helper) {
+        HunterData plain = new HunterData();
+        HunterData guard = new HunterData();
+        guard.setKit("neferpitou");
+        plain.setMasteryLevel(com.evandouard.hxh.data.Mastery.EN, 40);
+        guard.setMasteryLevel(com.evandouard.hxh.data.Mastery.EN, 40);
+        helper.assertTrue(com.evandouard.hxh.nen.NenModes.computeAuraMax(guard) > com.evandouard.hxh.nen.NenModes.computeAuraMax(plain),
+                "Aura max de Pitou plus grande");
+        helper.assertTrue(com.evandouard.hxh.nen.NenSenses.enRadius(guard) > com.evandouard.hxh.nen.NenSenses.enRadius(plain),
+                "En de Pitou plus grand");
+        Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pitou, NenType.SPECIALIST, "neferpitou");
+        pitou.hurt(pitou.damageSources().genericKill(), 1000f);
+        helper.assertTrue(pitou.isAlive() && pitou.getHealth() == pitou.getMaxHealth(), "Terpsichora relève Pitou : " + pitou.getHealth());
+        helper.assertTrue(pitou.getPersistentData().getBoolean(com.evandouard.hxh.hatsu.Characters.POST_MORTEM), "Corps animé");
+        helper.assertTrue(pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "Plus redoutable (Force)");
+        pitou.invulnerableTime = 0;
+        pitou.hurt(pitou.damageSources().genericKill(), 1000f);
+        helper.assertTrue(pitou.isDeadOrDying(), "Abattue une seconde fois, elle tombe");
+        helper.succeed();
+    }
+
+    /** En de Nobunaga : jamais au-delà de 4 blocs, le surplus renforce l'Iai. */
+    @GameTest(template = "empty")
+    public static void nobunagaEnCapFeedsIai(GameTestHelper helper) {
+        HunterData d = new HunterData();
+        d.setKit("nobunaga");
+        d.setMasteryLevel(com.evandouard.hxh.data.Mastery.EN, 40);
+        helper.assertTrue(com.evandouard.hxh.nen.NenSenses.enRadius(d) == 4, "En plafonné à 4 : " + com.evandouard.hxh.nen.NenSenses.enRadius(d));
+        float bonus = com.evandouard.hxh.hatsu.Characters.iaiBonus(d);
+        helper.assertTrue(Math.abs(bonus - 1.8f) < 0.01f, "12 blocs d'En → 8 de surplus → Iai ×1,8 : " + bonus);
+        helper.succeed();
+    }
+
+    /** Maître de la fumée (Morel), Régénération cellulaire (Pouf), œil droit de Palm. */
+    @GameTest(template = "empty")
+    public static void smokeRefundCellRegenAndPalmEye(GameTestHelper helper) {
+        Mob morel = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        HunterData md = kit(morel, NenType.MANIPULATOR, "morel");
+        md.setAura(0);
+        com.evandouard.hxh.hatsu.Characters.smokeRefund(morel, com.evandouard.hxh.hatsu.Characters.MOREL_DEEP_PURPLE, 80);
+        com.evandouard.hxh.hatsu.NenTasks.flushForTests();
+        helper.assertTrue(md.aura() > 0, "Morel récupère une part de l'aura de ses soldats : " + md.aura());
+
+        Mob pouf = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pouf, NenType.MANIPULATOR, "shaiapouf");
+        pouf.setHealth(pouf.getMaxHealth() * 0.5f);
+        float h = pouf.getHealth();
+        pouf.tickCount = 20;
+        com.evandouard.hxh.hatsu.Characters.POUF_CELL_REGEN.tick(pouf);
+        helper.assertTrue(pouf.getHealth() > h, "Pouf se reconstitue");
+        pouf.setHealth(pouf.getMaxHealth() * 0.05f);
+        h = pouf.getHealth();
+        com.evandouard.hxh.hatsu.Characters.POUF_CELL_REGEN.tick(pouf);
+        helper.assertTrue(pouf.getHealth() == h, "Cellules trop atteintes : plus de régénération");
+
+        morel.discard();
+        pouf.discard();
+        Mob palm = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob foe = mob(helper, EntityType.PILLAGER, 6, 90f);
+        kit(palm, NenType.ENHANCER, "palm");
+        palm.setXRot(0f);
+        palm.tickCount = 20;
+        com.evandouard.hxh.hatsu.Characters.PALM_WINK_BLUE.tick(palm);
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.palmTracked(palm).contains(foe.getUUID()), "Un regard bref ne suffit pas");
+        palm.tickCount = 40;
+        com.evandouard.hxh.hatsu.Characters.PALM_WINK_BLUE.tick(palm);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.palmTracked(palm).contains(foe.getUUID()), "Regardé 2 s : observé par l'œil droit");
+        helper.succeed();
+    }
+
+    /** Killua : jauge d'électricité, techniques qui la vident, taser qui la remplit, poing électrique en Godspeed. */
+    @GameTest(template = "empty")
+    public static void killuaElectricityGaugeAndTaser(GameTestHelper helper) {
+        Mob killua = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        HunterData d = kit(killua, NenType.TRANSMUTER, "killua");
+        d.setKitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY, 0);
+        com.evandouard.hxh.hatsu.Hatsu.select(killua, "killua_yoyo");
+        helper.assertTrue("message.hxh.no_electricity".equals(com.evandouard.hxh.hatsu.Hatsu.cast(killua)), "Sans électricité, le yoyo ne part pas");
+        com.evandouard.hxh.hatsu.Hatsu.select(killua, "killua_taser");
+        String taser = com.evandouard.hxh.hatsu.Hatsu.cast(killua);
+        helper.assertTrue(taser == null, "Le taser part : " + taser);
+        helper.assertTrue(d.kitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY) == com.evandouard.hxh.hatsu.KitBars.ELECTRICITY_MAX, "Jauge pleine");
+        helper.assertTrue(killua.getHealth() < killua.getMaxHealth(), "Le taser fait mal");
+        com.evandouard.hxh.hatsu.Hatsu.select(killua, "killua_yoyo");
+        String yoyo = com.evandouard.hxh.hatsu.Hatsu.cast(killua);
+        helper.assertTrue(yoyo == null || "message.hxh.hatsu_missed".equals(yoyo), "Chargé : le yoyo part (" + yoyo + ")");
+        helper.assertTrue(d.kitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY) == 90f, "Le yoyo coûte 10 : " + d.kitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY));
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.perform(killua, 1f), "Poing électrique : seulement en Godspeed");
+        helper.succeed();
+    }
+
+    /** Archéologue : Ging retient une frappe simple qu'il reçoit, pas une technique vue de loin ni un ultime. */
+    @GameTest(template = "empty")
+    public static void gingImitatesOnlyReceivedSimpleStrikes(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.gingCanImitate(com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO), "Coup de yoyo : frappe simple");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.GON_ROCK_EPIC), "Ultime : jamais");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.KILLUA_GODSPEED), "Renforcement personnel : pas une frappe");
+        Mob attacker = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob ging = mob(helper, EntityType.PILLAGER, 3, 90f);
+        kit(ging, NenType.EMITTER, "ging");
+        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO);
+        helper.assertFalse(ging.getPersistentData().contains(com.evandouard.hxh.hatsu.Characters.GING_SEEN), "Vue sans être reçue : rien");
+        ging.hurt(ging.damageSources().mobAttack(attacker), 1f);
+        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO);
+        helper.assertTrue("killua_yoyo".equals(ging.getPersistentData().getString(com.evandouard.hxh.hatsu.Characters.GING_SEEN)), "Reçue : Ging peut l'imiter");
         helper.succeed();
     }
 }

@@ -20,11 +20,18 @@ public final class CharacterEvents {
             }
         });
         bus.addListener(LivingDeathEvent.class, e -> {
+            // Nen post mortem de Pitou : la première mort est annulée, Terpsichora reprend le corps
+            if (!e.getEntity().level().isClientSide() && Characters.pitouPostMortem(e.getEntity())) {
+                e.setCanceled(true);
+                return;
+            }
             if (!e.getEntity().level().isClientSide() && e.getSource().getEntity() instanceof LivingEntity killer)
                 Characters.onKill(killer);
             if (!e.getEntity().level().isClientSide() && e.getSource().getEntity() instanceof LivingEntity killer)
                 FicheTechniques.onKill(killer, e.getEntity()); // la Marionnette de Pitou relève le dernier tué
         });
+        bus.addListener(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent.class,
+                e -> e.getEntity().getPersistentData().remove(Characters.POST_MORTEM));
         // Chaîne du jugement : la cible jugée qui frappe meurt
         bus.addListener(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, e -> {
             if (!e.getEntity().level().isClientSide() && e.getSource().getEntity() instanceof LivingEntity attacker

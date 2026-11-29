@@ -21,8 +21,10 @@ public final class NenModes {
 
     public static int computeAuraMax(HunterData data) {
         // Le talent pour le Nen multiplie tout : Prometteur ×1, Surdoué ×2…
-        return (int) Math.round((HxHConfig.AURA_BASE.get() + HxHConfig.AURA_PER_WILLPOWER.get() * data.level(Stat.WILLPOWER))
-                * data.talentMultiplier());
+        double max = (HxHConfig.AURA_BASE.get() + HxHConfig.AURA_PER_WILLPOWER.get() * data.level(Stat.WILLPOWER))
+                * data.talentMultiplier();
+        if ("neferpitou".equals(data.kit())) max *= 1.2; // Garde royale : +20 % d'aura max
+        return (int) Math.round(max);
     }
 
     /** Débloque le Nen : aura pleine, mode neutre. */

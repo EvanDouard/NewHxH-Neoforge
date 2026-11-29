@@ -78,7 +78,20 @@ public final class NenSenses {
 
     /** Rayon de l'En : 2 blocs + 0,25 par niveau de maîtrise (elle-même plafonnée par le niveau de Nen). */
     public static double enRadius(HunterData data) {
-        return 2 + data.masteryLevel(Mastery.EN) * 0.25;
+        double r = naturalEnRadius(data);
+        // Nobunaga : son En ne dépasse pas 4 blocs (le surplus nourrit son Iai)
+        if ("nobunaga".equals(data.kit())) r = Math.min(NOBUNAGA_EN_MAX, r);
+        return r;
+    }
+
+    /** Plafond de l'En de Nobunaga (blocs). */
+    public static final double NOBUNAGA_EN_MAX = 4;
+
+    /** Rayon que l'En aurait sans le plafond de Nobunaga ; Garde royale de Pitou : ×1,5. */
+    public static double naturalEnRadius(HunterData data) {
+        double r = 2 + data.masteryLevel(Mastery.EN) * 0.25;
+        if ("neferpitou".equals(data.kit())) r *= 1.5;
+        return r;
     }
 
     /** Forme réelle de l'En : la forme choisie si elle est débloquée et faisable, sinon la sphère de base. */

@@ -795,6 +795,9 @@ key key.hxh.gyo
 cmd gamemode survival
 clearchat
 cmd hunter nen mode none
+# le Gyo à maîtrise 0 a vidé l'aura : sans elle, le Ken retombe aussitôt
+cmd hunter nen refill
+wait 3
 key key.hxh.ten
 wait 3
 key key.hxh.ten

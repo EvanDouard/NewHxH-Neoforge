@@ -133,6 +133,7 @@ public final class Hatsu {
         if (isCopy(entity, data)) p *= MOB_COPY_POWER;
         p *= com.evandouard.hxh.family.Families.powerMultiplier(entity); // yeux écarlates des Kurta
         p *= Vows.powerMultiplier(data, technique); // serment en cours
+        if (Characters.gingCopied(data) == technique) p *= Characters.GING_COPY_POWER; // imitation de Ging : petit malus
         return p;
     }
 
@@ -182,6 +183,8 @@ public final class Hatsu {
         if (technique == null) return "message.hxh.hatsu_none";
         // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
         if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";
+        // corps de Pitou animé par Terpsichora : plus aucun Hatsu
+        if (entity.getPersistentData().getBoolean(Characters.POST_MORTEM)) return "message.hxh.pitou_no_hatsu";
         long now = entity.level().getGameTime();
         if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity)
                 || LingeringNen.isHoldingDoll(entity) || com.evandouard.hxh.combat.Combat.isCharging(entity)) return null; // déjà en charge
@@ -205,6 +208,7 @@ public final class Hatsu {
         if (technique.isCharged()) {
             // On commence à charger : la recharge partira au relâchement
             data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
+            if (technique.usesResource(data)) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
             technique.perform(entity, powerFor(entity, data, technique));
             return null;
         }
@@ -218,7 +222,7 @@ public final class Hatsu {
             com.evandouard.hxh.family.Families.addClanXp(entity, com.evandouard.hxh.family.Families.CLAN_XP_PER_SECRET_MOVE);
         }
         data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
-        if (technique.resource() != null) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
+        if (technique.usesResource(data)) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
         int cooldown = technique.cooldownFor(data);
         if ("cheadle".equals(data.kit())) cooldown = Math.round(cooldown * 0.9f); // Secrétaire : recharges −10 %
         data.setReadyAt(technique.id(), now + cooldown);

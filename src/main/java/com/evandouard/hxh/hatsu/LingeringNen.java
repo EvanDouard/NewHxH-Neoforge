@@ -88,7 +88,6 @@ public final class LingeringNen {
         DOLLS.removeIf(d -> d.caster == caster);
         int ticks = caster instanceof net.minecraft.world.entity.player.Player ? DOLL_MAX_HOLD : DOLL_MOB_HOLD;
         DOLLS.add(new Doll(caster, patient, caster.level().getGameTime(), caster.level().getGameTime() + ticks, perPulse, drain, technique));
-        patient.heal(perPulse); // premier soin dès la pose de la poupée
         NenFx.doll(caster, patient, ticks);
     }
 
@@ -158,7 +157,7 @@ public final class LingeringNen {
             // Pitou ne bouge pas tant que la poupée opère
             d.caster.setDeltaMovement(0, Math.min(0, d.caster.getDeltaMovement().y), 0);
             d.caster.hurtMarked = true;
-            // toutes les 10 ticks depuis la pose (le soin maintenu a déjà donné le premier)
+            // toutes les 10 ticks depuis la pose (le soin n'est pas instantané)
             if (now > d.start && (now - d.start) % 10 == 0) d.patient.heal(d.perPulse);
         }
     }

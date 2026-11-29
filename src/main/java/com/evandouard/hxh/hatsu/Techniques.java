@@ -87,7 +87,8 @@ public final class Techniques {
 
     // ---------- Killua : électricité ----------
     /** Thunderbolt : maintenu, l'électricité frappe en continu ; plus on tient, plus ça coûte (voir {@link ThunderHold}). */
-    public static final Technique KILLUA_THUNDERBOLT = register(new ThunderHold.Technique_("killua_thunderbolt", NenType.TRANSMUTER, 10, 120));
+    public static final Technique KILLUA_THUNDERBOLT = register(new ThunderHold.Technique_("killua_thunderbolt", NenType.TRANSMUTER, 10, 120))
+            .costs(KitBars.ELECTRICITY, 15);
     /** Rayon, durée (ticks) et vitesse (niveau de la stat) au-delà de laquelle on échappe au ralentissement du Godspeed. */
     public static final double GODSPEED_RADIUS = 50;
     public static final int GODSPEED_TICKS = 200, GODSPEED_IMMUNE_SPEED = 90;
@@ -112,7 +113,13 @@ public final class Techniques {
             }
             return true;
         }
-    }).requiresNenLevel(10);
+    }).costs(KitBars.ELECTRICITY, 40).requiresNenLevel(10);
+
+    /** Killua est en Godspeed (Vitesse III ou plus). */
+    public static boolean inGodspeed(LivingEntity e) {
+        var speed = e.getEffect(MobEffects.MOVEMENT_SPEED);
+        return speed != null && speed.getAmplifier() >= 2;
+    }
 
     // ---------- Kurapika : chaînes ----------
     public static final Technique KURAPIKA_CHAIN_JAIL = register(new Strike("kurapika_chain_jail", NenType.CONJURER, 45, 400,

@@ -51,7 +51,7 @@ public final class TechniqueAuditTests {
     /** Ticks laissés à chaque technique (charge, vol du projectile, effets différés). */
     private static final int SLOT = 24;
     /** Techniques maintenues : relâchées après ce délai. */
-    private static final int HOLD = 8;
+    private static final int HOLD = 12;
 
     private record Case(HatsuKit kit, Technique technique) {}
 
@@ -107,6 +107,10 @@ public final class TechniqueAuditTests {
     /** Lot à part : l'audit tourne seul, sans entités d'autres tests autour. */
     @GameTest(template = "empty", timeoutTicks = 4000, batch = "audit_techniques")
     public static void everyTechniqueOfEveryCharacterHasAnEffect(GameTestHelper helper) {
+        // la petite structure « empty » est entourée de barrières : on ouvre le couloir entre lanceur et cible
+        for (BlockPos q : BlockPos.betweenClosed(new BlockPos(-1, 1, -1), new BlockPos(9, 7, 5)))
+            if (helper.getBlockState(q).is(net.minecraft.world.level.block.Blocks.BARRIER))
+                helper.getLevel().setBlock(helper.absolutePos(q), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
         List<Case> cases = new ArrayList<>();
         StringBuilder failures = new StringBuilder();
         for (HatsuKit kit : HatsuKits.playable()) {
@@ -219,6 +223,8 @@ public final class TechniqueAuditTests {
             case "pitou_puppeteering" -> com.evandouard.hxh.hatsu.FicheTechniques.onKill(caster, target);
             case "netero_quick_prayer", "netero_third_hand" -> d.setKitValue(KitBars.PRAYER, 0);
             case "phinks_ripper_cyclotron" -> d.setKitValue(com.evandouard.hxh.hatsu.Specials.TURNS, 0);
+            case "killua_electric_fist" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 200, 2)); // seulement en Godspeed
             case "ging_copy" -> caster.getPersistentData().putString(com.evandouard.hxh.hatsu.Characters.GING_SEEN, "gon_paper");
             case "chrollo_skill_hunter" -> target.getPersistentData().putString(com.evandouard.hxh.hatsu.Specials.LAST_TECHNIQUE, "gon_paper");
             case "knov_mark_door" -> {

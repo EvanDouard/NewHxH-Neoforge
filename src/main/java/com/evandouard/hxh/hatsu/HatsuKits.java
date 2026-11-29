@@ -38,9 +38,9 @@ public final class HatsuKits {
     // ---------- Premier lot jouable ----------
     public static final HatsuKit GON = playable("gon", ENHANCER, List.of(Passives.GON_WILD_INSTINCT),
             Techniques.GON_ROCK, Techniques.GON_SCISSORS, Techniques.GON_PAPER, Techniques.GON_ROCK_EPIC);
-    public static final HatsuKit KILLUA = playable("killua", TRANSMUTER, List.of(Passives.ZOLDYCK_BODY),
+    public static final HatsuKit KILLUA = playable("killua", TRANSMUTER, List.of(Passives.ZOLDYCK_BODY, Characters.KILLUA_ELECTRIC_BODY),
             Techniques.KILLUA_THUNDERBOLT, Techniques.KILLUA_GODSPEED,
-            Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST);
+            Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST, Characters.KILLUA_TASER);
     public static final HatsuKit KURAPIKA = playable("kurapika", CONJURER, List.of(Passives.DOWSING_CHAIN),
             Techniques.KURAPIKA_CHAIN_JAIL, Techniques.KURAPIKA_HOLY_CHAIN,
             Characters.KURAPIKA_CHAIN_THROW, Characters.KURAPIKA_STEAL_CHAIN, FicheTechniques.KURAPIKA_JUDGMENT);
@@ -116,7 +116,7 @@ public final class HatsuKits {
     public static final HatsuKit KNOV = playable("knov", EMITTER, List.of(Specials.KNOV_STRATEGIST), Specials.KNOV_MARK_DOOR, Specials.KNOV_HIDE_AND_SEEK);
     public static final HatsuKit KNUCKLE = playable("knuckle", CONJURER, List.of(Specials.KNUCKLE_HAKOWARE), Specials.KNUCKLE_POT_CLEAN, Specials.KNUCKLE_CANCEL,
             Characters.KNUCKLE_TORITATEN);
-    public static final HatsuKit SHAIAPOUF = playable("shaiapouf", MANIPULATOR, List.of(Specials.POUF_WINGS, Characters.POUF_CALCULATING), Specials.POUF_SPIRITUAL_MESSAGE, Specials.POUF_BEELZEBUB, Characters.POUF_COCOON,
+    public static final HatsuKit SHAIAPOUF = playable("shaiapouf", MANIPULATOR, List.of(Specials.POUF_WINGS, Characters.POUF_CALCULATING, Characters.POUF_CELL_REGEN), Specials.POUF_SPIRITUAL_MESSAGE, Specials.POUF_BEELZEBUB, Characters.POUF_COCOON,
             FicheTechniques.POUF_SCALE_HYPNOSIS, FicheTechniques.POUF_RECONSTRUCTION, FicheTechniques.POUF_SPY_SWARM, FicheTechniques.POUF_BUTTERFLY_EN);
     public static final HatsuKit WING = playable("wing", ENHANCER, List.of(Characters.WING_TEACHER), Characters.WING_SHINGEN_RYU);
 

@@ -434,6 +434,7 @@ public final class FicheTechniques {
             }
             NenFx.sprite(level, NenFx.Sprite.SMOKE_SOLDIER, caster, center, 3f, 0xFFB8B8B8, 40);
             Kinds.sound(caster, SoundEvents.FIRE_EXTINGUISH);
+            if (!inside.isEmpty()) Characters.smokeRefund(caster, this, life); // le dôme dissipé rend une part de l'aura
             return !inside.isEmpty();
         }
     }).requiresNenLevel(35);

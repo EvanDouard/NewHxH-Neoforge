@@ -137,10 +137,21 @@ public final class Characters {
 
     /** Un lanceur vient d'utiliser une technique : les Ging à 16 blocs la retiennent. */
     public static void observe(LivingEntity caster, Technique technique) {
-        if (technique.needsNoNen() || technique.isCharged() || technique.id().startsWith("ging_")) return;
+        if (!gingCanImitate(technique)) return;
+        // Archéologue : Ging imite les frappes qu'il vient de recevoir (ce tick-ci, de ce lanceur)
         for (LivingEntity e : Targeting.around(caster, 16))
-            if ("ging".equals(data(e).kit())) e.getPersistentData().putString(GING_SEEN, technique.id());
+            if ("ging".equals(data(e).kit()) && e.getLastHurtByMob() == caster && e.tickCount - e.getLastHurtByMobTimestamp() <= 1)
+                e.getPersistentData().putString(GING_SEEN, technique.id());
     }
+
+    /** Frappe simple basée sur le Nen (coup, onde, balayage), ni chargée ni ultime : seule chose que Ging imite. */
+    public static boolean gingCanImitate(Technique t) {
+        if (t.needsNoNen() || t.isCharged() || t.isUltimate() || t.id().startsWith("ging_")) return false;
+        return t instanceof Techniques.Strike || t instanceof Kinds.Pulse || t instanceof Kinds.Sweep;
+    }
+
+    /** Une copie de Ging frappe un peu moins fort que l'original. */
+    public static final float GING_COPY_POWER = 0.8f;
 
     /** Valeurs de kit de Ging : technique copiée (code, voir {@link Techniques#code}) et utilisations restantes. */
     public static final String GING_COPY_TECH = "ging_copy_tech", GING_COPY_USES = "ging_copy_uses";
@@ -386,7 +397,18 @@ public final class Characters {
     };
 
     public static final Technique NOBUNAGA_IAI = register(new Kinds.Pulse("nobunaga_iai", ENHANCER, 25, 140,
-            4, 12f, 0.2f, List.of(), new Look(Style.SLASH, NenFx.WHITE, 1.4f), SoundEvents.PLAYER_ATTACK_SWEEP));
+            4, 12f, 0.2f, List.of(), new Look(Style.SLASH, NenFx.WHITE, 1.4f), SoundEvents.PLAYER_ATTACK_SWEEP) {
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            return super.perform(caster, power * iaiBonus(data(caster)));
+        }
+    });
+
+    /** Iai de Nobunaga : +10 % de dégâts par bloc d'En au-delà de son plafond de 4 blocs. */
+    public static float iaiBonus(com.evandouard.hxh.data.HunterData d) {
+        double surplus = com.evandouard.hxh.nen.NenSenses.naturalEnRadius(d) - com.evandouard.hxh.nen.NenSenses.NOBUNAGA_EN_MAX;
+        return 1f + (float) Math.max(0, surplus) * 0.1f;
+    }
 
     /** Coupe instantanée : un coup de sabre sec et très rapide devant soi. */
     public static final Technique NOBUNAGA_QUICK_CUT = register(new Techniques.Strike("nobunaga_quick_cut", ENHANCER,
@@ -491,6 +513,45 @@ public final class Characters {
             return source.is(DamageTypeTags.BYPASSES_ARMOR) ? amount : amount * 0.9f;
         }
     };
+
+    /**
+     * Régénération cellulaire de Pouf : il reconstitue son corps (1 PV par seconde, 2 hors combat) tant qu'il lui
+     * reste plus d'un dixième de sa vie — en dessous, ses cellules sont trop atteintes.
+     */
+    public static final Passive POUF_CELL_REGEN = new Passive("pouf_cell_regen", true) {
+        @Override
+        public void tick(LivingEntity owner) {
+            if (owner.tickCount % 20 != 0 || owner.getHealth() >= owner.getMaxHealth()) return;
+            if (owner.getHealth() <= owner.getMaxHealth() * 0.1f) return;
+            boolean fighting = owner.getLastHurtByMob() != null && owner.tickCount - owner.getLastHurtByMobTimestamp() < 100;
+            owner.heal(fighting ? 1f : 2f);
+        }
+    };
+
+    /** Pitou est tombée une fois : Terpsichora anime son corps (plus de Hatsu, stats renforcées). */
+    public static final String POST_MORTEM = "hxh_pitou_post_mortem";
+
+    /**
+     * Nen post mortem de Pitou : à sa première mort, Terpsichora reprend son corps, pleine vie et plus redoutable
+     * (Force, Vitesse, Résistance) ; il faut l'abattre une seconde fois. Renvoie vrai si la mort est annulée.
+     */
+    public static boolean pitouPostMortem(LivingEntity pitou) {
+        if (!"neferpitou".equals(data(pitou).kit()) || pitou.getPersistentData().getBoolean(POST_MORTEM)) return false;
+        pitou.getPersistentData().putBoolean(POST_MORTEM, true);
+        pitou.setHealth(pitou.getMaxHealth());
+        pitou.removeAllEffects();
+        pitou.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
+        pitou.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0));
+        pitou.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 0));
+        if (pitou.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            NenFx.flare(pitou, 2f, NenFx.SPECIALIST);
+            level.playSound(null, pitou.getX(), pitou.getY(), pitou.getZ(), SoundEvents.WITHER_SPAWN,
+                    net.minecraft.sounds.SoundSource.HOSTILE, 0.6f, 1.4f);
+            for (var p : level.players()) if (p.distanceTo(pitou) < 32)
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.pitou_post_mortem"), false);
+        }
+        return true;
+    }
 
     /** Tir perforant : un tir plus large qui traverse tout sur 16 blocs. */
     public static final Technique FRANKLIN_PIERCING_SHOT = register(new Kinds.Beam("franklin_piercing_shot", EMITTER, 35, 240,
@@ -771,9 +832,30 @@ public final class Characters {
     });
 
     public static final Technique MOREL_DEEP_PURPLE = register(new Kinds.Storm("morel_deep_purple", MANIPULATOR, 45, 400,
-            8, 50, 8, 10, 3f, List.of(new Effect(MobEffects.BLINDNESS, 40, 0)), 0xFF8A5AB0, SoundEvents.FIRE_EXTINGUISH)
-            .withSprite(NenFx.Sprite.SMOKE_SOLDIER))
+            8, 50, 8, 10, 3f, List.of(new Effect(MobEffects.BLINDNESS, 40, 0)), 0xFF8A5AB0, SoundEvents.FIRE_EXTINGUISH) {
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            boolean ok = super.perform(caster, power);
+            if (ok) smokeRefund(caster, this, 8 * 10); // les soldats se dissipent après la dernière vague
+            return ok;
+        }
+    }.withSprite(NenFx.Sprite.SMOKE_SOLDIER))
             .requiresNenLevel(20);
+
+    /** Maître de la fumée : part de l'aura investie que Morel récupère quand sa construction se dissipe. */
+    public static final float MOREL_REFUND = 0.3f;
+
+    /** Rend à Morel {@link #MOREL_REFUND} du coût de la technique quand sa fumée se dissipe ({@code afterTicks}). */
+    public static void smokeRefund(LivingEntity caster, Technique t, int afterTicks) {
+        if (!"morel".equals(data(caster).kit())) return;
+        float back = t.auraCost() * MOREL_REFUND;
+        NenTasks.later(afterTicks, () -> {
+            if (!caster.isAlive()) return;
+            var d = data(caster);
+            d.setAura(Math.min(d.auraMax(), d.aura() + back));
+            NenFx.flare(caster, 0.6f, 0xFF8A5AB0);
+        });
+    }
 
     /** Données persistantes de Palm : la cible espionnée (Wink Blue). */
     public static final String PALM_MARK = "hxh_palm_mark";
@@ -782,19 +864,23 @@ public final class Characters {
     public static final Passive PALM_WINK_BLUE = new Passive("palm_wink_blue", true) {
         @Override
         public float modifyOutgoingMelee(LivingEntity owner, LivingEntity target, float amount) {
-            var list = owner.getPersistentData().getList(PALM_MARK, net.minecraft.nbt.Tag.TAG_STRING);
-            String id = target.getUUID().toString();
-            for (int i = 0; i < list.size(); i++) if (list.getString(i).equals(id)) { list.remove(i); break; }
-            list.add(net.minecraft.nbt.StringTag.valueOf(id));
-            while (list.size() > 3) list.remove(0);
-            owner.getPersistentData().put(PALM_MARK, list);
-            NenFx.mark(owner, target, 0xFF6FA8FF, 600);
+            palmObserve(owner, target);
             return amount;
         }
 
         @Override
         public void tick(LivingEntity owner) {
             if (owner.tickCount % 20 != 0 || !(owner.level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+            // l'œil droit : un ennemi regardé 2 s de suite (24 blocs) est observé
+            LivingEntity seen = Targeting.inFront(owner, PALM_EYE_RANGE, 0.97);
+            var tag = owner.getPersistentData();
+            if (seen != null && !Kinds.isAlly(owner, seen)) {
+                String id = seen.getUUID().toString();
+                int n = id.equals(tag.getString(PALM_GAZE)) ? tag.getInt(PALM_GAZE + "_n") + 1 : 1;
+                tag.putString(PALM_GAZE, id);
+                tag.putInt(PALM_GAZE + "_n", n);
+                if (n >= 2) palmObserve(owner, seen);
+            } else tag.remove(PALM_GAZE);
             var list = owner.getPersistentData().getList(PALM_MARK, net.minecraft.nbt.Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {
                 if (sl.getEntity(java.util.UUID.fromString(list.getString(i))) instanceof LivingEntity t && t.isAlive())
@@ -802,6 +888,21 @@ public final class Characters {
             }
         }
     };
+
+    static final String PALM_GAZE = "hxh_palm_gaze";
+    public static final double PALM_EYE_RANGE = 24;
+
+    /** Wink Blue : ajoute une cible observée (3 au plus, la plus ancienne remplacée). */
+    public static void palmObserve(LivingEntity owner, LivingEntity target) {
+        var list = owner.getPersistentData().getList(PALM_MARK, net.minecraft.nbt.Tag.TAG_STRING);
+        String id = target.getUUID().toString();
+        boolean known = false;
+        for (int i = 0; i < list.size(); i++) if (list.getString(i).equals(id)) { list.remove(i); known = true; break; }
+        list.add(net.minecraft.nbt.StringTag.valueOf(id));
+        while (list.size() > 3) list.remove(0);
+        owner.getPersistentData().put(PALM_MARK, list);
+        if (!known) NenFx.mark(owner, target, 0xFF6FA8FF, 600);
+    }
 
     /** Ennemis suivis par Palm (Wink Blue), du plus ancien au plus récent. */
     public static java.util.List<java.util.UUID> palmTracked(LivingEntity owner) {
@@ -953,12 +1054,64 @@ public final class Characters {
 
     /** Coup de yoyo de Killua : le yoyo file et frappe à 5 blocs. */
     public static final Technique KILLUA_YOYO = register(new Techniques.Strike("killua_yoyo", TRANSMUTER, 10, 60,
-            5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.BOLT, NenFx.TRANSMUTER, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK));
+            5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.BOLT, NenFx.TRANSMUTER, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK))
+            .costs(KitBars.ELECTRICITY, 10);
 
     /** Poing électrique de Killua : un coup chargé d'électricité qui paralyse un instant. */
     public static final Technique KILLUA_ELECTRIC_FIST = register(new Techniques.Strike("killua_electric_fist", TRANSMUTER, 20, 140,
             3.5, 0.85, 9f, 0.3f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 4)),
-            new Look(Style.CRACKLE, NenFx.TRANSMUTER, 1.4f), SoundEvents.LIGHTNING_BOLT_THUNDER));
+            new Look(Style.CRACKLE, NenFx.TRANSMUTER, 1.4f), SoundEvents.LIGHTNING_BOLT_THUNDER) {
+        /** Seulement en Godspeed : la paralysie vient de l'électricité accumulée par le réflexe. */
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!Techniques.inGodspeed(caster)) {
+                if (caster instanceof net.minecraft.world.entity.player.Player p)
+                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.needs_godspeed"), true);
+                return false;
+            }
+            return super.perform(caster, power);
+        }
+    }).costs(KitBars.ELECTRICITY, 25);
+
+    /**
+     * Taser de Killua : il se décharge son taser dans le corps (2 PV) pour remplir sa jauge d'électricité. Refusé si
+     * la jauge est déjà presque pleine (l'IA ne le gaspille pas).
+     */
+    public static final Technique KILLUA_TASER = register(new Technique("killua_taser", TRANSMUTER, 0, 200) {
+        @Override
+        public double aiRange() {
+            return 24;
+        }
+
+        @Override
+        public String extraRefusal(com.evandouard.hxh.data.HunterData d) {
+            return d.kitValue(KitBars.ELECTRICITY) >= KitBars.ELECTRICITY_MAX * 0.8f ? "message.hxh.electricity_full" : null;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            caster.hurt(caster.damageSources().magic(), 2f);
+            data(caster).setKitValue(KitBars.ELECTRICITY, KitBars.ELECTRICITY_MAX);
+            NenFx.flare(caster, 1f, NenFx.TRANSMUTER);
+            Kinds.sound(caster, SoundEvents.LIGHTNING_BOLT_IMPACT);
+            return true;
+        }
+    });
+
+    /**
+     * Corps électrique de Killua : son aura est électrique. Chaque coup au corps à corps dépense 2 d'électricité
+     * et frappe +15 % plus fort ; jauge vide, plus de bonus.
+     */
+    public static final Passive KILLUA_ELECTRIC_BODY = new Passive("killua_electric_body", true) {
+        @Override
+        public float modifyOutgoingMelee(LivingEntity owner, LivingEntity target, float amount) {
+            var d = data(owner);
+            if (d.kitValue(KitBars.ELECTRICITY) < 2) return amount;
+            d.addKitValue(KitBars.ELECTRICITY, -2, KitBars.ELECTRICITY_MAX);
+            NenFx.mark(owner, target, NenFx.TRANSMUTER, 10);
+            return amount * 1.15f;
+        }
+    };
 
     /** Griffure de Pitou : trois coups de griffe rapides, qui saignent (Poison). */
     public static final Technique PITOU_CLAWS = register(new Techniques.Strike("pitou_claws", NenType.SPECIALIST, 15, 60,
@@ -1026,7 +1179,14 @@ public final class Characters {
     /** Nuage aveuglant de Morel : un nuage de fumée (6 blocs) qui aveugle et ralentit. */
     public static final Technique MOREL_BLINDING_CLOUD = register(new Kinds.Pulse("morel_blinding_cloud", MANIPULATOR, 30, 300,
             6, 0f, 0f, List.of(new Effect(MobEffects.BLINDNESS, 80, 0), new Effect(MobEffects.MOVEMENT_SLOWDOWN, 80, 1)),
-            new Look(Style.SHOCKWAVE, NenFx.MANIPULATOR, 1.2f), SoundEvents.FIRE_EXTINGUISH));
+            new Look(Style.SHOCKWAVE, NenFx.MANIPULATOR, 1.2f), SoundEvents.FIRE_EXTINGUISH) {
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            boolean ok = super.perform(caster, power);
+            if (ok) smokeRefund(caster, this, 80); // le nuage tombe avec l'aveuglement
+            return ok;
+        }
+    });
 
     /** Fil étrangleur de Machi : un fil d'aura qui ralentit et affaiblit à 8 blocs. */
     public static final Technique MACHI_STRANGLE = register(new Techniques.Strike("machi_strangle", TRANSMUTER, 25, 180,
@@ -1225,14 +1385,18 @@ public final class Characters {
     });
 
     /** Professeur : les alliés à 8 blocs gagnent un peu de Nen (1 point toutes les 30 s). */
+    /** Maître de Nen (Wing, Biscuit) : les alliés à 8 blocs qui ont éveillé leur Nen gagnent un peu d'expérience. */
+    public static void teachNen(LivingEntity owner) {
+        for (LivingEntity e : Targeting.around(owner, 8))
+            if (e != owner && Kinds.isAlly(owner, e) && data(e).nenUnlocked()) com.evandouard.hxh.nen.NenProgress.addNenXp(e, 1);
+    }
+
     public static final Passive WING_TEACHER = new Passive("wing_teacher", true) {
         @Override
         public void tick(LivingEntity owner) {
             float guard = data(owner).kitValue("guard");
             if (guard > 0) data(owner).setKitValue("guard", Math.max(0, guard - 1));
-            if (owner.tickCount % 600 != 0) return;
-            for (LivingEntity e : Targeting.around(owner, 8))
-                if (Kinds.isAlly(owner, e) && e != owner) com.evandouard.hxh.nen.NenProgress.addNenXp(e, 1);
+            if (owner.tickCount % 600 == 0) teachNen(owner);
         }
 
         @Override
