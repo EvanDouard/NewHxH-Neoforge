@@ -98,6 +98,16 @@ neoForge {
             jvmArguments.addAll('-Xmx3G')
         }
 
+        // Galerie : chaque technique lancée par son personnage, deux captures chacune (ci/galerie.txt).
+        // Lancer avec ./gradlew runCiGalleryClient
+        ciGalleryClient {
+            client()
+            gameDirectory = project.file('run-ci-gallery')
+            systemProperty 'hxh.ci.scenario', project.file('ci/galerie.txt').absolutePath
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            jvmArguments.addAll('-Xmx3G')
+        }
+
         // Variante qui crée le monde par les vrais menus de Minecraft (Solo → Créer un monde),
         // pour détecter un chargement en boucle. Lancer avec ./gradlew runCiMenuClient
         ciMenuClient {

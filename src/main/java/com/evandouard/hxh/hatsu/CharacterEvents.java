@@ -21,7 +21,10 @@ public final class CharacterEvents {
         });
         bus.addListener(LivingDeathEvent.class, e -> {
             // Nen post mortem de Pitou : la première mort est annulée, Terpsichora reprend le corps
-            if (!e.getEntity().level().isClientSide() && Characters.pitouPostMortem(e.getEntity())) {
+            // (comme un totem : /kill et le vide passent outre)
+            if (!e.getEntity().level().isClientSide()
+                    && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
+                    && Characters.pitouPostMortem(e.getEntity())) {
                 e.setCanceled(true);
                 return;
             }

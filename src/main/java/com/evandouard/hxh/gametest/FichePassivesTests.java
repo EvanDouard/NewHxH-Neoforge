@@ -96,13 +96,18 @@ public final class FichePassivesTests {
                 "En de Pitou plus grand");
         Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
         kit(pitou, NenType.SPECIALIST, "neferpitou");
-        pitou.hurt(pitou.damageSources().genericKill(), 1000f);
+        pitou.hurt(pitou.damageSources().magic(), 1000f);
         helper.assertTrue(pitou.isAlive() && pitou.getHealth() == pitou.getMaxHealth(), "Terpsichora relève Pitou : " + pitou.getHealth());
         helper.assertTrue(pitou.getPersistentData().getBoolean(com.evandouard.hxh.hatsu.Characters.POST_MORTEM), "Corps animé");
         helper.assertTrue(pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "Plus redoutable (Force)");
         pitou.invulnerableTime = 0;
-        pitou.hurt(pitou.damageSources().genericKill(), 1000f);
+        pitou.hurt(pitou.damageSources().magic(), 1000f);
         helper.assertTrue(pitou.isDeadOrDying(), "Abattue une seconde fois, elle tombe");
+        // /kill passe outre, comme pour un totem
+        Mob pitou2 = mob(helper, EntityType.VINDICATOR, 3, -90f);
+        kit(pitou2, NenType.SPECIALIST, "neferpitou");
+        pitou2.kill();
+        helper.assertTrue(pitou2.isDeadOrDying(), "/kill : pas de Nen post mortem");
         helper.succeed();
     }
 

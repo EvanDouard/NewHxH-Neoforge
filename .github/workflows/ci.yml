@@ -118,3 +118,54 @@ jobs:
           git -c user.name="hxh-ci" -c user.email="hxh-ci@users.noreply.github.com" \
             commit -qm "CI ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+
+  # Galerie des techniques (en parallèle du job principal) : ci/galerie.txt, publiée sur la branche ci-gallery.
+  gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Installer l'écran virtuel et le rendu logiciel
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+
+      - name: Galerie des techniques
+        id: gallery
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          mkdir -p run-ci-gallery
+          printf '%s\n' 'onboardAccessibility:false' 'pauseOnLostFocus:false' 'renderDistance:6' \
+            'tutorialStep:none' 'joinedFirstServer:true' 'skipMultiplayerWarning:true' \
+            'soundCategory_master:0.0' 'lang:fr_fr' > run-ci-gallery/options.txt
+          mkdir -p gallery-out
+          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runCiGalleryClient --stacktrace 2>&1 | tee gallery-out/client.log
+          grep -q "Fin du scénario" run-ci-gallery/ci-report.txt
+
+      - name: Publier sur la branche ci-gallery
+        if: always()
+        run: |
+          mkdir -p gallery-out
+          cp -r run-ci-gallery/screenshots gallery-out/ 2>/dev/null || true
+          cp run-ci-gallery/ci-report.txt gallery-out/ 2>/dev/null || true
+          cp run-ci-gallery/logs/latest.log gallery-out/latest.log 2>/dev/null || true
+          { echo "# Galerie des techniques"; echo; echo "- Commit : ${GITHUB_SHA}";
+            echo "- Run : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}";
+            echo "- Galerie : ${{ steps.gallery.outcome }}"; } > gallery-out/SUMMARY.md
+          cd gallery-out
+          git init -q
+          git checkout -q -b ci-gallery
+          git add -A
+          git -c user.name="hxh-ci" -c user.email="hxh-ci@users.noreply.github.com" \
+            commit -qm "Galerie ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-gallery
