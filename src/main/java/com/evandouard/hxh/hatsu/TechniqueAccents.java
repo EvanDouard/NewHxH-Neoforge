@@ -72,6 +72,19 @@ public final class TechniqueAccents {
             NenFx.debris(l, c.position(), 14, 0x6B4A3A);
         });
         on("youpi_wings", (l, c, t, h) -> NenFx.sprite(l, NenFx.Sprite.WINGS, c, c.position(), 2.2f, 0xFFB04A4A, 160));
+        on("pitou_pounce", (l, c, t, h) -> {
+            // le bond éclair : traînée de griffes derrière Pitou et le sol qui éclate à l'atterrissage
+            Vec3 back = c.getLookAngle().multiply(1, 0, 1).normalize();
+            for (int i = 1; i <= 3; i++) NenFx.slashAt(l, c.position().add(0, 1, 0).subtract(back.scale(i * 1.8)), 1.1f, 0xFFE8D8F0);
+            NenFx.quake(l, c.position(), 1.6f);
+            NenFx.debris(l, c.position(), 10, 0x7A6A5A);
+        });
+        on("shalnark_black_voice", (l, c, t, h) -> {
+            if (t != null) {
+                NenFx.needle(c, t, t.getBoundingBox().getCenter(), 60); // l'antenne plantée
+                NenFx.mark(c, t, 0xFF3A3A4A, 100);
+            }
+        });
         on("feitan_phantom_step", (l, c, t, h) -> NenFx.cardBurst(c));
         on("menchi_gourmet_meal", (l, c, t, h) -> NenFx.shockwave(c, 6f, 0xFFFFC46B));
         on("biscuit_esthetician", (l, c, t, h) -> NenFx.sprite(l, NenFx.Sprite.COOKIE, c, c.position(), 1.6f, 0xFFFFFFFF, 80));

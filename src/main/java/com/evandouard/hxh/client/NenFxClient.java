@@ -960,10 +960,10 @@ public final class NenFxClient {
         Vec3 prev = null;
         for (int i = 0; i <= links; i++) {
             double a0 = i * 0.9 + age * 0.15;
-            Vec3 p = hand.add(Math.cos(a0) * 0.16, -0.25 + i * 0.03, Math.sin(a0) * 0.16);
+            Vec3 p = hand.add(Math.cos(a0) * 0.22, -0.3 + i * 0.04, Math.sin(a0) * 0.22);
             if (prev != null) {
                 Vec3 dir = p.subtract(prev).normalize();
-                link(c, prev.lerp(p, 0.5), dir, normals(dir)[i % 2], 0.2f, 0.1f, f.color, fade);
+                link(c, prev.lerp(p, 0.5), dir, normals(dir)[i % 2], 0.28f, 0.14f, f.color, fade);
             }
             prev = p;
         }
@@ -971,12 +971,12 @@ public final class NenFxClient {
         double swing = Math.sin(age * 0.2) * 0.35;
         Vec3 down = new Vec3(Math.sin(swing) * 0.4, -1, 0).normalize();
         Vec3[] n = normals(down);
-        for (int i = 0; i < 5; i++) {
-            link(c, hand.add(down.scale(0.12 + i * 0.15)), down, n[i % 2], 0.2f, 0.1f, f.color, fade);
+        for (int i = 0; i < 6; i++) {
+            link(c, hand.add(down.scale(0.14 + i * 0.2)), down, n[i % 2], 0.28f, 0.14f, f.color, fade);
         }
-        Vec3 tip = hand.add(down.scale(0.12 + 5 * 0.15 + 0.05));
-        billboard(c, RenderType.eyes(GLOW), tip, 0.22f, 0, NenFx.HEAL, fade * (0.6f + 0.3f * Mth.sin(age * 0.5f)));
-        billboard(c, RenderType.entityTranslucent(CROSS), tip, 0.1f, (float) swing, 0xFFFFFFFF, fade);
+        Vec3 tip = hand.add(down.scale(0.14 + 6 * 0.2 + 0.08));
+        billboard(c, RenderType.eyes(GLOW), tip, 0.38f, 0, NenFx.HEAL, fade * (0.6f + 0.3f * Mth.sin(age * 0.5f)));
+        billboard(c, RenderType.entityTranslucent(CROSS), tip, 0.18f, (float) swing, 0xFFFFFFFF, fade);
         // Halo de soin sur le corps
         if (!firstPerson(src)) billboard(c, RenderType.eyes(GLOW), center(src, c.pt), src.getBbHeight() * 0.55f, 0, NenFx.HEAL, fade * 0.35f);
     }
@@ -1004,12 +1004,12 @@ public final class NenFxClient {
         }
         float fade = age > f.duration - 6 ? (f.duration - age) / 6f : 1f;
         // aiguille d'Illumi en 3D : tige métallique, pointe effilée, petite tête ronde à l'arrière
-        float len = 0.55f;
+        float len = 0.75f;
         Mesh3D.Ctx m = mesh(c);
         Vec3 back = pos.subtract(f.dir.scale(len / 2)), tipBase = pos.add(f.dir.scale(len * 0.3f)), tip = pos.add(f.dir.scale(len / 2));
-        Mesh3D.tube(m, Mesh3D.solid(m), java.util.List.of(back, tipBase), 0.018f, 0.016f, 0xC9CBD6, fade, 6, true);
-        Mesh3D.cone(m, Mesh3D.solid(m), tipBase, tip, 0.016f, 0xE4E6EE, fade, 6, true);
-        Mesh3D.sphere(m, Mesh3D.solid(m), back, 0.032f, 0x8A6CC0, fade, 4, 6, null, true, false);
+        Mesh3D.tube(m, Mesh3D.solid(m), java.util.List.of(back, tipBase), 0.03f, 0.026f, 0xC9CBD6, fade, 6, true);
+        Mesh3D.cone(m, Mesh3D.solid(m), tipBase, tip, 0.026f, 0xE4E6EE, fade, 6, true);
+        Mesh3D.sphere(m, Mesh3D.solid(m), back, 0.05f, 0x8A6CC0, fade, 4, 6, null, true, false);
         if (!f.impactDone && age >= flight && tgt != null) {
             f.impactDone = true;
             PENDING.add(localFx(NenFx.Kind.IMPACT, hit, 0.6f, NenFx.MANIPULATOR, 6));

@@ -29,7 +29,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -51,7 +51,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_scissors
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -73,7 +73,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_paper
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -95,7 +95,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock_epic
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -117,7 +117,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_thunderbolt
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -139,7 +139,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_godspeed
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -161,7 +161,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_yoyo
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -183,7 +183,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd effect give @e[tag=hxh_gal_c] minecraft:speed 10 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_electric_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
@@ -206,7 +206,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_taser
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -228,7 +228,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_jail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -250,7 +250,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_holy_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -272,7 +272,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_throw
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -294,7 +294,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_steal_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -316,7 +316,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd data merge entity @e[type=minecraft:husk,tag=hxh_gal_t,limit=1] {Health:3f}
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_judgment_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
@@ -339,7 +339,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_terpsichora
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -361,7 +361,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_doctor_blythe
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -383,7 +383,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_claws
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -405,7 +405,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_pounce
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -427,7 +427,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_puppeteering
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -449,7 +449,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -471,7 +471,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_transform
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -493,7 +493,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle_barrage
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -515,7 +515,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_remote_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -537,7 +537,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_shockwave
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -559,7 +559,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_inner_blow
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -581,7 +581,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_ultrasound
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -603,7 +603,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_kannon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -625,7 +625,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_first_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -647,7 +647,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_99th_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -669,7 +669,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_third_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -691,7 +691,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_quick_prayer
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -713,7 +713,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_pray_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -735,7 +735,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_zero_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -757,7 +757,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_bungee_gum
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -779,7 +779,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_cards
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -801,7 +801,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_texture_surprise
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -823,7 +823,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -845,7 +845,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_trap
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -867,7 +867,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_projectile_return
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -889,7 +889,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set pariston @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pariston_love_debt
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -911,7 +911,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set ging @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select ging_copy
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -933,7 +933,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_quarantine
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -955,7 +955,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_enhanced_care
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -977,7 +977,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_surgical_tools
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -999,7 +999,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set botobai @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select botobai_pressure
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1021,7 +1021,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set menchi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select menchi_gourmet_meal
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1043,7 +1043,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set bushidora @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select bushidora_aura_blade
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1065,7 +1065,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_charged_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1087,7 +1087,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_instant_guard
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1109,7 +1109,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_great_orb
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1131,7 +1131,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_explosive_orbs
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1153,7 +1153,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_patriarch_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1175,7 +1175,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_head
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1197,7 +1197,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_dive
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1219,7 +1219,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_aura_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1241,7 +1241,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_lance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1263,7 +1263,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_rider
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1285,7 +1285,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kalluto @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_paper_dance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1307,7 +1307,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kalluto @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_razor_fan
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1329,7 +1329,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_iai
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1351,7 +1351,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_quick_cut
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1373,7 +1373,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_stance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1395,7 +1395,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_sword_step
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1417,7 +1417,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set uvogin @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_big_bang_impact
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1439,7 +1439,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set uvogin @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_charge
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1461,7 +1461,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_double_machine_gun
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1483,7 +1483,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_focused_shot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1505,7 +1505,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_piercing_shot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1527,7 +1527,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_nen_threads
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1549,7 +1549,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_strangle
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1571,7 +1571,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_invisible_web
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1593,7 +1593,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shizuku @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shizuku_blinky
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1615,7 +1615,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set pakunoda @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pakunoda_memory_bomb
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1637,7 +1637,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select neon_lovely_ghostwriter
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1659,7 +1659,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_aura_ball
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1681,7 +1681,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_fourteen_devils
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1703,7 +1703,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_smash
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1725,7 +1725,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set genthru @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_little_flower
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1747,7 +1747,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set genthru @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_countdown
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1769,7 +1769,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kite @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kite_crazy_slots
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1791,7 +1791,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_deep_purple
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1813,7 +1813,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_blinding_cloud
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1835,7 +1835,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_smoky_jail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1857,7 +1857,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set palm @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select palm_black_widow
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1879,7 +1879,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_rage_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1901,7 +1901,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_photon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1923,7 +1923,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1945,7 +1945,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_tail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1967,7 +1967,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_royal_speed
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -1989,7 +1989,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_pressure
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2011,7 +2011,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_metamorphosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2033,7 +2033,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_en
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2055,7 +2055,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_metamorphosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2077,7 +2077,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2099,7 +2099,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_giant_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2121,7 +2121,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_blades
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2143,7 +2143,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_wings
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2165,7 +2165,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_tentacles
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2187,7 +2187,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_dorsal_spikes
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2209,7 +2209,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2231,7 +2231,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 wait 3
@@ -2257,7 +2257,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 wait 3
@@ -2283,7 +2283,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zushi @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zushi_ren_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2305,7 +2305,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set senritsu @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select senritsu_melody
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2327,7 +2327,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_switch_form
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2349,7 +2349,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_esthetician
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2371,7 +2371,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_big_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2393,7 +2393,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set chrollo @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select chrollo_skill_hunter
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2415,7 +2415,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_rising_sun
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2437,7 +2437,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_heat_wave
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2459,7 +2459,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_solar_burst
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2481,7 +2481,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_phantom_step
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2503,7 +2503,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set phinks @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ripper_cyclotron
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2525,7 +2525,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set phinks @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ram
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2547,7 +2547,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shalnark @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_black_voice
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2569,7 +2569,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shalnark @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_autopilot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2591,7 +2591,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knov @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run setblock ~ ~ ~1 minecraft:oak_door[facing=south,half=lower]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run setblock ~ ~1 ~1 minecraft:oak_door[facing=south,half=upper]
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knov_mark_door
@@ -2616,7 +2616,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_pot_clean
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2638,7 +2638,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_cancel
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2660,7 +2660,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_toritaten
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2682,7 +2682,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spiritual_message
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2704,7 +2704,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_beelzebub
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2726,7 +2726,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_cocoon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2748,7 +2748,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_scale_hypnosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2770,7 +2770,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_reconstruction
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2792,7 +2792,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spy_swarm
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2814,7 +2814,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_butterfly_en
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
@@ -2836,7 +2836,7 @@ cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set wing @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
-cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] feet
+cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select wing_shingen_ryu
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat

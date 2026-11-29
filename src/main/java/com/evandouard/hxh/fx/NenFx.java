@@ -380,7 +380,7 @@ public final class NenFx {
             // Docteur Blythe elle-même : modèle GeckoLib qui flotte au-dessus du patient
             com.evandouard.hxh.summon.NenSummons.dismiss(s, com.evandouard.hxh.summon.NenSummons.DOCTOR_BLYTHE, patient);
             com.evandouard.hxh.summon.NenSummons.spawn(s, caster, com.evandouard.hxh.summon.NenSummons.DOCTOR_BLYTHE, patient,
-                    com.evandouard.hxh.summon.NenSummonEntity.Anchor.ABOVE, 0.7f, 0.2f, 0xF8FFFFFF, duration);
+                    com.evandouard.hxh.summon.NenSummonEntity.Anchor.ABOVE, 1.2f, 0.35f, 0xF8FFFFFF, duration);
         }
     }
 
