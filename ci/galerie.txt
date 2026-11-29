@@ -6,6 +6,8 @@ cmd gamerule doDaylightCycle false
 cmd gamerule hxhNenLearning false
 cmd gamerule doMobSpawning false
 cmd gamerule sendCommandFeedback false
+# en paisible, les monstres (le husk cible) disparaissent aussitôt
+cmd difficulty easy
 cmd hunter family set none
 cmd time set 6000
 cmd gamemode creative
