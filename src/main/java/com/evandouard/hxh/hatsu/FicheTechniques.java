@@ -629,6 +629,231 @@ public final class FicheTechniques {
     public static final Technique YOUPI_FOCUSED_BLAST = register(new RageOnly(new Kinds.Beam("youpi_focused_blast", TRANSMUTER, 55, 600,
             30, 1.6, 30f, 0xFFFF3B3B, SoundEvents.GENERIC_EXPLODE.value()))).requiresNenLevel(35);
 
+
+    // =====================================================================
+    // Hisoka — Piège élastique, Renvoi de projectile
+    // =====================================================================
+    /**
+     * Piège élastique : un fil de Bungee Gum sur l'ennemi devant Hisoka (10 blocs) l'entrave et le tire vers lui ;
+     * sans cible, le fil est tendu au sol devant lui 10 s et prend le premier ennemi qui passe (1,5 bloc).
+     */
+    public static final Technique HISOKA_ELASTIC_TRAP = register(new Technique("hisoka_elastic_trap", TRANSMUTER, 40, 500) {
+        @Override
+        public Component conditions() {
+            return Component.translatable("technique.hxh.cond.target", "10.0");
+        }
+
+        @Override
+        public double aiRange() {
+            return 10;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!(caster.level() instanceof ServerLevel level)) return false;
+            LivingEntity aimed = Targeting.inFront(caster, 10, 0.9);
+            if (aimed != null && !Kinds.isAlly(caster, aimed)) {
+                snare(caster, aimed, power);
+                return true;
+            }
+            Vec3 spot = Kinds.aimPoint(caster, 10);
+            boolean[] sprung = {false};
+            for (int tick = 0; tick < 200; tick += 5) {
+                int k = tick;
+                NenTasks.later(tick, () -> {
+                    if (sprung[0] || !caster.isAlive()) return;
+                    if (k % 20 == 0) NenFx.impactAt(level, spot.add(0, 0.1, 0), 0.8f, NenFx.HISOKA);
+                    for (LivingEntity e : Kinds.enemiesAround(caster, spot, 1.5)) {
+                        snare(caster, e, power);
+                        sprung[0] = true;
+                        return;
+                    }
+                });
+            }
+            Kinds.sound(caster, SoundEvents.SLIME_BLOCK_PLACE);
+            return true;
+        }
+    }).requiresNenLevel(10);
+
+    private static void snare(LivingEntity caster, LivingEntity t, float power) {
+        t.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, Math.round(60 * power), 5), caster);
+        Vec3 pull = caster.position().subtract(t.position());
+        pull = new Vec3(pull.x, 0, pull.z);
+        if (pull.lengthSqr() > 1e-4) pull = pull.normalize().scale(0.8);
+        t.setDeltaMovement(pull.x, 0.15, pull.z);
+        t.hurtMarked = true;
+        NenFx.mark(caster, t, NenFx.HISOKA, 60);
+        Kinds.sound(t, SoundEvents.SLIME_BLOCK_HIT);
+    }
+
+    /**
+     * Renvoi de projectile : un écran d'aura élastique devant Hisoka (3 s, Résistance I). Les projectiles qui
+     * arrivent sur lui à moins de 3 blocs repartent vers leur lanceur ; une boule de Jajanken, trop puissante, passe.
+     */
+    public static final Technique HISOKA_PROJECTILE_RETURN = register(new Technique("hisoka_projectile_return", TRANSMUTER, 40, 500) {
+        @Override
+        public double aiRange() {
+            return 12;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!(caster.level() instanceof ServerLevel level)) return false;
+            int life = Math.round(60 * power);
+            caster.addEffect(fx(MobEffects.DAMAGE_RESISTANCE, life, 0), caster);
+            for (int tick = 0; tick < life; tick++) {
+                int k = tick;
+                NenTasks.later(tick, () -> {
+                    if (!caster.isAlive()) return;
+                    reflectAround(caster, 3);
+                    if (k % 10 == 0) NenFx.impactAt(level, caster.getEyePosition().add(caster.getLookAngle().scale(1.2)), 1.4f, NenFx.HISOKA);
+                });
+            }
+            Kinds.sound(caster, SoundEvents.SLIME_BLOCK_PLACE);
+            return true;
+        }
+    }).requiresNenLevel(10);
+
+    /** Renvoie les projectiles qui foncent sur {@code by} (rayon en blocs). Renvoie leur nombre. */
+    public static int reflectAround(LivingEntity by, double radius) {
+        int n = 0;
+        Vec3 eye = by.getEyePosition();
+        var box = by.getBoundingBox().inflate(radius);
+        for (var e : by.level().getEntities(by, box, e -> e instanceof net.minecraft.world.entity.projectile.Projectile || e instanceof NenProjectile)) {
+            Vec3 v = e.getDeltaMovement();
+            if (v.lengthSqr() < 1e-4 || v.dot(eye.subtract(e.position())) <= 0) continue; // ne vient pas sur lui
+            if (e instanceof NenProjectile np) {
+                if (!np.reflect(by)) continue;
+            } else {
+                var p = (net.minecraft.world.entity.projectile.Projectile) e;
+                if (p.getOwner() == by) continue;
+                p.setOwner(by);
+                p.setDeltaMovement(v.scale(-1.1));
+                p.hurtMarked = true;
+            }
+            n++;
+        }
+        return n;
+    }
+
+    // =====================================================================
+    // Cheadle — Protocole de quarantaine, Soins renforcés, Instruments chirurgicaux
+    // =====================================================================
+    /**
+     * Protocole de quarantaine : Cheadle s'enferme 15 s avec l'ennemi devant elle (10 blocs) dans un cube de Nen de
+     * 4 blocs de rayon. Personne n'en sort, la cible ne peut pas se téléporter, et Cheadle y est plus forte
+     * (Force I, Résistance I).
+     */
+    public static final Technique CHEADLE_QUARANTINE = register(new Technique("cheadle_quarantine", MANIPULATOR, 60, 900) {
+        @Override
+        public Component conditions() {
+            return Component.translatable("technique.hxh.cond.target", "10.0");
+        }
+
+        @Override
+        public double aiRange() {
+            return 10;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!(caster.level() instanceof ServerLevel level)) return false;
+            LivingEntity t = Targeting.inFront(caster, 10, 0.9);
+            if (t == null || Kinds.isAlly(caster, t)) return false;
+            Vec3 center = caster.position().add(t.position()).scale(0.5);
+            double r = 4;
+            int life = Math.round(300 * power);
+            caster.addEffect(fx(MobEffects.DAMAGE_BOOST, life, 0), caster);
+            caster.addEffect(fx(MobEffects.DAMAGE_RESISTANCE, life, 0), caster);
+            for (int tick = 0; tick < life; tick += 2) {
+                int k = tick;
+                NenTasks.later(tick, () -> {
+                    for (LivingEntity e : List.of(caster, t)) {
+                        if (!e.isAlive()) continue;
+                        Vec3 off = e.position().subtract(center);
+                        double d = Math.max(Math.abs(off.x), Math.abs(off.z));
+                        if (d > r - 0.5) {
+                            double sx = Math.max(-(r - 1), Math.min(r - 1, off.x)), sz = Math.max(-(r - 1), Math.min(r - 1, off.z));
+                            e.teleportTo(center.x + sx, e.getY(), center.z + sz);
+                            e.setDeltaMovement(e.getDeltaMovement().multiply(0, 1, 0));
+                            e.hurtMarked = true;
+                        }
+                    }
+                    t.getPersistentData().putLong(Characters.RULES_KEY, level.getGameTime() + 4);
+                    if (k % 10 == 0)
+                        for (int a = -4; a <= 4; a += 2)
+                            for (int side = 0; side < 4; side++) {
+                                double x = side < 2 ? (side == 0 ? -r : r) : a, z = side < 2 ? a : (side == 2 ? -r : r);
+                                NenFx.impactAt(level, center.add(x, 1 + (k / 10 % 3), z), 0.9f, 0xFF9BC4FF);
+                            }
+                });
+            }
+            Kinds.sound(caster, SoundEvents.IRON_DOOR_CLOSE);
+            return true;
+        }
+    }).requiresNenLevel(30);
+
+    /** Soins renforcés : Cheadle se soigne (8 PV) et reprend un peu d'aura (15). */
+    public static final Technique CHEADLE_ENHANCED_CARE = register(new Technique("cheadle_enhanced_care", MANIPULATOR, 30, 400) {
+        @Override
+        public boolean isHeal() {
+            return true;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            caster.heal(8f * power);
+            HunterData d = data(caster);
+            d.setAura(Math.min(d.auraMax(), d.aura() + 15f * power));
+            NenFx.flare(caster, 1f, NenFx.HEAL);
+            Kinds.sound(caster, SoundEvents.BREWING_STAND_BREW);
+            return true;
+        }
+    }).requiresNenLevel(15);
+
+    /** Instruments chirurgicaux : Cheadle lance des outils de chirurgie en Nen, qui filent tout droit et tranchent. */
+    public static final Technique CHEADLE_SURGICAL_TOOLS = register(new Technique("cheadle_surgical_tools", MANIPULATOR, 15, 120) {
+        @Override
+        public double aiRange() {
+            return 14;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            NenProjectile.launch(caster, NenProjectile.CARD, power, 6f * power, 0xFF9BC4FF);
+            Kinds.sound(caster, SoundEvents.TRIDENT_THROW.value());
+            return true;
+        }
+    }).requiresNenLevel(5);
+
+    // =====================================================================
+    // Meruem — En du Roi
+    // =====================================================================
+    /**
+     * En du Roi : un En immense (48 blocs, 30 s). Tout être vivant qui y entre est repéré ; si le Roi vient de lancer
+     * Photon, chacun est en plus marqué (perception plus précise).
+     */
+    public static final Technique MERUEM_KING_EN = register(new Technique("meruem_king_en", EMITTER, 60, 900) {
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            int life = Math.round(600 * power);
+            for (int tick = 0; tick < life; tick += 20) {
+                NenTasks.later(tick, () -> {
+                    if (!caster.isAlive()) return;
+                    // Photon lancé juste avant : la perception devient précise
+                    boolean photon = "meruem_photon".equals(caster.getPersistentData().getString(Specials.LAST_TECHNIQUE));
+                    for (LivingEntity t : Kinds.enemiesAround(caster, caster.position(), 48)) {
+                        t.addEffect(fx(MobEffects.GLOWING, 30, 0), caster);
+                        if (photon) NenFx.mark(caster, t, 0xFF8FE3C8, 30);
+                    }
+                });
+            }
+            NenFx.shockwave(caster, 48f, 0x808FE3C8);
+            Kinds.sound(caster, SoundEvents.AMETHYST_BLOCK_RESONATE);
+            return true;
+        }
+    }).requiresNenLevel(35);
+
     /** Force le chargement de la classe (les techniques s'enregistrent à l'initialisation). */
     public static void init() {}
 }

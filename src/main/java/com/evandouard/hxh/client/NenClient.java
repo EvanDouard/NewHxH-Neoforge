@@ -296,11 +296,10 @@ public final class NenClient {
         }
         graphics.drawString(mc.font, Component.literal(name).withStyle(net.minecraft.ChatFormatting.BOLD), x + 10, y + 5, MangaHud.INK, false);
 
-        // Ging : la copie affiche ses utilisations restantes
-        com.evandouard.hxh.hatsu.Technique copied = com.evandouard.hxh.hatsu.Characters.gingCopied(data);
+        // Ging : une copie est signalée comme telle
         Component costLine = Component.translatable("hud.hxh.technique_cost", com.evandouard.hxh.nen.NenCost.shown(com.evandouard.hxh.nen.NenCost.cost(data, technique)));
-        if (copied == technique) costLine = costLine.copy().append(" · ").append(Component.translatable("hud.hxh.copy_uses",
-                Math.round(data.kitValue(com.evandouard.hxh.hatsu.Characters.GING_COPY_USES))));
+        if (com.evandouard.hxh.hatsu.Characters.gingHasCopy(data, technique))
+            costLine = costLine.copy().append(" · ").append(Component.translatable("hud.hxh.ging_copy_tag"));
         graphics.drawString(mc.font, costLine, x + 10, y + 14, 0xFF1F6FA8, false);
 
         Component state;

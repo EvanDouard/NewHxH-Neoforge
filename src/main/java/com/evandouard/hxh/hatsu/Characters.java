@@ -153,35 +153,55 @@ public final class Characters {
     /** Une copie de Ging frappe un peu moins fort que l'original. */
     public static final float GING_COPY_POWER = 0.8f;
 
-    /** Valeurs de kit de Ging : technique copiée (code, voir {@link Techniques#code}) et utilisations restantes. */
-    public static final String GING_COPY_TECH = "ging_copy_tech", GING_COPY_USES = "ging_copy_uses";
+    /**
+     * Copies permanentes de Ging, rangées dans ses valeurs de kit : {@code ging_perm_<code>} (copie gardée) et
+     * {@code ging_ban_<code>} (copie oubliée et mise sur liste noire : Copie ne la reprend plus).
+     */
+    public static final String GING_PERM = "ging_perm_", GING_BAN = "ging_ban_";
 
-    /** Utilisations d'une copie selon le niveau de Nen : 1 au début, jusqu'à 5 à haut niveau. */
-    public static int gingMaxUses(int nenLevel) {
-        return nenLevel >= 80 ? 5 : nenLevel >= 60 ? 3 : nenLevel >= 40 ? 2 : 1;
+    /** Nombre de copies que Ging garde selon son niveau de Nen : 2 au début, jusqu'à 8. */
+    public static int gingMaxCopies(int nenLevel) {
+        return nenLevel >= 80 ? 8 : nenLevel >= 60 ? 6 : nenLevel >= 40 ? 4 : 2;
     }
 
-    /** Technique copiée par Ging encore utilisable, ou null. */
-    public static Technique gingCopied(com.evandouard.hxh.data.HunterData d) {
-        if (!"ging".equals(d.kit()) || d.kitValue(GING_COPY_USES) < 1) return null;
-        return Techniques.byCode(Math.round(d.kitValue(GING_COPY_TECH)));
+    /** Techniques copiées de façon permanente par Ging (vide pour un autre personnage). */
+    public static List<Technique> gingCopies(com.evandouard.hxh.data.HunterData d) {
+        if (!"ging".equals(d.kit())) return List.of();
+        List<Technique> out = new java.util.ArrayList<>();
+        for (String k : new java.util.TreeSet<>(d.kitKeys()))
+            if (k.startsWith(GING_PERM)) {
+                Technique t = Techniques.byCode(Integer.parseInt(k.substring(GING_PERM.length())));
+                if (t != null) out.add(t);
+            }
+        return out;
     }
 
-    /** Une utilisation de la copie est partie ; plus rien : la copie s'efface de la liste. */
-    public static void gingUsed(LivingEntity caster, Technique t) {
-        var d = data(caster);
-        Technique copied = gingCopied(d);
-        if (copied == null || copied != t) return;
-        d.addKitValue(GING_COPY_USES, -1, 99);
-        if (d.kitValue(GING_COPY_USES) < 1) {
-            d.setKitValue(GING_COPY_TECH, 0);
-            if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.ging_copy_spent"), true);
+    public static boolean gingHasCopy(com.evandouard.hxh.data.HunterData d, Technique t) {
+        return t != null && "ging".equals(d.kit()) && d.kitValue(GING_PERM + Techniques.code(t.id())) > 0;
+    }
+
+    public static boolean gingBanned(com.evandouard.hxh.data.HunterData d, Technique t) {
+        return d.kitValue(GING_BAN + Techniques.code(t.id())) > 0;
+    }
+
+    /** Ging oublie une copie et la met sur liste noire ; {@code ban = false} la retire de la liste noire. */
+    public static boolean gingForget(com.evandouard.hxh.data.HunterData d, Technique t, boolean ban) {
+        if (t == null || !"ging".equals(d.kit())) return false;
+        int code = Techniques.code(t.id());
+        if (!ban) {
+            boolean was = d.kitValue(GING_BAN + code) > 0;
+            d.setKitValue(GING_BAN + code, 0);
+            return was;
         }
+        boolean had = d.kitValue(GING_PERM + code) > 0;
+        d.setKitValue(GING_PERM + code, 0);
+        d.setKitValue(GING_BAN + code, 1);
+        return had;
     }
 
     /**
-     * Copie : la dernière technique vue (à 16 blocs) entre dans la liste des techniques de Ging, avec un nombre
-     * d'utilisations (1 au début, jusqu'à 5). Recopier la même technique remet le compteur au maximum.
+     * Copie : la dernière frappe simple reçue entre pour de bon dans la liste des techniques de Ging (2 copies au
+     * début, jusqu'à 8). Une copie oubliée (liste noire) n'est plus reprise.
      */
     public static final Technique GING_COPY = register(new Technique("ging_copy", EMITTER, 20, 200) {
         @Override
@@ -192,17 +212,20 @@ public final class Characters {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             Technique seen = Techniques.get(caster.getPersistentData().getString(GING_SEEN));
-            if (seen == null || !seen.implemented() || seen.isCharged()) {
-                if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.ging_nothing"), true);
+            var d = data(caster);
+            String refusal = seen == null || !seen.implemented() || !gingCanImitate(seen) ? "message.hxh.ging_nothing"
+                    : gingBanned(d, seen) ? "message.hxh.ging_banned"
+                    : gingHasCopy(d, seen) ? "message.hxh.ging_known"
+                    : gingCopies(d).size() >= gingMaxCopies(d.nenLevel()) ? "message.hxh.ging_full" : null;
+            if (refusal != null) {
+                if (caster instanceof Player p) p.displayClientMessage(seen == null ? Component.translatable(refusal)
+                        : Component.translatable(refusal, Component.translatable(seen.translationKey())), true);
                 return false;
             }
-            var d = data(caster);
-            int uses = gingMaxUses(d.nenLevel());
-            d.setKitValue(GING_COPY_TECH, Techniques.code(seen.id()));
-            d.setKitValue(GING_COPY_USES, uses);
+            d.setKitValue(GING_PERM + Techniques.code(seen.id()), 1);
             NenFx.flare(caster, 1f, 0xFF7FB8FF);
             if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.ging_copied",
-                    Component.translatable(seen.translationKey()), uses), true);
+                    Component.translatable(seen.translationKey()), gingCopies(d).size(), gingMaxCopies(d.nenLevel())), true);
             return true;
         }
     }).requiresNenLevel(20);
@@ -1137,7 +1160,7 @@ public final class Characters {
             new Look(Style.IMPACT, NenFx.EMITTER, 1.4f), SoundEvents.PLAYER_ATTACK_CRIT));
 
     /** Poing élastique de Hisoka : le poing part à 6 blocs au bout d'un fil de Bungee Gum. */
-    public static final Technique HISOKA_ELASTIC_FIST = register(new Techniques.Strike("hisoka_elastic_fist", TRANSMUTER, 20, 100,
+    public static final Technique HISOKA_ELASTIC_FIST = register(new Techniques.Strike("hisoka_elastic_fist", TRANSMUTER, 40, 500,
             6.0, 0.9, 9f, 0f, List.of(), new Look(Style.WARP_FIST, NenFx.TRANSMUTER, 1.2f), SoundEvents.SLIME_BLOCK_HIT) {
         @Override
         public boolean perform(LivingEntity caster, float power) {
@@ -1152,7 +1175,7 @@ public final class Characters {
             }
             return hit;
         }
-    });
+    }).requiresNenLevel(10);
 
     /** Cocon de renaissance de Pouf : la cible visée (3 blocs) est enfermée, immobile et protégée, le temps de l'incubation (8 s), et se régénère. */
     public static final Technique POUF_COCOON = register(new Techniques.Strike("pouf_cocoon", MANIPULATOR, 70, 1800,

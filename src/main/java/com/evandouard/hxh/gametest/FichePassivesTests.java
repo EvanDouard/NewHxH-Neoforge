@@ -192,4 +192,46 @@ public final class FichePassivesTests {
         helper.assertTrue("killua_yoyo".equals(ging.getPersistentData().getString(com.evandouard.hxh.hatsu.Characters.GING_SEEN)), "Reçue : Ging peut l'imiter");
         helper.succeed();
     }
+
+    /** Hisoka : Piège élastique et Renvoi de projectile. */
+    @GameTest(template = "empty")
+    public static void hisokaElasticTrapAndProjectileReturn(GameTestHelper helper) {
+        Mob hisoka = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob foe = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(hisoka, NenType.TRANSMUTER, "hisoka");
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.HISOKA_ELASTIC_TRAP.perform(hisoka, 1f), "Le fil part");
+        helper.assertTrue(foe.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "L'ennemi est entravé");
+        var arrow = new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), foe, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), null);
+        arrow.setPos(hisoka.getX() + 2, hisoka.getEyeY(), hisoka.getZ());
+        arrow.setDeltaMovement(-1, 0, 0);
+        helper.getLevel().addFreshEntity(arrow);
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.reflectAround(hisoka, 3) == 1, "La flèche est renvoyée");
+        helper.assertTrue(arrow.getDeltaMovement().x > 0 && arrow.getOwner() == hisoka, "Elle repart vers son lanceur, au compte de Hisoka");
+        arrow.discard();
+        helper.succeed();
+    }
+
+    /** Cheadle : quarantaine (pas de téléportation, Cheadle renforcée), soins renforcés ; En du Roi de Meruem. */
+    @GameTest(template = "empty")
+    public static void cheadleQuarantineCareAndKingEn(GameTestHelper helper) {
+        Mob cheadle = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob foe = mob(helper, EntityType.PILLAGER, 4, 90f);
+        HunterData d = kit(cheadle, NenType.MANIPULATOR, "cheadle");
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.CHEADLE_QUARANTINE.perform(cheadle, 1f), "Quarantaine lancée");
+        com.evandouard.hxh.hatsu.NenTasks.flushForTests();
+        helper.assertTrue(foe.getPersistentData().getLong(com.evandouard.hxh.hatsu.Characters.RULES_KEY) > 0, "La cible ne peut plus se téléporter");
+        helper.assertTrue(cheadle.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "Cheadle plus forte dans son domaine");
+        cheadle.setHealth(10f);
+        d.setAura(0);
+        com.evandouard.hxh.hatsu.FicheTechniques.CHEADLE_ENHANCED_CARE.perform(cheadle, 1f);
+        helper.assertTrue(cheadle.getHealth() > 10f && d.aura() > 0, "Soignée, un peu d'aura rendue");
+
+        Mob meruem = mob(helper, EntityType.EVOKER, 1, -90f);
+        kit(meruem, NenType.EMITTER, "meruem");
+        foe.removeAllEffects();
+        com.evandouard.hxh.hatsu.FicheTechniques.MERUEM_KING_EN.perform(meruem, 1f);
+        com.evandouard.hxh.hatsu.NenTasks.flushForTests();
+        helper.assertTrue(foe.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING), "L'En du Roi repère l'ennemi");
+        helper.succeed();
+    }
 }

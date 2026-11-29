@@ -211,7 +211,7 @@ public final class TechniqueAuditTests {
             case "phinks_ripper_cyclotron" -> d.setKitValue(com.evandouard.hxh.hatsu.Specials.TURNS, 0);
             case "killua_electric_fist" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                     net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 200, 2)); // seulement en Godspeed
-            case "ging_copy" -> caster.getPersistentData().putString(com.evandouard.hxh.hatsu.Characters.GING_SEEN, "gon_paper");
+            case "ging_copy" -> caster.getPersistentData().putString(com.evandouard.hxh.hatsu.Characters.GING_SEEN, "killua_yoyo");
             case "chrollo_skill_hunter" -> target.getPersistentData().putString(com.evandouard.hxh.hatsu.Specials.LAST_TECHNIQUE, "gon_paper");
             case "knov_mark_door" -> {
                 // une porte juste devant Knov (entre lui et la cible)

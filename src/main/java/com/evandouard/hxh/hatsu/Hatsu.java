@@ -36,9 +36,8 @@ public final class Hatsu {
         if (kit != null) ids.addAll(kit.techniques());
         // techniques données par commande (/hunter hatsu give), après celles du personnage
         for (String g : data.givenTechniques()) if (!ids.contains(g) && Techniques.get(g) != null) ids.add(g);
-        // Ging : la technique copiée prend place dans la liste tant qu'il reste des utilisations
-        Technique copied = Characters.gingCopied(data);
-        if (copied != null && !ids.contains(copied.id())) ids.add(copied.id());
+        // Ging : ses copies permanentes prennent place dans la liste
+        for (Technique copied : Characters.gingCopies(data)) if (!ids.contains(copied.id())) ids.add(copied.id());
         // Coup secret de la famille, juste avant les coups de base
         if (!data.familyMove().isEmpty() && Techniques.get(data.familyMove()) != null) ids.add(data.familyMove());
         ids.addAll(Techniques.BASE);
@@ -133,7 +132,7 @@ public final class Hatsu {
         if (isCopy(entity, data)) p *= MOB_COPY_POWER;
         p *= com.evandouard.hxh.family.Families.powerMultiplier(entity); // yeux écarlates des Kurta
         p *= Vows.powerMultiplier(data, technique); // serment en cours
-        if (Characters.gingCopied(data) == technique) p *= Characters.GING_COPY_POWER; // imitation de Ging : petit malus
+        if (Characters.gingHasCopy(data, technique)) p *= Characters.GING_COPY_POWER; // imitation de Ging : petit malus
         return p;
     }
 
@@ -227,7 +226,6 @@ public final class Hatsu {
         if ("cheadle".equals(data.kit())) cooldown = Math.round(cooldown * 0.9f); // Secrétaire : recharges −10 %
         data.setReadyAt(technique.id(), now + cooldown);
         Characters.observe(entity, technique); // Ging retient ce qu'il voit
-        Characters.gingUsed(entity, technique); // une utilisation de sa copie
         entity.getPersistentData().putString(Specials.LAST_TECHNIQUE, technique.id()); // Chrollo peut la voler
         com.evandouard.hxh.nen.NenProgress.addNenXp(entity, Math.max(1, technique.auraCost() / 5));
         return hit ? null : "message.hxh.hatsu_missed";

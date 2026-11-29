@@ -60,13 +60,14 @@ public final class HatsuKits {
             FicheTechniques.NETERO_PRAY_STRIKE, Netero.ZERO_HAND);
     public static final HatsuKit HISOKA = playable("hisoka", TRANSMUTER, List.of(Passives.HISOKA_THRILL),
             Techniques.HISOKA_BUNGEE_GUM, Techniques.HISOKA_CARDS, Techniques.HISOKA_TEXTURE_SURPRISE,
-            Characters.HISOKA_ELASTIC_FIST);
+            Characters.HISOKA_ELASTIC_FIST, FicheTechniques.HISOKA_ELASTIC_TRAP, FicheTechniques.HISOKA_PROJECTILE_RETURN);
 
 
     // ---------- Personnages de la fiche docs/hatsu-et-techniques.md (première version jouable) ----------
     public static final HatsuKit PARISTON = playable("pariston", SPECIALIST, List.of(Characters.PARISTON_CHARISMA), Characters.PARISTON_LOVE_DEBT);
-    public static final HatsuKit GING = playable("ging", EMITTER, List.of(Characters.GING_ARCHAEOLOGIST), Characters.GING_EMISSION_PUNCH, Characters.GING_COPY);
-    public static final HatsuKit CHEADLE = playable("cheadle", MANIPULATOR, List.of(Characters.CHEADLE_SECRETARY), Characters.CHEADLE_RULES);
+    public static final HatsuKit GING = playable("ging", EMITTER, List.of(Characters.GING_ARCHAEOLOGIST), Characters.GING_COPY); // aucune technique de base : tout vient de Copie
+    public static final HatsuKit CHEADLE = playable("cheadle", MANIPULATOR, List.of(Characters.CHEADLE_SECRETARY),
+            FicheTechniques.CHEADLE_QUARANTINE, FicheTechniques.CHEADLE_ENHANCED_CARE, FicheTechniques.CHEADLE_SURGICAL_TOOLS);
     public static final HatsuKit BOTOBAI = playable("botobai", ENHANCER, List.of(Characters.BOTOBAI_VETERAN), Characters.BOTOBAI_PRESSURE);
     public static final HatsuKit MENCHI = playable("menchi", TRANSMUTER, List.of(Characters.MENCHI_GASTRONOME), Characters.MENCHI_GOURMET_MEAL);
     public static final HatsuKit BUSHIDORA = playable("bushidora", ENHANCER, List.of(Characters.BUSHIDORA_SWORDSMAN), Characters.BUSHIDORA_AURA_BLADE);
@@ -99,7 +100,7 @@ public final class HatsuKits {
     public static final HatsuKit PALM = playable("palm", ENHANCER, List.of(Characters.PALM_WINK_BLUE), Characters.PALM_BLACK_WIDOW);
     public static final HatsuKit MERUEM = playable("meruem", EMITTER, List.of(Characters.MERUEM_KING), Characters.MERUEM_RAGE_BLAST, Characters.MERUEM_PHOTON,
             Characters.MERUEM_KING_STRIKE, Characters.MERUEM_TAIL, Characters.MERUEM_ROYAL_SPEED, Characters.MERUEM_PRESSURE,
-            FicheTechniques.MERUEM_METAMORPHOSIS);
+            FicheTechniques.MERUEM_METAMORPHOSIS, FicheTechniques.MERUEM_KING_EN);
     public static final HatsuKit YOUPI = playable("youpi", TRANSMUTER, List.of(Characters.YOUPI_VITALITY, Characters.YOUPI_GROWING_RAGE), Characters.YOUPI_METAMORPHOSIS, Characters.YOUPI_RAGE_BLAST,
             Characters.YOUPI_GIANT_FIST, Characters.YOUPI_BLADES, Characters.YOUPI_WINGS, FicheTechniques.YOUPI_TENTACLES,
             FicheTechniques.YOUPI_DORSAL_SPIKES, FicheTechniques.YOUPI_RAGE_INCARNATE, FicheTechniques.YOUPI_KING_SCYTHE, FicheTechniques.YOUPI_FOCUSED_BLAST);

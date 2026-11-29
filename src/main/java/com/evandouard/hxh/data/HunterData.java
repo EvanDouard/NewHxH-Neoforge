@@ -381,6 +381,11 @@ public final class HunterData implements INBTSerializable<CompoundTag> {
         setKitValue(key, Math.max(0f, Math.min(max, kitValue(key) + delta)));
     }
 
+    /** Clés des valeurs de kit présentes (copies de Ging…). */
+    public java.util.Set<String> kitKeys() {
+        return java.util.Set.copyOf(kitValues.keySet());
+    }
+
     public void clearKitValues() {
         if (kitValues.isEmpty()) return;
         kitValues.clear();

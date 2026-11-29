@@ -62,6 +62,14 @@ public final class HunterCommand {
                 .then(targeted("max", HunterCommand::maxAll).requires(s -> s.hasPermission(2)))
                 .then(nenCommand())
                 .then(hatsuCommand())
+                // Ging : oublier une copie (liste noire) ou la reprendre de la liste noire — pour soi, sans droits
+                .then(Commands.literal("ging")
+                        .then(Commands.literal("forget").then(Commands.argument("technique", StringArgumentType.greedyString())
+                                .suggests(HunterCommand::suggestGingCopies)
+                                .executes(ctx -> gingForget(ctx, true))))
+                        .then(Commands.literal("unban").then(Commands.argument("technique", StringArgumentType.greedyString())
+                                .suggests(HunterCommand::suggestTechniques)
+                                .executes(ctx -> gingForget(ctx, false)))))
                 .then(vowCommand())
                 // Niveau / XP de clan de sa famille (admin, tests)
                 .then(Commands.literal("clan").requires(src -> src.hasPermission(2))
@@ -787,6 +795,29 @@ public final class HunterCommand {
             }
         }
         return b.buildFuture();
+    }
+
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestGingCopies(
+            CommandContext<CommandSourceStack> ctx, com.mojang.brigadier.suggestion.SuggestionsBuilder b) {
+        if (ctx.getSource().getEntity() instanceof LivingEntity e)
+            for (var t : com.evandouard.hxh.hatsu.Characters.gingCopies(HunterStats.get(e))) b.suggest(t.id());
+        return b.buildFuture();
+    }
+
+    private static int gingForget(CommandContext<CommandSourceStack> ctx, boolean ban) throws CommandSyntaxException {
+        LivingEntity e = (LivingEntity) ctx.getSource().getEntityOrException();
+        String text = StringArgumentType.getString(ctx, "technique");
+        com.evandouard.hxh.hatsu.Technique t = com.evandouard.hxh.hatsu.TechniqueNames.find(text);
+        HunterData d = HunterStats.get(e);
+        if (t == null || !"ging".equals(d.kit())) {
+            ctx.getSource().sendFailure(Component.translatable(t == null ? "command.hxh.hatsu.unknown_technique" : "command.hxh.ging.not_ging", text));
+            return 0;
+        }
+        boolean changed = com.evandouard.hxh.hatsu.Characters.gingForget(d, t, ban);
+        d.setSelected(0);
+        ctx.getSource().sendSuccess(() -> Component.translatable(ban ? "command.hxh.ging.forgotten" : "command.hxh.ging.unbanned",
+                Component.translatable(t.translationKey())), false);
+        return changed ? 1 : 0;
     }
 
     private static int giveTechnique(CommandContext<CommandSourceStack> ctx, boolean give) throws CommandSyntaxException {

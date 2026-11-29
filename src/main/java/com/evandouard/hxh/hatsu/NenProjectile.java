@@ -94,6 +94,19 @@ public class NenProjectile extends Entity {
         return entityData.get(COLOR);
     }
 
+    /**
+     * Renvoi (Hisoka) : la lame ou la carte repart vers son lanceur, au compte de {@code by}. Une boule (Jajanken)
+     * est trop puissante pour être renvoyée.
+     */
+    public boolean reflect(LivingEntity by) {
+        if (kind() == ORB || by.getUUID().equals(owner)) return false;
+        owner = by.getUUID();
+        dir = dir.scale(-1);
+        traveled = 0;
+        setDeltaMovement(getDeltaMovement().scale(-1));
+        return true;
+    }
+
     /** Rayon de la boule (blocs) selon l'aura chargée. */
     public float radius() {
         return kind() == ORB ? 0.6f + Math.min(2.4f, power() / 45f) : 0.6f;
