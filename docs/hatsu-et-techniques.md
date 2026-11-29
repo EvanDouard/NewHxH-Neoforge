@@ -121,7 +121,7 @@ Dernier survivant du clan Kurta : chaînes matérialisées.
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
 | **Prison de chaînes** <br>*Chain Jail* | Matérialisation + Manipulation | Objet de Nen | 450 | 20 s | Nen 5 | La chaîne immobilise la cible (lenteur VII) et l'affaiblit pendant 5 s. | [ ] | ok : chaîne + anneaux qui serrent, griffe en bout |
-| **Chaîne sacrée** <br>*Holy Chain* | Matérialisation + Renforcement | Objet de Nen | 350 | 15 s | — | La chaîne du pouce soigne 8 PV. | [ ] | à revoir : la chaîne du pouce était trop petite à distance ; agrandie (maillons +40 %, croix plus grande), à recontrôler |
+| **Chaîne sacrée** <br>*Holy Chain* | Matérialisation + Renforcement | Objet de Nen | 350 | 15 s | — | La chaîne du pouce soigne 8 PV. | [ ] | ok : chaîne verte au poignet (agrandie), petite mais lisible |
 | **Lancer de chaîne** <br>*Chain Throw* | Matérialisation | Objet de Nen | 200 | 6 s | — | La chaîne file à 10 blocs et entrave la cible. | [ ] | ok : chaîne en fouet, impact sur la cible |
 | **Chaîne voleuse** <br>*Stealing Chain* | Matérialisation | Objet de Nen | 400 | 30 s | Nen 20 | Aspire la moitié de l'aura de la cible (8 blocs) pour te la donner ; elle est affaiblie 5 s. | [ ] | ok : chaîne-seringue dans la poitrine, perles qui reviennent |
 | **Chaîne du jugement** ★ <br>*Judgment Chain* | Matérialisation | Capacité spéciale | 600 | 60 s | Nen 40 | Sur une cible à 20 % de vie ou moins (8 blocs) : la chaîne se plante dans son cœur et lui impose une règle pendant 60 s. Si elle frappe ou lance une technique, la chaîne l'écrase et elle meurt. Sur une cible encore vaillante, la chaîne ne prend pas. | [ ] | ok : lame dans le cœur, contour sur la cible |
@@ -137,9 +137,9 @@ Garde royal du roi des fourmis-chimères, spécialiste félin.
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
 | **Terpsichora** | Spécialisation + Manipulation | Contrôle | 600 | 30 s | Nen 10 | Le corps manipulé comme une marionnette : force II, vitesse II et saut II pendant 10 s. | [ ] | ok : marionnettiste violet au-dessus de Pitou, fils |
-| **Doctor Blythe** | Spécialisation + Matérialisation | Objet de Nen | 200 | 20 s | — | La poupée-chirurgienne apparaît au-dessus du blessé devant toi (ou de toi-même) et le recoud : 16 PV en 4 s. Tu restes immobile pendant l'opération. | [ ] | à revoir : poupée trop petite ; agrandie (×1,7), à recontrôler |
+| **Doctor Blythe** | Spécialisation + Matérialisation | Objet de Nen | 200 | 20 s | — | La poupée-chirurgienne apparaît au-dessus du blessé devant toi (ou de toi-même) et le recoud : 16 PV en 4 s. Tu restes immobile pendant l'opération. | [ ] | ok : la poupée (agrandie) flotte au-dessus du blessé |
 | **Griffure** <br>*Claws* | Spécialisation | Corps | 150 | 3 s | — | Trois coups de griffe rapides qui font saigner. | [ ] | ok : arcs de griffe sur la cible |
-| **Bond** <br>*Pounce* | Spécialisation | Corps | 200 | 7 s | — | Un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. | [ ] | à revoir : aucune traînée ; ajout de griffures derrière Pitou et du sol qui éclate à l'atterrissage, à recontrôler |
+| **Bond** <br>*Pounce* | Spécialisation | Corps | 200 | 7 s | — | Un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. | [ ] | ok : griffures derrière Pitou, le sol éclate, la cible est touchée |
 | **Marionnette** <br>*Puppeteering* | Spécialisation | Contrôle | 450 | 40 s | Nen 20 | Relève le dernier ennemi que Pitou vient de tuer (dans les 20 s) et le fait combattre pour lui pendant 30 s, suspendu à des fils d'aura. Il se défait quand le contrôle prend fin. Sans cadavre récent, rien ne se relève. | [ ] | attendu : refusé (aucun ennemi tué récemment) |
 
 #### Illumi Zoldyck — Manipulation
@@ -151,7 +151,7 @@ Aîné des Zoldyck : aiguilles qui manipulent les corps.
 
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
-| **Aiguille** <br>*Needle* | Manipulation | Contrôle | 250 | 5 s | — | Une aiguille qui dérègle le corps : lenteur III et nausée pendant 2 s. | [ ] | à revoir : aiguille trop fine à distance ; épaissie et allongée, à recontrôler |
+| **Aiguille** <br>*Needle* | Manipulation | Contrôle | 250 | 5 s | — | Une aiguille qui dérègle le corps : lenteur III et nausée pendant 2 s. | [ ] | à revoir : aiguille épaissie, mais au dernier passage le coup a raté la cible |
 | **Aiguille de métamorphose** <br>*Transformation Needle* | Manipulation + Transformation | Contrôle | 500 | 30 s | Nen 10 | Se plante des aiguilles pour remodeler son corps : résistance et force pendant 15 s. | [ ] | ok : couronne d'aiguilles et anneau violet |
 | **Pluie d'aiguilles** <br>*Needle Barrage* | Manipulation | Contrôle | 350 | 12 s | — | Une salve d'aiguilles devant toi (16 blocs) qui ralentit. | [ ] | ok : salve d'aiguilles, cible au sol |
 
@@ -415,7 +415,7 @@ Membre de la Brigade, colosse.
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
 | **Double mitrailleuse** <br>*Double Machine Gun* | Émission | Nen pur | 400 | 15 s | — | Ses dix doigts tirent une rafale d'aura sur la cible (18 blocs). | [ ] | ok : rafale, cible criblée |
-| **Tir concentré** <br>*Focused Shot* | Émission | Nen pur | 250 | 8 s | Nen 10 | Une seule balle d'aura, fine et lourde (24 blocs). | [ ] | à revoir : raté en galerie : visée trop basse (les persos visaient les pieds) ; visée corrigée, à recontrôler |
+| **Tir concentré** <br>*Focused Shot* | Émission | Nen pur | 250 | 8 s | Nen 10 | Une seule balle d'aura, fine et lourde (24 blocs). | [ ] | ok : avec la visée corrigée, la balle touche et tue la cible |
 | **Tir perforant** <br>*Piercing Shot* | Émission | Nen pur | 350 | 12 s | Nen 20 | Un tir plus large qui traverse tout sur 16 blocs. | [ ] | ok : impact rouge |
 
 #### Shalnark — Manipulation
@@ -427,7 +427,7 @@ Membre de la Brigade, manipulateur par antenne.
 
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
-| **Voix noire** <br>*Black Voice* | Manipulation | Contrôle | 350 | 20 s | Nen 10 | Une antenne plantée dans un mob (8 blocs) : pendant 30 s il attaque tes ennemis. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi. | [ ] | à revoir : antenne trop discrète ; ajout de l'antenne plantée et d'une marque sur la cible, à recontrôler |
+| **Voix noire** <br>*Black Voice* | Manipulation | Contrôle | 350 | 20 s | Nen 10 | Une antenne plantée dans un mob (8 blocs) : pendant 30 s il attaque tes ennemis. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi. | [ ] | à revoir : toujours très discret même avec l'antenne ajoutée |
 | **Pilote automatique** ★ <br>*Autopilot* | Manipulation | Contrôle | 450 | 45 s | Nen 30 | Il se contrôle lui-même : 15 s surpuissant, puis 10 s épuisé. | [ ] | ok : aura sur Shalnark |
 
 #### Machi Komacine — Transformation
@@ -488,7 +488,7 @@ Maître du jeu à Greed Island.
 
 | Technique | Type | Catégorie | Aura | Recharge | Niveau requis | Ce qu'elle fait | Evan a vérifié | Claude a vérifié |
 |---|---|---|---|---|---|---|---|---|
-| **Balle d'aura** <br>*Aura Ball* | Émission | Nen pur | 250 | 7 s | — | Un ballon d'aura frappé très fort vers la cible (18 blocs), gros recul. | [ ] | à revoir : balle passée à côté (même souci de visée), à recontrôler |
+| **Balle d'aura** <br>*Aura Ball* | Émission | Nen pur | 250 | 7 s | — | Un ballon d'aura frappé très fort vers la cible (18 blocs), gros recul. | [ ] | ok : avec la visée corrigée, la balle touche (explosion orange) |
 | **Quatorze démons** ★ <br>*Fourteen Devils* | Émission + Matérialisation | Aura façonnée | 600 | 30 s | Nen 30 | Quatorze démons d'aura bombardent la zone autour du point visé. | [ ] | ok : démons numérotés |
 | **Smash** | Émission | Nen pur | 300 | 8 s | — | Un coup écrasant qui ralentit l'ennemi. | [ ] | ok : smash, anneau rose |
 
