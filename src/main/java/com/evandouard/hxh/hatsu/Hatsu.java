@@ -180,6 +180,8 @@ public final class Hatsu {
         HunterData data = HunterStats.get(entity);
         Technique technique = selectedTechnique(data);
         if (technique == null) return "message.hxh.hatsu_none";
+        // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
+        if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";
         long now = entity.level().getGameTime();
         if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity)
                 || LingeringNen.isHoldingDoll(entity) || com.evandouard.hxh.combat.Combat.isCharging(entity)) return null; // déjà en charge

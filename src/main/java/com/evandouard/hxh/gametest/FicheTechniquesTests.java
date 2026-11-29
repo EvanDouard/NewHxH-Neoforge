@@ -1,0 +1,111 @@
+package com.evandouard.hxh.gametest;
+
+import com.evandouard.hxh.HxHMod;
+import com.evandouard.hxh.data.HunterData;
+import com.evandouard.hxh.data.NenType;
+import com.evandouard.hxh.hatsu.FicheTechniques;
+import com.evandouard.hxh.hatsu.Hatsu;
+import com.evandouard.hxh.hatsu.KitBars;
+import com.evandouard.hxh.hatsu.NenTasks;
+import com.evandouard.hxh.nen.NenModes;
+import com.evandouard.hxh.stats.HunterStats;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Techniques ajoutées depuis la fiche d'Evan : règles propres (jugement, forme de rage, marionnette, Prière). */
+@GameTestHolder(HxHMod.MODID)
+@PrefixGameTestTemplate(false)
+public final class FicheTechniquesTests {
+
+    private static Mob mob(GameTestHelper helper, EntityType<? extends Mob> type, int x, float yaw) {
+        Mob m = helper.spawnWithNoFreeWill(type, new BlockPos(x, 2, 2));
+        m.setNoGravity(true);
+        m.setYRot(yaw);
+        m.setYHeadRot(yaw);
+        m.yBodyRot = yaw;
+        return m;
+    }
+
+    private static HunterData kit(Mob m, NenType type, String kit) {
+        HunterData d = HunterStats.get(m);
+        d.setNenType(type);
+        NenModes.unlock(m);
+        d.setNenRevealed(true);
+        d.setNenLevel(100);
+        d.setKit(kit);
+        d.setAura(d.auraMax());
+        return d;
+    }
+
+    /** Chaîne du jugement : refusée sur une cible vaillante ; sur une cible affaiblie, frapper la tue. */
+    @GameTest(template = "empty")
+    public static void judgmentChainKillsTheJudgedWhoAttacks(GameTestHelper helper) {
+        Mob kurapika = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(kurapika, NenType.CONJURER, "kurapika");
+        helper.assertFalse(FicheTechniques.KURAPIKA_JUDGMENT.perform(kurapika, 1f), "Cible à pleine vie : la chaîne ne prend pas");
+        target.setHealth(target.getMaxHealth() * 0.1f);
+        helper.assertTrue(FicheTechniques.KURAPIKA_JUDGMENT.perform(kurapika, 1f), "Cible affaiblie : la règle est imposée");
+        target.setHealth(target.getMaxHealth() * 0.1f);
+        kurapika.hurt(kurapika.damageSources().mobAttack(target), 2f);
+        helper.assertTrue(target.isDeadOrDying(), "La cible jugée qui frappe meurt");
+        helper.succeed();
+    }
+
+    /** Faux du Roi : refusée hors de la forme de Rage incarnée, qui la débloque. */
+    @GameTest(template = "empty")
+    public static void kingScytheNeedsRageForm(GameTestHelper helper) {
+        Mob youpi = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob target = mob(helper, EntityType.PILLAGER, 3, 90f);
+        kit(youpi, NenType.TRANSMUTER, "youpi");
+        float hp = target.getHealth();
+        helper.assertFalse(FicheTechniques.YOUPI_KING_SCYTHE.perform(youpi, 1f), "Sans la forme : refusée");
+        helper.assertTrue(target.getHealth() == hp, "Sans la forme : aucun dégât");
+        FicheTechniques.YOUPI_RAGE_INCARNATE.perform(youpi, 1f);
+        helper.assertTrue(FicheTechniques.inRageForm(youpi), "Rage incarnée : forme prise");
+        helper.assertTrue(FicheTechniques.YOUPI_KING_SCYTHE.perform(youpi, 1f), "En forme : la faux frappe");
+        helper.assertTrue(target.getHealth() < hp, "En forme : la cible est touchée");
+        helper.succeed();
+    }
+
+    /** Marionnette : rien sans cadavre ; le dernier tué se relève, contrôlé par Pitou. */
+    @GameTest(template = "empty")
+    public static void puppeteeringRaisesTheLastKill(GameTestHelper helper) {
+        Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pitou, NenType.SPECIALIST, "neferpitou");
+        helper.assertFalse(FicheTechniques.PITOU_PUPPETEERING.perform(pitou, 1f), "Sans cadavre : rien ne se relève");
+        Mob victim = mob(helper, EntityType.PILLAGER, 3, 90f);
+        FicheTechniques.onKill(pitou, victim);
+        victim.discard();
+        helper.assertTrue(FicheTechniques.PITOU_PUPPETEERING.perform(pitou, 1f), "Cadavre récent : il se relève");
+        var puppets = helper.getLevel().getEntitiesOfClass(Mob.class, pitou.getBoundingBox().inflate(8),
+                m -> m.getPersistentData().getBoolean(FicheTechniques.PUPPET));
+        helper.assertTrue(puppets.size() == 1, "Une marionnette");
+        helper.assertTrue(puppets.get(0).getPersistentData().getUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY).equals(pitou.getUUID()),
+                "Contrôlée par Pitou");
+        helper.succeed();
+    }
+
+    /** Netero : Troisième main remplit la Prière ; Prière rapide remet les autres techniques à zéro. */
+    @GameTest(template = "empty")
+    public static void neteroPrayersFillTheGaugeAndResetCooldowns(GameTestHelper helper) {
+        Mob netero = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        HunterData d = kit(netero, NenType.ENHANCER, "netero");
+        d.setKitValue(KitBars.PRAYER, 0);
+        FicheTechniques.NETERO_THIRD_HAND.perform(netero, 1f);
+        helper.assertTrue(d.kitValue(KitBars.PRAYER) >= 49.9f, "Troisième main : +50 de Prière");
+        long later = helper.getLevel().getGameTime() + 10000;
+        d.setReadyAt(com.evandouard.hxh.hatsu.Netero.KANNON.id(), later);
+        FicheTechniques.NETERO_QUICK_PRAYER.perform(netero, 1f);
+        helper.assertTrue(d.readyAt(com.evandouard.hxh.hatsu.Netero.KANNON.id()) <= helper.getLevel().getGameTime(),
+                "Prière rapide : Bodhisattva de nouveau prêt");
+        helper.assertTrue(d.kitValue(KitBars.PRAYER) >= 99.9f, "Prière rapide : +50 de Prière");
+        NenTasks.flushForTests();
+        helper.succeed();
+    }
+}

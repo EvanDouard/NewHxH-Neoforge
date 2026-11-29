@@ -43,11 +43,11 @@ public final class HatsuKits {
             Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST);
     public static final HatsuKit KURAPIKA = playable("kurapika", CONJURER, List.of(Passives.DOWSING_CHAIN),
             Techniques.KURAPIKA_CHAIN_JAIL, Techniques.KURAPIKA_HOLY_CHAIN,
-            Characters.KURAPIKA_CHAIN_THROW, Characters.KURAPIKA_STEAL_CHAIN);
+            Characters.KURAPIKA_CHAIN_THROW, Characters.KURAPIKA_STEAL_CHAIN, FicheTechniques.KURAPIKA_JUDGMENT);
     public static final HatsuKit NEFERPITOU = playable("neferpitou", SPECIALIST, List.of(Passives.FELINE_AGILITY, Characters.PITOU_ROYAL_GUARD),
             Techniques.PITOU_TERPSICHORA, Techniques.PITOU_DOCTOR_BLYTHE,
             Characters.PITOU_CLAWS,
-            Characters.PITOU_POUNCE);
+            Characters.PITOU_POUNCE, FicheTechniques.PITOU_PUPPETEERING);
     public static final HatsuKit ILLUMI = playable("illumi", MANIPULATOR, List.of(Passives.POISON_TRAINING),
             Techniques.ILLUMI_NEEDLE, Techniques.ILLUMI_TRANSFORM,
             Characters.ILLUMI_NEEDLE_BARRAGE);
@@ -56,7 +56,8 @@ public final class HatsuKits {
             Characters.LEORIO_INNER_BLOW,
             Characters.LEORIO_ULTRASOUND);
     public static final HatsuKit NETERO = playable("netero", ENHANCER, List.of(Netero.PRAYER),
-            Netero.KANNON, Netero.ZERO_HAND);
+            Netero.KANNON, FicheTechniques.NETERO_FIRST_HAND, FicheTechniques.NETERO_99TH_HAND, FicheTechniques.NETERO_THIRD_HAND, FicheTechniques.NETERO_QUICK_PRAYER,
+            FicheTechniques.NETERO_PRAY_STRIKE, Netero.ZERO_HAND);
     public static final HatsuKit HISOKA = playable("hisoka", TRANSMUTER, List.of(Passives.HISOKA_THRILL),
             Techniques.HISOKA_BUNGEE_GUM, Techniques.HISOKA_CARDS, Techniques.HISOKA_TEXTURE_SURPRISE,
             Characters.HISOKA_ELASTIC_FIST);
@@ -74,7 +75,7 @@ public final class HatsuKits {
     public static final HatsuKit SILVA = playable("silva", EMITTER, List.of(Passives.ZOLDYCK_ASSASSIN), Characters.SILVA_GREAT_ORB, Characters.SILVA_EXPLOSIVE_ORBS,
             Characters.SILVA_PATRIARCH_STRIKE);
     public static final HatsuKit ZENO = playable("zeno", EMITTER, List.of(Passives.ZOLDYCK_ASSASSIN), Characters.ZENO_DRAGON_HEAD, Characters.ZENO_DRAGON_DIVE,
-            Characters.ZENO_AURA_BLAST);
+            Characters.ZENO_AURA_BLAST, FicheTechniques.ZENO_DRAGON_LANCE, FicheTechniques.ZENO_DRAGON_RIDER);
     public static final HatsuKit KALLUTO = playable("kalluto", MANIPULATOR, List.of(Passives.ZOLDYCK_ASSASSIN), Characters.KALLUTO_PAPER_DANCE,
             Characters.KALLUTO_RAZOR_FAN);
     public static final HatsuKit NOBUNAGA = playable("nobunaga", ENHANCER, List.of(Characters.NOBUNAGA_EN), Characters.NOBUNAGA_IAI,
@@ -94,12 +95,14 @@ public final class HatsuKits {
     public static final HatsuKit GENTHRU = playable("genthru", CONJURER, List.of(Characters.GENTHRU_BOMBER), Characters.GENTHRU_LITTLE_FLOWER, Characters.GENTHRU_COUNTDOWN);
     public static final HatsuKit KITE = playable("kite", CONJURER, List.of(Characters.KITE_HUNTER), Characters.KITE_CRAZY_SLOTS);
     public static final HatsuKit MOREL = playable("morel", MANIPULATOR, List.of(Characters.MOREL_SMOKE), Characters.MOREL_DEEP_PURPLE,
-            Characters.MOREL_BLINDING_CLOUD);
+            Characters.MOREL_BLINDING_CLOUD, FicheTechniques.MOREL_SMOKY_JAIL);
     public static final HatsuKit PALM = playable("palm", ENHANCER, List.of(Characters.PALM_WINK_BLUE), Characters.PALM_BLACK_WIDOW);
     public static final HatsuKit MERUEM = playable("meruem", EMITTER, List.of(Characters.MERUEM_KING), Characters.MERUEM_RAGE_BLAST, Characters.MERUEM_PHOTON,
-            Characters.MERUEM_KING_STRIKE, Characters.MERUEM_TAIL, Characters.MERUEM_ROYAL_SPEED, Characters.MERUEM_PRESSURE);
+            Characters.MERUEM_KING_STRIKE, Characters.MERUEM_TAIL, Characters.MERUEM_ROYAL_SPEED, Characters.MERUEM_PRESSURE,
+            FicheTechniques.MERUEM_METAMORPHOSIS);
     public static final HatsuKit YOUPI = playable("youpi", TRANSMUTER, List.of(Characters.YOUPI_VITALITY, Characters.YOUPI_GROWING_RAGE), Characters.YOUPI_METAMORPHOSIS, Characters.YOUPI_RAGE_BLAST,
-            Characters.YOUPI_GIANT_FIST, Characters.YOUPI_BLADES, Characters.YOUPI_WINGS);
+            Characters.YOUPI_GIANT_FIST, Characters.YOUPI_BLADES, Characters.YOUPI_WINGS, FicheTechniques.YOUPI_TENTACLES,
+            FicheTechniques.YOUPI_DORSAL_SPIKES, FicheTechniques.YOUPI_RAGE_INCARNATE, FicheTechniques.YOUPI_KING_SCYTHE, FicheTechniques.YOUPI_FOCUSED_BLAST);
     public static final HatsuKit ZUSHI = playable("zushi", MANIPULATOR, List.of(Characters.ZUSHI_DILIGENT), Characters.ZUSHI_REN_PUNCH);
     public static final HatsuKit SENRITSU = playable("senritsu", EMITTER, List.of(Characters.SENRITSU_HEART_SOUND), Characters.SENRITSU_MELODY);
     public static final HatsuKit BISCUIT = playable("biscuit", TRANSMUTER, List.of(Specials.BISCUIT_TWO_FORMS), Specials.BISCUIT_SWITCH_FORM, Specials.BISCUIT_ESTHETICIAN,
@@ -113,7 +116,8 @@ public final class HatsuKits {
     public static final HatsuKit KNOV = playable("knov", EMITTER, List.of(Specials.KNOV_STRATEGIST), Specials.KNOV_MARK_DOOR, Specials.KNOV_HIDE_AND_SEEK);
     public static final HatsuKit KNUCKLE = playable("knuckle", CONJURER, List.of(Specials.KNUCKLE_HAKOWARE), Specials.KNUCKLE_POT_CLEAN, Specials.KNUCKLE_CANCEL,
             Characters.KNUCKLE_TORITATEN);
-    public static final HatsuKit SHAIAPOUF = playable("shaiapouf", MANIPULATOR, List.of(Specials.POUF_WINGS, Characters.POUF_CALCULATING), Specials.POUF_SPIRITUAL_MESSAGE, Specials.POUF_BEELZEBUB, Characters.POUF_COCOON);
+    public static final HatsuKit SHAIAPOUF = playable("shaiapouf", MANIPULATOR, List.of(Specials.POUF_WINGS, Characters.POUF_CALCULATING), Specials.POUF_SPIRITUAL_MESSAGE, Specials.POUF_BEELZEBUB, Characters.POUF_COCOON,
+            FicheTechniques.POUF_SCALE_HYPNOSIS, FicheTechniques.POUF_RECONSTRUCTION, FicheTechniques.POUF_SPY_SWARM, FicheTechniques.POUF_BUTTERFLY_EN);
     public static final HatsuKit WING = playable("wing", ENHANCER, List.of(Characters.WING_TEACHER), Characters.WING_SHINGEN_RYU);
 
     /**

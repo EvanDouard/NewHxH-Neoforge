@@ -55,6 +55,9 @@ public final class TechniqueAuditTests {
 
     private record Case(HatsuKit kit, Technique technique) {}
 
+    /** Étiquette des entités de l'audit (nettoyées entre deux coups). */
+    private static final String AUDIT_TAG = "hxh_audit";
+
     /** Photo de l'état d'une entité avant le lancer. */
     private record Snap(float health, Vec3 pos, Vec3 motion, Map<String, Integer> effects, int fire, String data,
                         String persistent) {
@@ -79,8 +82,8 @@ public final class TechniqueAuditTests {
         return aura + "|" + hatsu + "|" + all.getCompound("kit_res") + "|" + all.getCompound("meditation");
     }
 
-    private static Mob mob(GameTestHelper helper, int x, float yaw) {
-        Mob m = helper.spawnWithNoFreeWill(EntityType.VINDICATOR, new BlockPos(x, 2, 2));
+    private static Mob mob(GameTestHelper helper, EntityType<? extends Mob> type, int x, float yaw) {
+        Mob m = helper.spawnWithNoFreeWill(type, new BlockPos(x, 2, 2));
         m.setNoGravity(true);
         m.setYRot(yaw);
         m.setYHeadRot(yaw);
@@ -101,7 +104,8 @@ public final class TechniqueAuditTests {
         return d;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 4000)
+    /** Lot à part : l'audit tourne seul, sans entités d'autres tests autour. */
+    @GameTest(template = "empty", timeoutTicks = 4000, batch = "audit_techniques")
     public static void everyTechniqueOfEveryCharacterHasAnEffect(GameTestHelper helper) {
         List<Case> cases = new ArrayList<>();
         StringBuilder failures = new StringBuilder();
@@ -120,18 +124,23 @@ public final class TechniqueAuditTests {
             int start = 5 + i * SLOT;
             Object[] state = new Object[6]; // lanceur, cible, photos, entités présentes, blocs, retour
             helper.runAtTickTime(start, () -> {
-                // place nette : les entités du coup précédent disparaissent
+                // place nette : ce que le coup précédent a fait apparaître disparaît (lot à part : rien d'autre autour)
                 AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
-                for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !(e instanceof net.minecraft.world.entity.player.Player)))
+                for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !(e instanceof net.minecraft.world.entity.player.Player)
+                        && e.getTags().contains(AUDIT_TAG)))
                     e.discard();
-                Mob caster = mob(helper, 1, -90f);   // regarde vers +X
-                Mob target = mob(helper, 4, 90f);
+                // deux espèces différentes : deux mobs de la même espèce sont alliés (techniques de zone qui épargnent)
+                Mob caster = mob(helper, EntityType.VINDICATOR, 1, -90f);   // regarde vers +X
+                Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
                 caster.setHealth(caster.getMaxHealth() * 0.6f);   // un soin se voit
                 target.setHealth(target.getMaxHealth() * 0.8f);
                 HunterData d = prepare(caster, c.kit());
+                prerequisites(c.technique().id(), caster, target);
                 state[0] = caster;
                 state[1] = target;
                 state[2] = new Snap[]{Snap.of(caster), Snap.of(target)};
+                caster.addTag(AUDIT_TAG);
+                target.addTag(AUDIT_TAG);
                 Set<UUID> present = new HashSet<>();
                 for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> true)) present.add(e.getUUID());
                 state[3] = present;
@@ -178,6 +187,18 @@ public final class TechniqueAuditTests {
         });
     }
 
+    /** Ce que certaines techniques demandent pour partir (cible affaiblie, forme, cadavre récent). */
+    private static void prerequisites(String id, Mob caster, Mob target) {
+        long now = caster.level().getGameTime();
+        switch (id) {
+            case "kurapika_judgment_chain" -> target.setHealth(target.getMaxHealth() * 0.1f);
+            case "youpi_king_scythe", "youpi_focused_blast" ->
+                    caster.getPersistentData().putLong(com.evandouard.hxh.hatsu.FicheTechniques.RAGE_FORM_UNTIL, now + 200);
+            case "pitou_puppeteering" -> com.evandouard.hxh.hatsu.FicheTechniques.onKill(caster, target);
+            default -> { }
+        }
+    }
+
     private static Map<BlockPos, BlockState> blocks(GameTestHelper helper) {
         Map<BlockPos, BlockState> map = new HashMap<>();
         BlockPos o = helper.absolutePos(BlockPos.ZERO);
@@ -216,8 +237,10 @@ public final class TechniqueAuditTests {
         }
         AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
         Map<String, Integer> spawned = new HashMap<>();
-        for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !present.contains(e.getUUID())))
+        for (Entity e : helper.getLevel().getEntities((Entity) null, zone, e -> !present.contains(e.getUUID()))) {
+            e.addTag(AUDIT_TAG);
             spawned.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
+        }
         // une entité apparue puis disparue (projectile qui a touché) a laissé d'autres traces ; on note ce qui reste
         spawned.forEach((k, n) -> out.add("apparu : " + k + (n > 1 ? " ×" + n : "")));
         int changed = 0;
