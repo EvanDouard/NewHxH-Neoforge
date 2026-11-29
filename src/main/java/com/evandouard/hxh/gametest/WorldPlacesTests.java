@@ -70,6 +70,11 @@ public final class WorldPlacesTests {
         helper.assertTrue(place != null, "Yorknew City est chargée");
         BlockPos origin = helper.absolutePos(new BlockPos(2, 1, 2));
         var level = helper.getLevel();
+        // la ville déborde des chunks chargés autour du test : sans eux, les PNJ posés au loin n'apparaissent pas
+        java.util.List<net.minecraft.world.level.ChunkPos> forced = new java.util.ArrayList<>();
+        for (int cx = (origin.getX() - 16) >> 4; cx <= (origin.getX() + 106) >> 4; cx++)
+            for (int cz = (origin.getZ() - 16) >> 4; cz <= (origin.getZ() + 101) >> 4; cz++)
+                if (level.setChunkForced(cx, cz, true)) forced.add(new net.minecraft.world.level.ChunkPos(cx, cz));
         int ground = WorldPlaces.build(level, place, origin.getX(), origin.getZ());
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 47, ground, origin.getZ() + 31)).is(com.evandouard.hxh.registry.ModBlocks.AIRSHIP_TERMINAL.get()), "Borne du dirigeable sur la place");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 10, ground - 1, origin.getZ() + 19)).is(Blocks.BLACK_CONCRETE), "Avenue goudronnée");
@@ -80,9 +85,13 @@ public final class WorldPlacesTests {
             if (level.getBlockState(new BlockPos(origin.getX() + 75 + dx, ground, origin.getZ() + 66 + dz)).is(Blocks.DARK_OAK_STAIRS)) seats++;
         helper.assertTrue(seats >= 12, "Treize sièges pour la Brigade (trouvés : " + seats + ")");
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ(), origin.getX() + 90, ground + 20, origin.getZ() + 85);
-        var npcs = level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box);
-        helper.assertTrue(npcs.stream().anyMatch(n -> n.npcId().equals("commissaire_priseur")), "Commissaire-priseur présent");
-        helper.succeed();
+        // les PNJ rejoignent le monde quand leurs chunks (forcés ci-dessus) ont fini de charger
+        helper.succeedWhen(() -> {
+            var npcs = level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box);
+            helper.assertTrue(npcs.stream().anyMatch(n -> n.npcId().equals("commissaire_priseur")), "Commissaire-priseur présent");
+            for (var c : forced) level.setChunkForced(c.x, c.z, false);
+            forced.clear();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
