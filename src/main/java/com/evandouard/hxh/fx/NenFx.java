@@ -80,7 +80,12 @@ public final class NenFx {
          */
         DIVINATION,
         /** Éclats du sol arrachés par un coup (remplace les particules de blocs de Minecraft). Taille = nombre, couleur = celle du bloc. */
-        DEBRIS
+        DEBRIS,
+        /**
+         * Temps ralenti autour du lanceur (Prière de Netero contre une cible très rapide) : dôme gris et cadran autour
+         * de lui, et pour les joueurs dedans l'écran passe en sépia, avec des aiguilles d'horloge au bord. Taille = rayon.
+         */
+        TIME_SLOW
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -323,8 +328,19 @@ public final class NenFx {
         if (entity.level() instanceof ServerLevel s) send(s, Kind.CRACKLE, entity, null, entity.position(), 1f, color, duration);
     }
 
+    public static void timeSlow(LivingEntity source, float radius, int duration) {
+        if (source.level() instanceof ServerLevel s) send(s, Kind.TIME_SLOW, source, null, source.position(), radius, 0xFFE8D9A8, duration);
+    }
+
+    /** Variantes de {@link Kind#CHAIN} (passées dans la taille) : chaque chaîne de Kurapika a sa pointe et sa fin. */
+    public static final int CHAIN_JAIL = 1, CHAIN_THROW = 2, CHAIN_STEAL = 3, CHAIN_JUDGMENT = 4, THREAD = 5;
+
     public static void chain(LivingEntity source, LivingEntity target, Vec3 at, int color, int duration) {
-        if (source.level() instanceof ServerLevel s) send(s, Kind.CHAIN, source, target, at, 1f, color, duration);
+        chain(source, target, at, color, duration, CHAIN_JAIL);
+    }
+
+    public static void chain(LivingEntity source, LivingEntity target, Vec3 at, int color, int duration, int variant) {
+        if (source.level() instanceof ServerLevel s) send(s, Kind.CHAIN, source, target, at, variant, color, duration);
     }
 
     public static void holyChain(LivingEntity source, int color, int duration) {

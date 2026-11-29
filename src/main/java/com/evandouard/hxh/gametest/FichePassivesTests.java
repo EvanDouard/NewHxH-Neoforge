@@ -176,7 +176,26 @@ public final class FichePassivesTests {
         helper.succeed();
     }
 
-    /** Archéologue : Ging retient une frappe simple qu'il reçoit, pas une technique vue de loin ni un ultime. */
+    /** Archéologue : Ging retient le Nen pur qu'il reçoit (Jajanken compris), jamais une propriété ni un ultime. */
+    @GameTest(template = "empty")
+    public static void gingImitatesOnlyReceivedSimpleStrikes(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.GON_ROCK), "Jajanken : Nen pur, copiable");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.gingCanImitate(com.evandouard.hxh.hatsu.Characters.LEORIO_INNER_BLOW), "Percussion interne : Nen pur");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.GON_ROCK_EPIC), "Ultime : jamais");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO), "Électricité : propriété, pas copiable");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.HISOKA_BUNGEE_GUM), "Bungee Gum : propriété");
+        helper.assertTrue(Techniques.HISOKA_BUNGEE_GUM.kind() == com.evandouard.hxh.hatsu.TechniqueCategory.PROPERTY, "Bungee Gum classé propriété");
+        Mob attacker = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob ging = mob(helper, EntityType.PILLAGER, 3, 90f);
+        kit(ging, NenType.EMITTER, "ging");
+        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.LEORIO_INNER_BLOW);
+        helper.assertFalse(ging.getPersistentData().contains(com.evandouard.hxh.hatsu.Characters.GING_SEEN), "Vue sans être reçue : rien");
+        ging.hurt(ging.damageSources().mobAttack(attacker), 1f);
+        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.LEORIO_INNER_BLOW);
+        helper.assertTrue("leorio_inner_blow".equals(ging.getPersistentData().getString(com.evandouard.hxh.hatsu.Characters.GING_SEEN)), "Reçue : Ging peut l'imiter");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void gingImitatesOnlyReceivedSimpleStrikes(GameTestHelper helper) {
         helper.assertTrue(com.evandouard.hxh.hatsu.Characters.gingCanImitate(com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO), "Coup de yoyo : frappe simple");
@@ -253,6 +272,38 @@ public final class FichePassivesTests {
                 "Une technique du personnage ne se retire pas");
         helper.assertTrue(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "remove", "killua_godspeed") == null, "Retirée");
         helper.assertFalse(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(d).contains("killua_godspeed"), "Plus dans la liste");
+        helper.succeed();
+    }
+
+    /** Prière et attaque contre une cible très rapide : le temps ralentit, la main ne frappe qu'après le ralenti. */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void neteroSlowsTimeAgainstAFastTarget(GameTestHelper helper) {
+        Mob netero = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob fast = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(netero, NenType.ENHANCER, "netero");
+        HunterStats.get(fast).setLevel(com.evandouard.hxh.data.Stat.SPEED, 95);
+        float h0 = fast.getHealth();
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.NETERO_PRAY_STRIKE.perform(netero, 1f), "La prière part");
+        helper.assertTrue(fast.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "La cible rapide est ralentie");
+        helper.assertTrue(netero.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Netero ne bouge plus pendant le ralenti");
+        helper.runAfterDelay(15, () -> helper.assertTrue(fast.getHealth() == h0, "Au ralenti : la main n'a pas encore frappé"));
+        helper.runAfterDelay(com.evandouard.hxh.hatsu.FicheTechniques.SLOW_STRIKE + 6, () -> {
+            helper.assertTrue(fast.getHealth() < h0, "La main de Kannon frappe à la fin du ralenti");
+            helper.succeed();
+        });
+    }
+
+    /** Chaque technique des personnages jouables a une catégorie écrite dans la table (pas devinée). */
+    @GameTest(template = "empty")
+    public static void everyPlayableTechniqueHasACategory(GameTestHelper helper) {
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (var kit : com.evandouard.hxh.hatsu.HatsuKits.playable())
+            for (String id : kit.techniques()) {
+                var t = Techniques.get(id);
+                if (t != null && !t.needsNoNen() && !com.evandouard.hxh.hatsu.TechniqueCategory.listed(t)) missing.add(id);
+            }
+        helper.assertTrue(missing.isEmpty(), "Sans catégorie : " + missing);
+        helper.assertTrue(Techniques.GON_ROCK.kind() == com.evandouard.hxh.hatsu.TechniqueCategory.PURE_NEN, "Jajanken : Nen pur");
         helper.succeed();
     }
 }

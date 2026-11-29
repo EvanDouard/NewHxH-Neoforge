@@ -81,6 +81,7 @@ public final class NenFxClient {
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ACTIVE.clear());
         ImpactFrameClient.register();
+        TimeSlowClient.register();
         EnDomeClient.register();
         ExamFogClient.register();
         AuraClient.register();
@@ -208,6 +209,7 @@ public final class NenFxClient {
             case DISSOLVE -> dissolve(c, f, t);
             case DIVINATION -> divination(c, f, age);
             case DEBRIS -> debris(c, f, age);
+            case TIME_SLOW -> timeSlow(c, f, age);
             case CLEAR, IMPACT_FRAME -> {}
         }
     }
@@ -733,51 +735,218 @@ public final class NenFxClient {
     }
 
     /** Chaîne de la main du lanceur vers la cible ; une fois arrivée, elle s'enroule autour d'elle. */
+    /**
+     * Chaînes de Kurapika (et fils), selon la variante passée dans la taille ({@link NenFx#CHAIN_JAIL}…) :
+     * chacune a sa pointe, sa trajectoire et sa fin propres.
+     */
     private static void chain(Ctx c, Fx f, float age) {
+        int variant = Math.round(f.size);
+        if (variant == NenFx.THREAD) {
+            thread(c, f, age);
+            return;
+        }
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
         Vec3 from = src != null ? hand(src, c.pt) : f.at;
-        Vec3 to = tgt != null ? center(tgt, c.pt) : f.at;
+        // point d'attache : le corps (prison), la poitrine (vol, jugement)
+        Vec3 to = tgt == null ? f.at : variant == NenFx.CHAIN_STEAL || variant == NenFx.CHAIN_JUDGMENT ? chest(tgt, c.pt) : center(tgt, c.pt);
         float fade = age > f.duration - 6 ? (f.duration - age) / 6f : 1f;
-        float extend = ease(age / 4f);
         Vec3 d = to.subtract(from);
         double dist = d.length();
         if (dist < 0.05) return;
         Vec3 dir = d.scale(1 / dist);
-        // Si la cible est loin, la chaîne lâche (seul l'enroulement reste)
+        Vec3[] n = normals(dir);
         boolean attached = dist < 16;
-        if (attached) {
-            Vec3[] n = normals(dir);
+
+        // déroulé de la chaîne (0 → 1) et rappel éventuel
+        float out = switch (variant) {
+            case NenFx.CHAIN_THROW -> ease(age / 3f) * (1f - ease((age - 7f) / 5f)); // claque puis revient
+            case NenFx.CHAIN_STEAL -> ease(age / 4f) * (1f - ease((age - (f.duration - 8f)) / 6f));
+            case NenFx.CHAIN_JUDGMENT -> ease(age / 5f) * (1f - ease((age - 14f) / 6f)); // se détache, l'anneau reste
+            default -> ease(age / 4f);
+        };
+        if (attached && out > 0.01f) {
+            double len = dist * out;
             float linkLen = 0.26f, step = 0.19f;
-            double len = dist * extend;
             int count = (int) (len / step);
+            Vec3 prev = from;
             for (int i = 0; i <= count; i++) {
-                Vec3 p = from.add(dir.scale(i * step + linkLen / 2));
-                if (i * step + linkLen / 2 > len) break;
-                link(c, p, dir, i % 2 == 0 ? n[0] : n[1], linkLen, 0.13f, f.color, fade);
+                double s0 = i * step + linkLen / 2;
+                if (s0 > len) break;
+                Vec3 p = along(from, dir, n, s0, len, dist, variant, age);
+                Vec3 tangent = p.subtract(prev);
+                tangent = tangent.lengthSqr() < 1e-6 ? dir : tangent.normalize();
+                link(c, p, tangent, i % 2 == 0 ? n[0] : n[1], linkLen, 0.13f, f.color, fade);
+                prev = p;
             }
-            if (extend < 1f || tgt == null) {
-                Vec3 tip = from.add(dir.scale(len));
-                billboard(c, RenderType.entityTranslucent(CLAW), tip, 0.18f, age * 0.5f, f.color, fade);
+            Vec3 tip = along(from, dir, n, len, len, dist, variant, age);
+            chainTip(c, variant, tip, dir, f.color, fade, age);
+            if (variant == NenFx.CHAIN_STEAL && out > 0.95f && tgt != null) {
+                // l'aura volée remonte la chaîne : perles lumineuses de la cible vers Kurapika
+                for (int k = 0; k < 5; k++) {
+                    double u = 1 - ((age * 0.06 + k / 5.0) % 1.0);
+                    Vec3 bead = along(from, dir, n, len * u, len, dist, variant, age);
+                    billboard(c, RenderType.eyes(GLOW), bead, 0.13f, 0, 0xFFB6F3FF, fade * 0.9f);
+                }
+                billboard(c, RenderType.eyes(GLOW), center(tgt, c.pt), tgt.getBbHeight() * 0.5f, 0, 0xFF8FE3FF,
+                        fade * (0.25f + 0.15f * Mth.sin(age * 0.6f)));
             }
         }
-        if (tgt == null || extend < 1f) return;
-        // Enroulement : trois anneaux de maillons autour du corps
+        if (tgt == null) return;
+        if (variant == NenFx.CHAIN_THROW && !f.impactDone && age >= 3f) {
+            f.impactDone = true;
+            PENDING.add(localFx(NenFx.Kind.IMPACT, to, 0.7f, f.color, 6));
+        }
+        if (variant == NenFx.CHAIN_JUDGMENT && age >= 5f) judgmentHeart(c, f, tgt, age);
+        if (variant == NenFx.CHAIN_JAIL && age >= 4f) jailWrap(c, f, tgt, age, fade);
+    }
+
+    /** Point de la chaîne à la distance {@code s} : le lancer fouette en arc, les autres filent droit. */
+    private static Vec3 along(Vec3 from, Vec3 dir, Vec3[] n, double s, double len, double dist, int variant, float age) {
+        Vec3 p = from.add(dir.scale(s));
+        if (variant == NenFx.CHAIN_THROW) {
+            double u = len < 1e-3 ? 0 : s / len;
+            double whip = Math.sin(u * Math.PI) * Math.min(1.2, dist * 0.18) * (1 - ease(age / 4f) * 0.7);
+            p = p.add(n[1].scale(-whip)).add(n[0].scale(Math.sin(u * Math.PI * 2 + age) * 0.08));
+        }
+        return p;
+    }
+
+    /** Pointes : crochet (prison), boule (lancer), aiguille (vol), lame (jugement). */
+    private static void chainTip(Ctx c, int variant, Vec3 tip, Vec3 dir, int color, float fade, float age) {
+        Mesh3D.Ctx m = mesh(c);
+        int rgb = color & 0xFFFFFF;
+        switch (variant) {
+            case NenFx.CHAIN_THROW -> Mesh3D.sphere(m, Mesh3D.solid(m), tip, 0.1f, 0xD8DCE6, fade, 5, 8, null, true, false);
+            case NenFx.CHAIN_STEAL -> {
+                // seringue : corps creux lumineux puis aiguille fine
+                Vec3 back = tip.subtract(dir.scale(0.32)), mid = tip.subtract(dir.scale(0.14));
+                Mesh3D.tube(m, Mesh3D.solid(m), java.util.List.of(back, mid), 0.045f, 0.045f, 0xDDE8F5, fade, 8, true);
+                Mesh3D.cone(m, Mesh3D.solid(m), mid, tip.add(dir.scale(0.12)), 0.014f, 0xF2F4FA, fade, 6, true);
+                billboard(c, RenderType.eyes(GLOW), back.lerp(mid, 0.5), 0.09f, 0, 0xFF8FE3FF, fade * 0.8f);
+            }
+            case NenFx.CHAIN_JUDGMENT -> {
+                // lame d'épée : base large, pointe longue
+                Vec3[] nn = normals(dir);
+                Vec3 base = tip.subtract(dir.scale(0.1));
+                Mesh3D.cone(m, Mesh3D.solid(m), base, tip.add(dir.scale(0.34)), 0.07f, 0xE9EEF7, fade, 4, true);
+                Mesh3D.tube(m, Mesh3D.solid(m), java.util.List.of(base.subtract(nn[0].scale(0.1)), base.add(nn[0].scale(0.1))),
+                        0.02f, 0.02f, rgb, fade, 6, true); // garde
+            }
+            default -> billboard(c, RenderType.entityTranslucent(CLAW), tip, 0.2f, age * 0.5f, color, fade);
+        }
+    }
+
+    /** Chain Jail : trois anneaux de maillons qui se serrent autour du corps, et les bras plaqués. */
+    private static void jailWrap(Ctx c, Fx f, Entity tgt, float age, float fade) {
         float wrap = ease((age - 4f) / 5f);
+        float tighten = 1.35f - 0.55f * ease((age - 6f) / 8f); // le cercle se resserre
         Vec3 base = tgt.getPosition(c.pt);
-        double radius = Math.max(0.35, tgt.getBbWidth() * 0.75);
+        double radius = Math.max(0.3, tgt.getBbWidth() * 0.62) * tighten;
         for (int ring = 0; ring < 3; ring++) {
-            double y = tgt.getBbHeight() * (0.3 + 0.22 * ring);
+            double y = tgt.getBbHeight() * (0.32 + 0.2 * ring);
             int links = (int) Math.ceil(Mth.TWO_PI * radius / 0.19);
             int shown = (int) (links * wrap);
             for (int i = 0; i < shown; i++) {
                 double a0 = (i + ring * 0.5) * Mth.TWO_PI / links + ring * 0.7;
                 Vec3 radial = new Vec3(Math.cos(a0), 0, Math.sin(a0));
-                Vec3 tangent = new Vec3(-Math.sin(a0), 0, Math.cos(a0));
+                Vec3 tangent = new Vec3(-Math.sin(a0), 0.12 * (ring - 1), Math.cos(a0)).normalize();
                 Vec3 p = base.add(radial.scale(radius)).add(0, y, 0);
                 link(c, p, tangent, i % 2 == 0 ? new Vec3(0, 1, 0) : radial, 0.26f, 0.13f, f.color, fade);
             }
         }
+    }
+
+    /** Judgment Chain : la lame reste plantée, un anneau de chaîne enserre le cœur (toute la durée du jugement). */
+    private static void judgmentHeart(Ctx c, Fx f, Entity tgt, float age) {
+        float fade = age > f.duration - 10 ? (f.duration - age) / 10f : Math.min(1f, (age - 5f) / 4f);
+        Vec3 heart = chest(tgt, c.pt);
+        float pulse = 1f + 0.08f * Mth.sin(age * 0.35f);
+        double r = 0.17 * pulse;
+        int links = 9;
+        Vec3 axis = new Vec3(Math.sin(age * 0.03), 1, Math.cos(age * 0.03)).normalize();
+        Vec3[] nn = normals(axis);
+        for (int i = 0; i < links; i++) {
+            double a0 = i * Mth.TWO_PI / links + age * 0.02;
+            Vec3 radial = nn[0].scale(Math.cos(a0)).add(nn[1].scale(Math.sin(a0)));
+            Vec3 tangent = nn[0].scale(-Math.sin(a0)).add(nn[1].scale(Math.cos(a0)));
+            link(c, heart.add(radial.scale(r)), tangent, i % 2 == 0 ? axis : radial, 0.13f, 0.07f, f.color, fade);
+        }
+        if (!firstPerson(tgt))
+            billboard(c, RenderType.eyes(GLOW), heart, 0.16f * pulse, 0, 0xFFB9C6D9, fade * (0.5f + 0.3f * Mth.sin(age * 0.35f)));
+    }
+
+    /** Fils de Nen (Machi, toiles) : fils fins et brillants qui se tendent puis enserrent, sans maillons. */
+    private static void thread(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        Entity tgt = entity(f.target);
+        Vec3 from = src != null ? hand(src, c.pt) : f.at;
+        Vec3 to = tgt != null ? center(tgt, c.pt) : f.at;
+        float fade = age > f.duration - 6 ? (f.duration - age) / 6f : 1f;
+        float out = ease(age / 3f);
+        Vec3 d = to.subtract(from);
+        if (d.lengthSqr() < 1e-4 || d.length() > 20) return;
+        Vec3[] n = normals(d.normalize());
+        for (int k = 0; k < 3; k++) {
+            // trois fils légèrement écartés, qui frémissent
+            Vec3 off = n[0].scale((k - 1) * 0.05).add(n[1].scale(Math.sin(age * 0.8 + k) * 0.02));
+            Vec3 a = from.add(off), b = from.add(d.scale(out)).add(off.scale(0.3));
+            ribbon(c, RenderType.eyes(GLOW), a, b, 0.035f, f.color, fade * 0.9f);
+        }
+        if (tgt == null || out < 1f) return;
+        float wrap = ease((age - 3f) / 5f);
+        Vec3 base = tgt.getPosition(c.pt);
+        double radius = Math.max(0.28, tgt.getBbWidth() * 0.58);
+        for (int ring = 0; ring < 5; ring++) {
+            double y = tgt.getBbHeight() * (0.15 + 0.17 * ring);
+            int seg = 16;
+            int shown = (int) (seg * wrap);
+            for (int i = 0; i < shown; i++) {
+                double a0 = i * Mth.TWO_PI / seg + ring * 0.9, a1 = (i + 1) * Mth.TWO_PI / seg + ring * 0.9;
+                Vec3 p0 = base.add(Math.cos(a0) * radius, y + 0.03 * i / seg, Math.sin(a0) * radius);
+                Vec3 p1 = base.add(Math.cos(a1) * radius, y + 0.03 * (i + 1) / seg, Math.sin(a1) * radius);
+                ribbon(c, RenderType.eyes(GLOW), p0, p1, 0.025f, f.color, fade * 0.85f);
+            }
+        }
+    }
+
+    /** Temps ralenti : dôme sépia autour du lanceur, cadran d'horloge au sol dont l'aiguille avance à peine. */
+    private static void timeSlow(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        Vec3 base = (src != null ? src.getPosition(c.pt) : f.at).add(0, 0.06, 0);
+        float in = ease(age / 6f), fade = age > f.duration - 8 ? (f.duration - age) / 8f : 1f;
+        float r = f.size * in;
+        Mesh3D.Ctx m = mesh(c);
+        int rgb = f.color & 0xFFFFFF;
+        // dôme : quelques méridiens et parallèles fins (on voit à travers)
+        for (int k = 1; k <= 4; k++) {
+            double h = r * k / 5.0, rr = Math.sqrt(Math.max(0, r * r - h * h));
+            Mesh3D.torus(m, Mesh3D.glow(m), base.add(0, h, 0), new Vec3(0, 1, 0), (float) rr, 0.03f, rgb, fade * 0.35f, 48, 4, false);
+        }
+        for (int k = 0; k < 6; k++) {
+            double a0 = k * Math.PI / 6 + age * 0.004;
+            Mesh3D.torus(m, Mesh3D.glow(m), base, new Vec3(Math.cos(a0), 0, Math.sin(a0)), r, 0.025f, rgb, fade * 0.25f, 48, 4, false);
+        }
+        // cadran au sol : douze graduations et une aiguille qui avance très lentement
+        Mesh3D.torus(m, Mesh3D.glow(m), base, new Vec3(0, 1, 0), r * 0.98f, 0.06f, rgb, fade * 0.7f, 64, 5, false);
+        for (int k = 0; k < 12; k++) {
+            double a0 = k * Mth.TWO_PI / 12;
+            Vec3 dirK = new Vec3(Math.cos(a0), 0, Math.sin(a0));
+            ribbon(c, RenderType.eyes(GLOW), base.add(dirK.scale(r * 0.86)), base.add(dirK.scale(r * 0.96)), 0.12f, f.color, fade * 0.8f);
+        }
+        double hand = -Math.PI / 2 + age * 0.01;
+        ribbon(c, RenderType.eyes(GLOW), base, base.add(Math.cos(hand) * r * 0.8, 0, Math.sin(hand) * r * 0.8), 0.1f, f.color, fade * 0.9f);
+        // voile pour qui est dedans
+        var me = Minecraft.getInstance().player;
+        if (me != null && me.position().distanceTo(base) < f.size) TimeSlowClient.inside(f.duration - age, fade);
+    }
+
+    /** Poitrine (côté cœur) d'une entité. */
+    private static Vec3 chest(Entity e, float pt) {
+        float yaw = (e instanceof LivingEntity l ? Mth.lerp(pt, l.yBodyRotO, l.yBodyRot) : e.getViewYRot(pt)) * Mth.DEG_TO_RAD;
+        Vec3 forward = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        Vec3 left = new Vec3(Mth.cos(yaw), 0, Mth.sin(yaw));
+        return e.getPosition(pt).add(0, e.getBbHeight() * 0.7, 0).add(forward.scale(e.getBbWidth() * 0.45)).add(left.scale(0.08));
     }
 
     /** Chaîne à croix enroulée autour de la main, croix qui pend et lueur de soin. */

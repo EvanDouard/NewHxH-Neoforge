@@ -73,13 +73,16 @@ public final class FicheTechniques {
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8, 0.92);
             if (t == null) return false;
-            NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFB9C6D9, 30);
             if (t.getHealth() > t.getMaxHealth() * JUDGMENT_HEALTH) {
+                NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFB9C6D9, 22, NenFx.CHAIN_JUDGMENT); // la lame rebondit
+
                 say(caster, "message.hxh.judgment_too_healthy", Math.round(JUDGMENT_HEALTH * 100));
                 return false;
             }
             t.getPersistentData().putLong(JUDGED_UNTIL, caster.level().getGameTime() + Math.round(1200 * power));
             t.getPersistentData().putUUID(JUDGED_BY, caster.getUUID());
+            // la lame se plante dans le cœur ; l'anneau de chaîne y reste toute la durée du jugement
+            NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFB9C6D9, Math.round(1200 * power), NenFx.CHAIN_JUDGMENT);
             NenFx.impactOn(caster, t, 1.0f, 0xFFB9C6D9);
             t.addEffect(fx(MobEffects.GLOWING, Math.round(1200 * power), 0), caster);
             if (t instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.judgment_rule"), false);
@@ -172,6 +175,10 @@ public final class FicheTechniques {
         if (caster.level() instanceof ServerLevel level) Netero.kannon(level, caster, 8f, 0xF0FFFFFF, 30, action);
     }
 
+    /** Temps ralenti : rayon (blocs) et durée avant que la main ne frappe (ticks). */
+    public static final float TIME_SLOW_RADIUS = 16;
+    public static final int SLOW_STRIKE = 34;
+
     /** Vitesse (statistique) à partir de laquelle Netero doit ralentir le temps pour suivre sa cible. */
     public static final int FAST_TARGET_SPEED = 90;
 
@@ -195,17 +202,26 @@ public final class FicheTechniques {
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 12, 0.85);
             NenFx.impact(caster, caster.getEyePosition().add(caster.getLookAngle().scale(0.5)).add(0, -0.4, 0), 0.8f, NenFx.WHITE);
-            kannonAppears(caster, "strike");
+            boolean fast = t != null && data(t).level(com.evandouard.hxh.data.Stat.SPEED) >= FAST_TARGET_SPEED;
+            // trop vite pour être vu : la statue frappe presque aussitôt ; contre une cible très rapide, la scène
+            // passe au ralenti et l'on voit la statue apparaître, puis sa main descendre
+            if (caster.level() instanceof ServerLevel level)
+                Netero.kannon(level, caster, 8f, 0xF0FFFFFF, fast ? SLOW_STRIKE + 20 : 30, "strike", fast ? SLOW_STRIKE - 6 : 3);
             if (t == null) return false;
-            boolean fast = data(t).level(com.evandouard.hxh.data.Stat.SPEED) >= FAST_TARGET_SPEED;
             if (fast) {
-                // le temps se fige autour de Netero : ce qui l'entoure ralentit, lui reste immobile
-                for (LivingEntity e : Kinds.enemiesAround(caster, caster.position(), 16))
-                    e.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, 40, 6), caster);
-                caster.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, 20, 9), caster);
+                // le temps ralentit autour de Netero : tout ce qui l'entoure se traîne, lui ne bouge plus
+                NenFx.timeSlow(caster, TIME_SLOW_RADIUS, SLOW_STRIKE + 6);
+                for (LivingEntity e : Kinds.enemiesAround(caster, caster.position(), TIME_SLOW_RADIUS)) {
+                    e.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, SLOW_STRIKE + 6, 6), caster);
+                    e.addEffect(fx(MobEffects.DIG_SLOWDOWN, SLOW_STRIKE + 6, 3), caster);
+                    e.addEffect(fx(MobEffects.JUMP, SLOW_STRIKE + 6, 128), caster); // plus de saut
+                    e.setDeltaMovement(e.getDeltaMovement().scale(0.2));
+                    e.hurtMarked = true;
+                }
+                caster.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, SLOW_STRIKE, 9), caster);
             }
             float dmg = 22f * power;
-            NenTasks.later(fast ? 14 : 2, () -> {
+            NenTasks.later(fast ? SLOW_STRIKE : 4, () -> {
                 if (!t.isAlive()) return;
                 Kinds.hurt(caster, t, dmg);
                 t.knockback(2.2 * power, caster.getX() - t.getX(), caster.getZ() - t.getZ());

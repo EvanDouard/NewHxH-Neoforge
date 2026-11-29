@@ -161,7 +161,7 @@ public final class MobTechniques {
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = target(caster, range);
             if (t == null) return false;
-            NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFE8E8E8, 60);
+            NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFE8E8E8, 60, NenFx.THREAD);
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) (60 * Math.max(0.5f, power)), 4), caster);
             t.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 128, false, false, false), caster); // ne saute plus
             sound(caster, SoundEvents.SPIDER_AMBIENT, 0.6f);

@@ -103,6 +103,7 @@ public class TechniqueListScreen extends Screen {
                         com.evandouard.hxh.hatsu.NenAffinity.of(net.minecraft.client.Minecraft.getInstance().player, data, t) * 100)));
             }
             add(category.withStyle(ChatFormatting.GRAY), 8, false);
+            add(kindLine(t), 8, false);
             if (t.minNenLevel() > 0) {
                 add(Component.translatable("screen.hxh.techniques.min_level", t.minNenLevel())
                         .withStyle(data.nenLevel() >= t.minNenLevel() ? ChatFormatting.GRAY : ChatFormatting.RED), 8, false);
@@ -156,5 +157,15 @@ public class TechniqueListScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    /** Catégorie de la technique (Nen pur, propriété…) et si Ging peut la copier. */
+    static Component kindLine(Technique t) {
+        var k = t.kind();
+        MutableComponent line = Component.translatable("screen.hxh.techniques.kind",
+                k.label().copy().withStyle(s -> s.withColor(k.color & 0xFFFFFF)));
+        line.append(Component.translatable(com.evandouard.hxh.hatsu.Characters.gingCanImitate(t)
+                ? "screen.hxh.techniques.copyable" : "screen.hxh.techniques.not_copyable"));
+        return line.withStyle(ChatFormatting.GRAY);
     }
 }

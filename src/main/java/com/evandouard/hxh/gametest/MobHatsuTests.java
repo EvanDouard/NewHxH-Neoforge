@@ -120,23 +120,23 @@ public final class MobHatsuTests {
         d.setNenLevel(20);
         helper.assertTrue(com.evandouard.hxh.hatsu.HatsuKits.get("ging").techniques().equals(java.util.List.of("ging_copy")),
                 "Aucune technique de base : seulement Copie");
-        ging.getPersistentData().putString(Characters.GING_SEEN, "killua_yoyo");
-        helper.assertTrue(Characters.GING_COPY.perform(ging, 1f), "Copie réussie");
-        helper.assertTrue(Hatsu.techniqueIds(d).contains("killua_yoyo"), "La copie apparaît dans la liste");
-        helper.assertFalse(Characters.GING_COPY.perform(ging, 1f), "Déjà copiée");
-        Hatsu.select(ging, "killua_yoyo");
-        Hatsu.cast(ging);
-        helper.assertTrue(Hatsu.techniqueIds(d).contains("killua_yoyo"), "Copie permanente : elle reste après usage");
         ging.getPersistentData().putString(Characters.GING_SEEN, "leorio_inner_blow");
+        helper.assertTrue(Characters.GING_COPY.perform(ging, 1f), "Copie réussie");
+        helper.assertTrue(Hatsu.techniqueIds(d).contains("leorio_inner_blow"), "La copie apparaît dans la liste");
+        helper.assertFalse(Characters.GING_COPY.perform(ging, 1f), "Déjà copiée");
+        Hatsu.select(ging, "leorio_inner_blow");
+        Hatsu.cast(ging);
+        helper.assertTrue(Hatsu.techniqueIds(d).contains("leorio_inner_blow"), "Copie permanente : elle reste après usage");
+        ging.getPersistentData().putString(Characters.GING_SEEN, "silva_patriarch_strike");
         Characters.GING_COPY.perform(ging, 1f);
-        ging.getPersistentData().putString(Characters.GING_SEEN, "feitan_heat_wave");
+        ging.getPersistentData().putString(Characters.GING_SEEN, "zushi_ren_punch");
         helper.assertFalse(Characters.GING_COPY.perform(ging, 1f), "Nen 20 : 2 copies au plus");
-        var yoyo = com.evandouard.hxh.hatsu.Techniques.get("killua_yoyo");
-        helper.assertTrue(Characters.gingForget(d, yoyo, true), "Oubliée");
-        helper.assertFalse(Hatsu.techniqueIds(d).contains("killua_yoyo"), "Oubliée : hors de la liste");
-        ging.getPersistentData().putString(Characters.GING_SEEN, "killua_yoyo");
+        var blow = com.evandouard.hxh.hatsu.Techniques.get("leorio_inner_blow");
+        helper.assertTrue(Characters.gingForget(d, blow, true), "Oubliée");
+        helper.assertFalse(Hatsu.techniqueIds(d).contains("leorio_inner_blow"), "Oubliée : hors de la liste");
+        ging.getPersistentData().putString(Characters.GING_SEEN, "leorio_inner_blow");
         helper.assertFalse(Characters.GING_COPY.perform(ging, 1f), "Liste noire : plus reprise");
-        Characters.gingForget(d, yoyo, false);
+        Characters.gingForget(d, blow, false);
         helper.assertTrue(Characters.GING_COPY.perform(ging, 1f), "Retirée de la liste noire : de nouveau copiable");
         helper.succeed();
     }

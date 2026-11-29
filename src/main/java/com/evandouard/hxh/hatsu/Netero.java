@@ -148,10 +148,16 @@ public final class Netero {
      */
     public static void kannon(net.minecraft.server.level.ServerLevel level, LivingEntity caster, float height, int color,
                               int life, String action) {
+        kannon(level, caster, height, color, life, action, 8);
+    }
+
+    /** Statue de Kannon derrière le lanceur ; son geste ({@code action}) part après {@code actDelay} ticks. */
+    public static void kannon(net.minecraft.server.level.ServerLevel level, LivingEntity caster, float height, int color,
+                              int life, String action, int actDelay) {
         com.evandouard.hxh.summon.NenSummons.dismiss(level, com.evandouard.hxh.summon.NenSummons.KANNON, caster);
         com.evandouard.hxh.summon.NenSummonEntity k = com.evandouard.hxh.summon.NenSummons.spawn(level, caster,
                 com.evandouard.hxh.summon.NenSummons.KANNON, caster, com.evandouard.hxh.summon.NenSummonEntity.Anchor.BEHIND,
                 height / 4f, 1.4f + height * 0.12f, color, life);
-        if (k != null) k.actLater(action, 8);
+        if (k != null) k.actLater(action, actDelay);
     }
 }

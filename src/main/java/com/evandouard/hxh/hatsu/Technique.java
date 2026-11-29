@@ -110,6 +110,11 @@ public abstract class Technique {
         return Double.MAX_VALUE;
     }
 
+    /** Catégorie visible du joueur (Nen pur, propriété, matérialisation…), voir {@link TechniqueCategory}. */
+    public TechniqueCategory kind() {
+        return TechniqueCategory.of(this);
+    }
+
     /** Coup de base (sans Nen, disponible dès le début, gratuit) : sa recharge baisse avec l'Endurance. */
     public boolean isBase() {
         return false;

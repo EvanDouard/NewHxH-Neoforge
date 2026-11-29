@@ -144,10 +144,13 @@ public final class Characters {
                 e.getPersistentData().putString(GING_SEEN, technique.id());
     }
 
-    /** Frappe simple basée sur le Nen (coup, onde, balayage), ni chargée ni ultime : seule chose que Ging imite. */
+    /**
+     * Ging n'imite que le Nen pur ({@link TechniqueCategory#PURE_NEN} : Jajanken, ondes, boules d'aura…), jamais une
+     * technique qui repose sur une propriété, un objet ou une règle propre à son porteur, ni un ultime.
+     */
     public static boolean gingCanImitate(Technique t) {
-        if (t.needsNoNen() || t.isCharged() || t.isUltimate() || t.id().startsWith("ging_")) return false;
-        return t instanceof Techniques.Strike || t instanceof Kinds.Pulse || t instanceof Kinds.Sweep;
+        if (t.needsNoNen() || t.isUltimate() || t.id().startsWith("ging_")) return false;
+        return t.kind() == TechniqueCategory.PURE_NEN;
     }
 
     /** Une copie de Ging frappe un peu moins fort que l'original. */
@@ -592,7 +595,7 @@ public final class Characters {
 
     public static final Technique MACHI_NEN_THREADS = register(new Techniques.Strike("machi_nen_threads", TRANSMUTER, 25, 200,
             10, 0.95, 2f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 100, 3), new Effect(MobEffects.JUMP, 100, 128)),
-            new Look(Style.CHAIN, 0xFFE6E6F0, 1f), SoundEvents.SPIDER_AMBIENT));
+            new Look(Style.THREAD, 0xFFE6E6F0, 1f), SoundEvents.SPIDER_AMBIENT));
 
     /** Ménage : attire les objets au sol à 5 blocs. */
     public static final Passive SHIZUKU_CLEANER = new Passive("shizuku_cleaner", true) {
@@ -1186,7 +1189,7 @@ public final class Characters {
     /** Chaîne voleuse de Kurapika : aspire la moitié de l'aura de la cible (8 blocs) et la lui donne ; la cible est affaiblie 5 s. */
     public static final Technique KURAPIKA_STEAL_CHAIN = register(new Techniques.Strike("kurapika_steal_chain", CONJURER, 40, 600,
             8.0, 0.95, 3f, 0f, List.of(new Effect(MobEffects.WEAKNESS, 100, 1)),
-            new Look(Style.CHAIN, NenFx.CONJURER, 1.2f), SoundEvents.CHAIN_PLACE) {
+            new Look(Style.STEAL_CHAIN, NenFx.CONJURER, 1.2f), SoundEvents.CHAIN_PLACE) {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8.0, 0.95);
@@ -1222,7 +1225,7 @@ public final class Characters {
     /** Fil étrangleur de Machi : un fil d'aura qui ralentit et affaiblit à 8 blocs. */
     public static final Technique MACHI_STRANGLE = register(new Techniques.Strike("machi_strangle", TRANSMUTER, 25, 180,
             8.0, 0.95, 6f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), new Effect(MobEffects.WEAKNESS, 80, 0)),
-            new Look(Style.CHAIN, NenFx.TRANSMUTER, 1f), SoundEvents.CHAIN_PLACE));
+            new Look(Style.THREAD, 0xFFE6E6F0, 1f), SoundEvents.SPIDER_AMBIENT));
 
     /** Gros coup de poing de Biscuit : un seul coup, énorme. */
     public static final Technique BISCUIT_BIG_PUNCH = register(new Techniques.Strike("biscuit_big_punch", TRANSMUTER, 30, 200,
@@ -1246,7 +1249,7 @@ public final class Characters {
     /** Lancer de chaîne de Kurapika : la chaîne file à 10 blocs et entrave la cible. */
     public static final Technique KURAPIKA_CHAIN_THROW = register(new Techniques.Strike("kurapika_chain_throw", CONJURER, 20, 120,
             10.0, 0.95, 7f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 1)),
-            new Look(Style.CHAIN, NenFx.CONJURER, 1f), SoundEvents.CHAIN_PLACE));
+            new Look(Style.CHAIN_THROW, NenFx.CONJURER, 1f), SoundEvents.CHAIN_HIT));
 
     /** Détection par ultrasons de Leorio : révèle les êtres vivants dans un rayon de 16 blocs (Lueur 6 s). */
     public static final Technique LEORIO_ULTRASOUND = register(new Kinds.Pulse("leorio_ultrasound", EMITTER, 15, 400,
@@ -1256,7 +1259,7 @@ public final class Characters {
     /** Toile invisible de Machi : des fils tendus autour d'elle (5 blocs) qui ralentissent fortement. */
     public static final Technique MACHI_INVISIBLE_WEB = register(new Kinds.Pulse("machi_invisible_web", TRANSMUTER, 30, 320,
             5, 2f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 100, 3)),
-            new Look(Style.CHAIN, NenFx.TRANSMUTER, 1.2f), SoundEvents.CHAIN_PLACE));
+            new Look(Style.THREAD, 0xFFE6E6F0, 1.2f), SoundEvents.SPIDER_AMBIENT));
 
     /** Bond de Pitou : un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. */
     public static final Technique PITOU_POUNCE = register(new Technique("pitou_pounce", NenType.SPECIALIST, 20, 140) {

@@ -189,7 +189,15 @@ public final class Techniques {
     }
 
     /** Allure d'une technique (direction artistique : formes dessinées, pas de particules de Minecraft). */
-    public enum Style { IMPACT, SLASH, ORB, BOLT, CHAIN, NEEDLE, SHOCKWAVE, FLARE, CRACKLE, HOLY_CHAIN, WARP_FIST, NEEDLE_CROWN, PUPPET }
+    public enum Style {
+        IMPACT, SLASH, ORB, BOLT, CHAIN, NEEDLE, SHOCKWAVE, FLARE, CRACKLE, HOLY_CHAIN, WARP_FIST, NEEDLE_CROWN, PUPPET,
+        /** Chaîne lancée en fouet, pointe lestée, qui claque puis revient. */
+        CHAIN_THROW,
+        /** Chaîne à seringue plantée dans la poitrine : l'aura remonte vers le lanceur. */
+        STEAL_CHAIN,
+        /** Fils de Nen fins (Machi, toiles), sans maillons. */
+        THREAD
+    }
 
     /** Allure : style, couleur d'aura, taille. */
     public record Look(Style style, int color, float size) {}
@@ -217,7 +225,10 @@ public final class Techniques {
                     NenFx.shockwave(target, 1.6f, look.color());
                 }
             }
-            case CHAIN -> NenFx.chain(caster, target, end, look.color(), target != null ? holdTicks : 14);
+            case CHAIN -> NenFx.chain(caster, target, end, look.color(), target != null ? holdTicks : 14, NenFx.CHAIN_JAIL);
+            case CHAIN_THROW -> NenFx.chain(caster, target, end, look.color(), 14, NenFx.CHAIN_THROW);
+            case STEAL_CHAIN -> NenFx.chain(caster, target, end, look.color(), target != null ? 30 : 14, NenFx.CHAIN_STEAL);
+            case THREAD -> NenFx.chain(caster, target, end, look.color(), target != null ? holdTicks : 14, NenFx.THREAD);
             case NEEDLE -> NenFx.needle(caster, target, end, target != null ? holdTicks : 14);
             default -> NenFx.impact(caster, at, look.size(), look.color());
         }

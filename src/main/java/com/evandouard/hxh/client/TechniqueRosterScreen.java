@@ -123,13 +123,18 @@ public class TechniqueRosterScreen extends Screen {
                 bx -= button(g, bx, y, Component.translatable("screen.hxh.roster.remove"), mouseX, mouseY, () -> send("remove", id));
             if (!active) bx -= button(g, bx, y, Component.translatable("screen.hxh.roster.select"), mouseX, mouseY, () -> send("select", id));
             Component label = Component.literal(active ? "▶ " : "   ").append(name(t));
-            String tag = Characters.gingHasCopy(d, t) ? "screen.hxh.roster.tag_copy"
-                    : d.givenTechniques().contains(id) ? "screen.hxh.roster.tag_added"
-                    : t.isBase() ? "screen.hxh.roster.tag_base" : "screen.hxh.roster.tag_kit";
+            String origin = Characters.gingHasCopy(d, t) ? "screen.hxh.roster.tag_copy"
+                    : d.givenTechniques().contains(id) ? "screen.hxh.roster.tag_added" : null;
             g.drawString(font, label, left + 3, y + 2, active ? 0xFF1F4FA8 : INK, false);
             int lw = font.width(label);
-            Component tagText = Component.translatable(tag);
-            if (left + 9 + lw + font.width(tagText) < bx - 4) g.drawString(font, tagText, left + 9 + lw, y + 2, 0xFF8A7F68, false);
+            // catégorie (pastille de couleur) puis l'origine si la technique a été ajoutée ou copiée
+            Component tagText = origin == null ? t.kind().label()
+                    : t.kind().label().copy().append(" · ").append(Component.translatable(origin));
+            int tx = left + 9 + lw;
+            if (tx + 8 + font.width(tagText) < bx - 4) {
+                g.fill(tx, y + 3, tx + 5, y + 8, t.kind().color);
+                g.drawString(font, tagText, tx + 8, y + 2, 0xFF8A7F68, false);
+            }
             if (mouseX >= left && mouseX < bx && mouseY >= y && mouseY < y + ROW && mouseY >= TOP && mouseY <= bottom) hovered = t;
         }
         if (!banned.isEmpty()) {
@@ -157,7 +162,8 @@ public class TechniqueRosterScreen extends Screen {
             List<Technique> all = new ArrayList<>();
             for (Technique t : TechniqueNames.playable()) {
                 if (t.isBase() || ids.contains(t.id())) continue;
-                if (!q.isEmpty() && !TechniqueNames.key(name(t).getString()).contains(q) && !TechniqueNames.key(t.id()).contains(q)) continue;
+                if (!q.isEmpty() && !TechniqueNames.key(name(t).getString()).contains(q) && !TechniqueNames.key(t.id()).contains(q)
+                        && !TechniqueNames.key(t.kind().label().getString()).contains(q)) continue;
                 all.add(t);
             }
             all.sort((a, b) -> name(a).getString().compareToIgnoreCase(name(b).getString()));
@@ -169,6 +175,11 @@ public class TechniqueRosterScreen extends Screen {
                     String id = t.id();
                     int bw = button(g, r2 - 2, y2, Component.translatable("screen.hxh.roster.add"), mouseX, mouseY, () -> send("add", id));
                     g.drawString(font, name(t), l2 + 3, y2 + 2, INK, false);
+                    int nx = l2 + 9 + font.width(name(t));
+                    if (nx + 8 + font.width(t.kind().label()) < r2 - bw - 4) {
+                        g.fill(nx, y2 + 3, nx + 5, y2 + 8, t.kind().color);
+                        g.drawString(font, t.kind().label(), nx + 8, y2 + 2, 0xFF8A7F68, false);
+                    }
                     if (mouseX >= l2 && mouseX < r2 - bw && mouseY >= y2 && mouseY < y2 + ROW && mouseY >= TOP && mouseY <= bottom) hovered = t;
                 }
                 y2 += ROW;
@@ -185,6 +196,8 @@ public class TechniqueRosterScreen extends Screen {
             List<FormattedCharSequence> tip = new ArrayList<>();
             tip.add(name(hovered).copy().withStyle(ChatFormatting.GOLD).getVisualOrderText());
             tip.add(NenBadge.label(hovered).getVisualOrderText());
+            tip.add(TechniqueListScreen.kindLine(hovered).getVisualOrderText());
+            tip.addAll(font.split(hovered.kind().description().copy().withStyle(ChatFormatting.DARK_GRAY), 220));
             tip.addAll(font.split(Component.translatable(hovered.descriptionKey()), 220));
             g.renderTooltip(font, tip, mouseX, mouseY);
         }
