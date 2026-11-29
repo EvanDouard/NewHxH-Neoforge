@@ -9,8 +9,9 @@ cmd gamerule sendCommandFeedback false
 cmd hunter family set none
 cmd time set 6000
 cmd gamemode creative
-cmd tp @s ~ ~ ~ 0 0
-wait 40
+# loin du guide de l'Examen (la zone de départ chasse les monstres)
+cmd tp @s ~400 ~ ~ 0 0
+wait 80
 cmd summon minecraft:marker ~ ~ ~ {Tags:["hxh_gal"]}
 cmd tp @s ~6 ~1.5 ~1.5 90 12
 camera first
@@ -21,6 +22,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
@@ -42,6 +44,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
@@ -63,6 +66,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
@@ -84,6 +88,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set gon @e[tag=hxh_gal_c]
@@ -105,6 +110,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
@@ -126,6 +132,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
@@ -147,6 +154,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
@@ -168,6 +176,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
@@ -190,6 +199,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set killua @e[tag=hxh_gal_c]
@@ -211,6 +221,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
@@ -232,6 +243,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
@@ -253,6 +265,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
@@ -274,6 +287,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
@@ -295,6 +309,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kurapika @e[tag=hxh_gal_c]
@@ -317,6 +332,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
@@ -338,6 +354,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
@@ -359,6 +376,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
@@ -380,6 +398,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
@@ -401,6 +420,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neferpitou @e[tag=hxh_gal_c]
@@ -422,6 +442,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
@@ -443,6 +464,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
@@ -464,6 +486,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set illumi @e[tag=hxh_gal_c]
@@ -485,6 +508,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
@@ -506,6 +530,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
@@ -527,6 +552,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
@@ -548,6 +574,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set leorio @e[tag=hxh_gal_c]
@@ -569,6 +596,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -590,6 +618,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -611,6 +640,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -632,6 +662,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -653,6 +684,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -674,6 +706,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -695,6 +728,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set netero @e[tag=hxh_gal_c]
@@ -716,6 +750,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -737,6 +772,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -758,6 +794,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -779,6 +816,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -800,6 +838,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -821,6 +860,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set hisoka @e[tag=hxh_gal_c]
@@ -842,6 +882,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:pariston ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set pariston @e[tag=hxh_gal_c]
@@ -863,6 +904,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:ging ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set ging @e[tag=hxh_gal_c]
@@ -884,6 +926,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
@@ -905,6 +948,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
@@ -926,6 +970,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set cheadle @e[tag=hxh_gal_c]
@@ -947,6 +992,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:botobai ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set botobai @e[tag=hxh_gal_c]
@@ -968,6 +1014,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:menchi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set menchi @e[tag=hxh_gal_c]
@@ -989,6 +1036,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:bushidora ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set bushidora @e[tag=hxh_gal_c]
@@ -1010,6 +1058,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:tsezguerra ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
@@ -1031,6 +1080,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:tsezguerra ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
@@ -1052,6 +1102,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
@@ -1073,6 +1124,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
@@ -1094,6 +1146,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set silva @e[tag=hxh_gal_c]
@@ -1115,6 +1168,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
@@ -1136,6 +1190,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
@@ -1157,6 +1212,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
@@ -1178,6 +1234,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
@@ -1199,6 +1256,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zeno @e[tag=hxh_gal_c]
@@ -1220,6 +1278,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kalluto ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kalluto @e[tag=hxh_gal_c]
@@ -1241,6 +1300,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kalluto ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kalluto @e[tag=hxh_gal_c]
@@ -1262,6 +1322,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
@@ -1283,6 +1344,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
@@ -1304,6 +1366,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
@@ -1325,6 +1388,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set nobunaga @e[tag=hxh_gal_c]
@@ -1346,6 +1410,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:uvogin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set uvogin @e[tag=hxh_gal_c]
@@ -1367,6 +1432,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:uvogin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set uvogin @e[tag=hxh_gal_c]
@@ -1388,6 +1454,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
@@ -1409,6 +1476,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
@@ -1430,6 +1498,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set franklin @e[tag=hxh_gal_c]
@@ -1451,6 +1520,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
@@ -1472,6 +1542,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
@@ -1493,6 +1564,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set machi @e[tag=hxh_gal_c]
@@ -1514,6 +1586,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shizuku ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shizuku @e[tag=hxh_gal_c]
@@ -1535,6 +1608,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:pakunoda ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set pakunoda @e[tag=hxh_gal_c]
@@ -1556,6 +1630,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set neon @e[tag=hxh_gal_c]
@@ -1577,6 +1652,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
@@ -1598,6 +1674,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
@@ -1619,6 +1696,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set razor @e[tag=hxh_gal_c]
@@ -1640,6 +1718,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:genthru ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set genthru @e[tag=hxh_gal_c]
@@ -1661,6 +1740,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:genthru ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set genthru @e[tag=hxh_gal_c]
@@ -1682,6 +1762,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kite ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set kite @e[tag=hxh_gal_c]
@@ -1703,6 +1784,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
@@ -1724,6 +1806,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
@@ -1745,6 +1828,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set morel @e[tag=hxh_gal_c]
@@ -1766,6 +1850,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:palm ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set palm @e[tag=hxh_gal_c]
@@ -1787,6 +1872,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1808,6 +1894,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1829,6 +1916,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1850,6 +1938,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1871,6 +1960,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1892,6 +1982,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1913,6 +2004,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1934,6 +2026,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set meruem @e[tag=hxh_gal_c]
@@ -1955,6 +2048,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -1976,6 +2070,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -1997,6 +2092,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2018,6 +2114,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2039,6 +2136,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2060,6 +2158,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2081,6 +2180,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2102,6 +2202,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2123,6 +2224,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2148,6 +2250,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set youpi @e[tag=hxh_gal_c]
@@ -2173,6 +2276,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zushi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set zushi @e[tag=hxh_gal_c]
@@ -2194,6 +2298,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:senritsu ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set senritsu @e[tag=hxh_gal_c]
@@ -2215,6 +2320,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
@@ -2236,6 +2342,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
@@ -2257,6 +2364,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set biscuit @e[tag=hxh_gal_c]
@@ -2278,6 +2386,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:chrollo ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set chrollo @e[tag=hxh_gal_c]
@@ -2299,6 +2408,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
@@ -2320,6 +2430,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
@@ -2341,6 +2452,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
@@ -2362,6 +2474,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set feitan @e[tag=hxh_gal_c]
@@ -2383,6 +2496,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:phinks ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set phinks @e[tag=hxh_gal_c]
@@ -2404,6 +2518,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:phinks ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set phinks @e[tag=hxh_gal_c]
@@ -2425,6 +2540,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shalnark ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shalnark @e[tag=hxh_gal_c]
@@ -2446,6 +2562,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shalnark ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shalnark @e[tag=hxh_gal_c]
@@ -2467,6 +2584,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knov ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knov @e[tag=hxh_gal_c]
@@ -2491,6 +2609,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
@@ -2512,6 +2631,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
@@ -2533,6 +2653,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set knuckle @e[tag=hxh_gal_c]
@@ -2554,6 +2675,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2575,6 +2697,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2596,6 +2719,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2617,6 +2741,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2638,6 +2763,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2659,6 +2785,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2680,6 +2807,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
@@ -2701,6 +2829,7 @@ cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:wing ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd execute as @e[tag=hxh_gal_c] at @s run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
 cmd hunter nen unlock @e[tag=hxh_gal_c]
 cmd hunter nen level 100 @e[tag=hxh_gal_c]
 cmd hunter hatsu set wing @e[tag=hxh_gal_c]
