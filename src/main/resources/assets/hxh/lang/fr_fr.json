@@ -2118,7 +2118,7 @@
   "technique.hxh.meruem_king_en.desc": "Le Roi déploie un En immense (48 blocs) pendant 30 s : tout être vivant qui y entre est repéré. S'il vient de lancer Photon, chacun est en plus marqué.",
   "key.hxh.techniques": "Menu des techniques",
   "screen.hxh.roster.title": "Mes techniques",
-  "screen.hxh.roster.mine": "Dans l'ordre de la touche « technique suivante »",
+  "screen.hxh.roster.mine": "Ma liste",
   "screen.hxh.roster.all": "Toutes les techniques (créatif)",
   "screen.hxh.roster.search": "Rechercher une technique…",
   "screen.hxh.roster.select": "Choisir",
@@ -2131,12 +2131,13 @@
   "screen.hxh.roster.tag_base": "coup de base",
   "screen.hxh.roster.tag_added": "ajoutée",
   "screen.hxh.roster.tag_copy": "copie",
-  "screen.hxh.roster.hint": "Survole une technique pour sa description · molette pour défiler · K pour fermer",
-  "screen.hxh.roster.hint_creative": "Créatif : ajoute n'importe quelle technique à ta liste · survole pour la description · K pour fermer",
+  "screen.hxh.roster.hint": "Survol : description · molette : défiler · K : fermer",
+  "screen.hxh.roster.hint_creative": "+ Ajouter : dans ta liste · survol : description · K : fermer",
   "message.hxh.roster.unknown": "Technique inconnue.",
   "message.hxh.roster.not_owned": "Cette technique n'est pas dans ta liste.",
   "message.hxh.roster.creative_only": "Ajouter une technique n'est possible qu'en créatif.",
   "message.hxh.roster.already": "Cette technique est déjà dans ta liste.",
   "message.hxh.roster.locked": "Les techniques de ton personnage et les coups de base ne se retirent pas.",
-  "message.hxh.roster.not_banned": "Cette technique n'est pas sur ta liste noire."
+  "message.hxh.roster.not_banned": "Cette technique n'est pas sur ta liste noire.",
+  "screen.hxh.roster.mine_order": "Ordre de la touche « suivante »"
 }

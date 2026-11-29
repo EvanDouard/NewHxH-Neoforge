@@ -53,7 +53,7 @@ public record TechniqueRosterPayload(String action, String techniqueId) implemen
                 return Hatsu.select(player, id) ? null : "message.hxh.roster.not_owned";
             }
             case "add" -> {
-                if (!player.isCreative()) return "message.hxh.roster.creative_only";
+                if (!player.getAbilities().instabuild) return "message.hxh.roster.creative_only"; // créatif (capacité, pas isCreative : faussée sur les joueurs factices des tests)
                 if (Hatsu.techniqueIds(d).contains(id)) return "message.hxh.roster.already";
                 d.giveTechnique(id);
                 if (!t.needsNoNen() && !d.nenUnlocked()) NenModes.unlock(player);

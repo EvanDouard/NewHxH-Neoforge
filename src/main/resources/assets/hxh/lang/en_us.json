@@ -2118,7 +2118,7 @@
   "technique.hxh.meruem_king_en.desc": "The King spreads a huge En (48 blocks) for 30 s: every living being that enters it is detected. If he has just cast Photon, each one is also marked.",
   "key.hxh.techniques": "Techniques menu",
   "screen.hxh.roster.title": "My techniques",
-  "screen.hxh.roster.mine": "In the order of the “next technique” key",
+  "screen.hxh.roster.mine": "My list",
   "screen.hxh.roster.all": "All techniques (creative)",
   "screen.hxh.roster.search": "Search a technique…",
   "screen.hxh.roster.select": "Select",
@@ -2131,12 +2131,13 @@
   "screen.hxh.roster.tag_base": "basic move",
   "screen.hxh.roster.tag_added": "added",
   "screen.hxh.roster.tag_copy": "copy",
-  "screen.hxh.roster.hint": "Hover a technique for its description · scroll to move · K to close",
-  "screen.hxh.roster.hint_creative": "Creative: add any technique to your list · hover for the description · K to close",
+  "screen.hxh.roster.hint": "Hover: description · scroll: move · K: close",
+  "screen.hxh.roster.hint_creative": "+ Add: to your list · hover: description · K: close",
   "message.hxh.roster.unknown": "Unknown technique.",
   "message.hxh.roster.not_owned": "This technique is not in your list.",
   "message.hxh.roster.creative_only": "Adding a technique is only possible in creative.",
   "message.hxh.roster.already": "This technique is already in your list.",
   "message.hxh.roster.locked": "Your character's techniques and basic moves cannot be removed.",
-  "message.hxh.roster.not_banned": "This technique is not on your blacklist."
+  "message.hxh.roster.not_banned": "This technique is not on your blacklist.",
+  "screen.hxh.roster.mine_order": "Order of the “next” key"
 }

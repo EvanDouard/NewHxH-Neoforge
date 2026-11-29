@@ -28,7 +28,7 @@ import java.util.List;
  * Le serveur valide chaque action ({@link TechniqueRosterPayload}) ; l'écran se relit à chaque image.
  */
 public class TechniqueRosterScreen extends Screen {
-    private static final int ROW = 14, TOP = 44, PAD = 10;
+    private static final int ROW = 14, TOP = 58, PAD = 10;
     private static final int INK = 0xFF1A1A1A, PAPER = 0xF0F4EEDC, BTN = 0xFF2B2B2B, BTN_HOVER = 0xFF3F76E4;
 
     private record Hit(int x0, int y0, int x1, int y1, Runnable action) {
@@ -61,7 +61,7 @@ public class TechniqueRosterScreen extends Screen {
     @Override
     protected void init() {
         if (creative()) {
-            search = new EditBox(font, split() + PAD, TOP - 18, width - split() - 2 * PAD, 14, Component.translatable("screen.hxh.roster.search"));
+            search = new EditBox(font, split() + PAD / 2, TOP - 18, width - split() - PAD / 2 - PAD, 14, Component.translatable("screen.hxh.roster.search"));
             search.setHint(Component.translatable("screen.hxh.roster.search").withStyle(ChatFormatting.GRAY));
             search.setResponder(s -> scrollAll = 0);
             addRenderableWidget(search);
@@ -93,11 +93,12 @@ public class TechniqueRosterScreen extends Screen {
         hits.clear();
         hovered = null;
         HunterData d = data();
-        g.drawCenteredString(font, title.copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), width / 2, 8, 0xFFFFFF);
+        g.drawCenteredString(font, title.copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), width / 2, 6, 0xFFFFFF);
 
         int left = PAD, right = split() - PAD / 2, bottom = height - 26;
         // ----- mes techniques -----
-        g.drawString(font, Component.translatable("screen.hxh.roster.mine").withStyle(ChatFormatting.BOLD), left, TOP - 14, 0xFFFFFFFF, false);
+        g.drawString(font, Component.translatable("screen.hxh.roster.mine").withStyle(ChatFormatting.BOLD), left, TOP - 32, 0xFFFFFFFF, false);
+        g.drawString(font, Component.translatable("screen.hxh.roster.mine_order"), left, TOP - 16, 0xFFB0B0B0, false);
         g.fill(left - 2, TOP - 2, right + 2, bottom + 2, PAPER);
         List<String> ids = Hatsu.techniqueIds(d);
         int selected = ids.isEmpty() ? -1 : Math.floorMod(d.selected(), ids.size());
@@ -127,7 +128,8 @@ public class TechniqueRosterScreen extends Screen {
                     : t.isBase() ? "screen.hxh.roster.tag_base" : "screen.hxh.roster.tag_kit";
             g.drawString(font, label, left + 3, y + 2, active ? 0xFF1F4FA8 : INK, false);
             int lw = font.width(label);
-            if (left + 3 + lw + 6 < bx) g.drawString(font, Component.translatable(tag), left + 9 + lw, y + 2, 0xFF8A7F68, false);
+            Component tagText = Component.translatable(tag);
+            if (left + 9 + lw + font.width(tagText) < bx - 4) g.drawString(font, tagText, left + 9 + lw, y + 2, 0xFF8A7F68, false);
             if (mouseX >= left && mouseX < bx && mouseY >= y && mouseY < y + ROW && mouseY >= TOP && mouseY <= bottom) hovered = t;
         }
         if (!banned.isEmpty()) {
@@ -149,7 +151,7 @@ public class TechniqueRosterScreen extends Screen {
         // ----- toutes les techniques (créatif) -----
         if (creative() && search != null) {
             int l2 = split() + PAD / 2, r2 = width - PAD;
-            g.drawString(font, Component.translatable("screen.hxh.roster.all").withStyle(ChatFormatting.BOLD), l2 + 2, TOP - 30, 0xFFFFFFFF, false);
+            g.drawString(font, Component.translatable("screen.hxh.roster.all").withStyle(ChatFormatting.BOLD), l2, TOP - 32, 0xFFFFFFFF, false);
             g.fill(l2 - 2, TOP - 2, r2 + 2, bottom + 2, PAPER);
             String q = TechniqueNames.key(search.getValue());
             List<Technique> all = new ArrayList<>();
@@ -174,8 +176,9 @@ public class TechniqueRosterScreen extends Screen {
             if (all.isEmpty()) g.drawString(font, Component.translatable("screen.hxh.roster.none"), l2 + 3, TOP + 2, 0xFF8A7F68, false);
             g.disableScissor();
         }
-        g.drawCenteredString(font, Component.translatable(creative() ? "screen.hxh.roster.hint_creative" : "screen.hxh.roster.hint"),
-                width / 2, height - 16, 0xFFB0B0B0);
+        Component hint = Component.translatable(creative() ? "screen.hxh.roster.hint_creative" : "screen.hxh.roster.hint");
+        List<FormattedCharSequence> hintLines = font.split(hint, width - 2 * PAD);
+        if (!hintLines.isEmpty()) g.drawCenteredString(font, hintLines.get(0), width / 2, height - 17, 0xFFB0B0B0);
 
         // description de la technique survolée
         if (hovered != null) {
