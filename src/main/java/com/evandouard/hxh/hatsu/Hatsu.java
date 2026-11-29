@@ -209,10 +209,12 @@ public final class Hatsu {
             data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
             if (technique.usesResource(data)) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
             technique.perform(entity, powerFor(entity, data, technique));
+            TechniqueAccents.play(technique, entity, true);
             return null;
         }
         // Raté ou pas, l'aura et la recharge partent : lancer dans le vide a un prix
         boolean hit = technique.perform(entity, powerFor(entity, data, technique));
+        TechniqueAccents.play(technique, entity, hit); // la touche visuelle propre à la technique
         if (technique.isBase() && entity instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.evandouard.hxh.quest.QuestManager.onBaseStrike(sp);
         }
