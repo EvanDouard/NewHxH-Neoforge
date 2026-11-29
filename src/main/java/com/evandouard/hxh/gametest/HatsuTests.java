@@ -393,7 +393,8 @@ public final class HatsuTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120)
+    // lot à part : le soin se mesure sur 85 ticks, les coups de zone des tests voisins faussaient le compte
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "soin_isole")
     public static void doctorBlytheHealsPatientOverTime(GameTestHelper helper) {
         Zombie pitou = husk(helper, 0);
         hunter(pitou, NenType.SPECIALIST, "neferpitou");
