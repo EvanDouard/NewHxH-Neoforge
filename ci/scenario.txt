@@ -602,6 +602,15 @@ cmd hunter hatsu select killua_taser
 cmd hunter hatsu cast
 wait 10
 shot 22n3_killua_jauge_electricite_taser
+# Menu des techniques (K) en créatif : la liste du joueur à gauche, toutes les techniques à droite
+cmd gamemode creative
+cmd hunter hatsu give @s Bungee Gum
+key key.hxh.techniques
+wait 15
+shot 22n4_menu_des_techniques_creatif
+closescreen
+cmd hunter hatsu take @s Bungee Gum
+cmd gamemode survival
 cmd hunter hatsu set meruem
 cmd hunter nen refill
 cmd hunter hatsu cast

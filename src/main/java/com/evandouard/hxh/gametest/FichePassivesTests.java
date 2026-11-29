@@ -234,4 +234,25 @@ public final class FichePassivesTests {
         helper.assertTrue(foe.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING), "L'En du Roi repère l'ennemi");
         helper.succeed();
     }
+
+    /** Menu des techniques : ajouter en créatif seulement, retirer une technique ajoutée, pas une du personnage. */
+    @GameTest(template = "empty")
+    public static void techniqueRosterMenuRules(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        HunterData d = HunterStats.get(player);
+        d.setKit("gon");
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertTrue("message.hxh.roster.creative_only".equals(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "add", "killua_godspeed")),
+                "En survie : pas d'ajout");
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        helper.assertTrue(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "add", "killua_godspeed") == null, "En créatif : ajoutée");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(d).contains("killua_godspeed"), "Elle est dans la liste");
+        helper.assertTrue(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "select", "killua_godspeed") == null, "Choisie");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.selectedTechnique(d).id().equals("killua_godspeed"), "Technique active");
+        helper.assertTrue("message.hxh.roster.locked".equals(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "remove", "gon_rock")),
+                "Une technique du personnage ne se retire pas");
+        helper.assertTrue(com.evandouard.hxh.network.TechniqueRosterPayload.apply(player, "remove", "killua_godspeed") == null, "Retirée");
+        helper.assertFalse(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(d).contains("killua_godspeed"), "Plus dans la liste");
+        helper.succeed();
+    }
 }

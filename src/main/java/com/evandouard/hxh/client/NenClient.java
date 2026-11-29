@@ -44,6 +44,8 @@ public final class NenClient {
     private static boolean castWasDown;
     public static final KeyMapping CAST = new KeyMapping("key.hxh.cast", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, CATEGORY);
     public static final KeyMapping NEXT_TECHNIQUE = new KeyMapping("key.hxh.next_technique", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_X, CATEGORY);
+    /** Menu des techniques : choisir, retirer, ajouter (créatif). */
+    public static final KeyMapping TECHNIQUES = new KeyMapping("key.hxh.techniques", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
 
     private static boolean healKeyWasDown = false;
     private static boolean strikeWasDown = false;
@@ -143,6 +145,7 @@ public final class NenClient {
         event.register(PROFILE);
         event.register(CAST);
         event.register(NEXT_TECHNIQUE);
+        event.register(TECHNIQUES);
     }
 
     private static void onRegisterLayers(RegisterGuiLayersEvent event) {
@@ -180,6 +183,7 @@ public final class NenClient {
         }
         castWasDown = castDown;
         while (NEXT_TECHNIQUE.consumeClick()) PacketDistributor.sendToServer(new NenActionPayload(NenActionPayload.Action.NEXT_TECHNIQUE, true));
+        while (TECHNIQUES.consumeClick()) if (mc.screen == null) mc.setScreen(new TechniqueRosterScreen());
         while (PROFILE.consumeClick()) {
             net.neoforged.neoforge.network.PacketDistributor.sendToServer(com.evandouard.hxh.network.RequestProfilePayload.INSTANCE);
         }
