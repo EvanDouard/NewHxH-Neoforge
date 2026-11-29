@@ -3086,7 +3086,7 @@ expect Contrat rempli
 # --- Hunter gourmet : sa quête jusqu'au bout, puis les plats débloqués en boutique ---
 cmd kill @e[type=!minecraft:player]
 cmd tp @s ~40 -60 ~ -90 10
-wait 20
+wait 60
 cmd summon hxh:npc ~2 ~ ~ {npc:"hunter_gourmet",NoAI:1b}
 wait 5
 hold key.sneak
