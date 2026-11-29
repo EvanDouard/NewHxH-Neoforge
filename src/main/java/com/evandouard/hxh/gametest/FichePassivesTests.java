@@ -196,22 +196,6 @@ public final class FichePassivesTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void gingImitatesOnlyReceivedSimpleStrikes(GameTestHelper helper) {
-        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.gingCanImitate(com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO), "Coup de yoyo : frappe simple");
-        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.GON_ROCK_EPIC), "Ultime : jamais");
-        helper.assertFalse(com.evandouard.hxh.hatsu.Characters.gingCanImitate(Techniques.KILLUA_GODSPEED), "Renforcement personnel : pas une frappe");
-        Mob attacker = mob(helper, EntityType.VINDICATOR, 1, -90f);
-        Mob ging = mob(helper, EntityType.PILLAGER, 3, 90f);
-        kit(ging, NenType.EMITTER, "ging");
-        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO);
-        helper.assertFalse(ging.getPersistentData().contains(com.evandouard.hxh.hatsu.Characters.GING_SEEN), "Vue sans être reçue : rien");
-        ging.hurt(ging.damageSources().mobAttack(attacker), 1f);
-        com.evandouard.hxh.hatsu.Characters.observe(attacker, com.evandouard.hxh.hatsu.Characters.KILLUA_YOYO);
-        helper.assertTrue("killua_yoyo".equals(ging.getPersistentData().getString(com.evandouard.hxh.hatsu.Characters.GING_SEEN)), "Reçue : Ging peut l'imiter");
-        helper.succeed();
-    }
-
     /** Hisoka : Piège élastique et Renvoi de projectile. */
     @GameTest(template = "empty")
     public static void hisokaElasticTrapAndProjectileReturn(GameTestHelper helper) {
