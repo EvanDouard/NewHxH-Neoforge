@@ -114,6 +114,7 @@ public final class TechniqueAuditTests {
                 Technique t = Techniques.get(id);
                 if (t == null) failures.append(kit.id()).append('/').append(id).append(" : technique inconnue ; ");
                 else if (!t.implemented()) failures.append(kit.id()).append('/').append(id).append(" : pas jouable ; ");
+                else if (PLAYER_ONLY.contains(id)) HxHMod.LOGGER.info("AUDIT {}/{} : réservée au joueur (test dédié)", kit.id(), id);
                 else cases.add(new Case(kit, t));
             }
         }
@@ -132,9 +133,10 @@ public final class TechniqueAuditTests {
                 // deux espèces différentes : deux mobs de la même espèce sont alliés (techniques de zone qui épargnent)
                 Mob caster = mob(helper, EntityType.VINDICATOR, 1, -90f);   // regarde vers +X
                 Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
-                caster.setHealth(caster.getMaxHealth() * 0.6f);   // un soin se voit
-                target.setHealth(target.getMaxHealth() * 0.8f);
                 HunterData d = prepare(caster, c.kit());
+                // après la préparation du kit (qui soigne) : un soin doit se voir
+                caster.setHealth(caster.getMaxHealth() * 0.6f);
+                target.setHealth(target.getMaxHealth() * 0.8f);
                 prerequisites(c.technique().id(), caster, target);
                 state[0] = caster;
                 state[1] = target;
@@ -152,9 +154,21 @@ public final class TechniqueAuditTests {
                     state[5] = ex;
                 }
             });
+            for (int k = 1; k <= 4; k++) {
+                int kk = k;
+                helper.runAtTickTime(start + k, () -> {
+                    if (!(state[1] instanceof LivingEntity target)) return;
+                    AABB zone = new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(40);
+                    for (var p : helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class, zone, e -> true))
+                        HxHMod.LOGGER.info("AUDIT-TRACE {} t+{} : projectile {} vitesse {} | cible {}", c.technique().id(), kk,
+                                p.position(), p.getDeltaMovement(), target.getBoundingBox());
+                });
+            }
             helper.runAtTickTime(start + HOLD, () -> {
                 if (state[0] instanceof LivingEntity caster && !(state[5] instanceof RuntimeException)) {
                     try {
+                        if (SECOND_CAST.contains(c.technique().id()))
+                            c.technique().perform(caster, Hatsu.powerFor(caster, HunterStats.get(caster), c.technique()));
                         Hatsu.releaseCast(caster);
                         NenTasks.flushForTests();
                     } catch (RuntimeException ex) {
@@ -190,14 +204,31 @@ public final class TechniqueAuditTests {
     /** Ce que certaines techniques demandent pour partir (cible affaiblie, forme, cadavre récent). */
     private static void prerequisites(String id, Mob caster, Mob target) {
         long now = caster.level().getGameTime();
+        HunterData d = HunterStats.get(caster);
         switch (id) {
             case "kurapika_judgment_chain" -> target.setHealth(target.getMaxHealth() * 0.1f);
             case "youpi_king_scythe", "youpi_focused_blast" ->
                     caster.getPersistentData().putLong(com.evandouard.hxh.hatsu.FicheTechniques.RAGE_FORM_UNTIL, now + 200);
             case "pitou_puppeteering" -> com.evandouard.hxh.hatsu.FicheTechniques.onKill(caster, target);
+            case "netero_quick_prayer", "netero_third_hand" -> d.setKitValue(KitBars.PRAYER, 0);
+            case "phinks_ripper_cyclotron" -> d.setKitValue(com.evandouard.hxh.hatsu.Specials.TURNS, 0);
+            case "ging_copy" -> caster.getPersistentData().putString(com.evandouard.hxh.hatsu.Characters.GING_SEEN, "gon_paper");
+            case "chrollo_skill_hunter" -> target.getPersistentData().putString(com.evandouard.hxh.hatsu.Specials.LAST_TECHNIQUE, "gon_paper");
+            case "knov_mark_door" -> {
+                // une porte juste devant Knov (entre lui et la cible)
+                BlockPos door = caster.blockPosition().east();
+                caster.level().setBlockAndUpdate(door, net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState());
+                caster.level().setBlockAndUpdate(door.above(), net.minecraft.world.level.block.Blocks.OAK_DOOR.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+            }
             default -> { }
         }
     }
+
+    /** Techniques qui demandent un second appui (Bungee Gum : s'accroche, puis on tire). */
+    private static final Set<String> SECOND_CAST = Set.of("hisoka_bungee_gum");
+    /** Techniques réservées au joueur (refuge de Knov : une dimension) : vérifiées par leur propre test. */
+    private static final Set<String> PLAYER_ONLY = Set.of("knov_hide_and_seek");
 
     private static Map<BlockPos, BlockState> blocks(GameTestHelper helper) {
         Map<BlockPos, BlockState> map = new HashMap<>();

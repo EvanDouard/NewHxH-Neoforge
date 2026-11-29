@@ -621,7 +621,11 @@ public final class Characters {
         public boolean perform(LivingEntity caster, float power) {
             List<LivingEntity> danger = caster.level().getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(32),
                     e -> e instanceof Enemy && e.isAlive());
-            for (LivingEntity e : danger) NenFx.mark(caster, e, 0xFFE0C8FF, 200);
+            for (LivingEntity e : danger) {
+                NenFx.mark(caster, e, 0xFFE0C8FF, 200);
+                // la prophétie révèle les dangers (ils brillent 10 s) : utile aussi à un mob Neon et à ses alliés
+                e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.GLOWING, Math.round(200 * power), 0, false, false, true), caster);
+            }
             NenFx.flare(caster, 1f, 0xFFE0C8FF);
             if (caster instanceof Player p) {
                 if (danger.isEmpty()) p.displayClientMessage(Component.translatable("message.hxh.neon_calm"), false);
