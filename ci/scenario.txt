@@ -1911,18 +1911,7 @@ cmd hunter hatsu cast
 wait 6
 shot zg_knov_knov_mark_door
 wait 10
-cmd kill @e[type=minecraft:husk,tag=hxh_gal]
-cmd effect clear @s
-cmd tp @s @e[type=minecraft:marker,tag=hxh_gal,limit=1]
-cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal"],Rotation:[180f,0f]}
-look 0 6
-cmd hunter nen refill
-wait 2
-cmd hunter hatsu select knov_hide_and_seek
-cmd hunter hatsu cast
-wait 6
-shot zg_knov_knov_hide_and_seek
-wait 10
+# (Cache-cache de Knov : emmène le joueur dans la pièce-refuge, testé à part)
 cmd hunter hatsu set knuckle
 cmd kill @e[type=minecraft:husk,tag=hxh_gal]
 cmd effect clear @s

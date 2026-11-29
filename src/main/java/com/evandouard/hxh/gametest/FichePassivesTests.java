@@ -266,13 +266,18 @@ public final class FichePassivesTests {
         Mob fast = mob(helper, EntityType.PILLAGER, 4, 90f);
         kit(netero, NenType.ENHANCER, "netero");
         HunterStats.get(fast).setLevel(com.evandouard.hxh.data.Stat.SPEED, 95);
-        float h0 = fast.getHealth();
-        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.NETERO_PRAY_STRIKE.perform(netero, 1f), "La prière part");
-        helper.assertTrue(fast.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "La cible rapide est ralentie");
-        helper.assertTrue(netero.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Netero ne bouge plus pendant le ralenti");
-        helper.runAfterDelay(15, () -> helper.assertTrue(fast.getHealth() == h0, "Au ralenti : la main n'a pas encore frappé"));
-        helper.runAfterDelay(com.evandouard.hxh.hatsu.FicheTechniques.SLOW_STRIKE + 6, () -> {
-            helper.assertTrue(fast.getHealth() < h0, "La main de Kannon frappe à la fin du ralenti");
+        float[] h0 = new float[1];
+        // les stats changées se répercutent sur la vie au tick suivant : on attend avant de mesurer
+        helper.runAfterDelay(3, () -> {
+            h0[0] = fast.getHealth();
+            helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.NETERO_PRAY_STRIKE.perform(netero, 1f), "La prière part");
+            helper.assertTrue(fast.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "La cible rapide est ralentie");
+            helper.assertTrue(netero.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Netero ne bouge plus pendant le ralenti");
+        });
+        helper.runAfterDelay(3 + 15, () -> helper.assertTrue(fast.getHealth() == h0[0], "Au ralenti : la main n'a pas encore frappé ("
+                + fast.getHealth() + " / " + h0[0] + ")"));
+        helper.runAfterDelay(3 + com.evandouard.hxh.hatsu.FicheTechniques.SLOW_STRIKE + 6, () -> {
+            helper.assertTrue(fast.getHealth() < h0[0], "La main de Kannon frappe à la fin du ralenti");
             helper.succeed();
         });
     }
