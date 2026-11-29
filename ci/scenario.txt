@@ -595,6 +595,13 @@ cmd hunter nen refill
 cmd hunter hatsu cast
 wait 20
 shot 22n2_feitan_soleil_levant
+# Killua : jauge d'électricité remplie au taser
+cmd hunter hatsu set killua
+cmd hunter nen refill
+cmd hunter hatsu select killua_taser
+cmd hunter hatsu cast
+wait 10
+shot 22n3_killua_jauge_electricite_taser
 cmd hunter hatsu set meruem
 cmd hunter nen refill
 cmd hunter hatsu cast
