@@ -1103,6 +1103,14 @@ public final class Characters {
      * et frappe +15 % plus fort ; jauge vide, plus de bonus.
      */
     public static final Passive KILLUA_ELECTRIC_BODY = new Passive("killua_electric_body", true) {
+        /** Un Killua de l'IA arrive chargé (le joueur, lui, commence par se taser). */
+        @Override
+        public void tick(LivingEntity owner) {
+            if (owner instanceof Player || owner.getPersistentData().getBoolean("hxh_killua_charged")) return;
+            owner.getPersistentData().putBoolean("hxh_killua_charged", true);
+            data(owner).setKitValue(KitBars.ELECTRICITY, KitBars.ELECTRICITY_MAX);
+        }
+
         @Override
         public float modifyOutgoingMelee(LivingEntity owner, LivingEntity target, float amount) {
             var d = data(owner);

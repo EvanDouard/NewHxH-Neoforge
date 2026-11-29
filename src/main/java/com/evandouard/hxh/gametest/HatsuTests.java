@@ -296,6 +296,7 @@ public final class HatsuTests {
     public static void zetsuBlocksCasting(GameTestHelper helper) {
         Zombie killua = husk(helper, 1);
         HunterData d = hunter(killua, NenType.TRANSMUTER, "killua");
+        d.setKitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY, com.evandouard.hxh.hatsu.KitBars.ELECTRICITY_MAX);
         Hatsu.cycle(killua); // Godspeed (sur soi, pas besoin de cible)
         NenModes.trySetMode(killua, NenMode.ZETSU);
         helper.assertTrue("message.hxh.hatsu_zetsu".equals(Hatsu.cast(killua)), "En Zetsu : refus");
