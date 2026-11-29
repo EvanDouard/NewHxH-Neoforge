@@ -468,6 +468,8 @@ cmd summon minecraft:marker ~ ~ ~ {Tags:["hxh_gal"]}
 cmd tp @s ~7 ~1.5 ~2 90 12
 camera first
 wait 10
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -480,9 +482,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_gon_gon_rock
-wait 8
+wait 3
+shot zg_gon_gon_rock_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_gon_gon_rock_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -495,9 +503,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_scissors
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_gon_gon_scissors
-wait 8
+wait 3
+shot zg_gon_gon_scissors_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_gon_gon_scissors_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -510,9 +524,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_paper
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_gon_gon_paper
-wait 8
+wait 3
+shot zg_gon_gon_paper_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_gon_gon_paper_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -525,9 +545,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock_epic
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_gon_gon_rock_epic
-wait 8
+wait 3
+shot zg_gon_gon_rock_epic_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_gon_gon_rock_epic_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -540,9 +566,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_thunderbolt
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_killua_killua_thunderbolt
-wait 8
+wait 3
+shot zg_killua_killua_thunderbolt_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_killua_killua_thunderbolt_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -555,9 +587,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_godspeed
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_killua_killua_godspeed
-wait 8
+wait 3
+shot zg_killua_killua_godspeed_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_killua_killua_godspeed_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -570,9 +608,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_yoyo
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_killua_killua_yoyo
-wait 8
+wait 3
+shot zg_killua_killua_yoyo_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_killua_killua_yoyo_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -585,9 +629,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_electric_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_killua_killua_electric_fist
-wait 8
+wait 3
+shot zg_killua_killua_electric_fist_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_killua_killua_electric_fist_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -600,9 +650,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_taser
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_killua_killua_taser
-wait 8
+wait 3
+shot zg_killua_killua_taser_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_killua_killua_taser_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -615,9 +671,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_jail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kurapika_kurapika_chain_jail
-wait 8
+wait 3
+shot zg_kurapika_kurapika_chain_jail_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kurapika_kurapika_chain_jail_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -630,9 +692,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_holy_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kurapika_kurapika_holy_chain
-wait 8
+wait 3
+shot zg_kurapika_kurapika_holy_chain_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kurapika_kurapika_holy_chain_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -645,9 +713,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_throw
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kurapika_kurapika_chain_throw
-wait 8
+wait 3
+shot zg_kurapika_kurapika_chain_throw_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kurapika_kurapika_chain_throw_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -660,9 +734,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_steal_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kurapika_kurapika_steal_chain
-wait 8
+wait 3
+shot zg_kurapika_kurapika_steal_chain_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kurapika_kurapika_steal_chain_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -676,9 +756,15 @@ cmd data merge entity @e[type=minecraft:husk,tag=hxh_gal_t,limit=1] {Health:3f}
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_judgment_chain
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kurapika_kurapika_judgment_chain
-wait 8
+wait 3
+shot zg_kurapika_kurapika_judgment_chain_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kurapika_kurapika_judgment_chain_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -691,9 +777,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_terpsichora
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neferpitou_pitou_terpsichora
-wait 8
+wait 3
+shot zg_neferpitou_pitou_terpsichora_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neferpitou_pitou_terpsichora_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -706,9 +798,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_doctor_blythe
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neferpitou_pitou_doctor_blythe
-wait 8
+wait 3
+shot zg_neferpitou_pitou_doctor_blythe_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neferpitou_pitou_doctor_blythe_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -721,9 +819,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_claws
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neferpitou_pitou_claws
-wait 8
+wait 3
+shot zg_neferpitou_pitou_claws_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neferpitou_pitou_claws_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -736,9 +840,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_pounce
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neferpitou_pitou_pounce
-wait 8
+wait 3
+shot zg_neferpitou_pitou_pounce_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neferpitou_pitou_pounce_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -751,9 +861,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_puppeteering
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neferpitou_pitou_puppeteering
-wait 8
+wait 3
+shot zg_neferpitou_pitou_puppeteering_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neferpitou_pitou_puppeteering_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -766,9 +882,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_illumi_illumi_needle
-wait 8
+wait 3
+shot zg_illumi_illumi_needle_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_illumi_illumi_needle_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -781,9 +903,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_transform
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_illumi_illumi_transform
-wait 8
+wait 3
+shot zg_illumi_illumi_transform_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_illumi_illumi_transform_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -796,9 +924,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle_barrage
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_illumi_illumi_needle_barrage
-wait 8
+wait 3
+shot zg_illumi_illumi_needle_barrage_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_illumi_illumi_needle_barrage_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -811,9 +945,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_remote_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_leorio_leorio_remote_punch
-wait 8
+wait 3
+shot zg_leorio_leorio_remote_punch_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_leorio_leorio_remote_punch_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -826,9 +966,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_shockwave
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_leorio_leorio_shockwave
-wait 8
+wait 3
+shot zg_leorio_leorio_shockwave_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_leorio_leorio_shockwave_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -841,9 +987,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_inner_blow
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_leorio_leorio_inner_blow
-wait 8
+wait 3
+shot zg_leorio_leorio_inner_blow_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_leorio_leorio_inner_blow_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -856,9 +1008,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_ultrasound
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_leorio_leorio_ultrasound
-wait 8
+wait 3
+shot zg_leorio_leorio_ultrasound_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_leorio_leorio_ultrasound_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -871,9 +1029,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_kannon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_kannon
-wait 8
+wait 3
+shot zg_netero_netero_kannon_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_kannon_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -886,9 +1050,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_first_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_first_hand
-wait 8
+wait 3
+shot zg_netero_netero_first_hand_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_first_hand_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -901,9 +1071,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_99th_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_99th_hand
-wait 8
+wait 3
+shot zg_netero_netero_99th_hand_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_99th_hand_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -916,9 +1092,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_third_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_third_hand
-wait 8
+wait 3
+shot zg_netero_netero_third_hand_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_third_hand_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -931,9 +1113,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_quick_prayer
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_quick_prayer
-wait 8
+wait 3
+shot zg_netero_netero_quick_prayer_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_quick_prayer_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -946,9 +1134,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_pray_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_pray_strike
-wait 8
+wait 3
+shot zg_netero_netero_pray_strike_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_pray_strike_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -961,9 +1155,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_zero_hand
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_netero_netero_zero_hand
-wait 8
+wait 3
+shot zg_netero_netero_zero_hand_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_netero_netero_zero_hand_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -976,9 +1176,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_bungee_gum
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_bungee_gum
-wait 8
+wait 3
+shot zg_hisoka_hisoka_bungee_gum_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_bungee_gum_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -991,9 +1197,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_cards
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_cards
-wait 8
+wait 3
+shot zg_hisoka_hisoka_cards_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_cards_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1006,9 +1218,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_texture_surprise
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_texture_surprise
-wait 8
+wait 3
+shot zg_hisoka_hisoka_texture_surprise_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_texture_surprise_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1021,9 +1239,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_elastic_fist
-wait 8
+wait 3
+shot zg_hisoka_hisoka_elastic_fist_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_elastic_fist_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1036,9 +1260,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_trap
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_elastic_trap
-wait 8
+wait 3
+shot zg_hisoka_hisoka_elastic_trap_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_elastic_trap_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1051,9 +1281,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_projectile_return
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_hisoka_hisoka_projectile_return
-wait 8
+wait 3
+shot zg_hisoka_hisoka_projectile_return_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_hisoka_hisoka_projectile_return_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1066,9 +1302,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pariston_love_debt
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_pariston_pariston_love_debt
-wait 8
+wait 3
+shot zg_pariston_pariston_love_debt_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_pariston_pariston_love_debt_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1081,9 +1323,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select ging_copy
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_ging_ging_copy
-wait 8
+wait 3
+shot zg_ging_ging_copy_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_ging_ging_copy_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1096,9 +1344,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_quarantine
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_cheadle_cheadle_quarantine
-wait 8
+wait 3
+shot zg_cheadle_cheadle_quarantine_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_cheadle_cheadle_quarantine_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1111,9 +1365,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_enhanced_care
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_cheadle_cheadle_enhanced_care
-wait 8
+wait 3
+shot zg_cheadle_cheadle_enhanced_care_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_cheadle_cheadle_enhanced_care_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1126,9 +1386,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_surgical_tools
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_cheadle_cheadle_surgical_tools
-wait 8
+wait 3
+shot zg_cheadle_cheadle_surgical_tools_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_cheadle_cheadle_surgical_tools_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1141,9 +1407,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select botobai_pressure
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_botobai_botobai_pressure
-wait 8
+wait 3
+shot zg_botobai_botobai_pressure_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_botobai_botobai_pressure_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1156,9 +1428,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select menchi_gourmet_meal
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_menchi_menchi_gourmet_meal
-wait 8
+wait 3
+shot zg_menchi_menchi_gourmet_meal_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_menchi_menchi_gourmet_meal_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1171,9 +1449,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select bushidora_aura_blade
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_bushidora_bushidora_aura_blade
-wait 8
+wait 3
+shot zg_bushidora_bushidora_aura_blade_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_bushidora_bushidora_aura_blade_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1186,9 +1470,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_charged_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_tsezguerra_tsezguerra_charged_strike
-wait 8
+wait 3
+shot zg_tsezguerra_tsezguerra_charged_strike_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_tsezguerra_tsezguerra_charged_strike_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1201,9 +1491,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_instant_guard
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_tsezguerra_tsezguerra_instant_guard
-wait 8
+wait 3
+shot zg_tsezguerra_tsezguerra_instant_guard_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_tsezguerra_tsezguerra_instant_guard_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1216,9 +1512,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_great_orb
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_silva_silva_great_orb
-wait 8
+wait 3
+shot zg_silva_silva_great_orb_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_silva_silva_great_orb_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1231,9 +1533,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_explosive_orbs
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_silva_silva_explosive_orbs
-wait 8
+wait 3
+shot zg_silva_silva_explosive_orbs_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_silva_silva_explosive_orbs_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1246,9 +1554,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_patriarch_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_silva_silva_patriarch_strike
-wait 8
+wait 3
+shot zg_silva_silva_patriarch_strike_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_silva_silva_patriarch_strike_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1261,9 +1575,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_head
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zeno_zeno_dragon_head
-wait 8
+wait 3
+shot zg_zeno_zeno_dragon_head_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zeno_zeno_dragon_head_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1276,9 +1596,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_dive
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zeno_zeno_dragon_dive
-wait 8
+wait 3
+shot zg_zeno_zeno_dragon_dive_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zeno_zeno_dragon_dive_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1291,9 +1617,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_aura_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zeno_zeno_aura_blast
-wait 8
+wait 3
+shot zg_zeno_zeno_aura_blast_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zeno_zeno_aura_blast_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1306,9 +1638,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_lance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zeno_zeno_dragon_lance
-wait 8
+wait 3
+shot zg_zeno_zeno_dragon_lance_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zeno_zeno_dragon_lance_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1321,9 +1659,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_rider
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zeno_zeno_dragon_rider
-wait 8
+wait 3
+shot zg_zeno_zeno_dragon_rider_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zeno_zeno_dragon_rider_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1336,9 +1680,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_paper_dance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kalluto_kalluto_paper_dance
-wait 8
+wait 3
+shot zg_kalluto_kalluto_paper_dance_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kalluto_kalluto_paper_dance_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1351,9 +1701,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_razor_fan
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kalluto_kalluto_razor_fan
-wait 8
+wait 3
+shot zg_kalluto_kalluto_razor_fan_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kalluto_kalluto_razor_fan_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1366,9 +1722,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_iai
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_nobunaga_nobunaga_iai
-wait 8
+wait 3
+shot zg_nobunaga_nobunaga_iai_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_nobunaga_nobunaga_iai_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1381,9 +1743,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_quick_cut
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_nobunaga_nobunaga_quick_cut
-wait 8
+wait 3
+shot zg_nobunaga_nobunaga_quick_cut_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_nobunaga_nobunaga_quick_cut_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1396,9 +1764,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_stance
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_nobunaga_nobunaga_stance
-wait 8
+wait 3
+shot zg_nobunaga_nobunaga_stance_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_nobunaga_nobunaga_stance_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1411,9 +1785,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_sword_step
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_nobunaga_nobunaga_sword_step
-wait 8
+wait 3
+shot zg_nobunaga_nobunaga_sword_step_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_nobunaga_nobunaga_sword_step_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1426,9 +1806,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_big_bang_impact
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_uvogin_uvogin_big_bang_impact
-wait 8
+wait 3
+shot zg_uvogin_uvogin_big_bang_impact_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_uvogin_uvogin_big_bang_impact_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1441,9 +1827,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_charge
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_uvogin_uvogin_charge
-wait 8
+wait 3
+shot zg_uvogin_uvogin_charge_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_uvogin_uvogin_charge_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1456,9 +1848,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_double_machine_gun
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_franklin_franklin_double_machine_gun
-wait 8
+wait 3
+shot zg_franklin_franklin_double_machine_gun_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_franklin_franklin_double_machine_gun_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1471,9 +1869,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_focused_shot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_franklin_franklin_focused_shot
-wait 8
+wait 3
+shot zg_franklin_franklin_focused_shot_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_franklin_franklin_focused_shot_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1486,9 +1890,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_piercing_shot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_franklin_franklin_piercing_shot
-wait 8
+wait 3
+shot zg_franklin_franklin_piercing_shot_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_franklin_franklin_piercing_shot_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1501,9 +1911,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_nen_threads
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_machi_machi_nen_threads
-wait 8
+wait 3
+shot zg_machi_machi_nen_threads_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_machi_machi_nen_threads_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1516,9 +1932,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_strangle
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_machi_machi_strangle
-wait 8
+wait 3
+shot zg_machi_machi_strangle_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_machi_machi_strangle_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1531,9 +1953,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_invisible_web
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_machi_machi_invisible_web
-wait 8
+wait 3
+shot zg_machi_machi_invisible_web_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_machi_machi_invisible_web_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1546,9 +1974,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shizuku_blinky
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shizuku_shizuku_blinky
-wait 8
+wait 3
+shot zg_shizuku_shizuku_blinky_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shizuku_shizuku_blinky_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1561,9 +1995,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pakunoda_memory_bomb
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_pakunoda_pakunoda_memory_bomb
-wait 8
+wait 3
+shot zg_pakunoda_pakunoda_memory_bomb_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_pakunoda_pakunoda_memory_bomb_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1576,9 +2016,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select neon_lovely_ghostwriter
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_neon_neon_lovely_ghostwriter
-wait 8
+wait 3
+shot zg_neon_neon_lovely_ghostwriter_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_neon_neon_lovely_ghostwriter_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1591,9 +2037,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_aura_ball
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_razor_razor_aura_ball
-wait 8
+wait 3
+shot zg_razor_razor_aura_ball_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_razor_razor_aura_ball_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1606,9 +2058,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_fourteen_devils
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_razor_razor_fourteen_devils
-wait 8
+wait 3
+shot zg_razor_razor_fourteen_devils_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_razor_razor_fourteen_devils_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1621,9 +2079,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_smash
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_razor_razor_smash
-wait 8
+wait 3
+shot zg_razor_razor_smash_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_razor_razor_smash_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1636,9 +2100,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_little_flower
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_genthru_genthru_little_flower
-wait 8
+wait 3
+shot zg_genthru_genthru_little_flower_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_genthru_genthru_little_flower_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1651,9 +2121,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_countdown
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_genthru_genthru_countdown
-wait 8
+wait 3
+shot zg_genthru_genthru_countdown_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_genthru_genthru_countdown_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1666,9 +2142,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select kite_crazy_slots
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_kite_kite_crazy_slots
-wait 8
+wait 3
+shot zg_kite_kite_crazy_slots_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_kite_kite_crazy_slots_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1681,9 +2163,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_deep_purple
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_morel_morel_deep_purple
-wait 8
+wait 3
+shot zg_morel_morel_deep_purple_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_morel_morel_deep_purple_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1696,9 +2184,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_blinding_cloud
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_morel_morel_blinding_cloud
-wait 8
+wait 3
+shot zg_morel_morel_blinding_cloud_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_morel_morel_blinding_cloud_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1711,9 +2205,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_smoky_jail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_morel_morel_smoky_jail
-wait 8
+wait 3
+shot zg_morel_morel_smoky_jail_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_morel_morel_smoky_jail_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1726,9 +2226,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select palm_black_widow
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_palm_palm_black_widow
-wait 8
+wait 3
+shot zg_palm_palm_black_widow_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_palm_palm_black_widow_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1741,9 +2247,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_rage_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_rage_blast
-wait 8
+wait 3
+shot zg_meruem_meruem_rage_blast_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_rage_blast_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1756,9 +2268,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_photon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_photon
-wait 8
+wait 3
+shot zg_meruem_meruem_photon_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_photon_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1771,9 +2289,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_strike
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_king_strike
-wait 8
+wait 3
+shot zg_meruem_meruem_king_strike_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_king_strike_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1786,9 +2310,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_tail
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_tail
-wait 8
+wait 3
+shot zg_meruem_meruem_tail_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_tail_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1801,9 +2331,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_royal_speed
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_royal_speed
-wait 8
+wait 3
+shot zg_meruem_meruem_royal_speed_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_royal_speed_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1816,9 +2352,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_pressure
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_pressure
-wait 8
+wait 3
+shot zg_meruem_meruem_pressure_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_pressure_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1831,9 +2373,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_metamorphosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_metamorphosis
-wait 8
+wait 3
+shot zg_meruem_meruem_metamorphosis_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_metamorphosis_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1846,9 +2394,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_en
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_meruem_meruem_king_en
-wait 8
+wait 3
+shot zg_meruem_meruem_king_en_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_meruem_meruem_king_en_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1861,9 +2415,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_metamorphosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_metamorphosis
-wait 8
+wait 3
+shot zg_youpi_youpi_metamorphosis_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_metamorphosis_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1876,9 +2436,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_rage_blast
-wait 8
+wait 3
+shot zg_youpi_youpi_rage_blast_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_rage_blast_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1891,9 +2457,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_giant_fist
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_giant_fist
-wait 8
+wait 3
+shot zg_youpi_youpi_giant_fist_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_giant_fist_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1906,9 +2478,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_blades
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_blades
-wait 8
+wait 3
+shot zg_youpi_youpi_blades_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_blades_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1921,9 +2499,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_wings
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_wings
-wait 8
+wait 3
+shot zg_youpi_youpi_wings_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_wings_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1936,9 +2520,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_tentacles
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_tentacles
-wait 8
+wait 3
+shot zg_youpi_youpi_tentacles_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_tentacles_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1951,9 +2541,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_dorsal_spikes
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_dorsal_spikes
-wait 8
+wait 3
+shot zg_youpi_youpi_dorsal_spikes_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_dorsal_spikes_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1966,9 +2562,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_rage_incarnate
-wait 8
+wait 3
+shot zg_youpi_youpi_rage_incarnate_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_rage_incarnate_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -1985,9 +2587,15 @@ cmd hunter nen refill @e[tag=hxh_gal_c]
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_king_scythe
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_king_scythe
-wait 8
+wait 3
+shot zg_youpi_youpi_king_scythe_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_king_scythe_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2004,9 +2612,15 @@ cmd hunter nen refill @e[tag=hxh_gal_c]
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_focused_blast
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_youpi_youpi_focused_blast
-wait 8
+wait 3
+shot zg_youpi_youpi_focused_blast_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_youpi_youpi_focused_blast_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2019,9 +2633,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select zushi_ren_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_zushi_zushi_ren_punch
-wait 8
+wait 3
+shot zg_zushi_zushi_ren_punch_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_zushi_zushi_ren_punch_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2034,9 +2654,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select senritsu_melody
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_senritsu_senritsu_melody
-wait 8
+wait 3
+shot zg_senritsu_senritsu_melody_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_senritsu_senritsu_melody_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2049,9 +2675,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_switch_form
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_biscuit_biscuit_switch_form
-wait 8
+wait 3
+shot zg_biscuit_biscuit_switch_form_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_biscuit_biscuit_switch_form_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2064,9 +2696,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_esthetician
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_biscuit_biscuit_esthetician
-wait 8
+wait 3
+shot zg_biscuit_biscuit_esthetician_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_biscuit_biscuit_esthetician_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2079,9 +2717,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_big_punch
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_biscuit_biscuit_big_punch
-wait 8
+wait 3
+shot zg_biscuit_biscuit_big_punch_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_biscuit_biscuit_big_punch_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2094,9 +2738,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select chrollo_skill_hunter
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_chrollo_chrollo_skill_hunter
-wait 8
+wait 3
+shot zg_chrollo_chrollo_skill_hunter_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_chrollo_chrollo_skill_hunter_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2109,9 +2759,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_rising_sun
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_feitan_feitan_rising_sun
-wait 8
+wait 3
+shot zg_feitan_feitan_rising_sun_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_feitan_feitan_rising_sun_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2124,9 +2780,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_heat_wave
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_feitan_feitan_heat_wave
-wait 8
+wait 3
+shot zg_feitan_feitan_heat_wave_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_feitan_feitan_heat_wave_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2139,9 +2801,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_solar_burst
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_feitan_feitan_solar_burst
-wait 8
+wait 3
+shot zg_feitan_feitan_solar_burst_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_feitan_feitan_solar_burst_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2154,9 +2822,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_phantom_step
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_feitan_feitan_phantom_step
-wait 8
+wait 3
+shot zg_feitan_feitan_phantom_step_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_feitan_feitan_phantom_step_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2169,9 +2843,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ripper_cyclotron
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_phinks_phinks_ripper_cyclotron
-wait 8
+wait 3
+shot zg_phinks_phinks_ripper_cyclotron_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_phinks_phinks_ripper_cyclotron_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2184,9 +2864,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ram
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_phinks_phinks_ram
-wait 8
+wait 3
+shot zg_phinks_phinks_ram_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_phinks_phinks_ram_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2199,9 +2885,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_black_voice
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shalnark_shalnark_black_voice
-wait 8
+wait 3
+shot zg_shalnark_shalnark_black_voice_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shalnark_shalnark_black_voice_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2214,9 +2906,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_autopilot
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shalnark_shalnark_autopilot
-wait 8
+wait 3
+shot zg_shalnark_shalnark_autopilot_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shalnark_shalnark_autopilot_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2229,9 +2927,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_pot_clean
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_knuckle_knuckle_pot_clean
-wait 8
+wait 3
+shot zg_knuckle_knuckle_pot_clean_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_knuckle_knuckle_pot_clean_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2244,9 +2948,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_cancel
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_knuckle_knuckle_cancel
-wait 8
+wait 3
+shot zg_knuckle_knuckle_cancel_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_knuckle_knuckle_cancel_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2259,9 +2969,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_toritaten
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_knuckle_knuckle_toritaten
-wait 8
+wait 3
+shot zg_knuckle_knuckle_toritaten_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_knuckle_knuckle_toritaten_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2274,9 +2990,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spiritual_message
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_spiritual_message
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_spiritual_message_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_spiritual_message_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2289,9 +3011,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_beelzebub
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_beelzebub
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_beelzebub_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_beelzebub_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2304,9 +3032,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_cocoon
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_cocoon
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_cocoon_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_cocoon_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2319,9 +3053,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_scale_hypnosis
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_scale_hypnosis
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_scale_hypnosis_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_scale_hypnosis_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2334,9 +3074,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_reconstruction
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_reconstruction
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_reconstruction_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_reconstruction_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2349,9 +3095,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spy_swarm
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_spy_swarm
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_spy_swarm_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_spy_swarm_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2364,9 +3116,15 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_butterfly_en
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_shaiapouf_pouf_butterfly_en
-wait 8
+wait 3
+shot zg_shaiapouf_pouf_butterfly_en_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_shaiapouf_pouf_butterfly_en_b
+wait 4
+cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:vindicator ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
@@ -2379,9 +3137,13 @@ wait 2
 cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select wing_shingen_ryu
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
-wait 5
-shot zg_wing_wing_shingen_ryu
-wait 8
+wait 3
+shot zg_wing_wing_shingen_ryu_a
+wait 12
+cmd hunter hatsu release @e[tag=hxh_gal_c]
+wait 4
+shot zg_wing_wing_shingen_ryu_b
+wait 4
 cmd kill @e[tag=hxh_gal_c]
 cmd kill @e[tag=hxh_gal_t]
 cmd tp @s @e[type=minecraft:marker,tag=hxh_gal,limit=1]

@@ -262,6 +262,12 @@ public final class Hatsu {
 
     public static void requestCast(LivingEntity entity) {
         String refusal = cast(entity);
+        // un mob lancé par commande (galerie de la CI) : le refus va au journal pour qu'on sache pourquoi rien ne part
+        if (refusal != null && !(entity instanceof Player)) {
+            Technique t = selectedTechnique(HunterStats.get(entity));
+            com.evandouard.hxh.HxHMod.LOGGER.info("[hatsu] {} : {} refusé ({})", entity.getName().getString(),
+                    t != null ? t.id() : "?", refusal);
+        }
         // Un raté n'affiche rien : on voit la technique partir dans le vide
         if (refusal != null && !"message.hxh.hatsu_missed".equals(refusal) && entity instanceof Player player) {
             player.displayClientMessage(Component.translatable(refusal), true);
