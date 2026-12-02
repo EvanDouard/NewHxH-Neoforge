@@ -196,6 +196,24 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 20)
+    public static void bungeeGumPullsTwoMobsTogetherOrToAPoint(GameTestHelper helper) {
+        var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var a = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 5);
+        var b = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 7, 1, 5);
+        a.setNoAi(true);
+        b.setNoAi(true);
+        com.evandouard.hxh.hatsu.LingeringNen.attachGum(hisoka, a, 200);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.snapGumTogether(hisoka, b, 1f), "les deux mobs se rapprochent");
+        helper.assertTrue(a.getDeltaMovement().x > 0.2 && b.getDeltaMovement().x < -0.2, "chacun est tiré vers l'autre");
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.gumTarget(hisoka) == null, "le lien est consommé");
+        com.evandouard.hxh.hatsu.LingeringNen.attachGum(hisoka, a, 200);
+        a.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.snapGumTo(hisoka, a.position().add(6, 0, 0), 1f), "attirée vers un point");
+        helper.assertTrue(a.getDeltaMovement().x > 0.2, "poussée vers le point visé");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
     public static void hisokaThrillBonusIsNotedForPinkNumber(GameTestHelper helper) {
         var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         var big = helper.spawn(net.minecraft.world.entity.EntityType.RAVAGER, 3, 1, 3);

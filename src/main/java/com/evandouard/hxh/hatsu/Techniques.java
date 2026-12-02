@@ -855,6 +855,24 @@ public final class Techniques {
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
+            LivingEntity held = LingeringNen.gumTarget(caster);
+            if (held != null) {
+                // second appui : autre mob en face → les deux se rapprochent ; accroupi sur un bloc ou le sol → la
+                // cible est attirée vers ce point ; sinon elle revient contre Hisoka
+                LivingEntity other = com.evandouard.hxh.nen.Targeting.inFront(caster, range, 0.9);
+                if (other != null && other != held && LingeringNen.snapGumTogether(caster, other, power)) {
+                    sound(caster, SoundEvents.SLIME_JUMP);
+                    return true;
+                }
+                if (caster.isShiftKeyDown()) {
+                    var hit = caster.pick(range, 0f, false);
+                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                            && LingeringNen.snapGumTo(caster, hit.getLocation(), power)) {
+                        sound(caster, SoundEvents.SLIME_JUMP);
+                        return true;
+                    }
+                }
+            }
             if (LingeringNen.snapGum(caster, power)) {
                 sound(caster, SoundEvents.SLIME_JUMP);
                 return true;

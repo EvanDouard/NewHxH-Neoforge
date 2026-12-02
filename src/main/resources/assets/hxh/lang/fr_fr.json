@@ -309,7 +309,7 @@
   "passive.hxh.hisoka_thrill": "Frisson du combat",
   "passive.hxh.hisoka_thrill.desc": "Plus l'adversaire est robuste (vie max), plus tes coups font mal : +1 % par PV au-delà de 20, jusqu'à +30 %.",
   "technique.hxh.hisoka_bungee_gum": "Bungee Gum",
-  "technique.hxh.hisoka_bungee_gum.desc": "Colle une aura élastique sur la cible devant toi. Tant que le lien tient (10 s), elle est ramenée vers toi dès qu'elle s'éloigne. Relance la technique : l'élastique se contracte d'un coup et la projette contre toi.",
+  "technique.hxh.hisoka_bungee_gum.desc": "Colle une aura élastique sur la cible devant toi. Tant que le lien tient (10 s), elle est ramenée vers toi dès qu'elle s'éloigne. Relance la technique : l'élastique se contracte d'un coup et la projette contre toi ; si tu vises un autre mob, les deux se rapprochent ; accroupi sur un bloc ou le sol, la cible y est attirée.",
   "technique.hxh.hisoka_texture_surprise": "Texture surprise",
   "technique.hxh.hisoka_texture_surprise.desc": "Tu recouvres ton corps d'une fausse texture : tu disparais 8 s dans une gerbe de cartes, et les monstres te perdent de vue.",
   "kit.hxh.zushi": "Zushi",

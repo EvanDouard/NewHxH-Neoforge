@@ -53,7 +53,29 @@ public final class LingeringNen {
         LivingEntity t = gumTarget(owner);
         if (t == null) return false;
         cutGum(owner);
-        Vec3 to = owner.position().add(0, 0.4, 0).subtract(t.position());
+        return yank(owner, t, owner.position().add(0, 0.4, 0), power);
+    }
+
+    /** Le lien se contracte vers un point précis (bloc ou sol visé en s'accroupissant) au lieu de ramener vers Hisoka. */
+    public static boolean snapGumTo(LivingEntity owner, Vec3 point, float power) {
+        LivingEntity t = gumTarget(owner);
+        if (t == null) return false;
+        cutGum(owner);
+        return yank(owner, t, point.add(0, 0.4, 0), power);
+    }
+
+    /** Deuxième clic sur un autre mob : les deux cibles sont tirées l'une vers l'autre. */
+    public static boolean snapGumTogether(LivingEntity owner, LivingEntity other, float power) {
+        LivingEntity t = gumTarget(owner);
+        if (t == null || other == t) return false;
+        cutGum(owner);
+        yank(owner, t, other.position().add(0, 0.4, 0), power);
+        yank(owner, other, t.position().add(0, 0.4, 0), power);
+        return true;
+    }
+
+    private static boolean yank(LivingEntity owner, LivingEntity t, Vec3 toward, float power) {
+        Vec3 to = toward.subtract(t.position());
         double d = to.length();
         if (d > 1e-3) {
             Vec3 v = to.normalize().scale(Math.min(2.6, 0.5 + d * 0.22) * power);
