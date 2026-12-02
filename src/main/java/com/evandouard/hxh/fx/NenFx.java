@@ -360,12 +360,17 @@ public final class NenFx {
     }
 
     public static void puppetStrings(LivingEntity entity, int color, int duration) {
+        puppetStrings(entity, color, duration, 0f);
+    }
+
+    /** Comme {@link #puppetStrings(LivingEntity, int, int)}, avec une taille minimale du marionnettiste (petits mobs). */
+    public static void puppetStrings(LivingEntity entity, int color, int duration, float minScale) {
         if (entity.level() instanceof ServerLevel s) {
             send(s, Kind.PUPPET_STRINGS, entity, null, entity.position(), 1f, color, duration);
             // la marionnette Terpsichora (modèle GeckoLib) se tient derrière et tient les fils
             com.evandouard.hxh.summon.NenSummonEntity puppet = com.evandouard.hxh.summon.NenSummons.spawn(s, entity,
                     com.evandouard.hxh.summon.NenSummons.TERPSICHORA, entity, com.evandouard.hxh.summon.NenSummonEntity.Anchor.BEHIND,
-                    entity.getBbHeight() / 1.8f, 0.9f, 0xC0000000 | (color & 0xFFFFFF), duration);
+                    Math.max(minScale, entity.getBbHeight() / 1.8f), 0.9f, 0xC0000000 | (color & 0xFFFFFF), duration);
             if (puppet != null) puppet.actLater("pull", 4);
         }
     }

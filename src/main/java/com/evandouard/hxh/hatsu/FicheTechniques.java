@@ -164,7 +164,9 @@ public final class FicheTechniques {
             puppet.getPersistentData().putBoolean(PUPPET, true);
             level.addFreshEntity(puppet);
             tag.remove(LAST_KILL_TYPE);
-            NenFx.puppetStrings(puppet, NenFx.SPECIALIST, Math.round(600 * power));
+            // marionnette lisible même sur un petit mob (taille minimale), et aura d'éclairs pour la distinguer de Terpsichora
+            NenFx.puppetStrings(puppet, NenFx.SPECIALIST, Math.round(600 * power), 1.0f);
+            NenFx.crackle(puppet, NenFx.SPECIALIST, Math.round(600 * power));
             NenFx.flare(puppet, 1.0f, NenFx.SPECIALIST);
             Kinds.sound(puppet, SoundEvents.ZOMBIE_VILLAGER_CONVERTED);
             return true;
