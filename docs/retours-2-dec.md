@@ -25,7 +25,7 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 ## Bugs de combat
 | # | Demande | État |
 |---|---|---|
-| 6 | Coup de pied qui traverse les blocs : X/2 blocs en vol libre, puis X/4 blocs en détruisant | **Question** : le système actuel fait traverser X/2 blocs de roche (X = distance de vol libre, Force 100). Je n'ai pas tranché si « X/4 » s'applique aux blocs détruits ou à la course restante ; dis-moi la règle exacte. |
+| 6 | Coup de pied qui traverse les blocs : un quart de la course restante au premier contact | **Fait** : course libre de 100 blocs, mur à 25 → 75 restants → 18,75 blocs traversés (`Impacts.tunnelLength`, testé). Ton premier exemple (mur à 50 → 25 blocs) donnerait 12,5 avec cette règle : à confirmer. |
 | 9 | Le mob tombe et creuse très profond après un kick en l'air | **À reproduire** en CI (kick en l'air répété, puis mesure de la profondeur du cratère). |
 | 10 | Chaînes de Kurapika qui ne disparaissent pas à la mort de l'ennemi | **Fait** (la chaîne n'est plus dessinée quand sa cible est morte ou a disparu). Le reste du chantier Chain Jail est plus bas. |
 | 15 | Creeper qui explose sous Peur : l'explosion propage la Peur | **Fait** : le creeper laisse un nuage persistant avec ses effets actifs ; la Peur en est retirée (test `fearDoesNotSpreadThroughCreeperCloud`). |

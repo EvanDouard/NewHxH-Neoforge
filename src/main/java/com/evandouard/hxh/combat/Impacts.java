@@ -72,6 +72,9 @@ public final class Impacts {
         boolean hitsMobs;
         /** Coup de pied niveau max : blocs pleins qu'il lui reste à traverser (0 = pas de tunnel / tunnel fini). */
         double tunnel;
+        /** Coup de pied : course libre théorique (blocs) ; le budget se calcule au premier mur (voir {@link #tunnelLength}). -1 = budget fixe. */
+        double potential = -1;
+        Vec3 origin = Vec3.ZERO;
         /** Longueur de roche déjà traversée (le trou est un entonnoir à l'entrée, puis un tunnel régulier). */
         double tunneled;
         boolean entered;
@@ -121,6 +124,28 @@ public final class Impacts {
         PENDING.add(f);
     }
 
+    /** Part de la course restante qu'une cible traverse en roche, une fois au contact du premier mur. */
+    public static final double TUNNEL_CROSS_SHARE = 0.25;
+
+    /**
+     * Blocs traversés : le quart de la course qu'il restait au premier contact. Course libre de 100 blocs, mur à
+     * 25 blocs → il reste 75, on traverse 18,75 ; mur à 50 → il reste 50, on en traverse 12,5.
+     */
+    public static double tunnelLength(double potential, double traveledAtContact) {
+        return Math.max(0, potential - traveledAtContact) * TUNNEL_CROSS_SHARE;
+    }
+
+    /** Coup de pied fort : comme {@link #watchTunnel}, mais le budget est calculé quand la cible touche le premier mur. */
+    public static void watchKickTunnel(LivingEntity target, double potential, int ticks) {
+        Flying f = new Flying(target, target.level().getGameTime() + ticks, TUNNEL_CHAMBER, 1);
+        f.hitsMobs = true;
+        f.tunnel = potential * TUNNEL_CROSS_SHARE; // provisoire : recalculé au contact
+        f.potential = potential;
+        f.origin = target.position();
+        f.fallSpeed = Math.max(0, -target.getDeltaMovement().y);
+        PENDING.add(f);
+    }
+
     /** Distance qu'une cible lancée à cette vitesse parcourrait librement (traînée de l'air 0,91 par tick). */
     public static double freeFlightDistance(double speed) {
         return speed / 0.09;
@@ -152,6 +177,7 @@ public final class Impacts {
             if (solid) {
                 if (!f.entered) {
                     f.entered = true;
+                    if (f.potential >= 0) f.tunnel = tunnelLength(f.potential, f.origin.distanceTo(p));
                     Vec3 at = p;
                     NenFx.debris(level, at, 30, here.getMapColor(level, bp).col);
                     NenFx.impactAt(level, at, 3.0f, NenFx.WHITE);

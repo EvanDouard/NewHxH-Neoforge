@@ -279,7 +279,9 @@ public final class CombatTests {
         Combat.kickFar(max, t);
         double free = com.evandouard.hxh.combat.Impacts.freeFlightDistance(t.getDeltaMovement().length());
         double budget = Combat.tunnelBudget(max, t);
-        helper.assertTrue(Math.abs(budget - free * 0.5) < 1e-6, "Force 100 : la moitié de la course libre (" + budget + " pour " + free + ")");
+        helper.assertTrue(Math.abs(budget - free) < 1e-6, "Force 100 : toute la course libre est disponible (" + budget + " pour " + free + ")");
+        helper.assertTrue(Math.abs(com.evandouard.hxh.combat.Impacts.tunnelLength(100, 25) - 18.75) < 1e-9, "mur à 25 blocs sur 100 : 18,75 blocs traversés");
+        helper.assertTrue(Math.abs(com.evandouard.hxh.combat.Impacts.tunnelLength(100, 50) - 12.5) < 1e-9, "mur à 50 blocs sur 100 : 12,5 blocs traversés");
         Zombie t2 = husk(helper, 6);
         Combat.kickFar(weak, t2);
         helper.assertTrue(Combat.tunnelBudget(weak, t2) < 1e-6, "Au seuil « fort » : pas de tunnel");

@@ -143,12 +143,13 @@ public final class Combat {
     /** Poussée du coup de pied fort : très loin, dans la direction visée (à plat : à l'horizontale), un peu plus avec la Force. */
     public static final double KICK_FAR_BASE = 2.6, KICK_FAR_PER_STRENGTH = 0.02;
 
-    /** Part de la course libre qu'une cible traverse en roche au Force 100 (la moitié), et tunnel minimal (blocs). */
-    public static final double TUNNEL_SHARE = 0.5, TUNNEL_MIN = 3.0;
+    /** Part de la course libre utilisable au Force 100 (toute), et tunnel minimal (blocs). Au contact : voir {@link Impacts#tunnelLength}. */
+    public static final double TUNNEL_SHARE = 1.0, TUNNEL_MIN = 3.0;
 
     /**
-     * Blocs de roche que la cible projetée traversera : la moitié de la distance qu'elle aurait parcourue sans rien
-     * sur sa route, au niveau 100 de Force ; de plus en plus court en dessous (rien au seuil « fort »).
+     * Course libre théorique de la cible projetée (distance qu'elle parcourrait sans rien sur sa route), au niveau 100
+     * de Force ; de plus en plus courte en dessous (rien au seuil « fort »). Au premier mur, elle traverse le quart de
+     * ce qu'il lui reste de cette course ({@link Impacts#tunnelLength}).
      * À appeler juste après {@link #kickFar} (d'après la vitesse donnée à la cible).
      */
     public static double tunnelBudget(LivingEntity attacker, LivingEntity target) {
@@ -259,7 +260,7 @@ public final class Combat {
             Impacts.land(attacker, target, Impacts.tierOf(attacker).down(), () -> {
                 kickFar(attacker, target);
                 double budget = tunnelBudget(attacker, target);
-                if (budget >= TUNNEL_MIN) Impacts.watchTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2);
+                if (budget * Impacts.TUNNEL_CROSS_SHARE >= TUNNEL_MIN) Impacts.watchKickTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2);
                 else Impacts.watchWallHits(target, Impacts.KICK_DIG_RADIUS, Impacts.KICK_DIGS, Impacts.KICK_WATCH_TICKS);
             });
             return target;
