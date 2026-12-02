@@ -8,7 +8,7 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 | 1 | Cratères de lave sur les plages | Les lacs de lave de surface sont retirés depuis le 28 nov (`no_surface_lava_lakes.json`, test `noSurfaceLavaLakes`). **À reproduire** si tu en vois encore après la mise à jour : note les coordonnées. |
 | 2 | Plages seulement sur les extrémités (morceaux de plage dans les forêts) | **Fait** : un creux n'est une plage que s'il y a de la mer à moins de 200 blocs (`HxHBiomeSource.nearSea`, test `beachOnlyNearSea`). |
 | 3 | Waypoint du guide qui ne correspond pas à son emplacement réel | **Fait** : la position du Navigateur était écrite en dur avec les coordonnées d'avant le ×20 (4354, 4143). Elle est lue dans `whale_island_village.json` (ancre + position du PNJ) ; un monde déjà créé avec l'ancienne position recommence la pose du guide au démarrage. Test `examGuidePositionFollowsVillageData`. Les autres quêtes n'ont aucune coordonnée en dur (vérifié : seule `exemple_pecheur` a une position, c'est un exemple). |
-| 4-5 | Minimap : le lieu à la place des coordonnées ; Greed Island région à part ; rien si pays inconnu | **Fait** : la minimap affiche le nom de la région (plus de coordonnées) ; Greed Island est la région `g` (« Île de Greed ») ; hors région connue, rien n'est affiché. |
+| 4-5 | Minimap : le lieu à la place des coordonnées ; Greed Island région à part ; rien si pays inconnu | **Fait** : la minimap affiche le nom de la région (plus de coordonnées) ; Greed Island est la région `g` (« Greed Island ») ; hors région connue, rien n'est affiché. |
 
 ## Retraits et réglages rapides
 | # | Demande | État |
