@@ -114,6 +114,7 @@ public final class PlayerControl {
 
     /** Une pression de la touche d'évasion (intention du client). */
     public static void struggle(ServerPlayer player) {
+        if (ChainGrip.struggle(player)) return; // retenu par une chaîne de Kurapika
         Hold h = HOLDS.get(player.getUUID());
         if (h == null) return;
         h.progress++;

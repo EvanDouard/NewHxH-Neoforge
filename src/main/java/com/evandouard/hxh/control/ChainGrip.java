@@ -1,0 +1,218 @@
+package com.evandouard.hxh.control;
+
+import com.evandouard.hxh.data.HunterData;
+import com.evandouard.hxh.data.NenMode;
+import com.evandouard.hxh.data.Stat;
+import com.evandouard.hxh.fx.NenFx;
+import com.evandouard.hxh.hatsu.Techniques;
+import com.evandouard.hxh.nen.Targeting;
+import com.evandouard.hxh.stats.HunterStats;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Prise de la chaîne de Kurapika (Chain Jail / Grab Chain) : la chaîne retient une cible (lenteur VII, faiblesse),
+ * la tire vers Kurapika si elle s'éloigne de plus de {@link #MAX_DISTANCE} blocs, et dure jusqu'à ce que Kurapika la
+ * relâche (relancer la technique : la recharge démarre alors), qu'elle expire, ou que la cible s'en libère.
+ * <ul>
+ *     <li>un joueur se libère en martelant la touche de saut : {@code 8 + (Volonté de Kurapika − Force de la cible)/2}
+ *     pressions (entre 5 et 40), la progression retombe d'elle-même ;</li>
+ *     <li>un mob se libère tout seul, d'autant plus vite que sa Force dépasse la Volonté de Kurapika ;</li>
+ *     <li>se libérer nettoie tout de suite la lenteur et la faiblesse de la chaîne ;</li>
+ *     <li>cible à moins de 15 % d'aura : elle passe en Zetsu et la chaîne ne peut plus être brisée, sans limite de
+ *     durée, jusqu'à ce que Kurapika la relâche.</li>
+ * </ul>
+ */
+public final class ChainGrip {
+    private ChainGrip() {}
+
+    public static final double MAX_DISTANCE = 10;
+    public static final double RANGE = 12;
+    public static final float ZETSU_BELOW = 0.15f;
+    private static final long FOREVER = Long.MAX_VALUE / 4;
+
+    public static final class Grip {
+        public final UUID owner, target;
+        public final boolean jail;
+        public final long until;
+        public final int needed;
+        public int progress;
+
+        Grip(UUID owner, UUID target, boolean jail, long until, int needed) {
+            this.owner = owner;
+            this.target = target;
+            this.jail = jail;
+            this.until = until;
+            this.needed = needed;
+        }
+    }
+
+    private static final Map<UUID, Grip> BY_OWNER = new HashMap<>();
+
+    public static void register(IEventBus bus) {
+        bus.addListener(ServerTickEvent.Post.class, e -> tick(e.getServer()));
+        bus.addListener(LivingDeathEvent.class, e -> {
+            if (e.getEntity().level().isClientSide()) return;
+            for (Grip g : new ArrayList<>(BY_OWNER.values()))
+                if (g.owner.equals(e.getEntity().getUUID()) || g.target.equals(e.getEntity().getUUID())) release(e.getEntity().level(), g, false);
+        });
+    }
+
+    public static void reset() {
+        BY_OWNER.clear();
+    }
+
+    /** La prise en cours de ce Kurapika, ou null. */
+    public static Grip holding(LivingEntity owner) {
+        return BY_OWNER.get(owner.getUUID());
+    }
+
+    /** La prise qui retient cette cible, ou null. */
+    public static Grip holdingTarget(LivingEntity target) {
+        for (Grip g : BY_OWNER.values()) if (g.target.equals(target.getUUID())) return g;
+        return null;
+    }
+
+    public static int pressesNeeded(LivingEntity owner, LivingEntity target) {
+        int will = HunterStats.get(owner).level(Stat.WILLPOWER);
+        int strength = HunterStats.get(target).level(Stat.STRENGTH);
+        return Mth.clamp(8 + (will - strength) / 2, 5, 40);
+    }
+
+    /** Lance la chaîne sur la cible en face. @return false si personne n'est à portée. */
+    public static boolean grab(LivingEntity owner, float power) {
+        if (!(owner.level() instanceof ServerLevel level)) return false;
+        LivingEntity target = Targeting.inFront(owner, RANGE, 0.95);
+        if (target == null) return false;
+        Grip old = holding(owner);
+        if (old != null) release(level, old, false);
+        HunterData td = HunterStats.get(target);
+        boolean jail = td.nenUnlocked() && td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
+        long now = level.getGameTime();
+        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, jail ? FOREVER : now + Math.round(200 * Math.max(0.5f, power)),
+                pressesNeeded(owner, target));
+        BY_OWNER.put(owner.getUUID(), g);
+        if (jail) td.setMode(NenMode.ZETSU);
+        HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
+        applyEffects(target);
+        NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);
+        if (target instanceof ServerPlayer p) {
+            p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);
+            sync(p, 0, jail ? 0 : g.needed);
+        }
+        return true;
+    }
+
+    private static void applyEffects(LivingEntity target) {
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, false));
+    }
+
+    private static void clearEffects(LivingEntity target) {
+        target.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        target.removeEffect(MobEffects.WEAKNESS);
+    }
+
+    /** Une pression d'évasion d'un joueur retenu par la chaîne. @return true si ce joueur est retenu (pression consommée). */
+    public static boolean struggle(ServerPlayer player) {
+        Grip g = holdingTarget(player);
+        if (g == null) return false;
+        if (g.jail) return true; // Zetsu : rien à faire
+        g.progress++;
+        if (g.progress >= g.needed) release(player.level(), g, true);
+        else sync(player, g.progress, g.needed);
+        return true;
+    }
+
+    /** Arrête la prise de ce Kurapika (relancer la technique). */
+    public static void end(LivingEntity owner) {
+        Grip g = holding(owner);
+        if (g != null) release(owner.level(), g, false);
+    }
+
+    /** Fin de la prise. {@code broken} : la cible s'est libérée. La recharge de Kurapika démarre dans tous les cas. */
+    private static void release(net.minecraft.world.level.Level level, Grip g, boolean broken) {
+        if (BY_OWNER.remove(g.owner, g) && level instanceof ServerLevel sl) {
+            var owner = sl.getEntity(g.owner);
+            var target = sl.getEntity(g.target);
+            if (owner instanceof LivingEntity o) {
+                HunterData od = HunterStats.get(o);
+                od.setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 0f);
+                od.setReadyAt(Techniques.KURAPIKA_CHAIN_JAIL.id(), sl.getGameTime() + Techniques.KURAPIKA_CHAIN_JAIL.cooldownFor(od));
+            }
+            if (target instanceof LivingEntity t) {
+                clearEffects(t);
+                if (t instanceof ServerPlayer p) {
+                    sync(p, 0, 0);
+                    if (broken) p.displayClientMessage(Component.translatable("message.hxh.chain_broken"), true);
+                }
+                if (broken) NenFx.impactOn((LivingEntity) (owner instanceof LivingEntity ? owner : t), t, 0.8f, NenFx.CONJURER);
+            }
+        }
+    }
+
+    private static void sync(ServerPlayer player, int progress, int needed) {
+        var payload = new com.evandouard.hxh.network.ControlStatePayload(progress, needed);
+        if (player.connection == null || !player.connection.hasChannel(payload)) return;
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, payload);
+    }
+
+    private static void tick(MinecraftServer server) {
+        if (BY_OWNER.isEmpty()) return;
+        long now = server.overworld().getGameTime();
+        for (Grip g : new ArrayList<>(BY_OWNER.values())) {
+            ServerLevel level = null;
+            LivingEntity owner = null, target = null;
+            for (ServerLevel l : server.getAllLevels()) {
+                var o = l.getEntity(g.owner);
+                if (o instanceof LivingEntity lo) { owner = lo; level = l; }
+            }
+            if (owner == null) { BY_OWNER.remove(g.owner); continue; }
+            var t = level.getEntity(g.target);
+            if (t instanceof LivingEntity lt) target = lt;
+            if (target == null || !target.isAlive() || !owner.isAlive() || now >= g.until) {
+                release(level, g, false);
+                continue;
+            }
+            // trop loin : la chaîne tire la cible vers Kurapika
+            double dist = owner.distanceTo(target);
+            if (dist > MAX_DISTANCE) {
+                Vec3 pull = owner.position().subtract(target.position()).normalize().scale(0.6);
+                target.setDeltaMovement(pull.x, Math.max(target.getDeltaMovement().y, 0.1), pull.z);
+                target.hurtMarked = true;
+            }
+            if (now % 20 == 0) applyEffects(target);
+            if (now % 40 == 0) NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);
+            if (g.jail) {
+                HunterData td = HunterStats.get(target);
+                if (td.nenUnlocked() && td.mode() != NenMode.ZETSU) td.setMode(NenMode.ZETSU);
+                continue;
+            }
+            // la progression retombe ; un mob se débat seul (plus vite s'il est plus fort que la volonté de Kurapika)
+            if (now % 10 == 0 && g.progress > 0 && target instanceof ServerPlayer p) {
+                g.progress--;
+                sync(p, g.progress, g.needed);
+            }
+            if (!(target instanceof ServerPlayer) && now % 10 == 0) {
+                int str = HunterStats.get(target).level(Stat.STRENGTH), will = HunterStats.get(owner).level(Stat.WILLPOWER);
+                if (target.getRandom().nextFloat() < (str + 1f) / (str + will + 6f) * 0.5f) g.progress++;
+                if (g.progress >= g.needed) release(level, g, true);
+            }
+        }
+    }
+}

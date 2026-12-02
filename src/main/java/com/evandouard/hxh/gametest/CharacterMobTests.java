@@ -138,6 +138,37 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
+        var victim = helper.makeMockServerPlayerInLevel();
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 4.5));
+        victim.moveTo(at.x, at.y, at.z);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "la chaîne attrape la cible en face");
+        helper.assertTrue(victim.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "lenteur");
+        var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);
+        helper.assertTrue(g != null && !g.jail, "prise normale");
+        for (int i = 0; i < g.needed - 1; i++) com.evandouard.hxh.control.ChainGrip.struggle(victim);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) != null, "pas libre avant la dernière pression");
+        com.evandouard.hxh.control.ChainGrip.struggle(victim);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "libre après les pressions");
+        helper.assertTrue(!victim.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "la lenteur est nettoyée");
+        // aura sous 15 % : Zetsu et chaîne incassable
+        var vd = com.evandouard.hxh.stats.HunterStats.get(victim);
+        vd.setNenUnlocked(true);
+        vd.setAuraMax(100);
+        vd.setAura(5);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "seconde prise");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "prison");
+        helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "la cible passe en Zetsu");
+        for (int i = 0; i < 100; i++) com.evandouard.hxh.control.ChainGrip.struggle(victim);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) != null, "la prison ne se brise pas en martelant");
+        com.evandouard.hxh.control.ChainGrip.end(kurapika);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "Kurapika la relâche");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

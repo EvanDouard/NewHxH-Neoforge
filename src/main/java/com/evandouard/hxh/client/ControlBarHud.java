@@ -14,6 +14,10 @@ public final class ControlBarHud {
 
     private ControlBarHud() {}
 
+    public static boolean active() {
+        return needed > 0;
+    }
+
     public static void update(int progress, int needed) {
         ControlBarHud.progress = progress;
         ControlBarHud.needed = needed;

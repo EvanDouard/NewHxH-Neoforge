@@ -24,7 +24,7 @@ public final class ControlStruggleClient {
         var p = mc.player;
         if (p == null) { wasDown = false; return; }
         boolean down = mc.options.keyJump.isDown();
-        if (down && !wasDown && p.isSpectator() && mc.screen == null) PacketDistributor.sendToServer(ControlStrugglePayload.INSTANCE);
+        if (down && !wasDown && (p.isSpectator() || ControlBarHud.active()) && mc.screen == null) PacketDistributor.sendToServer(ControlStrugglePayload.INSTANCE);
         wasDown = down;
     }
 }

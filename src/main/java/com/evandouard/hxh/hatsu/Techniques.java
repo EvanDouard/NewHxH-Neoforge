@@ -122,9 +122,39 @@ public final class Techniques {
     }
 
     // ---------- Kurapika : chaînes ----------
-    public static final Technique KURAPIKA_CHAIN_JAIL = register(new Strike("kurapika_chain_jail", NenType.CONJURER, 45, 400,
-            8, 0.95, 1f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 100, 6), new Effect(MobEffects.WEAKNESS, 100, 1)),
-            new Look(Style.CHAIN, NenFx.CONJURER, 1f), SoundEvents.CHAIN_PLACE)).requiresNenLevel(5);
+    /**
+     * Chain Jail / Grab Chain : voir {@link com.evandouard.hxh.control.ChainGrip}. À bascule : un second lancement
+     * relâche la cible, et la recharge démarre alors.
+     */
+    public static final Technique KURAPIKA_CHAIN_JAIL = register(new Technique("kurapika_chain_jail", NenType.CONJURER, 45, 400) {
+        @Override
+        public boolean toggles() {
+            return true;
+        }
+
+        @Override
+        public double aiRange() {
+            return com.evandouard.hxh.control.ChainGrip.RANGE;
+        }
+
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.chain_grip",
+                    Math.round(com.evandouard.hxh.control.ChainGrip.RANGE), Math.round(com.evandouard.hxh.control.ChainGrip.MAX_DISTANCE));
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            sound(caster, SoundEvents.CHAIN_PLACE);
+            return com.evandouard.hxh.control.ChainGrip.grab(caster, power);
+        }
+
+        @Override
+        public void end(LivingEntity caster) {
+            super.end(caster);
+            com.evandouard.hxh.control.ChainGrip.end(caster);
+        }
+    }).requiresNenLevel(5);
     public static final Technique KURAPIKA_HOLY_CHAIN = register(new SelfHeal("kurapika_holy_chain", NenType.CONJURER, 35, 300,
             8f, new Look(Style.HOLY_CHAIN, NenFx.CONJURER, 1f), SoundEvents.CHAIN_PLACE));
 

@@ -221,7 +221,7 @@
   "technique.hxh.gon_paper": "Jajanken : Papier",
   "technique.hxh.killua_thunderbolt": "Foudre",
   "technique.hxh.killua_godspeed": "Godspeed",
-  "technique.hxh.kurapika_chain_jail": "Prison de chaînes",
+  "technique.hxh.kurapika_chain_jail": "Chaîne d'emprise",
   "technique.hxh.kurapika_holy_chain": "Chaîne sacrée",
   "technique.hxh.leorio_remote_punch": "Coup à distance",
   "technique.hxh.leorio_shockwave": "Onde de choc",
@@ -500,7 +500,7 @@
   "technique.hxh.gon_paper.desc": "Gon ouvre la main et libère son aura d'un coup : un cône d'émission qui frappe tout ce qui est devant lui et le projette loin (catégorie Émission : 80 % pour Gon).",
   "technique.hxh.killua_thunderbolt.desc": "Décharge électrique qui paralyse presque complètement la cible.",
   "technique.hxh.killua_godspeed.desc": "Son corps réagit par réflexe électrique : vitesse III pendant 10 s, et le monde autour de Killua se ralentit (50 blocs), sauf ceux qui sont en Godspeed ou dont la Vitesse est de 90 ou plus.",
-  "technique.hxh.kurapika_chain_jail.desc": "La chaîne immobilise la cible (lenteur VII) et l'affaiblit pendant 5 s.",
+  "technique.hxh.kurapika_chain_jail.desc": "La chaîne retient la cible en face (12 blocs) : Lenteur VII et Faiblesse, et la tire vers toi au-delà de 10 blocs. Elle tient jusqu'à ce que tu relances la technique (la recharge démarre alors) ; la cible s'en libère en martelant la touche de saut (mobs : toute seule), difficulté selon ta Volonté contre sa Force, et cela nettoie la Lenteur et la Faiblesse. Cible sous 15 % d'aura : elle passe en Zetsu et la chaîne ne peut plus être brisée.",
   "technique.hxh.kurapika_holy_chain.desc": "La chaîne du pouce soigne 8 PV.",
   "technique.hxh.pitou_terpsichora.desc": "Sur un mob ou un joueur en face (8 blocs) : ses fils le prennent pour toujours (5 au plus, le 6e libère le 1er ; un joueur peut s'échapper en martelant le saut). Sans cible : Pitou se manipule elle-même (Force II, Vitesse II, Saut II) en dépensant de l'aura chaque seconde ; relancer coupe, et la recharge démarre alors.",
   "technique.hxh.pitou_doctor_blythe.desc": "La poupée-chirurgienne apparaît au-dessus du blessé devant toi (ou de toi-même) et le recoud : 16 PV en 4 s. Tu restes immobile pendant l'opération.",
@@ -2176,5 +2176,9 @@
   "technique.hxh.illumi_control_needle": "Aiguille de contrôle",
   "technique.hxh.illumi_control_needle.desc": "Une aiguille plantée dans un mob ou un joueur (10 blocs) : il combat pour toi sans limite de durée. 5 cibles au plus : la 6e libère la 1re. Un joueur peut s'échapper en martelant la touche de saut. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi.",
   "technique.hxh.cond.control_needle": "Portée %s, écart de Nen max %s, %s cibles au plus",
-  "technique.hxh.cond.terpsichora": "Portée %s, %s cibles au plus ; sur soi : %s aura par seconde"
+  "technique.hxh.cond.terpsichora": "Portée %s, %s cibles au plus ; sur soi : %s aura par seconde",
+  "technique.hxh.cond.chain_grip": "Portée %s, tire au-delà de %s blocs",
+  "message.hxh.chain_grab": "Une chaîne t'agrippe ! Martèle la touche de saut (%s pressions).",
+  "message.hxh.chain_jail": "Une chaîne te lie et ton aura s'éteint : tu ne peux plus la briser.",
+  "message.hxh.chain_broken": "Tu brises la chaîne !"
 }
