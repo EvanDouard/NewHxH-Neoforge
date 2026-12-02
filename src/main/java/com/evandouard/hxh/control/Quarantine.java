@@ -38,6 +38,7 @@ public final class Quarantine {
         final long until;
         final List<BlockPos> positions = new ArrayList<>();
         final List<BlockState> originals = new ArrayList<>();
+        final List<UUID> bound = new ArrayList<>(); // ceux qui ne peuvent plus se téléporter
 
         Cube(ResourceKey<Level> dimension, long until) {
             this.dimension = dimension;
@@ -83,6 +84,10 @@ public final class Quarantine {
                 }
         CUBES.put(caster.getUUID(), cube);
         for (LivingEntity e : inside) {
+            if (e != caster) { // personne ne s'échappe en se téléportant
+                e.getPersistentData().putLong(com.evandouard.hxh.hatsu.Characters.RULES_KEY, cube.until);
+                cube.bound.add(e.getUUID());
+            }
             double x = Math.max(cx + 0.5 - (RADIUS - 1), Math.min(cx + 0.5 + (RADIUS - 1), e.getX()));
             double z = Math.max(cz + 0.5 - (RADIUS - 1), Math.min(cz + 0.5 + (RADIUS - 1), e.getZ()));
             if (x != e.getX() || z != e.getZ()) e.teleportTo(x, e.getY(), z);
@@ -104,6 +109,11 @@ public final class Quarantine {
 
     private static void restore(ServerLevel level, Cube cube) {
         if (level == null) return;
+        for (UUID id : cube.bound) {
+            var e = level.getEntity(id);
+            if (e != null && e.getPersistentData().getLong(com.evandouard.hxh.hatsu.Characters.RULES_KEY) == cube.until)
+                e.getPersistentData().remove(com.evandouard.hxh.hatsu.Characters.RULES_KEY);
+        }
         var barrier = ModBlocks.NEN_BARRIER.get();
         for (int i = 0; i < cube.positions.size(); i++) {
             BlockPos pos = cube.positions.get(i);
