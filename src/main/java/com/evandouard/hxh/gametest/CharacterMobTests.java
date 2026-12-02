@@ -237,6 +237,7 @@ public final class CharacterMobTests {
         onLine.setNoAi(true);
         behind.setNoAi(true);
         side.setNoAi(true);
+        kura.setNoAi(true); // sinon il se tourne ou marche pendant l'attente entre les deux tirs
         kura.setYRot(0f); // vers le sud (+z)
         kura.setXRot(0f);
         kura.setYHeadRot(0f);
