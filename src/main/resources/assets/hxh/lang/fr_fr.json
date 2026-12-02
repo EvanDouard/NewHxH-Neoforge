@@ -2169,5 +2169,8 @@
   "gamerule.hxhNoResourceCost": "HxH (test) : aucun coût en ressource du personnage (électricité, Prière…)",
   "message.hxh.control_start": "Tu es contrôlé ! Martèle la touche de saut pour t'échapper (%s pressions).",
   "message.hxh.control_struggle": "Évasion : %s / %s",
-  "message.hxh.control_free": "Tu reprends le contrôle de ton corps."
+  "message.hxh.control_free": "Tu reprends le contrôle de ton corps.",
+  "entity.hxh.player_double": "Double de joueur",
+  "hud.hxh.control_bar": "Tu es contrôlé !",
+  "hud.hxh.control_hint": "Martèle la touche de saut pour t'échapper"
 }

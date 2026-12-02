@@ -2169,5 +2169,8 @@
   "gamerule.hxhNoResourceCost": "HxH (test): no character resource cost (electricity, prayer…)",
   "message.hxh.control_start": "You are being controlled! Mash the jump key to break free (%s presses).",
   "message.hxh.control_struggle": "Breaking free: %s / %s",
-  "message.hxh.control_free": "You regain control of your body."
+  "message.hxh.control_free": "You regain control of your body.",
+  "entity.hxh.player_double": "Player double",
+  "hud.hxh.control_bar": "You are being controlled!",
+  "hud.hxh.control_hint": "Mash the jump key to break free"
 }

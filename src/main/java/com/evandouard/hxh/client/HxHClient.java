@@ -21,6 +21,7 @@ public final class HxHClient {
         CombatAnimClient.register();
         FearClient.register();
         FearClient.registerLayers(modEventBus);
+        ControlBarHud.register(modEventBus);
         AirJumpClient.register();
         ControlStruggleClient.register();
         NenFxClient.register();

@@ -75,17 +75,26 @@ public final class CharacterMobTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void playerControlLeavesABodyAndCanBeBrokenByMashing(GameTestHelper helper) {
         var player = helper.makeMockServerPlayerInLevel();
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_HELMET));
+        com.evandouard.hxh.stats.HunterStats.get(player).setLevel(com.evandouard.hxh.data.Stat.STRENGTH, 12);
         Zombie master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 2);
         helper.assertTrue(com.evandouard.hxh.control.PlayerControl.control(master, player, 600), "contrôle pris");
         helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "joueur marqué contrôlé");
-        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class,
+        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.control.PlayerDoubleEntity.class,
                 new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(8)).isEmpty(), "un corps double existe");
+        var body = helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.control.PlayerDoubleEntity.class,
+                new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(8)).get(0);
+        helper.assertTrue(body.owner().filter(player.getUUID()::equals).isPresent(), "le double porte la peau du joueur");
+        helper.assertTrue(body.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(net.minecraft.world.item.Items.DIAMOND_HELMET),
+                "le double porte l'armure du joueur");
+        helper.assertTrue(com.evandouard.hxh.stats.HunterStats.get(body).level(com.evandouard.hxh.data.Stat.STRENGTH) == 12,
+                "le double a les stats du joueur");
         int needed = com.evandouard.hxh.control.PlayerControl.pressesNeeded(master, player);
         for (int i = 0; i < needed - 1; i++) com.evandouard.hxh.control.PlayerControl.struggle(player);
         helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "pas encore libre avant la dernière pression");
         com.evandouard.hxh.control.PlayerControl.struggle(player);
         helper.assertTrue(!com.evandouard.hxh.control.PlayerControl.isControlled(player), "libre après les pressions");
-        helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class,
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.control.PlayerDoubleEntity.class,
                 new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(8)).isEmpty(), "le corps double a disparu");
         helper.succeed();
     }

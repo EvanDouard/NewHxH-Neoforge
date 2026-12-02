@@ -15,6 +15,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<NpcEntity>> NPC = ENTITIES.register("npc",
             () -> EntityType.Builder.of(NpcEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).clientTrackingRange(10).build("npc"));
 
+    /** Double d'un joueur contrôlé par une capacité de contrôle (peau, équipement et stats du joueur). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.evandouard.hxh.control.PlayerDoubleEntity>> PLAYER_DOUBLE =
+            ENTITIES.register("player_double", () -> EntityType.Builder.of(com.evandouard.hxh.control.PlayerDoubleEntity::new,
+                    MobCategory.MISC).sized(0.6f, 1.8f).clientTrackingRange(10).noSave().build("player_double"));
+
     /** Projectiles de Nen (boule de la Pierre de Gon, lame des Ciseaux…). */
     public static final DeferredHolder<EntityType<?>, EntityType<com.evandouard.hxh.hatsu.NenProjectile>> NEN_PROJECTILE =
             ENTITIES.register("nen_projectile", () -> EntityType.Builder.<com.evandouard.hxh.hatsu.NenProjectile>of(
@@ -163,6 +168,7 @@ public final class ModEntities {
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(NPC.get(), NpcEntity.createAttributes().build());
+        event.put(PLAYER_DOUBLE.get(), com.evandouard.hxh.control.PlayerDoubleEntity.createAttributes().build());
         event.put(ARENA_FIGHTER.get(), com.evandouard.hxh.arena.ArenaFighterEntity.createAttributes().build());
         event.put(EXAM_CANDIDATE.get(), com.evandouard.hxh.exam.ExamCandidate.createAttributes().build());
         event.put(MIKE.get(), com.evandouard.hxh.beast.MikeEntity.createAttributes().build());

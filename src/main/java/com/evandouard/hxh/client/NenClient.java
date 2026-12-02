@@ -66,6 +66,7 @@ public final class NenClient {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
                 e -> {
                     e.registerEntityRenderer(com.evandouard.hxh.registry.ModEntities.NPC.get(), NpcRenderer::new);
+                    e.registerEntityRenderer(com.evandouard.hxh.registry.ModEntities.PLAYER_DOUBLE.get(), PlayerDoubleRenderer::new);
                     e.registerEntityRenderer(com.evandouard.hxh.registry.ModEntities.ARENA_FIGHTER.get(), ArenaFighterRenderer::new);
                     e.registerEntityRenderer(com.evandouard.hxh.registry.ModEntities.EXAM_CANDIDATE.get(), ExamCandidateRenderer::new);
                     e.registerEntityRenderer(com.evandouard.hxh.registry.ModEntities.NEN_PROJECTILE.get(), NenProjectileRenderer::new);

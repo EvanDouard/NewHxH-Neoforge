@@ -2,7 +2,8 @@ package com.evandouard.hxh.control;
 
 import com.evandouard.hxh.combat.Combat;
 import com.evandouard.hxh.hatsu.Specials;
-import com.evandouard.hxh.npc.NpcEntity;
+import com.evandouard.hxh.data.ModAttachments;
+import com.evandouard.hxh.stats.HunterStats;
 import com.evandouard.hxh.registry.ModEntities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -10,8 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.level.GameType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -86,19 +85,19 @@ public final class PlayerControl {
     /** Prend le contrôle du joueur pour {@code ticks} ticks. @return false si impossible. */
     public static boolean control(LivingEntity controller, ServerPlayer target, long ticks) {
         if (!(target.level() instanceof ServerLevel level) || !canControl(controller, target)) return false;
-        NpcEntity body = ModEntities.NPC.get().create(level);
+        PlayerDoubleEntity body = ModEntities.PLAYER_DOUBLE.get().create(level);
         if (body == null) return false;
-        body.setNpcId("navigator");
+        body.setOwner(target.getUUID(), false);
         body.setCustomName(target.getName());
         body.moveTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
         body.setYHeadRot(target.getYHeadRot());
-        // Le corps reprend la force du joueur
-        body.getAttribute(Attributes.MAX_HEALTH).setBaseValue(target.getMaxHealth());
-        body.setHealth(target.getHealth());
-        body.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Math.max(2.0, target.getAttributeValue(Attributes.ATTACK_DAMAGE)));
-        body.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(target.getAttributeValue(Attributes.MOVEMENT_SPEED));
+        body.setYBodyRot(target.yBodyRot);
+        // Le corps reprend l'équipement (armure, armes) et toutes les données Hunter : stats, Nen, kit, techniques
         for (EquipmentSlot slot : EquipmentSlot.values()) body.setItemSlot(slot, target.getItemBySlot(slot).copy());
-        body.goalSelector.addGoal(2, new MeleeAttackGoal(body, 1.2, true));
+        var provider = level.registryAccess();
+        body.getData(ModAttachments.HUNTER).deserializeNBT(provider, target.getData(ModAttachments.HUNTER).serializeNBT(provider));
+        HunterStats.applyAttributes(body);
+        body.setHealth(Math.max(1f, Math.min(body.getMaxHealth(), target.getHealth() / target.getMaxHealth() * body.getMaxHealth())));
         body.getPersistentData().putUUID(Specials.CONTROLLED_BY, controller.getUUID());
         body.getPersistentData().putLong(Specials.CONTROLLED_UNTIL, level.getGameTime() + ticks);
         level.addFreshEntity(body);
@@ -109,6 +108,7 @@ public final class PlayerControl {
         target.setGameMode(GameType.SPECTATOR);
         target.setCamera(body);
         target.displayClientMessage(Component.translatable("message.hxh.control_start", hold.needed), true);
+        sync(target, 0, hold.needed);
         return true;
     }
 
@@ -117,8 +117,8 @@ public final class PlayerControl {
         Hold h = HOLDS.get(player.getUUID());
         if (h == null) return;
         h.progress++;
-        player.displayClientMessage(Component.translatable("message.hxh.control_struggle", h.progress, h.needed), true);
         if (h.progress >= h.needed) release(player, true);
+        else sync(player, h.progress, h.needed);
     }
 
     public static int progressOf(ServerPlayer player) {
@@ -136,10 +136,18 @@ public final class PlayerControl {
         player.setGameMode(h.gameMode);
         if (found instanceof LivingEntity body) {
             player.teleportTo(level, body.getX(), body.getY(), body.getZ(), body.getYRot(), body.getXRot());
-            player.setHealth(Math.max(1f, Math.min(player.getMaxHealth(), body.getHealth())));
+            player.setHealth(Math.max(1f, Math.min(player.getMaxHealth(), body.getHealth() / body.getMaxHealth() * player.getMaxHealth())));
             body.discard();
         }
+        sync(player, 0, 0);
         if (message) player.displayClientMessage(Component.translatable("message.hxh.control_free"), true);
+    }
+
+    /** Envoie au joueur sa progression d'évasion (needed = 0 : barre masquée). Sans connexion (test), rien n'est envoyé. */
+    private static void sync(ServerPlayer player, int progress, int needed) {
+        if (player.connection == null) return;
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                new com.evandouard.hxh.network.ControlStatePayload(progress, needed));
     }
 
     private static void tick(net.minecraft.server.MinecraftServer server) {
@@ -155,14 +163,17 @@ public final class PlayerControl {
                 release(player, true);
                 continue;
             }
-            if (player.tickCount % DECAY_EVERY == 0 && h.progress > 0) h.progress--;
+            if (player.tickCount % DECAY_EVERY == 0 && h.progress > 0) {
+                h.progress--;
+                sync(player, h.progress, h.needed);
+            }
             if (player.getCamera() != body) player.setCamera(body);
         }
     }
 
     /** Le corps meurt : le joueur meurt avec lui. */
     private static void onDeath(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof NpcEntity npc)) return;
+        if (!(e.getEntity() instanceof PlayerDoubleEntity npc)) return;
         for (Hold h : new ArrayList<>(HOLDS.values())) {
             if (!h.body.equals(npc.getUUID())) continue;
             if (npc.level() instanceof ServerLevel level && level.getServer().getPlayerList().getPlayer(h.player) instanceof ServerPlayer player) {
