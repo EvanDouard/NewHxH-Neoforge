@@ -32,7 +32,7 @@ import java.util.UUID;
  * </ul>
  */
 public class NenProjectile extends Entity {
-    public static final int ORB = 0, BLADE = 1, CARD = 2;
+    public static final int ORB = 0, BLADE = 1, CARD = 2, SCALPEL = 3;
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> POWER = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.FLOAT);

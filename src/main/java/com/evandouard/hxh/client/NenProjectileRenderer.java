@@ -43,6 +43,20 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
             cardQuad(pose, buffers.getBuffer(RenderType.entityTranslucent(NenFxClient.CARD)));
             cardEdges(pose, buffers.getBuffer(RenderType.entityTranslucent(NenFxClient.WHITE)));
             pose.popPose();
+        } else if (e.kind() == NenProjectile.SCALPEL) {
+            // Bistouri de Nen : manche bleuté et lame d'argent effilée, pointe vers l'avant, qui tourne sur son axe
+            net.minecraft.world.phys.Vec3 center = e.getPosition(pt).add(0, e.getBbHeight() / 2, 0);
+            net.minecraft.world.phys.Vec3 eye = entityRenderDispatcher.camera.getPosition().subtract(center);
+            Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
+            net.minecraft.world.phys.Vec3 dir = e.getDeltaMovement().lengthSqr() > 1e-6 ? e.getDeltaMovement().normalize()
+                    : net.minecraft.world.phys.Vec3.directionFromRotation(e.getXRot(), e.getYRot());
+            java.util.List<net.minecraft.world.phys.Vec3> handle = new java.util.ArrayList<>(), blade = new java.util.ArrayList<>();
+            for (int i = 0; i <= 4; i++) handle.add(dir.scale(-0.5 + 0.4 * i / 4.0));
+            for (int i = 0; i <= 8; i++) blade.add(dir.scale(-0.1 + 0.55 * i / 8.0));
+            int rgb = color & 0xFFFFFF;
+            Mesh3D.tube(ctx, Mesh3D.glow(ctx), blade, t -> 0.07f * (1f - t) + 0.01f, rgb, 0.45f, 6, false);
+            Mesh3D.tube(ctx, Mesh3D.solid(ctx), handle, t -> 0.032f, AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 1f, 6, true);
+            Mesh3D.tube(ctx, Mesh3D.solid(ctx), blade, t -> 0.03f * (1f - t * t) + 0.004f, 0xE8EEF4, 1f, 6, true);
         } else {
             // Ciseaux : lame d'aura en croissant, en 3D (effilée aux deux bouts), à plat, pointes vers l'avant
             net.minecraft.world.phys.Vec3 center = e.getPosition(pt).add(0, e.getBbHeight() / 2, 0);

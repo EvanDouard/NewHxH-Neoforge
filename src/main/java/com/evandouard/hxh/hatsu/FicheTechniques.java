@@ -836,7 +836,7 @@ public final class FicheTechniques {
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            NenProjectile.launch(caster, NenProjectile.CARD, power, 6f * power, 0xFF9BC4FF);
+            NenProjectile.launch(caster, NenProjectile.SCALPEL, power, 6f * power, 0xFF9BC4FF);
             Kinds.sound(caster, SoundEvents.TRIDENT_THROW.value());
             return true;
         }
