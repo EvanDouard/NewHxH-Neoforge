@@ -72,6 +72,18 @@ public final class CharacterMobTests {
         }));
     }
 
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
+        var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);
+        cloud.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.evandouard.hxh.effect.ModEffects.FEAR, 100));
+        cloud.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100));
+        com.evandouard.hxh.stats.HunterEvents.stripFear(cloud);
+        var effects = cloud.getPotionContents().customEffects();
+        helper.assertTrue(effects.size() == 1 && effects.get(0).getEffect().is(net.minecraft.world.effect.MobEffects.POISON),
+                "le nuage garde le poison mais plus la Peur");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void kurapikaGetsHisChainsKit(GameTestHelper helper) {
         CharacterEntity kurapika = helper.spawn(ModEntities.KURAPIKA.get(), 1, 1, 1);

@@ -55,8 +55,18 @@ public final class HunterEvents {
     }
 
     /** Réapplique les effets des stats à chaque arrivée dans un monde (connexion, réapparition, dimension). */
+    /** Retire l'effet Peur d'un nuage persistant. */
+    public static void stripFear(net.minecraft.world.entity.AreaEffectCloud cloud) {
+        var contents = cloud.getPotionContents();
+        var kept = contents.customEffects().stream().filter(i -> !i.getEffect().is(com.evandouard.hxh.effect.ModEffects.FEAR)).toList();
+        if (kept.size() == contents.customEffects().size()) return;
+        cloud.setPotionContents(new net.minecraft.world.item.alchemy.PotionContents(contents.potion(), contents.customColor(), kept));
+    }
+
     private static void onJoinLevel(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
+        // Un creeper qui explose laisse un nuage avec ses effets actifs : la Peur ne doit pas s'y propager
+        if (event.getEntity() instanceof net.minecraft.world.entity.AreaEffectCloud cloud) stripFear(cloud);
         if (event.getEntity() instanceof LivingEntity living
                 && (living instanceof Player || living.hasData(ModAttachments.HUNTER))) {
             HunterStats.applyAttributes(living);
