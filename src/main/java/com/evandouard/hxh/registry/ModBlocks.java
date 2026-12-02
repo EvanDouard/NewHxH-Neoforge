@@ -29,6 +29,13 @@ public final class ModBlocks {
                     .sound(SoundType.GLASS)
                     .noOcclusion()));
 
+    /** Bloc de Nen de la quarantaine de Cheadle : indestructible, remplacé par le bloc d'origine à la fin. */
+    public static final DeferredBlock<net.minecraft.world.level.block.TransparentBlock> NEN_BARRIER = BLOCKS.register("nen_barrier",
+            () -> new net.minecraft.world.level.block.TransparentBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0f, 3600000.0f).sound(SoundType.GLASS).noOcclusion().noLootTable().lightLevel(s -> 4)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false)));
+
     /** Portail de la Tour Céleste, à poser dans le monde (en attendant la vraie tour). */
     public static final DeferredBlock<ArenaBlock> HEAVENS_ARENA_GATE = BLOCKS.register("heavens_arena_gate",
             () -> new ArenaBlock(ArenaBlock.Kind.GATE, BlockBehaviour.Properties.of()

@@ -39,6 +39,7 @@ public final class HxHMod {
         modEventBus.addListener(com.evandouard.hxh.registry.ModEntities::onSpawnPlacements);
         com.evandouard.hxh.control.PlayerControl.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.control.ChainGrip.register(NeoForge.EVENT_BUS);
+        com.evandouard.hxh.control.Quarantine.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(com.evandouard.hxh.quest.QuestRegistry::register);
         NeoForge.EVENT_BUS.addListener(com.evandouard.hxh.combat.DeathFx::onTick);
         NeoForge.EVENT_BUS.addListener(com.evandouard.hxh.meditation.MeditationShrines::onChunkLoad);

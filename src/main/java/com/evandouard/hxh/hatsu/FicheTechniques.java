@@ -756,58 +756,58 @@ public final class FicheTechniques {
     // Cheadle — Protocole de quarantaine, Soins renforcés, Instruments chirurgicaux
     // =====================================================================
     /**
-     * Protocole de quarantaine : Cheadle s'enferme 15 s avec l'ennemi devant elle (10 blocs) dans un cube de Nen de
-     * 4 blocs de rayon. Personne n'en sort, la cible ne peut pas se téléporter, et Cheadle y est plus forte
-     * (Force I, Résistance I).
+     * Protocole de quarantaine : Cheadle s'enferme 15 s avec l'ennemi devant elle (8 blocs) dans un cube de vrais
+     * blocs de Nen indestructibles (murs, plafond et sol ; voir {@link com.evandouard.hxh.control.Quarantine}), et y
+     * est plus forte (Force I, Résistance I). À bascule : un second lancement ouvre le cube, les blocs d'origine
+     * reviennent et la recharge démarre alors.
      */
     public static final Technique CHEADLE_QUARANTINE = register(new Technique("cheadle_quarantine", MANIPULATOR, 60, 900) {
         @Override
+        public boolean toggles() {
+            return true;
+        }
+
+        @Override
         public Component conditions() {
-            return Component.translatable("technique.hxh.cond.target", "10.0");
+            return Component.translatable("technique.hxh.cond.target", "8.0");
         }
 
         @Override
         public double aiRange() {
-            return 10;
+            return 8;
         }
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            if (!(caster.level() instanceof ServerLevel level)) return false;
-            LivingEntity t = Targeting.inFront(caster, 10, 0.9);
+            if (!(caster.level() instanceof ServerLevel)) return false;
+            LivingEntity t = Targeting.inFront(caster, 8, 0.9);
             if (t == null || Kinds.isAlly(caster, t)) return false;
-            Vec3 center = caster.position().add(t.position()).scale(0.5);
-            double r = 4;
+            if (!cheadleQuarantine(caster, t, power)) return false;
             int life = Math.round(300 * power);
             caster.addEffect(fx(MobEffects.DAMAGE_BOOST, life, 0), caster);
             caster.addEffect(fx(MobEffects.DAMAGE_RESISTANCE, life, 0), caster);
-            for (int tick = 0; tick < life; tick += 2) {
-                int k = tick;
-                NenTasks.later(tick, () -> {
-                    for (LivingEntity e : List.of(caster, t)) {
-                        if (!e.isAlive()) continue;
-                        Vec3 off = e.position().subtract(center);
-                        double d = Math.max(Math.abs(off.x), Math.abs(off.z));
-                        if (d > r - 0.5) {
-                            double sx = Math.max(-(r - 1), Math.min(r - 1, off.x)), sz = Math.max(-(r - 1), Math.min(r - 1, off.z));
-                            e.teleportTo(center.x + sx, e.getY(), center.z + sz);
-                            e.setDeltaMovement(e.getDeltaMovement().multiply(0, 1, 0));
-                            e.hurtMarked = true;
-                        }
-                    }
-                    t.getPersistentData().putLong(Characters.RULES_KEY, level.getGameTime() + 4);
-                    if (k % 10 == 0)
-                        for (int a = -4; a <= 4; a += 2)
-                            for (int side = 0; side < 4; side++) {
-                                double x = side < 2 ? (side == 0 ? -r : r) : a, z = side < 2 ? a : (side == 2 ? -r : r);
-                                NenFx.impactAt(level, center.add(x, 1 + (k / 10 % 3), z), 0.9f, 0xFF9BC4FF);
-                            }
-                });
-            }
             Kinds.sound(caster, SoundEvents.IRON_DOOR_CLOSE);
             return true;
         }
+
+        @Override
+        public void end(LivingEntity caster) {
+            super.end(caster);
+            com.evandouard.hxh.control.Quarantine.close(caster);
+            caster.removeEffect(MobEffects.DAMAGE_BOOST);
+            caster.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+            Kinds.sound(caster, SoundEvents.IRON_DOOR_OPEN);
+        }
     }).requiresNenLevel(30);
+
+    /** Ouvre la quarantaine de Cheadle sur une cible précise (tests et IA). */
+    public static boolean cheadleQuarantine(LivingEntity caster, LivingEntity target, float power) {
+        Vec3 center = caster.position().add(target.position()).scale(0.5);
+        int life = Math.round(300 * power);
+        if (!com.evandouard.hxh.control.Quarantine.open(caster, center, life, List.of(caster, target))) return false;
+        data(caster).setKitValue(Technique.FLAG_PREFIX + CHEADLE_QUARANTINE.id(), 1f);
+        return true;
+    }
 
     /** Soins renforcés : Cheadle se soigne (8 PV) et reprend un peu d'aura (15). */
     public static final Technique CHEADLE_ENHANCED_CARE = register(new Technique("cheadle_enhanced_care", MANIPULATOR, 30, 400) {

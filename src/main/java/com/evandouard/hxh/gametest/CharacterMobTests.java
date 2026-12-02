@@ -168,6 +168,33 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void cheadleQuarantineBuildsRealBlocksAndRestoresThem(GameTestHelper helper) {
+        Zombie cheadle = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 4, 2, 4);
+        Zombie target = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 6, 2, 4);
+        var level = helper.getLevel();
+        var floor = cheadle.blockPosition().below(2); // un bloc de pierre sous le futur sol du cube
+        level.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.cheadleQuarantine(cheadle, target, 1f), "quarantaine ouverte");
+        int n = com.evandouard.hxh.control.Quarantine.blockCount(cheadle);
+        helper.assertTrue(n > 150, "des centaines de blocs de Nen posés : " + n);
+        var barrier = com.evandouard.hxh.registry.ModBlocks.NEN_BARRIER.get();
+        int walls = 0;
+        var c = cheadle.blockPosition();
+        for (int dy = -1; dy <= com.evandouard.hxh.control.Quarantine.HEIGHT; dy += com.evandouard.hxh.control.Quarantine.HEIGHT + 1)
+            if (level.getBlockState(new net.minecraft.core.BlockPos(c.getX() + 1, c.getY() + dy, c.getZ())).is(barrier)) walls++;
+        helper.assertTrue(walls == 2, "sol et plafond en blocs de Nen");
+        com.evandouard.hxh.hatsu.FicheTechniques.CHEADLE_QUARANTINE.end(cheadle);
+        helper.assertTrue(!com.evandouard.hxh.control.Quarantine.isOpen(cheadle), "fermée");
+        helper.assertTrue(level.getBlockState(floor).is(net.minecraft.world.level.block.Blocks.STONE) || !level.getBlockState(floor).is(barrier),
+                "le décor d'origine est revenu (plus de bloc de Nen)");
+        int left = 0;
+        for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) for (int dy = -3; dy <= 7; dy++)
+            if (level.getBlockState(c.offset(dx, dy, dz)).is(barrier)) left++;
+        helper.assertTrue(left == 0, "plus aucun bloc de Nen après la fermeture : " + left);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

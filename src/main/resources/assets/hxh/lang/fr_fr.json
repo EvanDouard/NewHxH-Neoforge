@@ -2063,7 +2063,7 @@
   "technique.hxh.hisoka_projectile_return": "Renvoi de projectile",
   "technique.hxh.hisoka_projectile_return.desc": "Un écran d'aura élastique devant toi pendant 3 s (Résistance I) : les projectiles qui arrivent sur toi repartent vers leur lanceur. Une boule de Jajanken est trop puissante pour être renvoyée.",
   "technique.hxh.cheadle_quarantine": "Protocole de quarantaine",
-  "technique.hxh.cheadle_quarantine.desc": "Cheadle s'enferme 15 s avec l'ennemi devant elle (10 blocs) dans un cube de Nen de 4 blocs de rayon. Personne n'en sort, la cible ne peut pas se téléporter, et Cheadle y gagne Force I et Résistance I.",
+  "technique.hxh.cheadle_quarantine.desc": "Cheadle s'enferme 15 s avec l'ennemi devant elle (8 blocs) dans un cube de vrais blocs de Nen indestructibles (murs, plafond et sol) de 4 blocs de rayon ; elle y gagne Force I et Résistance I. Relancer la technique ouvre le cube : les blocs d'origine reviennent et la recharge démarre alors.",
   "technique.hxh.cheadle_enhanced_care": "Soins renforcés",
   "technique.hxh.cheadle_enhanced_care.desc": "Cheadle se soigne (8 PV) et reprend un peu d'aura (15).",
   "technique.hxh.cheadle_surgical_tools": "Instruments chirurgicaux",
@@ -2180,5 +2180,6 @@
   "technique.hxh.cond.chain_grip": "Portée %s, tire au-delà de %s blocs",
   "message.hxh.chain_grab": "Une chaîne t'agrippe ! Martèle la touche de saut (%s pressions).",
   "message.hxh.chain_jail": "Une chaîne te lie et ton aura s'éteint : tu ne peux plus la briser.",
-  "message.hxh.chain_broken": "Tu brises la chaîne !"
+  "message.hxh.chain_broken": "Tu brises la chaîne !",
+  "block.hxh.nen_barrier": "Bloc de Nen (quarantaine)"
 }

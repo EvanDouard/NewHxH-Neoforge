@@ -2063,7 +2063,7 @@
   "technique.hxh.hisoka_projectile_return": "Projectile Return",
   "technique.hxh.hisoka_projectile_return.desc": "An elastic aura screen in front of you for 3 s (Resistance I): projectiles coming at you fly back toward their thrower. A Jajanken orb is too powerful to send back.",
   "technique.hxh.cheadle_quarantine": "Quarantine Protocol",
-  "technique.hxh.cheadle_quarantine.desc": "Cheadle locks herself in with the enemy in front of her (10 blocks) for 15 s, inside a Nen cube 4 blocks in radius. No one gets out, the target cannot teleport, and Cheadle gains Strength I and Resistance I there.",
+  "technique.hxh.cheadle_quarantine.desc": "Cheadle locks herself in with the enemy in front of her (8 blocks) for 15 s inside a cube of real, unbreakable Nen blocks (walls, ceiling and floor), 4 blocks in radius; she gains Strength I and Resistance I there. Recasting opens the cube: the original blocks return and the cooldown starts then.",
   "technique.hxh.cheadle_enhanced_care": "Enhanced Care",
   "technique.hxh.cheadle_enhanced_care.desc": "Cheadle heals herself (8 HP) and recovers a little aura (15).",
   "technique.hxh.cheadle_surgical_tools": "Surgical Tools",
@@ -2180,5 +2180,6 @@
   "technique.hxh.cond.chain_grip": "Range %s, pulls beyond %s blocks",
   "message.hxh.chain_grab": "A chain grips you! Mash the jump key (%s presses).",
   "message.hxh.chain_jail": "A chain binds you and your aura fades: you can no longer break it.",
-  "message.hxh.chain_broken": "You break the chain!"
+  "message.hxh.chain_broken": "You break the chain!",
+  "block.hxh.nen_barrier": "Nen block (quarantine)"
 }
