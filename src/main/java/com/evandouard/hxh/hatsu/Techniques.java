@@ -157,8 +157,39 @@ public final class Techniques {
             com.evandouard.hxh.control.ChainGrip.end(caster);
         }
     }).requiresNenLevel(5);
-    public static final Technique KURAPIKA_HOLY_CHAIN = register(new SelfHeal("kurapika_holy_chain", NenType.CONJURER, 35, 300,
-            8f, new Look(Style.HOLY_CHAIN, NenFx.CONJURER, 1f), SoundEvents.CHAIN_PLACE));
+    /** Portée (blocs) à laquelle la chaîne sainte soigne un mob ou un joueur en face de Kurapika. */
+    public static final double HOLY_CHAIN_RANGE = 8;
+
+    /**
+     * Chaîne sainte : soigne la cible en face (mob ou joueur, 8 blocs) d'un trait de chaîne ; sans personne en face,
+     * Kurapika se soigne lui-même.
+     */
+    public static final Technique KURAPIKA_HOLY_CHAIN = register(new Technique("kurapika_holy_chain", NenType.CONJURER, 35, 300) {
+        @Override
+        public boolean isHeal() {
+            return true;
+        }
+
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.target", "8.0");
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            LivingEntity t = Targeting.inFront(caster, HOLY_CHAIN_RANGE, 0.9);
+            if (t == null || t == caster) {
+                caster.heal(8f * power);
+                showSelf(new Look(Style.HOLY_CHAIN, NenFx.CONJURER, 1f), caster, 40);
+            } else {
+                t.heal(8f * power);
+                NenFx.chain(caster, t, t.getBoundingBox().getCenter(), NenFx.CONJURER, 20);
+                NenFx.flare(t, 1f, NenFx.CONJURER);
+            }
+            sound(caster, SoundEvents.CHAIN_PLACE);
+            return true;
+        }
+    });
 
     // ---------- Leorio : émission ----------
     public static final Technique LEORIO_REMOTE_PUNCH = register(new Strike("leorio_remote_punch", NenType.EMITTER, 30, 120,

@@ -196,6 +196,20 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void holyChainHealsTheAllyInFront(GameTestHelper helper) {
+        var kura = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var ally = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
+        ally.setNoAi(true);
+        kura.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, ally.getEyePosition());
+        ally.setHealth(2f);
+        kura.setHealth(5f);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KURAPIKA_HOLY_CHAIN.perform(kura, 1f), "chaîne lancée");
+        helper.assertTrue(ally.getHealth() >= 9.9f, "l'allié en face est soigné : " + ally.getHealth());
+        helper.assertTrue(kura.getHealth() == 5f, "Kurapika ne se soigne pas quand quelqu'un est en face");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void neteroHandsStrikeWithTheStatueAndHoldTheTarget(GameTestHelper helper) {
         var netero = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         var victim = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
