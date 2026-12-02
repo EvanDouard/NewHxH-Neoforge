@@ -18,14 +18,33 @@ public final class DamageNumbers {
 
     public static void send(LivingEntity entity, float amount, boolean heal) {
         if (entity.level().isClientSide() || amount < 0.05f || amount > MAX_SHOWN) return;
-        com.evandouard.hxh.network.HxHNetwork.sendToTrackingAndSelf(entity, new DamageNumberPayload(entity.getId(), amount, heal, 0f, 0f));
+        com.evandouard.hxh.network.HxHNetwork.sendToTrackingAndSelf(entity, new DamageNumberPayload(entity.getId(), amount, heal, 0f, 0f, 0f));
     }
 
     /** Dégâts reçus : part physique (rouge), part du Nen (bleu), et ce que la défense a encaissé. */
     public static void sendHit(LivingEntity entity, float physical, float nen, float blocked) {
-        if (entity.level().isClientSide() || physical + nen < 0.05f && blocked < 0.5f || physical + nen > MAX_SHOWN) return;
+        sendHit(entity, physical, nen, blocked, 0f);
+    }
+
+    /** Idem, avec la part due à un passif (rose), déjà retirée de la part physique. */
+    public static void sendHit(LivingEntity entity, float physical, float nen, float blocked, float passive) {
+        float total = physical + nen + passive;
+        if (entity.level().isClientSide() || total < 0.05f && blocked < 0.5f || total > MAX_SHOWN) return;
         com.evandouard.hxh.network.HxHNetwork.sendToTrackingAndSelf(entity,
-                new DamageNumberPayload(entity.getId(), physical, false, nen, blocked));
+                new DamageNumberPayload(entity.getId(), physical, false, nen, blocked, passive));
+    }
+
+    /** Dégâts en plus apportés par un passif sur le prochain coup reçu par la cible (affichés en rose). */
+    private static final java.util.Map<LivingEntity, Float> PASSIVE = new java.util.WeakHashMap<>();
+
+    public static void notePassive(LivingEntity target, float amount) {
+        if (amount > 0f) PASSIVE.merge(target, amount, Float::sum);
+    }
+
+    /** Retire et rend la part de passif notée pour cette cible (0 s'il n'y en a pas). */
+    public static float takePassive(LivingEntity target) {
+        Float v = PASSIVE.remove(target);
+        return v == null ? 0f : v;
     }
 
     /** « -10 », « -2.5 », « +1 » : entier au-dessus de 10, sinon une décimale (sans « .0 »). */

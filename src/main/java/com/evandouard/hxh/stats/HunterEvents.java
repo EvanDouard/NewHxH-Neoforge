@@ -267,14 +267,17 @@ public final class HunterEvents {
         float damage = event.getNewDamage();
         if (event.getEntity().level().isClientSide()) return;
         float[] split = SPLIT.remove(event.getEntity());
+        float passive = com.evandouard.hxh.combat.DamageNumbers.takePassive(event.getEntity());
         if (damage <= 0) {
             if (split != null && split[1] >= 0.5f) com.evandouard.hxh.combat.DamageNumbers.sendHit(event.getEntity(), 0f, 0f, split[1]);
             return;
         }
         LAST_HURT.put(event.getEntity(), event.getEntity().level().getGameTime());
         float nenShare = split == null ? 0f : split[0];
-        com.evandouard.hxh.combat.DamageNumbers.sendHit(event.getEntity(), damage * (1 - nenShare), damage * nenShare,
-                split == null ? 0f : split[1]);
+        float physical = damage * (1 - nenShare);
+        float passiveShown = Math.min(passive, physical);
+        com.evandouard.hxh.combat.DamageNumbers.sendHit(event.getEntity(), physical - passiveShown, damage * nenShare,
+                split == null ? 0f : split[1], passiveShown);
         Entity attacker = event.getSource().getEntity();
         boolean melee = attacker != null && attacker == event.getSource().getDirectEntity();
         if (melee && attacker instanceof LivingEntity livingAttacker && trains(livingAttacker)) {

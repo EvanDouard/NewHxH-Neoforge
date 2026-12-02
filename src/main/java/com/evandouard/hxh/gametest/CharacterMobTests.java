@@ -195,6 +195,18 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void hisokaThrillBonusIsNotedForPinkNumber(GameTestHelper helper) {
+        var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var big = helper.spawn(net.minecraft.world.entity.EntityType.RAVAGER, 3, 1, 3);
+        float out = com.evandouard.hxh.hatsu.Passives.HISOKA_THRILL.modifyOutgoingMelee(hisoka, big, 10f);
+        helper.assertTrue(Math.abs(out - 13f) < 0.01f, "+30 % contre un gros adversaire : " + out);
+        float noted = com.evandouard.hxh.combat.DamageNumbers.takePassive(big);
+        helper.assertTrue(Math.abs(noted - 3f) < 0.01f, "3 points de passif notés pour le chiffre rose : " + noted);
+        helper.assertTrue(com.evandouard.hxh.combat.DamageNumbers.takePassive(big) == 0f, "la part notée est consommée");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void holyChainHealsTheAllyInFront(GameTestHelper helper) {
         var kura = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

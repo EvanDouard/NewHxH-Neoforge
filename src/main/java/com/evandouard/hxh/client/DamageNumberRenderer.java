@@ -31,7 +31,7 @@ public final class DamageNumberRenderer {
         long start;
         final float offsetX;
         /** Dégâts du Nen (bleu, à côté des rouges) et encaissés par la défense (gris, petit). */
-        float nen, blocked;
+        float nen, blocked, passive;
 
         Num(float amount, boolean heal, long start, float offsetX) {
             this.amount = amount;
@@ -67,6 +67,7 @@ public final class DamageNumberRenderer {
         Num n = new Num(p.amount(), p.heal(), now, (mc.level.random.nextFloat() - 0.5f) * 0.6f);
         n.nen = p.nen();
         n.blocked = p.blocked();
+        n.passive = p.passive();
         list.add(n);
     }
 
@@ -91,7 +92,7 @@ public final class DamageNumberRenderer {
             pose.pushPose();
             pose.translate(n.offsetX, entity.getBbHeight() + 0.9 + age * 0.03, 0);
             pose.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
-            float total = n.amount + n.nen;
+            float total = n.amount + n.nen + n.passive;
             float scale = 0.03f * (total >= 10 && !n.heal ? 1.3f : 1f);
             pose.scale(scale, -scale, scale);
             Matrix4f matrix = pose.last().pose();
@@ -109,6 +110,11 @@ public final class DamageNumberRenderer {
                 if (n.nen >= 0.05f) {
                     parts.add(Component.literal(DamageNumbers.format(n.nen, false)));
                     colors.add(0x4FA8FF);
+                }
+                // rose = bonus d'un passif (Frisson du combat de Hisoka)
+                if (n.passive >= 0.05f) {
+                    parts.add(Component.literal(DamageNumbers.format(n.passive, false)));
+                    colors.add(0xFF7AD9);
                 }
             }
             int gap = 4, width = -gap;

@@ -105,6 +105,8 @@ public final class Passives {
         @Override
         public float modifyOutgoingMelee(LivingEntity owner, LivingEntity target, float amount) {
             float bonus = Math.min(0.30f, Math.max(0f, target.getMaxHealth() - 20f) * 0.01f);
+            // la part due au Frisson est notée : le chiffre flottant la montre en rose, à part des dégâts rouges
+            com.evandouard.hxh.combat.DamageNumbers.notePassive(target, amount * bonus);
             return amount * (1f + bonus);
         }
     };
