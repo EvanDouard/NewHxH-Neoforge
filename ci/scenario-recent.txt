@@ -36,6 +36,9 @@ key key.hxh.minimap
 wait 200
 shot 99zzs_minimap_region_greed
 # --- Docteur Blythe sur un autre mob (régression : modèle absent, soin refusé aux mobs) ---
+# plateforme de pierre à l'air libre : le joueur, le porc et la poupée sont bien visibles
+cmd fill 67996 259 80996 68004 259 81008 minecraft:stone
+cmd fill 67996 260 80996 68004 270 81008 minecraft:air
 cmd gamemode survival
 cmd tp @s 68000 260 81000 0 0
 cmd hunter nen unlock
