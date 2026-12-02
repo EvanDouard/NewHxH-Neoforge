@@ -1080,7 +1080,7 @@ public final class Characters {
 
     /** Coup de yoyo de Killua : le yoyo file et frappe à 5 blocs. */
     public static final Technique KILLUA_YOYO = register(new Techniques.Strike("killua_yoyo", TRANSMUTER, 10, 60,
-            5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.BOLT, NenFx.TRANSMUTER, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK))
+            5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.YOYO, NEON_BLUE, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK))
             .costs(KitBars.ELECTRICITY, 10);
 
     /** Poing électrique de Killua : un coup chargé d'électricité qui paralyse un instant. */

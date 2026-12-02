@@ -745,6 +745,10 @@ public final class NenFxClient {
             thread(c, f, age);
             return;
         }
+        if (variant == NenFx.YOYO) {
+            yoyo(c, f, age);
+            return;
+        }
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
         // La cible est morte (ou a disparu) : la chaîne disparaît avec elle, elle ne reste pas dans l'air
@@ -879,6 +883,31 @@ public final class NenFxClient {
     }
 
     /** Fils de Nen (Machi, toiles) : fils fins et brillants qui se tendent puis enserrent, sans maillons. */
+    /** Yoyo de Nen : le disque file vers la cible, claque, et revient à la main en tirant son fil. */
+    private static void yoyo(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        Entity tgt = entity(f.target);
+        Vec3 from = src != null ? hand(src, c.pt) : f.at;
+        Vec3 to = tgt != null ? center(tgt, c.pt) : f.at;
+        Vec3 d = to.subtract(from);
+        if (d.lengthSqr() < 1e-4 || d.length() > 20) return;
+        float fade = age > f.duration - 4 ? Math.max(0, (f.duration - age) / 4f) : 1f;
+        float out = ease(age / 4f) * (1f - ease((age - 8f) / 6f)); // part, claque, revient
+        Vec3 disc = from.add(d.scale(out));
+        ribbon(c, RenderType.eyes(GLOW), from, disc, 0.03f, 0xFFFFFFFF, fade * 0.9f);
+        Vec3 axis = d.normalize();
+        Mesh3D.Ctx m = mesh(c);
+        int rgb = f.color & 0xFFFFFF;
+        Mesh3D.torus(m, Mesh3D.glow(m), disc, axis.cross(new Vec3(0, 1, 0)).lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : axis.cross(new Vec3(0, 1, 0)).normalize(),
+                0.2f, 0.07f, rgb, fade * 0.95f, 20, 6, false);
+        Mesh3D.sphere(m, Mesh3D.solid(m), disc, 0.1f, 0xE8F6FF, fade, 5, 8, null, true, false);
+        billboard(c, RenderType.eyes(GLOW), disc, 0.5f, age * 0.7f, 0xFF8FE3FF, fade * 0.5f);
+        if (tgt != null && !f.impactDone && age >= 3f) {
+            f.impactDone = true;
+            PENDING.add(localFx(NenFx.Kind.IMPACT, to, 0.8f, f.color, 6));
+        }
+    }
+
     private static void thread(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);

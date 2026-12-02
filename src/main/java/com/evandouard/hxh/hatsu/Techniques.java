@@ -383,6 +383,8 @@ public final class Techniques {
         CHAIN_THROW,
         /** Chaîne à seringue plantée dans la poitrine : l'aura remonte vers le lanceur. */
         STEAL_CHAIN,
+        /** Yoyo de Nen : un fil et un disque lumineux qui file vers la cible et revient. */
+        YOYO,
         /** Fils de Nen fins (Machi, toiles), sans maillons. */
         THREAD
     }
@@ -417,6 +419,10 @@ public final class Techniques {
             case CHAIN_THROW -> NenFx.chain(caster, target, end, look.color(), 14, NenFx.CHAIN_THROW);
             case STEAL_CHAIN -> NenFx.chain(caster, target, end, look.color(), target != null ? 30 : 14, NenFx.CHAIN_STEAL);
             case THREAD -> NenFx.chain(caster, target, end, look.color(), target != null ? holdTicks : 14, NenFx.THREAD);
+            case YOYO -> {
+                NenFx.chain(caster, target, end, look.color(), 16, NenFx.YOYO);
+                if (target != null) NenFx.crackle(target, look.color(), 20); // l'électricité reste sur la cible touchée
+            }
             case NEEDLE -> NenFx.needle(caster, target, end, target != null ? holdTicks : 14);
             default -> NenFx.impact(caster, at, look.size(), look.color());
         }
