@@ -26,7 +26,7 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 | # | Demande | État |
 |---|---|---|
 | 6 | Coup de pied qui traverse les blocs : un quart de la course restante au premier contact | **Fait** : course libre de 100 blocs, mur à 25 → 75 restants → 18,75 blocs traversés (`Impacts.tunnelLength`, testé). Ton premier exemple (mur à 50 → 25 blocs) donnerait 12,5 avec cette règle : à confirmer. |
-| 9 | Le mob tombe et creuse très profond après un kick en l'air | **À reproduire** en CI (kick en l'air répété, puis mesure de la profondeur du cratère). |
+| 9 | Le mob tombe et creuse très profond après un kick en l'air | **Corrigé (cause probable)** : après un cratère de sol la cible retombait dans sa cuvette et creusait encore à chaque chute ; il n'y a plus qu'un cratère de sol par projection. À confirmer en jeu. |
 | 10 | Chaînes de Kurapika qui ne disparaissent pas à la mort de l'ennemi | **Fait** (la chaîne n'est plus dessinée quand sa cible est morte ou a disparu). Le reste du chantier Chain Jail est plus bas. |
 | 15 | Creeper qui explose sous Peur : l'explosion propage la Peur | **Fait** : le creeper laisse un nuage persistant avec ses effets actifs ; la Peur en est retirée (test `fearDoesNotSpreadThroughCreeperCloud`). |
 | 30 | Tête des Chimera Ants qui bouge partout à la marche | **À faire** (animation, à vérifier en jeu). |

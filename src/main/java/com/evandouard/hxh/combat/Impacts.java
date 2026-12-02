@@ -422,12 +422,10 @@ public final class Impacts {
                 if (t.getDeltaMovement().y < -0.3) f.fallSpeed = Math.max(f.fallSpeed, -t.getDeltaMovement().y);
                 if (f.hitsMobs && f.fallSpeed >= FLOOR_MIN_SPEED && t.onGround()) {
                     floorHit(level, t, f.fallSpeed);
-                    f.fallSpeed = 0;
-                    f.digs--;
-                    if (f.digs <= 0 || !destructive(level)) {
-                        it.remove();
-                        continue;
-                    }
+                    // Un seul cratère de sol par projection : sinon la cible retombe au fond de sa cuvette, reprend de la
+                    // vitesse et creuse encore, de plus en plus profond (kick en l'air répété)
+                    it.remove();
+                    continue;
                 }
                 if (f.tunnel > 0) {
                     if (!destructive(level)) f.tunnel = 0;
