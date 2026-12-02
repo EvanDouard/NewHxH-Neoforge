@@ -234,7 +234,9 @@ public final class CharacterMobTests {
         var onLine = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 5);
         var behind = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 8);
         var side = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 8, 1, 4);
-        for (var e : new net.minecraft.world.entity.LivingEntity[] {onLine, behind, side}) e.setNoAi(true);
+        onLine.setNoAi(true);
+        behind.setNoAi(true);
+        side.setNoAi(true);
         kura.setYRot(0f); // vers le sud (+z)
         kura.setXRot(0f);
         kura.setYHeadRot(0f);
