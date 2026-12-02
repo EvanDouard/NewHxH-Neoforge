@@ -112,6 +112,11 @@ public final class PlayerControl {
         return true;
     }
 
+    /** PV par seconde que le corps contrôlé perd quand le maître est un mob (0 si c'est un joueur). */
+    public static float slowKillDamage(net.minecraft.world.entity.Entity master) {
+        return master instanceof net.minecraft.world.entity.Mob ? 1f : 0f;
+    }
+
     /** Une pression de la touche d'évasion (intention du client). */
     public static void struggle(ServerPlayer player) {
         if (ChainGrip.struggle(player)) return; // retenu par une chaîne de Kurapika
@@ -163,6 +168,12 @@ public final class PlayerControl {
             if (over) {
                 release(player, true);
                 continue;
+            }
+            // Un mob qui tient un joueur ne le garde pas pour jouer : il use son corps, 1 PV par seconde
+            float slow = slowKillDamage(master);
+            if (slow > 0 && player.tickCount % 20 == 0 && body instanceof LivingEntity living) {
+                living.invulnerableTime = 0;
+                living.hurt(living.damageSources().magic(), slow);
             }
             if (player.tickCount % DECAY_EVERY == 0 && h.progress > 0) {
                 h.progress--;

@@ -43,7 +43,7 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 Choix d'Evan : option (b), le joueur est spectateur de son propre corps et peut essayer de s'en échapper.
 - **Fait** : `control/PlayerControl` (double `PlayerDoubleEntity` avec peau, armure, stats, Nen et kit du joueur ; évasion en martelant la touche de saut, difficulté selon l'écart de puissance ; barre d'évasion à l'écran ; la mort du double tue le joueur ; libération à la mort du contrôleur ou à la déconnexion).
 - **Branché** : Voix noire de Shalnark, Aiguille de contrôle d'Illumi (5 cibles, durée infinie), Terpsichora de Pitou (sur mobs et joueurs, 5 cibles).
-- **À faire** : mobs qui contrôlent des joueurs et les tuent lentement ; Puppeteering sur cibles vivantes ; vérifier en jeu que le double lance bien les techniques du joueur.
+- **Fait** : un mob maître use le corps contrôlé (1 PV/s, le joueur meurt avec son corps). **À faire** : Puppeteering sur cibles vivantes ; vérifier en jeu que le double lance bien les techniques du joueur.
 
 ## Personnages
 Killua (36-43) : bruit et éclairs à la recharge d'électricité ; techniques indisponibles en rouge (Electric Fist sans Godspeed) et pas de consommation d'électricité hors Godspeed ; Yoyo Strike en conjuration (yoyo de Nen) au lieu de la foudre ; contour bleu néon avec éclairs quand Godspeed est actif ; meilleurs effets d'électricité sur les coups. **Partiel** : fait = Poing électrique rouge et gratuit hors Godspeed, éclairs + tonnerre à la recharge, contour néon en Godspeed. Yoyo Strike est un yoyo de Nen (disque lumineux + fil, éclairs sur la cible touchée). Reste : meilleurs effets d'électricité sur les autres coups (à juger en jeu).
