@@ -122,7 +122,8 @@ public final class CharacterMobTests {
         var t = com.evandouard.hxh.hatsu.Techniques.PITOU_TERPSICHORA;
         // sans cible : à bascule, la recharge démarre à l'arrêt
         helper.assertTrue(t.perform(pitou, 1f), "Terpsichora sur soi");
-        helper.assertTrue(t.isOn(data) && pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "en cours : Force II");
+        helper.assertTrue(t.isOn(data), "en cours : drapeau allumé");
+        helper.assertTrue(pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "en cours : Force II (effets : " + pitou.getActiveEffects() + ")");
         t.end(pitou);
         helper.assertTrue(!t.isOn(data) && !pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "coupée : plus d'effet");
         // sur des mobs : 5 au plus

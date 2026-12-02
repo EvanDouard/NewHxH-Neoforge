@@ -747,6 +747,8 @@ public final class NenFxClient {
         }
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
+        // La cible est morte (ou a disparu) : la chaîne disparaît avec elle, elle ne reste pas dans l'air
+        if (f.target >= 0 && (tgt == null || tgt instanceof LivingEntity dead && !dead.isAlive())) return;
         Vec3 from = src != null ? hand(src, c.pt) : f.at;
         // point d'attache : le corps (prison), la poitrine (vol, jugement)
         Vec3 to = tgt == null ? f.at : variant == NenFx.CHAIN_STEAL || variant == NenFx.CHAIN_JUDGMENT ? chest(tgt, c.pt) : center(tgt, c.pt);
