@@ -31,6 +31,8 @@ cmd gamemode creative
 # --- Minimap : nom de la région à la place des coordonnées (Île de Greed) ; créatif pour ne pas mourir de la chute ---
 cmd gamemode creative
 cmd tp @s 68000 260 81000 0 50
+wait 100
+key key.hxh.minimap
 wait 200
 shot 99zzs_minimap_region_greed
 cmd gamemode creative
