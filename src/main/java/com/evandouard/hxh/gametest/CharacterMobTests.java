@@ -231,7 +231,7 @@ public final class CharacterMobTests {
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void mobMasterWearsControlledBodyDown(GameTestHelper helper) {
         var mob = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
-        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var player = helper.makeMockServerPlayerInLevel();
         helper.assertTrue(com.evandouard.hxh.control.PlayerControl.slowKillDamage(mob) > 0, "un mob maître use le corps");
         helper.assertTrue(com.evandouard.hxh.control.PlayerControl.slowKillDamage(player) == 0, "un joueur maître ne tue pas");
         helper.succeed();

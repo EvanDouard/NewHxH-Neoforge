@@ -1078,6 +1078,9 @@ public final class Characters {
             5.0, 0.7, 8f, 0.6f, List.of(new Effect(MobEffects.WEAKNESS, 60, 0)),
             new Look(Style.SLASH, NenFx.MANIPULATOR, 1.4f), SoundEvents.PLAYER_ATTACK_SWEEP));
 
+    /** Bleu néon de l'électricité de Killua (contour de Godspeed, recharge du taser). */
+    public static final int NEON_BLUE = 0xFF33CCFF;
+
     /** Coup de yoyo de Killua : le yoyo file et frappe à 5 blocs. */
     public static final Technique KILLUA_YOYO = register(new Techniques.Strike("killua_yoyo", TRANSMUTER, 10, 60,
             5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.YOYO, NEON_BLUE, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK))
@@ -1126,9 +1129,6 @@ public final class Characters {
             return true;
         }
     });
-
-    /** Bleu néon de l'électricité de Killua (contour de Godspeed, recharge du taser). */
-    public static final int NEON_BLUE = 0xFF33CCFF;
 
     /**
      * Corps électrique de Killua : son aura est électrique. Chaque coup au corps à corps dépense 2 d'électricité
