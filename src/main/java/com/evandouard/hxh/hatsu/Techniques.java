@@ -168,7 +168,7 @@ public final class Techniques {
         }
 
         @Override
-        public Component conditions() {
+        public net.minecraft.network.chat.Component conditions() {
             return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.terpsichora", 8, TERPSICHORA_MAX, Math.round(TERPSICHORA_DRAIN));
         }
 
