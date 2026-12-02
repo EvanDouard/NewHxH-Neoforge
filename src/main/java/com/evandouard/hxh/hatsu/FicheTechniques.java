@@ -744,12 +744,12 @@ public final class FicheTechniques {
             if (!(caster.level() instanceof ServerLevel level)) return false;
             int life = Math.round(60 * power);
             caster.addEffect(fx(MobEffects.DAMAGE_RESISTANCE, life, 0), caster);
+            NenFx.auraMass(caster, NenFx.HISOKA, life); // une masse d'aura élastique tenue entre les mains
             for (int tick = 0; tick < life; tick++) {
-                int k = tick;
                 NenTasks.later(tick, () -> {
                     if (!caster.isAlive()) return;
-                    reflectAround(caster, 3);
-                    if (k % 10 == 0) NenFx.impactAt(level, caster.getEyePosition().add(caster.getLookAngle().scale(1.2)), 1.4f, NenFx.HISOKA);
+                    if (reflectAround(caster, 3) > 0) // un flash seulement quand quelque chose rebondit
+                        NenFx.impactAt(level, caster.getEyePosition().add(caster.getLookAngle().scale(1.2)), 1.4f, NenFx.HISOKA);
                 });
             }
             Kinds.sound(caster, SoundEvents.SLIME_BLOCK_PLACE);

@@ -1061,6 +1061,10 @@ public final class NenFxClient {
     private static void chargeOrb(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
         if (src == null) return;
+        if (f.size > 2.5f) { // masse d'aura tenue entre les mains (Renvoi de projectile) : stable, qui respire doucement
+            auraMass(c, f, src, age);
+            return;
+        }
         boolean epic = f.size > 1.5f;
         // Jajanken : orange → jaune → blanc ; une autre couleur (boule de Silva…) garde la sienne en s'éclaircissant
         boolean gon = (f.color & 0xFFFFFF) == (NenFx.ENHANCER & 0xFFFFFF) || epic;
@@ -1128,6 +1132,25 @@ public final class NenFxClient {
                 ImpactFrameClient.glare(0.2f);
             }
         }
+    }
+
+    /** Grosse masse d'aura élastique devant la poitrine, entre les mains ; elle respire sans clignoter. */
+    private static void auraMass(Ctx c, Fx f, Entity src, float age) {
+        float breathe = 1f + 0.05f * Mth.sin(age * 0.5f);
+        float half = Math.max(0.45f, src.getBbHeight() * 0.3f) * breathe;
+        Vec3 look = src.getViewVector(c.pt);
+        Vec3 at;
+        if (firstPerson(src)) {
+            Vec3 right = look.cross(new Vec3(0, 1, 0));
+            right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+            at = src.getEyePosition(c.pt).add(look.scale(5.0)).add(right.scale(1.6)).add(0, -0.6, 0);
+            half *= 0.6f;
+        } else {
+            at = center(src, c.pt).add(look.scale(0.9 + half * 0.5)).add(0, 0.1, 0);
+        }
+        billboard(c, RenderType.eyes(GLOW), at, half * 3.2f, 0, f.color, 0.35f);
+        AuraOrb3D.render(mesh(c), at, half, f.color, age, false);
+        billboard(c, RenderType.eyes(GLOW), at, half * 1.6f, 0, 0xFFFFFFFF, 0.25f);
     }
 
     /** Montée d'aura : deux anneaux qui remontent le long du corps et une lueur. */

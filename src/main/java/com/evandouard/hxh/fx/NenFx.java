@@ -278,6 +278,11 @@ public final class NenFx {
         send(level, Kind.SHOCKWAVE, null, null, at, radius, color, 14);
     }
 
+    /** Masse d'aura tenue entre les mains pendant {@code ticks} (Renvoi de projectile d'Hisoka). */
+    public static void auraMass(LivingEntity caster, int color, int ticks) {
+        if (caster.level() instanceof ServerLevel s) send(s, Kind.CHARGE_ORB, caster, null, caster.position(), 3f, color, ticks);
+    }
+
     /** Boule de la Pierre à côté du lanceur pendant la charge (jusqu'à {@code maxTicks}). */
     public static void chargeOrb(LivingEntity caster, int color, int maxTicks, boolean epic) {
         // taille : 1 = Pierre normale (demi-joueur, couleurs), 2 = sans retenue (enfle puis se recondense, aveuglante)
