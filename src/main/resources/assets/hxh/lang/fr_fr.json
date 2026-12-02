@@ -2166,5 +2166,8 @@
   "advancement.hxh.region_begerosse.desc": "Découvrir la région de Begerossé.",
   "advancement.hxh.region_padokea.title": "Région : Padokea",
   "advancement.hxh.region_padokea.desc": "Découvrir la région de Padokea.",
-  "gamerule.hxhNoResourceCost": "HxH (test) : aucun coût en ressource du personnage (électricité, Prière…)"
+  "gamerule.hxhNoResourceCost": "HxH (test) : aucun coût en ressource du personnage (électricité, Prière…)",
+  "message.hxh.control_start": "Tu es contrôlé ! Martèle la touche de saut pour t'échapper (%s pressions).",
+  "message.hxh.control_struggle": "Évasion : %s / %s",
+  "message.hxh.control_free": "Tu reprends le contrôle de ton corps."
 }

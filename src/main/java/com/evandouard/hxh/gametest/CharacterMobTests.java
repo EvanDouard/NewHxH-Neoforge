@@ -72,6 +72,24 @@ public final class CharacterMobTests {
         }));
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void playerControlLeavesABodyAndCanBeBrokenByMashing(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        Zombie master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 2);
+        helper.assertTrue(com.evandouard.hxh.control.PlayerControl.control(master, player, 600), "contrôle pris");
+        helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "joueur marqué contrôlé");
+        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class,
+                new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(8)).isEmpty(), "un corps double existe");
+        int needed = com.evandouard.hxh.control.PlayerControl.pressesNeeded(master, player);
+        for (int i = 0; i < needed - 1; i++) com.evandouard.hxh.control.PlayerControl.struggle(player);
+        helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "pas encore libre avant la dernière pression");
+        com.evandouard.hxh.control.PlayerControl.struggle(player);
+        helper.assertTrue(!com.evandouard.hxh.control.PlayerControl.isControlled(player), "libre après les pressions");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class,
+                new net.minecraft.world.phys.AABB(player.blockPosition()).inflate(8)).isEmpty(), "le corps double a disparu");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

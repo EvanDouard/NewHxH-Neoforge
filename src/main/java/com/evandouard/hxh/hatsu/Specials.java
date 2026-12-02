@@ -375,6 +375,16 @@ public final class Specials {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8, 0.92);
+            if (t instanceof net.minecraft.server.level.ServerPlayer victim) {
+                if (!com.evandouard.hxh.control.PlayerControl.control(caster, victim, Math.round(600 * power))) {
+                    if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.shalnark_too_strong",
+                            data(t).nenLevel(), data(caster).nenLevel()).withStyle(ChatFormatting.RED), true);
+                    return false;
+                }
+                NenFx.needle(caster, t, t.getBoundingBox().getCenter(), 600);
+                Kinds.sound(t, SoundEvents.ARROW_HIT);
+                return true;
+            }
             if (!(t instanceof Mob mob) || t instanceof Player) {
                 if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.shalnark_no_target"), true);
                 return false;

@@ -2166,5 +2166,8 @@
   "advancement.hxh.region_begerosse.desc": "Discover the Begerossé region.",
   "advancement.hxh.region_padokea.title": "Region: Padokea",
   "advancement.hxh.region_padokea.desc": "Discover the Padokea region.",
-  "gamerule.hxhNoResourceCost": "HxH (test): no character resource cost (electricity, prayer…)"
+  "gamerule.hxhNoResourceCost": "HxH (test): no character resource cost (electricity, prayer…)",
+  "message.hxh.control_start": "You are being controlled! Mash the jump key to break free (%s presses).",
+  "message.hxh.control_struggle": "Breaking free: %s / %s",
+  "message.hxh.control_free": "You regain control of your body."
 }

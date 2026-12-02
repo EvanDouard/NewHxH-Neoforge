@@ -1,0 +1,176 @@
+package com.evandouard.hxh.control;
+
+import com.evandouard.hxh.combat.Combat;
+import com.evandouard.hxh.hatsu.Specials;
+import com.evandouard.hxh.npc.NpcEntity;
+import com.evandouard.hxh.registry.ModEntities;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.level.GameType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Contrôle d'un joueur par une capacité de contrôle de mobs (Voix noire de Shalnark…).
+ * <p>Le joueur est mis en spectateur de <b>son propre corps</b> : un double (PNJ) qui reprend sa vie, son équipement
+ * et sa force, et qui se bat pour le contrôleur. Le joueur peut s'échapper en martelant la touche de saut : il lui faut
+ * {@link #pressesNeeded} pressions (plus l'écart de puissance est grand, plus c'est long) ; la progression retombe
+ * d'elle-même. À la fin (évasion, durée écoulée, contrôleur vaincu) le joueur reprend la place du corps, avec la vie
+ * qu'il lui reste ; si le corps meurt, le joueur meurt. Le serveur décide de tout : le client n'envoie que « j'appuie ».
+ */
+public final class PlayerControl {
+    private PlayerControl() {}
+
+    /** Retombée de la progression de martelage : −1 toutes les 10 ticks. */
+    private static final int DECAY_EVERY = 10;
+
+    private static final class Hold {
+        final UUID player, controller, body;
+        final GameType gameMode;
+        final long until;
+        final int needed;
+        int progress;
+
+        Hold(UUID player, UUID controller, UUID body, GameType gameMode, long until, int needed) {
+            this.player = player;
+            this.controller = controller;
+            this.body = body;
+            this.gameMode = gameMode;
+            this.until = until;
+            this.needed = needed;
+        }
+    }
+
+    private static final Map<UUID, Hold> HOLDS = new HashMap<>();
+
+    public static void register(IEventBus bus) {
+        bus.addListener(ServerTickEvent.Post.class, e -> tick(e.getServer()));
+        bus.addListener(LivingDeathEvent.class, PlayerControl::onDeath);
+        bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
+            if (e.getEntity() instanceof ServerPlayer sp) release(sp, false);
+        });
+    }
+
+    public static void reset() {
+        HOLDS.clear();
+    }
+
+    public static boolean isControlled(LivingEntity e) {
+        return e instanceof ServerPlayer sp && HOLDS.containsKey(sp.getUUID());
+    }
+
+    /** Pressions nécessaires pour s'échapper : 10 de base, +1 par point de puissance d'écart (au plus +30). */
+    public static int pressesNeeded(LivingEntity controller, LivingEntity target) {
+        int gap = Math.max(0, Combat.power(controller) - Combat.power(target));
+        return 10 + Math.min(30, gap);
+    }
+
+    /** Le contrôleur peut-il prendre ce joueur ? Même règle d'écart de niveau que pour les mobs, jamais un spectateur. */
+    public static boolean canControl(LivingEntity controller, ServerPlayer target) {
+        return !target.isSpectator() && !isControlled(target) && Specials.canControl(controller, target);
+    }
+
+    /** Prend le contrôle du joueur pour {@code ticks} ticks. @return false si impossible. */
+    public static boolean control(LivingEntity controller, ServerPlayer target, long ticks) {
+        if (!(target.level() instanceof ServerLevel level) || !canControl(controller, target)) return false;
+        NpcEntity body = ModEntities.NPC.get().create(level);
+        if (body == null) return false;
+        body.setNpcId("navigator");
+        body.setCustomName(target.getName());
+        body.moveTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
+        body.setYHeadRot(target.getYHeadRot());
+        // Le corps reprend la force du joueur
+        body.getAttribute(Attributes.MAX_HEALTH).setBaseValue(target.getMaxHealth());
+        body.setHealth(target.getHealth());
+        body.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Math.max(2.0, target.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        body.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(target.getAttributeValue(Attributes.MOVEMENT_SPEED));
+        for (EquipmentSlot slot : EquipmentSlot.values()) body.setItemSlot(slot, target.getItemBySlot(slot).copy());
+        body.goalSelector.addGoal(2, new MeleeAttackGoal(body, 1.2, true));
+        body.getPersistentData().putUUID(Specials.CONTROLLED_BY, controller.getUUID());
+        body.getPersistentData().putLong(Specials.CONTROLLED_UNTIL, level.getGameTime() + ticks);
+        level.addFreshEntity(body);
+
+        Hold hold = new Hold(target.getUUID(), controller.getUUID(), body.getUUID(), target.gameMode.getGameModeForPlayer(),
+                level.getGameTime() + ticks, pressesNeeded(controller, target));
+        HOLDS.put(target.getUUID(), hold);
+        target.setGameMode(GameType.SPECTATOR);
+        target.setCamera(body);
+        target.displayClientMessage(Component.translatable("message.hxh.control_start", hold.needed), true);
+        return true;
+    }
+
+    /** Une pression de la touche d'évasion (intention du client). */
+    public static void struggle(ServerPlayer player) {
+        Hold h = HOLDS.get(player.getUUID());
+        if (h == null) return;
+        h.progress++;
+        player.displayClientMessage(Component.translatable("message.hxh.control_struggle", h.progress, h.needed), true);
+        if (h.progress >= h.needed) release(player, true);
+    }
+
+    public static int progressOf(ServerPlayer player) {
+        Hold h = HOLDS.get(player.getUUID());
+        return h == null ? 0 : h.progress;
+    }
+
+    /** Rend le joueur à lui-même. {@code message} : prévenir le joueur. */
+    public static void release(ServerPlayer player, boolean message) {
+        Hold h = HOLDS.remove(player.getUUID());
+        if (h == null) return;
+        ServerLevel level = player.serverLevel();
+        var found = level.getEntity(h.body);
+        player.setCamera(player);
+        player.setGameMode(h.gameMode);
+        if (found instanceof LivingEntity body) {
+            player.teleportTo(level, body.getX(), body.getY(), body.getZ(), body.getYRot(), body.getXRot());
+            player.setHealth(Math.max(1f, Math.min(player.getMaxHealth(), body.getHealth())));
+            body.discard();
+        }
+        if (message) player.displayClientMessage(Component.translatable("message.hxh.control_free"), true);
+    }
+
+    private static void tick(net.minecraft.server.MinecraftServer server) {
+        if (HOLDS.isEmpty()) return;
+        long now = server.overworld().getGameTime();
+        for (Hold h : new ArrayList<>(HOLDS.values())) {
+            ServerPlayer player = server.getPlayerList().getPlayer(h.player);
+            if (player == null) { HOLDS.remove(h.player); continue; }
+            var body = player.serverLevel().getEntity(h.body);
+            var master = player.serverLevel().getEntity(h.controller);
+            boolean over = now >= h.until || body == null || !body.isAlive() || master == null || !master.isAlive();
+            if (over) {
+                release(player, true);
+                continue;
+            }
+            if (player.tickCount % DECAY_EVERY == 0 && h.progress > 0) h.progress--;
+            if (player.getCamera() != body) player.setCamera(body);
+        }
+    }
+
+    /** Le corps meurt : le joueur meurt avec lui. */
+    private static void onDeath(LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof NpcEntity npc)) return;
+        for (Hold h : new ArrayList<>(HOLDS.values())) {
+            if (!h.body.equals(npc.getUUID())) continue;
+            if (npc.level() instanceof ServerLevel level && level.getServer().getPlayerList().getPlayer(h.player) instanceof ServerPlayer player) {
+                release(player, false);
+                player.hurt(player.damageSources().genericKill(), Float.MAX_VALUE);
+            } else {
+                HOLDS.remove(h.player);
+            }
+        }
+    }
+}

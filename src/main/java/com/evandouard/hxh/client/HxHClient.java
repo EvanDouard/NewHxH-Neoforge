@@ -22,6 +22,7 @@ public final class HxHClient {
         FearClient.register();
         FearClient.registerLayers(modEventBus);
         AirJumpClient.register();
+        ControlStruggleClient.register();
         NenFxClient.register();
         CiAutopilot.initIfRequested();
     }
