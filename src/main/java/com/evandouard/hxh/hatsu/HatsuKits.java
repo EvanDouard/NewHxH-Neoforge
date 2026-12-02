@@ -50,7 +50,7 @@ public final class HatsuKits {
             Characters.PITOU_POUNCE, FicheTechniques.PITOU_PUPPETEERING);
     public static final HatsuKit ILLUMI = playable("illumi", MANIPULATOR, List.of(Passives.POISON_TRAINING),
             Techniques.ILLUMI_NEEDLE, Techniques.ILLUMI_TRANSFORM,
-            Characters.ILLUMI_NEEDLE_BARRAGE);
+            Characters.ILLUMI_NEEDLE_BARRAGE, Specials.ILLUMI_CONTROL_NEEDLE);
     public static final HatsuKit LEORIO = playable("leorio", EMITTER, List.of(Passives.DOCTOR),
             Techniques.LEORIO_REMOTE_PUNCH, Techniques.LEORIO_SHOCKWAVE,
             Characters.LEORIO_INNER_BLOW,

@@ -99,6 +99,22 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void controlNeedleHoldsFiveTargetsAndFreesTheFirst(GameTestHelper helper) {
+        Zombie illumi = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        Zombie[] targets = new Zombie[6];
+        for (int i = 0; i < 6; i++) targets[i] = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2 + i % 3, 1, 2 + i / 3);
+        for (Zombie z : targets)
+            helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(illumi, z), "aiguille plantée");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.count(illumi) == com.evandouard.hxh.control.ControlNeedles.MAX,
+                "5 cibles au plus");
+        helper.assertTrue(!targets[0].getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "la 1re est relâchée");
+        helper.assertTrue(targets[5].getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "la 6e est contrôlée");
+        helper.assertTrue(targets[5].getPersistentData().getLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL)
+                > helper.getLevel().getGameTime() + 1_000_000L, "durée sans limite");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

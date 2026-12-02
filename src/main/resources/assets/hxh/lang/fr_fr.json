@@ -2172,5 +2172,8 @@
   "message.hxh.control_free": "Tu reprends le contrôle de ton corps.",
   "entity.hxh.player_double": "Double de joueur",
   "hud.hxh.control_bar": "Tu es contrôlé !",
-  "hud.hxh.control_hint": "Martèle la touche de saut pour t'échapper"
+  "hud.hxh.control_hint": "Martèle la touche de saut pour t'échapper",
+  "technique.hxh.illumi_control_needle": "Aiguille de contrôle",
+  "technique.hxh.illumi_control_needle.desc": "Une aiguille plantée dans un mob ou un joueur (10 blocs) : il combat pour toi sans limite de durée. 5 cibles au plus : la 6e libère la 1re. Un joueur peut s'échapper en martelant la touche de saut. Échoue si la cible a plus de 10 niveaux de Nen de plus que toi.",
+  "technique.hxh.cond.control_needle": "Portée %s, écart de Nen max %s, %s cibles au plus"
 }

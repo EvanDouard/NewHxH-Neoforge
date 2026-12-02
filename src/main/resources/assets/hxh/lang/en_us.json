@@ -2172,5 +2172,8 @@
   "message.hxh.control_free": "You regain control of your body.",
   "entity.hxh.player_double": "Player double",
   "hud.hxh.control_bar": "You are being controlled!",
-  "hud.hxh.control_hint": "Mash the jump key to break free"
+  "hud.hxh.control_hint": "Mash the jump key to break free",
+  "technique.hxh.illumi_control_needle": "Control Needle",
+  "technique.hxh.illumi_control_needle.desc": "A needle planted in a mob or a player (10 blocks): it fights for you with no time limit. At most 5 targets: the 6th frees the 1st. A player can break free by mashing the jump key. Fails if the target has more than 10 Nen levels over you.",
+  "technique.hxh.cond.control_needle": "Range %s, max Nen gap %s, up to %s targets"
 }

@@ -405,6 +405,38 @@ public final class Specials {
         }
     }).requiresNenLevel(10);
 
+    /** Aiguille de contrôle d'Illumi : mobs et joueurs, sans limite de durée, 5 cibles au plus (la 6e relâche la 1re). */
+    public static final Technique ILLUMI_CONTROL_NEEDLE = register(new Technique("illumi_control_needle", MANIPULATOR, 40, 100) {
+        @Override
+        public Component conditions() {
+            return Component.translatable("technique.hxh.cond.control_needle", 10, CONTROL_GAP, com.evandouard.hxh.control.ControlNeedles.MAX);
+        }
+
+        @Override
+        public double aiRange() {
+            return 10;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            LivingEntity t = Targeting.inFront(caster, 10, 0.95);
+            if (t == null) {
+                if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.shalnark_no_target"), true);
+                return false;
+            }
+            if (!com.evandouard.hxh.control.ControlNeedles.plant(caster, t)) {
+                NenFx.impactOn(caster, t, 0.6f, 0xFF333333);
+                if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.shalnark_too_strong",
+                        data(t).nenLevel(), data(caster).nenLevel()).withStyle(ChatFormatting.RED), true);
+                return false;
+            }
+            NenFx.needle(caster, t, t.getBoundingBox().getCenter(), 600);
+            NenFx.flare(t, 0.8f, 0xFF222222);
+            Kinds.sound(t, SoundEvents.ARROW_HIT);
+            return true;
+        }
+    }).requiresNenLevel(15);
+
     /** L'antenne prend-elle ? Pas si la cible a plus de {@link #CONTROL_GAP} niveaux de Nen de plus que Shalnark. */
     public static boolean canControl(LivingEntity shalnark, LivingEntity target) {
         return data(target).nenLevel() <= data(shalnark).nenLevel() + CONTROL_GAP;
@@ -422,6 +454,12 @@ public final class Specials {
         }
         UUID master = tag.getUUID(CONTROLLED_BY);
         var m = level.getEntity(master);
+        if (m instanceof LivingEntity dead && !dead.isAlive()) { // maître vaincu : le contrôle prend fin
+            tag.remove(CONTROLLED_BY);
+            tag.remove(CONTROLLED_UNTIL);
+            mob.setTarget(null);
+            return;
+        }
         LivingEntity best = null;
         double bd = 16 * 16;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(16), e -> e.isAlive() && e != mob)) {
