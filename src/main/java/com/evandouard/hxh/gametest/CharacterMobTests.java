@@ -637,7 +637,7 @@ public final class CharacterMobTests {
         var level = helper.getLevel();
         for (var holder : ModEntities.ENTITIES.getEntries()) {
             String id = holder.getId().getPath();
-            if (id.equals("nen_projectile") || id.equals("nen_summon")) continue;
+            if (id.equals("nen_projectile") || id.equals("nen_summon") || id.equals("player_double")) continue; // jamais posés à la main
             var e = holder.get().create(level);
             helper.assertTrue(e != null, "Entité créable : " + id);
             helper.assertTrue(!e.getPickResult().isEmpty(), "Le clic molette donne quelque chose sur : " + id);

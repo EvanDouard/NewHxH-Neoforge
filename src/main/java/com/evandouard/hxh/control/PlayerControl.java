@@ -145,9 +145,9 @@ public final class PlayerControl {
 
     /** Envoie au joueur sa progression d'évasion (needed = 0 : barre masquée). Sans connexion (test), rien n'est envoyé. */
     private static void sync(ServerPlayer player, int progress, int needed) {
-        if (player.connection == null) return;
-        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
-                new com.evandouard.hxh.network.ControlStatePayload(progress, needed));
+        var payload = new com.evandouard.hxh.network.ControlStatePayload(progress, needed);
+        if (player.connection == null || !player.connection.hasChannel(payload)) return; // joueur factice (test) : pas de canal
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, payload);
     }
 
     private static void tick(net.minecraft.server.MinecraftServer server) {
