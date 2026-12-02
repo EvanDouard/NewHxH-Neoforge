@@ -35,5 +35,21 @@ wait 100
 key key.hxh.minimap
 wait 200
 shot 99zzs_minimap_region_greed
+# --- Docteur Blythe sur un autre mob (régression : modèle absent, soin refusé aux mobs) ---
+cmd gamemode survival
+cmd tp @s 68000 260 81000 0 0
+cmd hunter nen unlock
+cmd hunter hatsu set neferpitou
+cmd hunter hatsu select pitou_doctor_blythe
+cmd summon minecraft:pig ~ ~ ~3 {Health:2f,NoAI:1b}
+wait 40
+hold key.hxh.cast
+wait 40
+camera back
+wait 2
+shot 99zzt_docteur_blythe_sur_mob
+camera first
+release key.hxh.cast
+wait 10
 cmd gamemode creative
 quit

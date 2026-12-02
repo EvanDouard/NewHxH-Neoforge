@@ -229,6 +229,20 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 20)
+    public static void doctorBlytheHealsAPeacefulMobForAPlayer(GameTestHelper helper) {
+        var pitou = helper.makeMockServerPlayerInLevel();
+        pitou.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        var pig = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
+        pig.setNoAi(true);
+        pig.setHealth(2f);
+        pitou.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, pig.getEyePosition());
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.PITOU_DOCTOR_BLYTHE.perform(pitou, 1f), "poupée lancée");
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.isOperating(pitou), "la poupée opère");
+        com.evandouard.hxh.hatsu.LingeringNen.releaseDoll(pitou);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
     public static void mobMasterWearsControlledBodyDown(GameTestHelper helper) {
         var mob = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         var player = helper.makeMockServerPlayerInLevel();

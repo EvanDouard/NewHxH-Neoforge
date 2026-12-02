@@ -829,7 +829,10 @@ public final class Techniques {
         public boolean perform(LivingEntity caster, float power) {
             // Doctor Blythe soigne un allié devant Pitou, sinon Pitou elle-même ; jamais l'adversaire
             LivingEntity patient = com.evandouard.hxh.nen.Targeting.inFront(caster, 6, 0.8);
-            if (patient == null || !Kinds.isAlly(caster, patient)) patient = caster;
+            // alliés, et pour un joueur tout être pacifique (animal, villageois…) ; jamais un monstre ni l'adversaire d'un mob
+            boolean healable = patient != null && (Kinds.isAlly(caster, patient)
+                    || !(caster instanceof net.minecraft.world.entity.Mob) && !(patient instanceof net.minecraft.world.entity.monster.Enemy));
+            if (!healable) patient = caster;
             LingeringNen.startHeldDoll(caster, patient, this, perPulse * power, drain);
             caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, LingeringNen.DOLL_MAX_HOLD, 6,
                     false, false, false));
