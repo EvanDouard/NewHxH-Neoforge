@@ -39,9 +39,12 @@ shot 99zzs_minimap_region_greed
 cmd gamemode survival
 cmd tp @s 68000 260 81000 0 0
 cmd hunter nen unlock
+cmd hunter nen level 30
+cmd hunter nen refill
 cmd hunter hatsu set neferpitou
 cmd hunter hatsu select pitou_doctor_blythe
 cmd summon minecraft:pig ~ ~ ~3 {Health:2f,NoAI:1b}
+clearchat
 wait 40
 hold key.hxh.cast
 wait 40
