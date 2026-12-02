@@ -175,6 +175,14 @@ public final class HunterEvents {
         if (event.getEntity() instanceof LivingEntity living && !(living instanceof Player)
                 && !living.level().isClientSide() && living.hasData(ModAttachments.HUNTER)) {
             if (living instanceof net.minecraft.world.entity.Mob mob) NenMobAI.tick(mob);
+            // entrée ou sortie de combat : la vitesse du mob suit (vérifié deux fois par seconde)
+            if (living.tickCount % 10 == 0) {
+                boolean fighting = HunterStats.inCombat(living);
+                if (fighting != living.getPersistentData().getBoolean("hxh_in_combat")) {
+                    living.getPersistentData().putBoolean("hxh_in_combat", fighting);
+                    HunterStats.applyAttributes(living);
+                }
+            }
             NenModes.tick(living);
             NenHealing.tick(living);
             NenAwakening.tickMeditation(living);

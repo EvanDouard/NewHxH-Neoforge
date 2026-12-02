@@ -196,6 +196,21 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 20)
+    public static void fastMobWalksSlowlyOutOfCombat(GameTestHelper helper) {
+        var mob = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var d = com.evandouard.hxh.stats.HunterStats.get(mob);
+        d.setLevel(com.evandouard.hxh.data.Stat.SPEED, 100);
+        com.evandouard.hxh.stats.HunterStats.applyAttributes(mob);
+        double calm = mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        var target = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 4);
+        mob.setTarget(target);
+        com.evandouard.hxh.stats.HunterStats.applyAttributes(mob);
+        double fight = mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        helper.assertTrue(fight > calm * 1.5, "en combat le mob est bien plus rapide : " + calm + " → " + fight);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
     public static void bungeeGumPullsTwoMobsTogetherOrToAPoint(GameTestHelper helper) {
         var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         var a = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 5);

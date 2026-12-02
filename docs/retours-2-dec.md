@@ -25,12 +25,12 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 ## Bugs de combat
 | # | Demande | État |
 |---|---|---|
-| 6 | Coup de pied qui traverse les blocs : X/2 blocs en vol libre, puis X/4 blocs en détruisant | **À faire** : règle claire, à écrire dans le code du kick avec tests. |
+| 6 | Coup de pied qui traverse les blocs : X/2 blocs en vol libre, puis X/4 blocs en détruisant | **Question** : le système actuel fait traverser X/2 blocs de roche (X = distance de vol libre, Force 100). Je n'ai pas tranché si « X/4 » s'applique aux blocs détruits ou à la course restante ; dis-moi la règle exacte. |
 | 9 | Le mob tombe et creuse très profond après un kick en l'air | **À reproduire** en CI (kick en l'air répété, puis mesure de la profondeur du cratère). |
 | 10 | Chaînes de Kurapika qui ne disparaissent pas à la mort de l'ennemi | **Fait** (la chaîne n'est plus dessinée quand sa cible est morte ou a disparu). Le reste du chantier Chain Jail est plus bas. |
 | 15 | Creeper qui explose sous Peur : l'explosion propage la Peur | **Fait** : le creeper laisse un nuage persistant avec ses effets actifs ; la Peur en est retirée (test `fearDoesNotSpreadThroughCreeperCloud`). |
 | 30 | Tête des Chimera Ants qui bouge partout à la marche | **À faire** (animation, à vérifier en jeu). |
-| 32 | Vitesse de combat et vitesse hors combat pour les mobs rapides | **À faire**. |
+| 32 | Vitesse de combat et vitesse hors combat pour les mobs rapides | **Fait** (hors combat un mob garde 35 % de son bonus de vitesse ; avec une cible ou frappé il le retrouve). |
 | 34 | Jambes bizarres pendant l'animation de prière | **À vérifier en jeu** (capture CI possible). |
 
 ## Informations et interface de combat
@@ -54,7 +54,7 @@ Pitou (67-78) : modèle de Terpsichora à refaire (noté dans `docs/modeles-a-re
 
 Illumi (80-82) : technique **Control Needle** (5 contrôles au maximum, durée infinie, joueurs compris). **Fait** (`illumi_control_needle`, test `controlNeedleHoldsFiveTargetsAndFreesTheFirst`).
 
-Leorio (85-87) : **Charged Remote Punch** (version chargée, vers le bas). **À faire.**
+Leorio (85-87) : **Charged Remote Punch** (version chargée, vers le bas). **Fait** (Charged Remote Punch, testé).
 
 Netero (92-101) : modèle de la statue trop petit ; Pray and Strike plus rapide, statue absente si l'adversaire n'est pas assez rapide, animation de prière plus lisible ; Zero Hand en gros rayon déflagrateur scintillant de plusieurs secondes sans coût en plus ; Hyakushiki Kannon Première main : statue plus rapide, coup synchro (ou seulement la main qui sort d'un portail) ; 99e main : l'animation de la statue ne correspond pas, on doit la voir tenir le mob pendant 2,5 s. **Fait** (statue agrandie, Main zéro soutenue 5 s, 99e main tenue 2,5 s, Première main synchro, Pray and Strike sans statue si cible lente).
 

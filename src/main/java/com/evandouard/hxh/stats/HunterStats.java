@@ -32,6 +32,16 @@ public final class HunterStats {
         return level * HxHConfig.SPEED_PERCENT_PER_LEVEL.get() + level * (double) level * HxHConfig.SPEED_CURVE.get();
     }
 
+    /** Part du bonus de vitesse qu'un mob garde hors combat (le reste n'arrive qu'avec une cible). */
+    public static final double OUT_OF_COMBAT_SPEED_SHARE = 0.35;
+
+    /** Les joueurs gardent toute leur vitesse ; un mob seulement tant qu'il a une cible ou vient d'être frappé. */
+    public static boolean inCombat(LivingEntity entity) {
+        if (!(entity instanceof net.minecraft.world.entity.Mob mob)) return true;
+        return mob.getTarget() != null
+                || mob.tickCount - mob.getLastHurtByMobTimestamp() < 100 && mob.getLastHurtByMobTimestamp() > 0;
+    }
+
     private HunterStats() {}
 
     public static HunterData get(LivingEntity entity) {
@@ -72,6 +82,8 @@ public final class HunterStats {
                 data.level(Stat.STRENGTH) * HxHConfig.STRENGTH_DAMAGE_PER_LEVEL.get(),
                 AttributeModifier.Operation.ADD_VALUE);
         double speedBonus = speedBonus(data.level(Stat.SPEED)) * data.speedCap();
+        // un mob rapide se balade tranquillement : toute sa vitesse n'est lâchée qu'en combat
+        if (!inCombat(entity)) speedBonus *= OUT_OF_COMBAT_SPEED_SHARE;
         setModifier(entity, Attributes.MOVEMENT_SPEED, SPEED_ID, speedBonus, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         // Très rapide : on monte les blocs d'un coup, comme un cheval
         setModifier(entity, Attributes.STEP_HEIGHT, STEP_ID,
