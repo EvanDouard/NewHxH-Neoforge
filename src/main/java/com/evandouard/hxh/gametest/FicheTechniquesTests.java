@@ -93,18 +93,13 @@ public final class FicheTechniquesTests {
 
     /** Netero : Troisième main remplit la Prière ; Prière rapide remet les autres techniques à zéro. */
     @GameTest(template = "empty")
-    public static void neteroPrayersFillTheGaugeAndResetCooldowns(GameTestHelper helper) {
+    public static void neteroThirdHandFillsThePrayerGauge(GameTestHelper helper) {
         Mob netero = mob(helper, EntityType.VINDICATOR, 1, -90f);
         HunterData d = kit(netero, NenType.ENHANCER, "netero");
         d.setKitValue(KitBars.PRAYER, 0);
         FicheTechniques.NETERO_THIRD_HAND.perform(netero, 1f);
         helper.assertTrue(d.kitValue(KitBars.PRAYER) >= 49.9f, "Troisième main : +50 de Prière");
-        long later = helper.getLevel().getGameTime() + 10000;
-        d.setReadyAt(com.evandouard.hxh.hatsu.Netero.KANNON.id(), later);
-        FicheTechniques.NETERO_QUICK_PRAYER.perform(netero, 1f);
-        helper.assertTrue(d.readyAt(com.evandouard.hxh.hatsu.Netero.KANNON.id()) <= helper.getLevel().getGameTime(),
-                "Prière rapide : Bodhisattva de nouveau prêt");
-        helper.assertTrue(d.kitValue(KitBars.PRAYER) >= 99.9f, "Prière rapide : +50 de Prière");
+        // Prière rapide a été retirée du kit de Netero : seule la Troisième main remplit la jauge
         NenTasks.flushForTests();
         helper.succeed();
     }
