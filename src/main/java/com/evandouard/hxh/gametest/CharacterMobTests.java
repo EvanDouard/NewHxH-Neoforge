@@ -228,7 +228,7 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 20)
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainThrowAlternatesLineAndWhipHittingEverything(GameTestHelper helper) {
         var kura = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 5, 1, 1);
         var onLine = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 5);
@@ -245,11 +245,13 @@ public final class CharacterMobTests {
         helper.assertTrue(tech.perform(kura, 1f), "fouet lancé");
         helper.assertTrue(onLine.getHealth() < a && side.getHealth() < c, "le fouet balaie tout l'arc devant");
         onLine.setHealth(a); behind.setHealth(b); side.setHealth(c);
-        onLine.invulnerableTime = 0; behind.invulnerableTime = 0; side.invulnerableTime = 0;
-        helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
-        helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne");
-        helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
-        helper.succeed();
+        // le second tir attend la fin de l'invulnérabilité des porcs touchés par le fouet
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
+            helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne");
+            helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 20)

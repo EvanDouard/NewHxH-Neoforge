@@ -166,6 +166,7 @@ public final class HatsuTests {
         Zombie leorio = husk(helper, 2);
         hunter(leorio, NenType.EMITTER, "leorio");
         leorio.setHealth(10f);
+        leorio.setInvulnerable(true); // les tests voisins (chaînes, coups de zone) ne doivent pas le blesser
         leorio.tickCount = 95; // le passif tombe sur un multiple de 100 ticks : on le place juste devant (test déterministe)
         helper.runAfterDelay(110, () -> {
             helper.assertTrue(leorio.getHealth() > 10f, "Leorio (Médecin) aurait dû se soigner");
