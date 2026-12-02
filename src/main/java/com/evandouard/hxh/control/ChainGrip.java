@@ -130,6 +130,11 @@ public final class ChainGrip {
     public static void carryStep(LivingEntity owner, LivingEntity target, Grip g) {
         g.carrying = true;
         g.carriedTicks++;
+        carry(owner, target);
+    }
+
+    /** Tient la cible à {@link #CARRY_DISTANCE} blocs devant le regard de {@code owner} (Chain Jail, Bungee Gum). */
+    public static void carry(LivingEntity owner, LivingEntity target) {
         Vec3 hold = owner.getEyePosition().add(owner.getLookAngle().scale(CARRY_DISTANCE)).subtract(0, target.getBbHeight() / 2, 0);
         Vec3 v = hold.subtract(target.position()).scale(0.5);
         double max = 1.2;
@@ -144,9 +149,14 @@ public final class ChainGrip {
      * percute (murs, sol) et blesse ce qu'elle touche. La prise prend fin (la recharge démarre).
      */
     public static void throwHeld(LivingEntity owner, LivingEntity target, Grip g) {
+        release(owner.level(), g, false);
+        hurl(owner, target);
+    }
+
+    /** Lance la cible dans le sens du regard, avec de l'inertie ; elle creuse murs et sol à l'impact. */
+    public static void hurl(LivingEntity owner, LivingEntity target) {
         float power = 0.6f + HunterStats.get(owner).level(Stat.STRENGTH) * 0.02f;
         Vec3 dir = owner.getLookAngle().normalize();
-        release(owner.level(), g, false);
         target.setDeltaMovement(dir.scale(THROW_SPEED * Math.min(1.5f, power)));
         target.hurtMarked = true;
         NenFx.impactOn(owner, target, 1f, NenFx.CONJURER);
@@ -202,7 +212,7 @@ public final class ChainGrip {
         }
     }
 
-    private static void sync(ServerPlayer player, int progress, int needed) {
+    public static void sync(ServerPlayer player, int progress, int needed) {
         var payload = new com.evandouard.hxh.network.ControlStatePayload(progress, needed);
         if (player.connection == null || !player.connection.hasChannel(payload)) return;
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, payload);

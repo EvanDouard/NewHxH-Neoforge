@@ -178,6 +178,36 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void bungeeGumCanBeHeldThenHurled(GameTestHelper helper) {
+        var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        hisoka.setNoAi(true);
+        hisoka.setYRot(0f); hisoka.setXRot(0f); hisoka.setYHeadRot(0f);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 5);
+        victim.setNoAi(true);
+        com.evandouard.hxh.hatsu.LingeringNen.attachGum(hisoka, victim, 200);
+        for (int i = 0; i < com.evandouard.hxh.control.ChainGrip.CARRY_MIN_TICKS + 1; i++)
+            com.evandouard.hxh.hatsu.LingeringNen.carryOrThrowFor(hisoka, true);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.gumTarget(hisoka) == victim, "le lien tient pendant le port");
+        com.evandouard.hxh.hatsu.LingeringNen.carryOrThrowFor(hisoka, false);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.gumTarget(hisoka) == null, "le lien tombe au lancer");
+        helper.assertTrue(victim.getDeltaMovement().z > 1.0, "projetée vers l'avant : " + victim.getDeltaMovement());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void bungeeGumPlayerBreaksFreeByMashing(GameTestHelper helper) {
+        var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var player = helper.makeMockServerPlayerInLevel();
+        com.evandouard.hxh.hatsu.LingeringNen.attachGum(hisoka, player, 200);
+        int needed = com.evandouard.hxh.control.ChainGrip.pressesNeeded(hisoka, player);
+        for (int i = 0; i < needed - 1; i++) com.evandouard.hxh.hatsu.LingeringNen.gumStruggle(player);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.gumTarget(hisoka) == player, "pas libre avant la dernière pression");
+        com.evandouard.hxh.hatsu.LingeringNen.gumStruggle(player);
+        helper.assertTrue(com.evandouard.hxh.hatsu.LingeringNen.gumTarget(hisoka) == null, "libre après les pressions");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

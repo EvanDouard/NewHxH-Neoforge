@@ -19,7 +19,22 @@ public final class LingeringNen {
     /** Le lien casse au-delà de cette distance. */
     public static final double GUM_BREAK = 32;
 
-    private record Gum(LivingEntity owner, LivingEntity target, long until) {}
+    /** Lien élastique ; {@code needed}/{@code progress} : martelage de la touche de saut d'un joueur pour s'en défaire. */
+    private static final class Gum {
+        final LivingEntity owner, target;
+        final long until;
+        final int needed;
+        int progress;
+        boolean carrying;
+        int carriedTicks;
+
+        Gum(LivingEntity owner, LivingEntity target, long until) {
+            this.owner = owner;
+            this.target = target;
+            this.until = until;
+            this.needed = com.evandouard.hxh.control.ChainGrip.pressesNeeded(owner, target);
+        }
+    }
 
     /** {@code drain} > 0 : poupée maintenue (aura par tick, recharge de {@code technique} à la fin). */
     private record Doll(LivingEntity caster, LivingEntity patient, long start, long until, float perPulse, float drain,
@@ -39,13 +54,74 @@ public final class LingeringNen {
 
     public static void attachGum(LivingEntity owner, LivingEntity target, int ticks) {
         cutGum(owner);
-        GUMS.add(new Gum(owner, target, owner.level().getGameTime() + ticks));
+        Gum g = new Gum(owner, target, owner.level().getGameTime() + ticks);
+        GUMS.add(g);
         NenFx.gumLink(owner, target, ticks);
+        if (target instanceof net.minecraft.server.level.ServerPlayer p) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.gum_stuck", g.needed), true);
+            com.evandouard.hxh.control.ChainGrip.sync(p, 0, g.needed);
+        }
     }
 
     /** Coupe le lien (sans effet sur la cible). */
     public static void cutGum(LivingEntity owner) {
-        if (GUMS.removeIf(g -> g.owner == owner)) NenFx.clear(owner);
+        for (Gum g : new ArrayList<>(GUMS)) if (g.owner == owner) end(g);
+        GUMS.removeIf(g -> g.owner == owner);
+    }
+
+    private static void end(Gum g) {
+        NenFx.clear(g.owner);
+        if (g.target instanceof net.minecraft.server.level.ServerPlayer p) com.evandouard.hxh.control.ChainGrip.sync(p, 0, 0);
+    }
+
+    /** Le lien qui retient cette cible, ou null. */
+    private static Gum gumOn(LivingEntity target) {
+        for (Gum g : GUMS) if (g.target == target) return g;
+        return null;
+    }
+
+    /** Une pression de saut d'un joueur collé par un Bungee Gum. @return true si la pression est consommée. */
+    public static boolean gumStruggle(net.minecraft.server.level.ServerPlayer player) {
+        Gum g = gumOn(player);
+        if (g == null) return false;
+        g.progress++;
+        if (g.progress >= g.needed) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.gum_broken"), true);
+            GUMS.remove(g);
+            end(g);
+            NenFx.impactOn(g.owner, player, 0.8f, NenFx.HISOKA);
+        } else com.evandouard.hxh.control.ChainGrip.sync(player, g.progress, g.needed);
+        return true;
+    }
+
+    /** Un tick de mode maintenu (Hisoka accroupi tient la cible devant lui), ou sa projection à la fin. */
+    private static boolean carryOrThrow(Gum g, boolean sneaking) {
+        if (sneaking) {
+            g.carrying = true;
+            g.carriedTicks++;
+            com.evandouard.hxh.control.ChainGrip.carry(g.owner, g.target);
+        } else if (g.carrying) {
+            g.carrying = false;
+            boolean thrown = g.carriedTicks >= com.evandouard.hxh.control.ChainGrip.CARRY_MIN_TICKS;
+            g.carriedTicks = 0;
+            if (thrown) {
+                end(g);
+                com.evandouard.hxh.control.ChainGrip.hurl(g.owner, g.target);
+                return true; // le lien est tombé : à retirer de la liste
+            }
+        }
+        return false;
+    }
+
+    /** Pour les tests : la prise de ce Hisoka. */
+    public static Object gumOf(LivingEntity owner) {
+        for (Gum g : GUMS) if (g.owner == owner) return g;
+        return null;
+    }
+
+    /** Pour les tests : mode maintenu. */
+    public static void carryOrThrowFor(LivingEntity owner, boolean sneaking) {
+        for (Gum g : new ArrayList<>(GUMS)) if (g.owner == owner && carryOrThrow(g, sneaking)) GUMS.remove(g);
     }
 
     /** « Il a les propriétés du caoutchouc » : le lien se contracte d'un coup et ramène la cible contre Hisoka. */
@@ -74,7 +150,7 @@ public final class LingeringNen {
         return true;
     }
 
-    private static boolean yank(LivingEntity owner, LivingEntity t, Vec3 toward, float power) {
+    static boolean yank(LivingEntity owner, LivingEntity t, Vec3 toward, float power) {
         Vec3 to = toward.subtract(t.position());
         double d = to.length();
         if (d > 1e-3) {
@@ -150,8 +226,19 @@ public final class LingeringNen {
             if (!g.owner.isAlive() || !g.target.isAlive() || g.owner.level() != g.target.level()
                     || now >= g.until || dist > GUM_BREAK) {
                 gi.remove();
-                NenFx.clear(g.owner);
+                end(g);
                 continue;
+            }
+            if (g.owner instanceof net.minecraft.server.level.ServerPlayer) {
+                boolean sneak = g.owner.isShiftKeyDown();
+                if (sneak || g.carrying) {
+                    if (carryOrThrow(g, sneak)) gi.remove(); // projeté : le lien est tombé
+                    continue;
+                }
+            }
+            if (g.progress > 0 && g.target instanceof net.minecraft.server.level.ServerPlayer p && now % 10 == 0) {
+                g.progress--;
+                com.evandouard.hxh.control.ChainGrip.sync(p, g.progress, g.needed);
             }
             if (dist > GUM_SLACK) {
                 Vec3 dir = g.owner.position().subtract(g.target.position()).normalize();
