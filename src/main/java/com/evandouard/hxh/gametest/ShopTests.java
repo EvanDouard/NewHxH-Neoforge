@@ -37,6 +37,11 @@ public final class ShopTests {
         for (String id : new String[]{"hunter_license", "nen_awakened", "tower_floor_50", "tower_floor_100"})
             helper.assertTrue(com.evandouard.hxh.achievement.Achievements.has(player, id), "Succès accordé : " + id);
         helper.assertFalse(com.evandouard.hxh.achievement.Achievements.has(player, "tower_floor_200"), "Étage 200 pas encore atteint");
+        // Tous les succès sont visibles : la racine est accordée et chaque succès en est un enfant direct
+        helper.assertTrue(com.evandouard.hxh.achievement.Achievements.has(player, "root"), "Racine accordée d'office");
+        for (var h : player.server.getAdvancements().getAllAdvancements())
+            if (h.id().getNamespace().equals("hxh") && !h.id().getPath().equals("root"))
+                helper.assertTrue(h.value().parent().filter(p -> p.equals(com.evandouard.hxh.HxHMod.id("root"))).isPresent(), "Enfant direct de la racine : " + h.id());
         Shops.buy(player, towerShop(helper), 0);
         helper.assertFalse(com.evandouard.hxh.achievement.Achievements.has(player, "first_purchase"), "Achat refusé : pas de succès");
         helper.succeed();

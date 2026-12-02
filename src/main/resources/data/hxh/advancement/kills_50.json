@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "hxh:first_kill"
+  "parent": "hxh:root"
 }

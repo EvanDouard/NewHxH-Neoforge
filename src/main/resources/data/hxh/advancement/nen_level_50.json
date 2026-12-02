@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "hxh:nen_level_25"
+  "parent": "hxh:root"
 }

@@ -55,6 +55,7 @@ public final class Achievements {
     public static void check(ServerPlayer p) {
         QuestData q = QuestManager.data(p);
         HunterData d = HunterStats.get(p);
+        grant(p, "root"); // racine accordée d'office : tous les succès deviennent visibles dans l'écran des progrès
         if (q.isHunter()) grant(p, "hunter_license");
 
         int kills = p.getStats().getValue(Stats.CUSTOM.get(Stats.MOB_KILLS));

@@ -207,7 +207,7 @@ public final class Hatsu {
         if (technique.isCharged()) {
             // On commence à charger : la recharge partira au relâchement
             data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
-            if (technique.usesResource(data)) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
+            if (technique.usesResource(data) && !com.evandouard.hxh.HxHGameRules.noResourceCostActive) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
             technique.perform(entity, powerFor(entity, data, technique));
             TechniqueAccents.play(technique, entity, true);
             return null;
@@ -223,7 +223,7 @@ public final class Hatsu {
             com.evandouard.hxh.family.Families.addClanXp(entity, com.evandouard.hxh.family.Families.CLAN_XP_PER_SECRET_MOVE);
         }
         data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
-        if (technique.usesResource(data)) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
+        if (technique.usesResource(data) && !com.evandouard.hxh.HxHGameRules.noResourceCostActive) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
         int cooldown = technique.cooldownFor(data);
         if ("cheadle".equals(data.kit())) cooldown = Math.round(cooldown * 0.9f); // Secrétaire : recharges −10 %
         data.setReadyAt(technique.id(), now + cooldown);

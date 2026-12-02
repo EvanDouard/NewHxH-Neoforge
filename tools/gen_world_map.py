@@ -12,7 +12,7 @@ OUT_PNG = 'src/main/resources/assets/hxh/textures/gui/world_map.png'
 PX = 6          # pixels par case dans la texture finale
 SS = 3          # sur-échantillonnage pour des côtes lisses
 
-LETTERS = 'mksKobprhwen'  # six régions + République de Padokea (p) + États de l'Union de Mitene (n NGL, r Rokario, h Hass, w Gorteau-Ouest, e Gorteau-Est)
+LETTERS = 'mksKobprhwen' + 'g'  # six régions + République de Padokea (p) + États de l'Union de Mitene (n NGL, r Rokario, h Hass, w Gorteau-Ouest, e Gorteau-Est)
 rows = [r for r in open(CELLS).read().split('\n') if r]
 H, W = len(rows), max(len(r) for r in rows)
 g = [list(r.ljust(W, '~')) for r in rows]

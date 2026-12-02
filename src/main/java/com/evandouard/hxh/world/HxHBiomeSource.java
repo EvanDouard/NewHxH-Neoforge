@@ -79,7 +79,7 @@ public final class HxHBiomeSource extends BiomeSource {
         char c = map.cellAt(x, z);
         double h = map.height(x, z);
         if (!HxHWorldMap.isLand(c)) return h < 40 ? deepOcean : ocean;
-        if (h < HxHWorldMap.SEA_LEVEL + 3) return beach;
+        if (h < HxHWorldMap.SEA_LEVEL + 3 && nearSea(map, x, z)) return beach;
         Holder<Biome> special = placeBiome(x, z);
         if (special != null) return special;
         return switch (c) {
@@ -91,6 +91,18 @@ public final class HxHBiomeSource extends BiomeSource {
             case 'b' -> begerosse;
             default -> land;
         };
+    }
+
+    /** Rayon (blocs) autour d'un point dans lequel on cherche la mer : au-delà, un creux du terrain n'est pas une plage. */
+    public static final int BEACH_REACH = 200;
+
+    /** Vrai si de la mer se trouve à moins de {@link #BEACH_REACH} blocs (8 directions) : les plages ne bordent que les côtes, jamais l'intérieur des forêts. */
+    public static boolean nearSea(HxHWorldMap map, int x, int z) {
+        int d = BEACH_REACH, e = d * 7 / 10;
+        return !HxHWorldMap.isLand(map.cellAt(x + d, z)) || !HxHWorldMap.isLand(map.cellAt(x - d, z))
+                || !HxHWorldMap.isLand(map.cellAt(x, z + d)) || !HxHWorldMap.isLand(map.cellAt(x, z - d))
+                || !HxHWorldMap.isLand(map.cellAt(x + e, z + e)) || !HxHWorldMap.isLand(map.cellAt(x - e, z + e))
+                || !HxHWorldMap.isLand(map.cellAt(x + e, z - e)) || !HxHWorldMap.isLand(map.cellAt(x - e, z - e));
     }
 
     /** Biome du lieu qui couvre (x, z), le plus proche en cas de recouvrement ; {@code null} hors de tout lieu. */

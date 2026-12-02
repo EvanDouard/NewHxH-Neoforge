@@ -99,6 +99,7 @@ public final class HxHMod {
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.server.ServerStoppedEvent.class, e -> {
             HxHGameRules.noCooldownsActive = false;
             HxHGameRules.noAuraCostActive = false;
+            HxHGameRules.noResourceCostActive = false;
         });
         com.evandouard.hxh.hatsu.CharacterEvents.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.arena.ArenaManager.register(NeoForge.EVENT_BUS);

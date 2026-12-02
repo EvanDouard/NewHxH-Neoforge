@@ -127,4 +127,31 @@ public final class WorldMapTests {
         }
         helper.succeed();
     }
+
+    /** Plages seulement près de la mer : un creux au milieu des terres n'en est pas une. */
+    @GameTest(template = "empty")
+    public static void beachOnlyNearSea(GameTestHelper helper) {
+        var m = com.evandouard.hxh.world.HxHWorldMap.get();
+        int C = com.evandouard.hxh.world.HxHWorldMap.CELL;
+        boolean inland = false, coast = false;
+        for (int cz = 3; cz < m.heightBlocks() / C - 3 && !(inland && coast); cz++)
+            for (int cx = 3; cx < m.widthBlocks() / C - 3; cx++) {
+                int x = cx * C + C / 2, z = cz * C + C / 2;
+                if (!com.evandouard.hxh.world.HxHWorldMap.isLand(m.cellAt(x, z))) continue;
+                boolean allLand = true;
+                for (int dz = -2; dz <= 2 && allLand; dz++)
+                    for (int dx = -2; dx <= 2; dx++)
+                        if (!com.evandouard.hxh.world.HxHWorldMap.isLand(m.cellAt(x + dx * C, z + dz * C))) { allLand = false; break; }
+                if (allLand && !inland) {
+                    helper.assertTrue(!com.evandouard.hxh.world.HxHBiomeSource.nearSea(m, x, z), "Pas de plage au cœur des terres (" + x + "," + z + ")");
+                    inland = true;
+                }
+                if (!allLand && !coast && !com.evandouard.hxh.world.HxHWorldMap.isLand(m.cellAt(x + C / 2 + 40, z))) {
+                    helper.assertTrue(com.evandouard.hxh.world.HxHBiomeSource.nearSea(m, x + C / 2 - 20, z), "Plage possible au bord de la mer");
+                    coast = true;
+                }
+            }
+        helper.assertTrue(inland && coast, "Cas côtier et intérieur trouvés");
+        helper.succeed();
+    }
 }

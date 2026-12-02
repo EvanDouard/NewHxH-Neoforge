@@ -164,8 +164,8 @@ public class TechniqueListScreen extends Screen {
         var k = t.kind();
         MutableComponent line = Component.translatable("screen.hxh.techniques.kind",
                 k.label().copy().withStyle(s -> s.withColor(k.color & 0xFFFFFF)));
-        line.append(Component.translatable(com.evandouard.hxh.hatsu.Characters.gingCanImitate(t)
-                ? "screen.hxh.techniques.copyable" : "screen.hxh.techniques.not_copyable"));
+        // Seules les techniques copiables sont signalées : « non copiable » est le cas général, inutile de le répéter sur chaque ligne
+        if (com.evandouard.hxh.hatsu.Characters.gingCanImitate(t)) line.append(Component.translatable("screen.hxh.techniques.copyable"));
         return line.withStyle(ChatFormatting.GRAY);
     }
 }

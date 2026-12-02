@@ -36,7 +36,9 @@ for id_, parent, icon, frame, fr, en in A:
                      'description': {'translate': 'advancement.hxh.%s.desc' % id_}, 'frame': frame,
                      'show_toast': id_ != 'root', 'announce_to_chat': id_ != 'root', 'hidden': False},
          'criteria': {'done': {'trigger': 'minecraft:impossible'}}}
-    if parent: d['parent'] = 'hxh:' + parent
+    # Tous les succès sont enfants directs de la racine (déjà accordée à la connexion) : vanilla ne montre un succès que si son parent ou son grand-parent est obtenu,
+    # donc sans cet aplatissement les succès profonds restaient cachés jusqu'à ce qu'on les réussisse.
+    if parent: d['parent'] = 'hxh:root'
     else: d['display']['background'] = 'minecraft:textures/gui/advancements/backgrounds/stone.png'
     json.dump(d, open(os.path.join(out, id_ + '.json'), 'w'), indent=2, ensure_ascii=False)
     lang['fr_fr']['advancement.hxh.%s.title' % id_] = fr[0]; lang['fr_fr']['advancement.hxh.%s.desc' % id_] = fr[1]

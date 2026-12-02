@@ -43,20 +43,16 @@ public final class CharacterKitTests {
     }
 
     @GameTest(template = "empty")
-    public static void neteroSpendsPrayerOnKannon(GameTestHelper helper) {
+    public static void neteroPrayerFillsAndZeroHandNeedsIt(GameTestHelper helper) {
         Zombie netero = husk(helper, 0);
-        Zombie target = husk(helper, 2);
         HunterData d = hunter(netero, NenType.ENHANCER, "netero");
         long now = helper.getLevel().getGameTime();
-        helper.assertTrue(Hatsu.select(netero, "netero_kannon"), "Kannon sélectionnable");
-        helper.assertTrue("message.hxh.no_prayer".equals(Hatsu.castRefusal(d, Netero.KANNON, now)), "Sans Prière : refus");
+        // Le Bodhisattva aux mille mains et la Prière rapide ont été retirés du kit de Netero
+        helper.assertFalse(Hatsu.select(netero, "netero_kannon"), "Bodhisattva retiré du kit");
+        helper.assertFalse(Hatsu.select(netero, "netero_quick_prayer"), "Prière rapide retirée du kit");
         // Prier remplit la jauge
         for (int t = 10; t <= 200; t += 10) Netero.prayTick(netero, t);
         helper.assertTrue(Math.abs(d.kitValue(KitBars.PRAYER) - 50f) < 0.01f, "10 s de prière : 50 → " + d.kitValue(KitBars.PRAYER));
-        float hp = target.getHealth();
-        helper.assertTrue(Hatsu.cast(netero) == null, "La paume de Kannon part");
-        helper.assertTrue(Math.abs(d.kitValue(KitBars.PRAYER) - 40f) < 0.01f, "10 de Prière dépensés");
-        helper.assertTrue(target.getHealth() < hp, "La cible devant est frappée");
         // Main zéro : seulement prière pleine
         d.setAura(d.auraMax());
         helper.assertTrue("message.hxh.no_prayer".equals(Hatsu.castRefusal(d, Netero.ZERO_HAND, now)), "Main zéro : prière pleine requise");
@@ -451,6 +447,31 @@ public final class CharacterKitTests {
         helper.assertTrue("leorio_shockwave".equals(a.getPersistentData().getString(com.evandouard.hxh.hatsu.Specials.BOOK)), "Page remplie");
         com.evandouard.hxh.hatsu.Specials.CHROLLO_SKILL_HUNTER.perform(a, 1f);
         helper.assertTrue(a.getPersistentData().getString(com.evandouard.hxh.hatsu.Specials.BOOK).isEmpty(), "Page utilisée puis effacée");
+        helper.succeed();
+    }
+
+    /** Règle hxhNoResourceCost : la ressource du personnage (ici l'électricité de Killua) n'est ni exigée ni dépensée. */
+    @GameTest(template = "empty")
+    public static void noResourceCostRuleSkipsKitBars(GameTestHelper helper) {
+        Zombie killua = husk(helper, 0);
+        HunterData d = hunter(killua, NenType.TRANSMUTER, "killua");
+        d.setAura(d.auraMax());
+        d.setKitValue(KitBars.ELECTRICITY, 0f);
+        var t = new com.evandouard.hxh.hatsu.Technique("test_resource_cost", NenType.TRANSMUTER, 0, 0) {
+            @Override
+            public boolean perform(net.minecraft.world.entity.LivingEntity caster, float power) {
+                return true;
+            }
+        }.costs(KitBars.ELECTRICITY, 30);
+        long now = helper.getLevel().getGameTime();
+        try {
+            com.evandouard.hxh.HxHGameRules.noResourceCostActive = false;
+            helper.assertTrue("message.hxh.no_electricity".equals(Hatsu.castRefusal(d, t, now)), "Sans électricité : refus");
+            com.evandouard.hxh.HxHGameRules.noResourceCostActive = true;
+            helper.assertTrue(Hatsu.castRefusal(d, t, now) == null, "Règle active : plus de refus pour manque de ressource");
+        } finally {
+            com.evandouard.hxh.HxHGameRules.noResourceCostActive = false;
+        }
         helper.succeed();
     }
 }

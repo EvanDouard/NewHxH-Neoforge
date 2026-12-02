@@ -88,7 +88,7 @@ public abstract class Technique {
 
     /** Refus propre à la technique (au-delà de l'aura, de la recharge…), ou null. */
     public String extraRefusal(com.evandouard.hxh.data.HunterData data) {
-        if (usesResource(data) && data.kitValue(resource) + 1e-3f < resourceCost) return "message.hxh.no_" + resource;
+        if (usesResource(data) && !com.evandouard.hxh.HxHGameRules.noResourceCostActive && data.kitValue(resource) + 1e-3f < resourceCost) return "message.hxh.no_" + resource;
         return null;
     }
 

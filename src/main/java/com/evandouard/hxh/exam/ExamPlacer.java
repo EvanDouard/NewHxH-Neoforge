@@ -12,8 +12,24 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
  * (une seule fois par monde). {@code /hunter exam where} dit où il est.
  */
 public final class ExamPlacer {
-    /** Position (absolue) du Navigateur dans le village de l'île de la Baleine, voir world_places/whale_island_village.json. */
-    private static final int VILLAGE_X = 4354, VILLAGE_Z = 4143;
+    /**
+     * Position (absolue, x et z) du Navigateur dans le village de l'île de la Baleine : ancre du lieu + position du PNJ dans
+     * world_places/whale_island_village.json. Lue dans les données (elle était écrite en dur avec les coordonnées d'avant l'agrandissement ×20,
+     * donc le guide et son waypoint ne correspondaient plus). Repli : l'ancre du lieu ; null si le lieu n'existe pas.
+     */
+    public static int[] villageGuideXZ() {
+        var place = com.evandouard.hxh.world.WorldPlaces.get("hxh:whale_island_village");
+        if (place == null) return null;
+        var entities = place.json().has("entities") ? place.json().getAsJsonArray("entities") : null;
+        if (entities != null) for (var e : entities) {
+            var o = e.getAsJsonObject();
+            if (o.has("nbt") && o.get("nbt").getAsString().contains("npc:\"navigator\"")) {
+                var pos = o.getAsJsonArray("pos");
+                return new int[]{place.x() + pos.get(0).getAsInt(), place.z() + pos.get(2).getAsInt()};
+            }
+        }
+        return new int[]{place.x(), place.z()};
+    }
 
     private ExamPlacer() {}
 
@@ -22,6 +38,15 @@ public final class ExamPlacer {
         ExamSavedData d = ExamSavedData.get(overworld);
         // Monde HxH disponible : le Navigateur vit dans le village de l'île de la Baleine (une structure d'Evan le remplacera)
         ServerLevel hxh = event.getServer().getLevel(com.evandouard.hxh.airship.Airship.WORLD);
+        // Mondes créés avec les anciennes coordonnées : si le guide enregistré est loin de sa vraie place, on recommence la pose
+        int[] expected = villageGuideXZ();
+        if (d.navigatorHxh && expected != null && d.navigator != Long.MIN_VALUE) {
+            BlockPos saved = BlockPos.of(d.navigator);
+            if (Math.abs(saved.getX() - expected[0]) > 48 || Math.abs(saved.getZ() - expected[1]) > 48) {
+                d.navigatorHxh = false;
+                d.setDirty();
+            }
+        }
         if (hxh != null && !d.navigatorHxh) {
             if (placeInHxhWorld(overworld, hxh, d)) return;
         }
@@ -40,7 +65,9 @@ public final class ExamPlacer {
 
     /** Pose de village de l'île de la Baleine (si besoin), retrouve le Navigateur qui y est et retire l'ancien, resté dans le monde normal. */
     private static boolean placeInHxhWorld(ServerLevel overworld, ServerLevel hxh, ExamSavedData d) {
-        int ax = VILLAGE_X, az = VILLAGE_Z;
+        int[] xz = villageGuideXZ();
+        if (xz == null) return false;
+        int ax = xz[0], az = xz[1];
         if (!com.evandouard.hxh.world.WorldPlaces.ensureBuilt(hxh, ax, az)) return false;
         var box = new net.minecraft.world.phys.AABB(ax - 6, hxh.getMinBuildHeight(), az - 6, ax + 6, hxh.getMaxBuildHeight(), az + 6);
         NpcEntity guide = null;

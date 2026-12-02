@@ -424,4 +424,15 @@ public final class WorldPlacesTests {
             helper.succeed();
         });
     }
+
+    /** Le guide de l'Examen est là où le lieu le place (et non aux coordonnées d'avant l'agrandissement ×20). */
+    @GameTest(template = "empty")
+    public static void examGuidePositionFollowsVillageData(GameTestHelper helper) {
+        int[] xz = com.evandouard.hxh.exam.ExamPlacer.villageGuideXZ();
+        var place = com.evandouard.hxh.world.WorldPlaces.get("hxh:whale_island_village");
+        helper.assertTrue(xz != null && place != null, "Village de la Baleine chargé");
+        helper.assertTrue(xz[0] == place.x() + 4 && xz[1] == place.z() + 9, "Guide en ancre + (4, 9) : " + xz[0] + "," + xz[1]);
+        helper.assertTrue(xz[0] > 10000 && xz[1] > 10000, "Coordonnées à l'échelle ×20");
+        helper.succeed();
+    }
 }

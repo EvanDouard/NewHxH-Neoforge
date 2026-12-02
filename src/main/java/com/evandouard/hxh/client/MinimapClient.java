@@ -148,12 +148,7 @@ public final class MinimapClient {
         g.pose().popPose();
         g.drawString(mc.font, "N", x + size / 2 - 2, y + 3, 0xFFFFFFFF, true);
         Component region = AirshipMapScreen.regionNameAt(bx, bz);
-        String coords = (int) bx + ", " + (int) bz;
-        int ty = y + size + 4;
-        if (region != null) {
-            g.drawString(mc.font, region, x + (size - mc.font.width(region)) / 2, ty, 0xFFFFFFFF, true);
-            ty += 10;
-        }
-        g.drawString(mc.font, coords, x + (size - mc.font.width(coords)) / 2, ty, 0xFFD8D8D8, true);
+        // Lieu actuel à la place des coordonnées ; hors de tout pays connu (mer, terre libre), rien n'est affiché.
+        if (region != null) g.drawString(mc.font, region, x + (size - mc.font.width(region)) / 2, y + size + 4, 0xFFFFFFFF, true);
     }
 }

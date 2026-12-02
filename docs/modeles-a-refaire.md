@@ -153,7 +153,7 @@ Ils couvrent la plupart des 95 techniques ; les refaire améliore beaucoup de pe
 | Chaîne (`CHAIN`, `HOLY_CHAIN`) | Kurapika ×2, Machi ×2 (4) | Vraie chaîne en maillons 3D (fil d'aura pour Machi) | P1 |
 | Jajanken (boule chargée, ciseaux, papier) | Gon (4) | Boule qui grossit, lame, cône : déjà en 3D, à affiner avec de vraies textures | P1 |
 | Aiguilles (`NEEDLE`, `NEEDLE_CROWN`) | Illumi ×3 | Aiguilles en 3D (objet) + couronne d'aiguilles | P2 |
-| Marionnette (`PUPPET`), fils | Pitou (Terpsichora), Shalnark | Pitou **fait (26/11)** : `summon_terpsichora` derrière elle, fils depuis ses doigts ; Shalnark à faire | P2 |
+| Marionnette (`PUPPET`), fils | Pitou (Terpsichora), Shalnark | Pitou **fait (26/11)** : `summon_terpsichora` derrière Pitou, fils depuis ses doigts ; Shalnark à faire | P2 |
 | Embrasement (`FLARE`) | 15 techniques de renforcement sur soi (Nobunaga, Feitan, Youpi, Meruem…) | Explosion d'aura autour du corps, plus marquée que l'aura normale | P2 |
 | Séisme (`QUAKE`), débris | Uvogin, Netero, mobs | Fissures au sol, blocs projetés plus réalistes | P2 |
 | Marque (`MARK`) | Pariston, Neon, Freecss (instinct) | Symbole qui flotte sur la cible | P3 |

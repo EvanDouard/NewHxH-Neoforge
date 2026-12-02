@@ -48,6 +48,10 @@ public final class HxHGameRules {
     public static final GameRules.Key<GameRules.BooleanValue> NO_AURA_COST =
             GameRules.register("hxhNoAuraCost", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
 
+    /** Tests : si vrai, les techniques ne consomment pas la ressource propre au personnage (électricité de Killua, Prière de Netero, douleur…) et ne la demandent pas. */
+    public static final GameRules.Key<GameRules.BooleanValue> NO_RESOURCE_COST =
+            GameRules.register("hxhNoResourceCost", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+
     private HxHGameRules() {}
 
     /** Les coups du Nen peuvent casser des blocs ici : règle active, et ni la Tour Céleste ni l'Examen. */
@@ -58,12 +62,13 @@ public final class HxHGameRules {
     }
 
     /** Copie des deux règles de test, mise à jour à chaque tick du serveur (lue partout sans accès au monde). */
-    public static volatile boolean noCooldownsActive, noAuraCostActive;
+    public static volatile boolean noCooldownsActive, noAuraCostActive, noResourceCostActive;
 
     public static void refresh(net.minecraft.server.MinecraftServer server) {
         GameRules rules = server.getGameRules();
         noCooldownsActive = rules.getBoolean(NO_COOLDOWNS);
         noAuraCostActive = rules.getBoolean(NO_AURA_COST);
+        noResourceCostActive = rules.getBoolean(NO_RESOURCE_COST);
     }
 
     public static boolean noCooldowns(net.minecraft.world.level.Level level) {

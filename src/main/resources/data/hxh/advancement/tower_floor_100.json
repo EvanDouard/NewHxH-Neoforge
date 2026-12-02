@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "hxh:tower_floor_50"
+  "parent": "hxh:root"
 }

@@ -41,7 +41,7 @@ public final class HatsuKits {
     public static final HatsuKit KILLUA = playable("killua", TRANSMUTER, List.of(Passives.ZOLDYCK_BODY, Characters.KILLUA_ELECTRIC_BODY),
             Techniques.KILLUA_THUNDERBOLT, Techniques.KILLUA_GODSPEED,
             Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST, Characters.KILLUA_TASER);
-    public static final HatsuKit KURAPIKA = playable("kurapika", CONJURER, List.of(Passives.DOWSING_CHAIN),
+    public static final HatsuKit KURAPIKA = playable("kurapika", CONJURER, List.of(), // passif retiré pour le moment (28 nov), à repenser
             Techniques.KURAPIKA_CHAIN_JAIL, Techniques.KURAPIKA_HOLY_CHAIN,
             Characters.KURAPIKA_CHAIN_THROW, Characters.KURAPIKA_STEAL_CHAIN, FicheTechniques.KURAPIKA_JUDGMENT);
     public static final HatsuKit NEFERPITOU = playable("neferpitou", SPECIALIST, List.of(Passives.FELINE_AGILITY, Characters.PITOU_ROYAL_GUARD),
@@ -56,16 +56,17 @@ public final class HatsuKits {
             Characters.LEORIO_INNER_BLOW,
             Characters.LEORIO_ULTRASOUND);
     public static final HatsuKit NETERO = playable("netero", ENHANCER, List.of(Netero.PRAYER),
-            Netero.KANNON, FicheTechniques.NETERO_FIRST_HAND, FicheTechniques.NETERO_99TH_HAND, FicheTechniques.NETERO_THIRD_HAND, FicheTechniques.NETERO_QUICK_PRAYER,
+            FicheTechniques.NETERO_FIRST_HAND, FicheTechniques.NETERO_99TH_HAND, FicheTechniques.NETERO_THIRD_HAND,
             FicheTechniques.NETERO_PRAY_STRIKE, Netero.ZERO_HAND);
     public static final HatsuKit HISOKA = playable("hisoka", TRANSMUTER, List.of(Passives.HISOKA_THRILL),
             Techniques.HISOKA_BUNGEE_GUM, Techniques.HISOKA_CARDS, Techniques.HISOKA_TEXTURE_SURPRISE,
-            Characters.HISOKA_ELASTIC_FIST, FicheTechniques.HISOKA_ELASTIC_TRAP, FicheTechniques.HISOKA_PROJECTILE_RETURN);
+            FicheTechniques.HISOKA_ELASTIC_TRAP, FicheTechniques.HISOKA_PROJECTILE_RETURN);
 
 
     // ---------- Personnages de la fiche docs/hatsu-et-techniques.md (première version jouable) ----------
     public static final HatsuKit PARISTON = playable("pariston", SPECIALIST, List.of(Characters.PARISTON_CHARISMA), Characters.PARISTON_LOVE_DEBT);
-    public static final HatsuKit GING = playable("ging", EMITTER, List.of(Characters.GING_ARCHAEOLOGIST), Characters.GING_COPY); // aucune technique de base : tout vient de Copie
+    public static final HatsuKit GING = playable("ging", EMITTER, List.of(), // le passif Archéologue (coffre le plus proche) est désactivé (28 nov)
+             Characters.GING_COPY); // aucune technique de base : tout vient de Copie
     public static final HatsuKit CHEADLE = playable("cheadle", MANIPULATOR, List.of(Characters.CHEADLE_SECRETARY),
             FicheTechniques.CHEADLE_QUARANTINE, FicheTechniques.CHEADLE_ENHANCED_CARE, FicheTechniques.CHEADLE_SURGICAL_TOOLS);
     public static final HatsuKit BOTOBAI = playable("botobai", ENHANCER, List.of(Characters.BOTOBAI_VETERAN), Characters.BOTOBAI_PRESSURE);
