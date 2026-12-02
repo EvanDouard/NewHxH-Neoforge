@@ -172,7 +172,7 @@ public final class FicheTechniques {
     // Netero — Prière et attaque, mains de Kannon, Prière rapide
     // =====================================================================
     private static void kannonAppears(LivingEntity caster, String action) {
-        if (caster.level() instanceof ServerLevel level) Netero.kannon(level, caster, 8f, 0xF0FFFFFF, 30, action);
+        if (caster.level() instanceof ServerLevel level) Netero.kannon(level, caster, 12f, 0xF0FFFFFF, 30, action);
     }
 
     /** Temps ralenti : rayon (blocs) et durée avant que la main ne frappe (ticks). */
@@ -250,10 +250,14 @@ public final class FicheTechniques {
             LivingEntity t = Targeting.inFront(caster, 10, 0.9);
             kannonAppears(caster, "strike");
             if (t == null) return false;
-            Kinds.hurt(caster, t, 14f * power);
-            t.knockback(1.6 * power, caster.getX() - t.getX(), caster.getZ() - t.getZ());
-            NenFx.impactOn(caster, t, 1.8f, NenFx.GOLD);
-            Kinds.sound(caster, SoundEvents.IRON_GOLEM_ATTACK);
+            // le coup part avec la main de la statue (geste déclenché 8 ticks après son apparition)
+            NenTasks.later(8, () -> {
+                if (!t.isAlive()) return;
+                Kinds.hurt(caster, t, 14f * power);
+                t.knockback(1.6 * power, caster.getX() - t.getX(), caster.getZ() - t.getZ());
+                NenFx.impactOn(caster, t, 1.8f, NenFx.GOLD);
+                Kinds.sound(caster, SoundEvents.IRON_GOLEM_ATTACK);
+            });
             return true;
         }
     }).costs(KitBars.PRAYER, 3).requiresNenLevel(30);
@@ -289,7 +293,7 @@ public final class FicheTechniques {
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 12, 0.88);
             if (caster.level() instanceof ServerLevel lv)
-                Netero.kannon(lv, caster, 8f, 0xF0FFFFFF, NINETY_NINTH_HOLD + 30, "strike");
+                Netero.kannon(lv, caster, 12f, 0xF0FFFFFF, NINETY_NINTH_HOLD + 30, "strike");
             if (t == null) return false;
             Kinds.hurt(caster, t, 18f * power);
             t.setDeltaMovement(Vec3.ZERO);

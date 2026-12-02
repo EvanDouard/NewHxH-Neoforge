@@ -196,6 +196,21 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void neteroHandsStrikeWithTheStatueAndHoldTheTarget(GameTestHelper helper) {
+        var netero = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
+        victim.setNoAi(true);
+        netero.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, victim.getEyePosition());
+        float before = victim.getHealth();
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.NETERO_FIRST_HAND.perform(netero, 1f), "première main lancée");
+        helper.assertTrue(victim.getHealth() == before, "le coup attend le geste de la statue");
+        com.evandouard.hxh.hatsu.NenTasks.flushForTests();
+        helper.assertTrue(victim.getHealth() < before, "le coup tombe avec la main");
+        helper.assertTrue(com.evandouard.hxh.hatsu.FicheTechniques.NINETY_NINTH_HOLD == 50, "la 99e main tient 2,5 s");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void leorioChargedPunchSlamsDownAndShocksNeighbours(GameTestHelper helper) {
         Zombie leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         Zombie victim = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 5);
