@@ -89,6 +89,9 @@ public final class Netero {
         }
     }).costs(KitBars.PRAYER, 10).requiresNenLevel(10);
 
+    /** Durée du faisceau de la Main zéro : 10 pulsations, une toutes les 0,5 s (5 s). */
+    public static final int ZERO_PULSES = 10, ZERO_PULSE_EVERY = 10, ZERO_BEAM_TICKS = ZERO_PULSES * ZERO_PULSE_EVERY;
+
     /** Main zéro : prière pleine, tout part. Rayon de 24 blocs, 2,5 de large : 40 dégâts, image d'impact. */
     public static final Technique ZERO_HAND = Techniques.register(new Technique("netero_zero_hand", NenType.ENHANCER, 60, 1200) {
         @Override
@@ -104,28 +107,38 @@ public final class Netero {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             if (!(caster.level() instanceof ServerLevel level)) return false;
-            kannon(level, caster, 12f, 0xE8FFFFFF, 60, "zero");
-            Vec3 eye = caster.getEyePosition(), look = caster.getLookAngle();
-            // Toute l'aura qui reste part dans le rayon : de 15 dégâts (rien) à 60 (aura pleine)
+            kannon(level, caster, 12f, 0xE8FFFFFF, ZERO_BEAM_TICKS + 20, "zero");
+            // Toute l'aura qui reste part dans le rayon : de 15 dégâts (rien) à 60 (aura pleine), répartis sur la durée
             HunterData data = HunterStats.get(caster);
             float spent = data.auraMax() <= 0 ? 0f : Math.min(1f, data.aura() / data.auraMax());
             data.setAura(0f);
-            float damage = (15f + 45f * spent) * power;
-            List<LivingEntity> hit = beamTargets(caster, eye, look, 24, 2.5);
-            if (com.evandouard.hxh.HxHGameRules.canDestroy(level))
-                for (int i = 3; i <= 24; i += 3)
-                    com.evandouard.hxh.combat.Impacts.crater(level, eye.add(look.scale(i)), 1.8f, caster);
-            for (LivingEntity t : hit) {
-                t.invulnerableTime = 0;
-                t.hurt(Techniques.damageFrom(caster), damage);
-                t.setDeltaMovement(t.getDeltaMovement().add(look.scale(2.5)));
-                t.hurtMarked = true;
-                NenFx.impactFrame(caster, t, 16);
-            }
-            for (int i = 2; i <= 24; i += 2) NenFx.impactAt(level, eye.add(look.scale(i)), 1.6f, i % 4 == 0 ? NenFx.WHITE : NenFx.GOLD);
-            NenFx.quake(level, eye.add(look.scale(24)), 4f);
+            float perPulse = (15f + 45f * spent) * power / ZERO_PULSES;
             level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.GENERIC_EXPLODE.value(),
                     SoundSource.PLAYERS, 1.2f, 0.5f);
+            // Le faisceau du Bouddha dure plusieurs secondes sans coût de plus : il suit le regard et frappe à chaque pulsation
+            for (int pulse = 0; pulse < ZERO_PULSES; pulse++) {
+                int k = pulse;
+                NenTasks.later(pulse * ZERO_PULSE_EVERY, () -> {
+                    if (!caster.isAlive()) return;
+                    Vec3 eye = caster.getEyePosition(), look = caster.getLookAngle();
+                    if (k == 0 && com.evandouard.hxh.HxHGameRules.canDestroy(level))
+                        for (int i = 3; i <= 24; i += 3)
+                            com.evandouard.hxh.combat.Impacts.crater(level, eye.add(look.scale(i)), 1.8f, caster);
+                    for (LivingEntity t : beamTargets(caster, eye, look, 24, 2.5)) {
+                        t.invulnerableTime = 0;
+                        t.hurt(Techniques.damageFrom(caster), perPulse);
+                        t.setDeltaMovement(t.getDeltaMovement().add(look.scale(k == 0 ? 2.5 : 0.4)));
+                        t.hurtMarked = true;
+                        if (k == 0) NenFx.impactFrame(caster, t, 16);
+                    }
+                    // faisceau éblouissant : une colonne continue de lumière tout au long du rayon
+                    for (int i = 2; i <= 24; i += 2) {
+                        NenFx.impactAt(level, eye.add(look.scale(i)), 1.6f, i % 4 == 0 ? NenFx.WHITE : NenFx.GOLD);
+                        NenFx.impactAt(level, eye.add(look.scale(i + 1)), 1.0f, NenFx.WHITE);
+                    }
+                    NenFx.quake(level, eye.add(look.scale(24)), k == 0 ? 4f : 1.5f);
+                });
+            }
             return true;
         }
     }).costs(KitBars.PRAYER, KitBars.PRAYER_MAX).requiresNenLevel(40);

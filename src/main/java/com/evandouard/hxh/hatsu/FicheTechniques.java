@@ -271,6 +271,9 @@ public final class FicheTechniques {
     }).requiresNenLevel(30);
 
     /** 99e main : deux mains géantes se referment sur la cible, l'écrasent et l'immobilisent un instant. */
+    /** Durée (ticks) pendant laquelle la statue tient sa cible : 2,5 s. */
+    public static final int NINETY_NINTH_HOLD = 50;
+
     public static final Technique NETERO_99TH_HAND = register(new Technique("netero_99th_hand", ENHANCER, 40, 240) {
         @Override
         public Component conditions() {
@@ -285,11 +288,22 @@ public final class FicheTechniques {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 12, 0.88);
-            kannonAppears(caster, "strike");
+            if (caster.level() instanceof ServerLevel lv)
+                Netero.kannon(lv, caster, 8f, 0xF0FFFFFF, NINETY_NINTH_HOLD + 30, "strike");
             if (t == null) return false;
             Kinds.hurt(caster, t, 18f * power);
             t.setDeltaMovement(Vec3.ZERO);
-            t.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, Math.round(50 * power), 9), caster);
+            t.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, NINETY_NINTH_HOLD, 9), caster);
+            // La statue referme sa paume : la cible reste clouée sur place 2,5 s.
+            final Vec3 anchor = t.position();
+            for (int i = 8; i <= NINETY_NINTH_HOLD; i += 2) {
+                NenTasks.later(i, () -> {
+                    if (t.isAlive()) {
+                        t.setDeltaMovement(Vec3.ZERO);
+                        t.teleportTo(anchor.x, anchor.y, anchor.z);
+                    }
+                });
+            }
             NenFx.impactOn(caster, t, 2.0f, NenFx.GOLD);
             NenFx.shockwaveAt((ServerLevel) caster.level(), t.position(), 2.5f, NenFx.GOLD);
             Kinds.sound(caster, SoundEvents.ANVIL_LAND);
