@@ -751,6 +751,8 @@ public final class NenFxClient {
         }
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
+        // Les chaînes de Nen ne se voient qu'avec le Gyo (ou si on est celui qui les tient)
+        if (!SensesClient.localGyo() && src != Minecraft.getInstance().player) return;
         // La cible est morte (ou a disparu) : la chaîne disparaît avec elle, elle ne reste pas dans l'air
         if (f.target >= 0 && (tgt == null || tgt instanceof LivingEntity dead && !dead.isAlive())) return;
         Vec3 from = src != null ? hand(src, c.pt) : f.at;
