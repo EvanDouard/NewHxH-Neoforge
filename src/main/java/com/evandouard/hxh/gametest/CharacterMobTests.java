@@ -199,7 +199,8 @@ public final class CharacterMobTests {
     public static void leorioChargedPunchSlamsDownAndShocksNeighbours(GameTestHelper helper) {
         Zombie leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         Zombie victim = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 5);
-        Zombie bystander = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 5);
+        // un autre type de mob : les zombies sont alliés entre eux, donc épargnés par l'onde de choc
+        var bystander = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 2, 1, 5);
         float before = victim.getHealth(), bystanderBefore = bystander.getHealth();
         helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.slam(leorio, victim, 1f), "coup donné");
         helper.assertTrue(victim.getHealth() < before - 10f, "gros dégâts");
