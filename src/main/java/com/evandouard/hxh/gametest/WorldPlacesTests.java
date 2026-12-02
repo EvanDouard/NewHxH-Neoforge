@@ -53,6 +53,7 @@ public final class WorldPlacesTests {
             helper.assertTrue(door.is(com.evandouard.hxh.registry.ModBlocks.HEAVY_DOOR.get()) && door.getValue(com.evandouard.hxh.block.HeavyDoorBlock.DOOR) == n, "Porte n°" + n + " : " + door);
         }
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 19, ground, origin.getZ() - 11)).is(Blocks.BOOKSHELF), "Maison de Zebro meublée");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX() - 40, ground - 5, origin.getZ() - 60, origin.getX() + 70, ground + 20, origin.getZ() + 130);
         var npcs = level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box);
         for (String id : new String[]{"zebro", "gotoh", "canary", "majordome_zoldyck"})
@@ -61,7 +62,7 @@ public final class WorldPlacesTests {
         helper.assertTrue(mike.isPresent(), "Mike, le chien géant, est là");
         helper.assertTrue(mike.get().getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE) > 2.0, "Mike est géant : échelle " + mike.get().getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE));
         helper.assertTrue(mike.get().getMaxHealth() >= 100, "Mike est coriace : " + mike.get().getMaxHealth() + " PV");
-        helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -121,10 +122,11 @@ public final class WorldPlacesTests {
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 91, ground + 15, origin.getZ() + 14)).is(Blocks.RED_CONCRETE), "Cheminée du navire");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 64, ground + 10, origin.getZ() + 14)).is(Blocks.IRON_BARS), "Grue du quai");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 36, ground, origin.getZ() + 50)).is(Blocks.LECTERN), "Pupitre de la billetterie");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ(), origin.getX() + 100, ground + 20, origin.getZ() + 65);
         var npcs = level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box);
         helper.assertTrue(npcs.stream().anyMatch(n -> n.npcId().equals("capitaine_baleine_noire")), "Capitaine présent");
-        helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -140,11 +142,12 @@ public final class WorldPlacesTests {
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 35, ground, origin.getZ() - 7)).is(Blocks.DARK_OAK_SLAB), "Table basse du Président");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 30, ground, origin.getZ() - 7)).is(Blocks.GREEN_CARPET), "Tatamis");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 35, ground, origin.getZ() + 7)).is(Blocks.GREEN_CARPET), "Passage hall → pavillon");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ() - 20, origin.getX() + 75, ground + 20, origin.getZ() + 70);
         var npcs = level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box);
         for (String id : new String[]{"netero", "beans", "receptionniste_hotel"})
             helper.assertTrue(npcs.stream().anyMatch(n -> n.npcId().equals(id)), "PNJ présent : " + id);
-        helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -157,9 +160,10 @@ public final class WorldPlacesTests {
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 27, ground, origin.getZ() + 35)).is(com.evandouard.hxh.registry.ModBlocks.AIRSHIP_TERMINAL.get()), "Borne du dirigeable");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 25, ground + 1, origin.getZ() + 35)).is(Blocks.LECTERN), "Pupitre du Livre");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 4, ground + 3, origin.getZ() + 6)).is(Blocks.OAK_PLANKS), "Maison");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ(), origin.getX() + 55, ground + 20, origin.getZ() + 75);
         helper.assertTrue(level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box).stream().anyMatch(n -> n.npcId().equals("guide_greed_island")), "Guide présent");
-        helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -172,9 +176,10 @@ public final class WorldPlacesTests {
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 21, ground, origin.getZ() + 24)).is(com.evandouard.hxh.registry.ModBlocks.AIRSHIP_TERMINAL.get()), "Borne du dirigeable");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 20, ground, origin.getZ() + 20)).is(Blocks.CAMPFIRE), "Feu de camp");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 30, ground, origin.getZ() + 8)).is(Blocks.HAY_BLOCK), "Nid de bête");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ(), origin.getX() + 45, ground + 20, origin.getZ() + 45);
         helper.assertTrue(level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box).stream().anyMatch(n -> n.npcId().equals("guide_foret_kite")), "Guide présent");
-        helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -187,9 +192,10 @@ public final class WorldPlacesTests {
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 28, ground, origin.getZ() + 52)).is(com.evandouard.hxh.registry.ModBlocks.AIRSHIP_TERMINAL.get()), "Borne du dirigeable");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 28, ground + 6, origin.getZ() + 28)).is(Blocks.BONE_BLOCK), "Bras d'os au centre");
         helper.assertTrue(level.getBlockState(new BlockPos(origin.getX() + 28, ground + 20, origin.getZ() + 28)).is(Blocks.NETHER_WART_BLOCK), "Sommet du bras");
+        helper.succeedWhen(() -> {
         var box = new net.minecraft.world.phys.AABB(origin.getX(), ground - 5, origin.getZ(), origin.getX() + 60, ground + 20, origin.getZ() + 60);
         helper.assertTrue(level.getEntitiesOfClass(com.evandouard.hxh.npc.NpcEntity.class, box).stream().anyMatch(n -> n.npcId().equals("survivant_atterrissage")), "Survivant présent");
-        helper.succeed();
+        });
     }
 
     /** Force (quelques ticks) les tronçons d'un grand lieu pour que ses PNJ soient bien actifs et trouvables. */
