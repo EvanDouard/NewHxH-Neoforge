@@ -143,7 +143,7 @@ def lineups():
     """Captures CI groupées : les personnages par rangées de 5, de face, de profil et de dos (au lieu de 7
     captures par personnage, qui faisaient dépasser le délai du client CI). Remplace les anciens blocs."""
     import re
-    sc = os.path.join(ROOT, 'ci/scenario.txt')
+    sc = os.path.join(ROOT, 'ci/scenario-full.txt')
     s = open(sc).read()
     for cid, (fr, *_rest) in CHARACTERS.items():
         tag = f'# {fr} (modèle GeckoLib) : 6 angles + expression\n'

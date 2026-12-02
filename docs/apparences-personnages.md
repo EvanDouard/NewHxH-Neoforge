@@ -159,7 +159,7 @@ pour l'instant) et PNJ `hisoka` avec le même modèle.
 Les personnages suivants partagent `tools/models/adult.py` (`Body` : proportions ; `skeleton` : mêmes os que Gon ;
 `head_box`, `write_expression`) et `tools/models/integrate.py`, qui les branche en une commande
 (`python3 integrate.py <ids…>` : entité, attributs, œuf, onglet créatif, rendu, preset `mob_presets/<id>.json`, textes
-fr/en, GameTest `<Id>IsInTheGameWithHisKit`, captures CI groupées : rangées de 5 personnages de face, de profil, de dos et en expression froide, bloc « Série « même style » » de `ci/scenario.txt`, régénéré à chaque appel).
+fr/en, GameTest `<Id>IsInTheGameWithHisKit`, captures CI groupées : rangées de 5 personnages de face, de profil, de dos et en expression froide, bloc « Série « même style » » de `ci/scenario-full.txt`, régénéré à chaque appel).
 Cheveux : sous-couche arrondie `chibi.scalp` (plaques tangentes qui bouchent les trous) + mèches `chibi.crown_lock`
 qui partent d'une sphère autour du crâne, suivent l'arrondi puis retombent (az 0 = arrière, 90 = gauche, 180 =
 devant) ; les rideaux de cheveux longs sont des `chibi.lock` qui pendent de l'équateur de la sphère.

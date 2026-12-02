@@ -88,12 +88,12 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        // Client piloté automatiquement pour la CI : crée un monde, joue ci/scenario.txt,
+        // Client piloté automatiquement pour la CI : crée un monde, joue ci/scenario-recent.txt (rapide) ou scenario-full.txt (-PhxhScenario=full),
         // prend des captures puis quitte. Lancer avec ./gradlew runCiClient
         ciClient {
             client()
             gameDirectory = project.file('run-ci')
-            systemProperty 'hxh.ci.scenario', project.file('ci/scenario.txt').absolutePath
+            systemProperty 'hxh.ci.scenario', project.file('ci/scenario-' + (project.findProperty('hxhScenario') ?: 'recent') + '.txt').absolutePath
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             jvmArguments.addAll('-Xmx3G')
         }

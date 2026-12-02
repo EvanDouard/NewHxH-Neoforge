@@ -222,7 +222,7 @@ Légende : **CI** = vérifié par les GameTests ou une capture du scénario · *
 - [ ] À juger : les parois sont discrètes avec une aura claire (arêtes et cercles encrés bien visibles) — plus marquées ?
 
 ## Tests en jeu faits par Claude en CI (lot T1, 13 nov)
-Scénario « Tests en jeu faits par Claude » dans `ci/scenario.txt`, captures 73 à 82 :
+Scénario « Tests en jeu faits par Claude » dans `ci/scenario-full.txt`, captures 73 à 82 :
 contrat Zoldyck (bulle + boussole, cible rejointe, contrat rempli), attaque de zone au poing, Gyo 40 (PV et armure),
 Docteur Blythe maintenu, serment en pause (écran), méditation au sanctuaire de niveau 5, PNJ exorciste,
 archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).

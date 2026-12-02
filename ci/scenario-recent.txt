@@ -1,0 +1,59 @@
+# Scénario RAPIDE joué à chaque push (quelques minutes) : mise en place du monde + captures des ajouts récents.
+# Le scénario complet (ci/scenario-full.txt, ~30 min) tourne chaque nuit et à la demande.
+# Règle : une nouvelle ligne `shot` va ici ; on la déplace dans scenario-full.txt quand l'ajout est stabilisé.
+wait 100
+cmd gamerule doDaylightCycle false
+cmd gamerule hxhNenLearning false
+cmd gamerule doMobSpawning false
+# famille tirée au hasard à la connexion : on la retire pour un scénario reproductible
+cmd hunter family set none
+cmd hunter world hxh
+wait 100
+cmd hunter darkcontinent known
+cmd hunter airship
+wait 10
+shot 99zzk_carte_continent_noir
+pick region:K
+wait 5
+shot 99zzl_carte_continent_noir_kakin
+pick dark:s
+wait 5
+shot 99zzp_carte_continent_noir_point_saherta
+closescreen
+cmd hunter darkcontinent unknown
+cmd hunter airship
+wait 10
+shot 99zzm_carte_classique_padokea_mitene
+pick region:p
+wait 5
+shot 99zzn_carte_padokea
+pick region:n
+wait 5
+shot 99zzo_carte_ngl
+closescreen
+cmd gamemode spectator
+cmd tp @s 33700 170 76800 0 35
+wait 240
+shot 99zzq_biome_cite_meteore
+cmd tp @s 87800 150 83480 0 35
+wait 240
+shot 99zzr_biome_ile_baleine
+cmd tp @s 37700 150 76800 0 35
+wait 240
+shot 99zzr2_biome_desert_meteore
+cmd tp @s 36500 150 17000 0 35
+wait 240
+shot 99zzr3_biome_jungle_kukuroo
+cmd tp @s 68000 260 81000 0 50
+wait 240
+shot 99zzr4_ile_greed_forme
+cmd hunter jenny set 0
+cmd difficulty peaceful
+cmd gamemode creative
+# --- Minimap : nom de la région à la place des coordonnées (Île de Greed) ---
+cmd gamemode survival
+cmd tp @s 68000 260 81000 0 50
+wait 200
+shot 99zzs_minimap_region_greed
+cmd gamemode creative
+quit

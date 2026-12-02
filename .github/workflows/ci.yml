@@ -6,7 +6,15 @@ name: CI
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 2 * * *'   # chaque nuit : scénario complet
   workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Scénario du client : recent (rapide) ou full (complet, ~30 min)"
+        default: recent
+        type: choice
+        options: [recent, full]
 
 permissions:
   contents: write
@@ -53,12 +61,14 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
+          # push : scénario rapide ; nuit : complet ; lancement manuel : au choix
+          SCENARIO: ${{ github.event_name == 'schedule' && 'full' || inputs.scenario || 'recent' }}
         run: |
           mkdir -p run-ci
           printf '%s\n' 'onboardAccessibility:false' 'pauseOnLostFocus:false' 'renderDistance:6' \
             'tutorialStep:none' 'joinedFirstServer:true' 'skipMultiplayerWarning:true' \
             'soundCategory_master:0.0' 'lang:fr_fr' > run-ci/options.txt
-          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runCiClient --stacktrace 2>&1 | tee ci-out/client.log
+          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runCiClient -PhxhScenario=$SCENARIO --stacktrace 2>&1 | tee ci-out/client.log
           # Le scénario doit avoir écrit sa ligne de fin, sans échec
           grep -q "Fin du scénario" run-ci/ci-report.txt
           ! grep -q "ECHEC" run-ci/ci-report.txt
