@@ -1295,9 +1295,8 @@ public final class Characters {
                     inside = f.lengthSqr() > 1e-4 && f.normalize().dot(flat) >= CHAIN_SWEEP_COS;
                 } else {
                     // sur la ligne de visée : distance du centre de la cible au rayon, avec la largeur de la cible
-                    double along = to.dot(look);
-                    net.minecraft.world.phys.Vec3 closest = eye.add(look.scale(along));
-                    inside = along > 0 && closest.distanceTo(t.getBoundingBox().getCenter()) <= 0.6 + t.getBbWidth() * 0.5;
+                    // le rayon traverse le corps de la cible (marge de 0,4 en largeur et 0,8 en hauteur : on vise à la louche)
+                    inside = t.getBoundingBox().inflate(0.4, 0.8, 0.4).clip(eye, eye.add(look.scale(CHAIN_THROW_RANGE))).isPresent();
                 }
                 if (!inside) continue;
                 Kinds.hurt(caster, t, 7f * power);
