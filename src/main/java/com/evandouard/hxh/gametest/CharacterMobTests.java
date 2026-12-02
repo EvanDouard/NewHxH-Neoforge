@@ -121,8 +121,7 @@ public final class CharacterMobTests {
         var data = com.evandouard.hxh.stats.HunterStats.get(pitou);
         var t = com.evandouard.hxh.hatsu.Techniques.PITOU_TERPSICHORA;
         // sans cible : à bascule, la recharge démarre à l'arrêt
-        pitou.setXRot(-90f); // regarde le ciel : aucune entité d'un autre test ne peut se trouver en face
-        helper.assertTrue(t.perform(pitou, 1f), "Terpsichora sur soi");
+        com.evandouard.hxh.hatsu.Techniques.terpsichoraSelf(pitou); // le ciblage est testé à part : ici, uniquement la bascule
         helper.assertTrue(t.isOn(data), "en cours : drapeau allumé");
         helper.assertTrue(pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "en cours : Force II (effets : " + pitou.getActiveEffects() + ")");
         t.end(pitou);

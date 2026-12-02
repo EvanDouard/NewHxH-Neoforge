@@ -215,13 +215,10 @@ public final class Techniques {
                 sound(t, SoundEvents.WARDEN_ROAR);
                 return true;
             }
-            // sur soi : à bascule
-            com.evandouard.hxh.stats.HunterStats.get(caster).setKitValue(FLAG_PREFIX + id(), 1f);
-            applySelf(caster);
-            showSelf(look, caster, 80);
-            sound(caster, SoundEvents.WARDEN_ROAR);
+            terpsichoraSelf(caster);
             return true;
         }
+
 
         @Override
         public void end(LivingEntity caster) {
@@ -232,6 +229,14 @@ public final class Techniques {
             NenFx.clear(caster);
         }
     }).requiresNenLevel(10);
+
+    /** Terpsichora sur soi : allume la bascule, applique les renforcements. */
+    public static void terpsichoraSelf(LivingEntity caster) {
+        com.evandouard.hxh.stats.HunterStats.get(caster).setKitValue(Technique.FLAG_PREFIX + PITOU_TERPSICHORA.id(), 1f);
+        applySelf(caster);
+        showSelf(new Look(Style.PUPPET, NenFx.SPECIALIST, 1.4f), caster, 80);
+        sound(caster, SoundEvents.WARDEN_ROAR);
+    }
 
     /** Renforcements de Terpsichora sur soi (renouvelés chaque seconde tant que la technique dure). */
     static void applySelf(LivingEntity caster) {
