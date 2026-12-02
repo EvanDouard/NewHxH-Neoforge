@@ -247,6 +247,14 @@ public final class CharacterKitTests {
         hunter(pitou, NenType.SPECIALIST, "neferpitou");
         helper.assertTrue(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.perform(pitou, 1f), "Le bond part");
         helper.assertTrue(pitou.getDeltaMovement().x > 0.5, "Pitou bondit vers l'avant (est) : " + pitou.getDeltaMovement().x);
+        helper.assertTrue(pitou.getDeltaMovement().y > 0.4, "Saut de renard : arc haut : " + pitou.getDeltaMovement().y);
+        // L'impact a lieu à l'atterrissage, pas au départ
+        var victim = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(11, 1, 1)); // pas un zombie : les zombies sont alliés
+        victim.setNoGravity(true);
+        float before = victim.getHealth();
+        pitou.setPos(victim.getX() - 2, victim.getY(), victim.getZ());
+        com.evandouard.hxh.hatsu.NenTasks.flushForTests();
+        helper.assertTrue(victim.getHealth() < before, "L'atterrissage frappe l'ennemi proche : " + victim.getHealth());
         helper.succeed();
     }
 

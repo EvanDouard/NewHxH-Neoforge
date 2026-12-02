@@ -1273,18 +1273,51 @@ public final class Characters {
             5, 2f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 100, 3)),
             new Look(Style.THREAD, 0xFFE6E6F0, 1.2f), SoundEvents.SPIDER_AMBIENT));
 
-    /** Bond de Pitou : un bond éclair de 6 blocs vers l'avant qui frappe ce qu'il croise. */
+    /** Délai (ticks) entre le saut de Pitou et son atterrissage en frappe. */
+    public static final int POUNCE_AIR_TICKS = 12;
+
+    /**
+     * Bond de Pitou : saut de renard en arc vers l'avant ; elle retombe en frappe, avec un impact fort (onde de
+     * choc, dégâts de zone et projection) à l'endroit où elle atterrit.
+     */
     public static final Technique PITOU_POUNCE = register(new Technique("pitou_pounce", NenType.SPECIALIST, 20, 140) {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             net.minecraft.world.phys.Vec3 look = caster.getLookAngle();
             net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
-            for (LivingEntity t : Kinds.enemiesAround(caster, caster.position().add(dir.scale(2.5)).add(0, 1, 0), 3.0))
-                Kinds.hurt(caster, t, 9f * power);
-            caster.setDeltaMovement(dir.x * 1.8, 0.3, dir.z * 1.8);
+            caster.setDeltaMovement(dir.x * 1.5, 0.62, dir.z * 1.5);
             caster.hurtMarked = true;
             Kinds.sound(caster, SoundEvents.PHANTOM_SWOOP);
+            NenFx.flare(caster, 1f, NenFx.SPECIALIST);
+            // la frappe a lieu à l'atterrissage : dès qu'elle touche le sol, ou au plus tard à la fin du saut
+            for (int i = 6; i <= POUNCE_AIR_TICKS + 8; i++) {
+                final int k = i;
+                NenTasks.later(i, () -> {
+                    if (!caster.isAlive() || caster.getPersistentData().getBoolean("hxh_pounced")) return;
+                    if (!caster.onGround() && k < POUNCE_AIR_TICKS + 8) return;
+                    caster.getPersistentData().putBoolean("hxh_pounced", true);
+                    slamDown(caster, power);
+                });
+            }
+            caster.getPersistentData().remove("hxh_pounced");
             return true;
+        }
+
+        private void slamDown(LivingEntity caster, float power) {
+            if (!(caster.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
+            net.minecraft.world.phys.Vec3 at = caster.position();
+            for (LivingEntity t : Kinds.enemiesAround(caster, at.add(0, 1, 0), 3.5)) {
+                Kinds.hurt(caster, t, 12f * power);
+                net.minecraft.world.phys.Vec3 away = t.position().subtract(at).multiply(1, 0, 1);
+                if (away.lengthSqr() > 1e-4) {
+                    away = away.normalize().scale(1.2 * power);
+                    t.setDeltaMovement(away.x, 0.45, away.z);
+                    t.hurtMarked = true;
+                }
+            }
+            NenFx.impactAt(level, at.add(0, 0.2, 0), 2.2f, NenFx.SPECIALIST);
+            NenFx.shockwaveAt(level, at.add(0, 0.1, 0), 4.5f, NenFx.SPECIALIST);
+            Kinds.sound(caster, SoundEvents.GENERIC_EXPLODE.value());
         }
     });
 
