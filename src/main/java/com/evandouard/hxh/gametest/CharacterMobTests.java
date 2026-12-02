@@ -256,7 +256,9 @@ public final class CharacterMobTests {
             onLine.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
             behind.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
             helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
-            helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne");
+            helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne : ligne " + onLine.getHealth() + "/" + a + " derrière "
+                    + behind.getHealth() + "/" + b + " vivants " + onLine.isAlive() + behind.isAlive() + " pos " + onLine.position()
+                    + " " + behind.position() + " kura " + kura.position() + " yaw " + kura.getYRot());
             helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
             helper.succeed();
         });
