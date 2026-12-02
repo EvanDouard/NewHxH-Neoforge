@@ -38,6 +38,8 @@ public final class Hatsu {
         for (String g : data.givenTechniques()) if (!ids.contains(g) && Techniques.get(g) != null) ids.add(g);
         // Ging : ses copies permanentes prennent place dans la liste
         for (Technique copied : Characters.gingCopies(data)) if (!ids.contains(copied.id())) ids.add(copied.id());
+        // Chaîne voleuse : techniques empruntées un moment
+        for (Technique stolen : Characters.stolenTechniques(data)) if (!ids.contains(stolen.id())) ids.add(stolen.id());
         // Coup secret de la famille, juste avant les coups de base
         if (!data.familyMove().isEmpty() && Techniques.get(data.familyMove()) != null) ids.add(data.familyMove());
         ids.addAll(Techniques.BASE);
@@ -101,6 +103,7 @@ public final class Hatsu {
 
     public static void tickPassives(LivingEntity entity) {
         Specials.cleanup(entity);
+        Characters.expireStolen(entity);
         Vows.tick(entity);
         for (Passive p : activePassives(entity)) p.tick(entity);
     }
@@ -163,6 +166,7 @@ public final class Hatsu {
     @Nullable
     public static String castRefusal(HunterData data, Technique technique, long gameTime) {
         if (technique.isOn(data)) return null; // une technique à bascule en cours se coupe toujours
+        if (Characters.isStolenFrom(data, technique, gameTime)) return "message.hxh.technique_stolen";
         if (technique.needsNoNen()) return gameTime < data.readyAt(technique.id()) ? "message.hxh.hatsu_cooldown" : null;
         if (!data.nenUnlocked()) return "message.hxh.nen_locked";
         // la recharge court toujours, Zetsu compris : on l'affiche en premier

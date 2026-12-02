@@ -1192,6 +1192,62 @@ public final class Characters {
                     new Effect(MobEffects.REGENERATION, 160, 2), new Effect(MobEffects.WEAKNESS, 160, 4)),
             new Look(Style.FLARE, 0xFFE8F4FF, 1.4f), SoundEvents.SILVERFISH_AMBIENT)).requiresNenLevel(30);
 
+    /** Techniques volées par Kurapika : {@code stolen_<code>} = fin du vol (en secondes de jeu) chez le voleur. */
+    public static final String STOLEN = "stolen_", STOLEN_LOCK = "stolen_lock_";
+    public static final int STEAL_SECONDS = 60;
+
+    /** Techniques actuellement empruntées par ce hunter (Chaîne voleuse), dans l'ordre. */
+    public static List<Technique> stolenTechniques(com.evandouard.hxh.data.HunterData d) {
+        List<Technique> out = new java.util.ArrayList<>();
+        for (String k : new java.util.TreeSet<>(d.kitKeys()))
+            if (k.startsWith(STOLEN) && !k.startsWith(STOLEN_LOCK) && d.kitValue(k) > 0) {
+                Technique t = Techniques.byCode(Integer.parseInt(k.substring(STOLEN.length())));
+                if (t != null) out.add(t);
+            }
+        return out;
+    }
+
+    /** Cette technique est-elle momentanément volée à ce hunter (il ne peut plus la lancer) ? */
+    public static boolean isStolenFrom(com.evandouard.hxh.data.HunterData d, Technique t, long gameTime) {
+        return d.kitValue(STOLEN_LOCK + Techniques.code(t.id())) * 20f > gameTime;
+    }
+
+    /** Fin des vols arrivés à terme (appelé chaque tick par Hatsu.tickPassives). */
+    public static void expireStolen(LivingEntity e) {
+        if (!e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER) || e.tickCount % 10 != 0) return;
+        var d = data(e);
+        float now = e.level().getGameTime() / 20f;
+        for (String k : new java.util.ArrayList<>(d.kitKeys()))
+            if (k.startsWith(STOLEN) && d.kitValue(k) > 0 && d.kitValue(k) <= now) d.setKitValue(k, 0);
+    }
+
+    /**
+     * Vole, pour {@link #STEAL_SECONDS} s, la technique sélectionnée de la cible (sinon la première volable de son
+     * kit) : elle entre dans la liste du voleur, et la cible ne peut plus la lancer. Un seul vol à la fois.
+     * @return la technique volée, ou null
+     */
+    public static Technique stealTechnique(LivingEntity thief, LivingEntity victim, long gameTime) {
+        var vd = data(victim);
+        var td = data(thief);
+        if (!vd.hasKit()) return null;
+        List<String> own = Hatsu.techniqueIds(td);
+        List<Technique> pool = new java.util.ArrayList<>();
+        for (String id : Hatsu.techniqueIds(vd)) {
+            Technique t = Techniques.get(id);
+            if (t == null || !t.implemented() || Techniques.BASE.contains(id) || own.contains(id)) continue;
+            if (id.equals("kurapika_steal_chain") || isStolenFrom(vd, t, gameTime)) continue;
+            pool.add(t);
+        }
+        if (pool.isEmpty()) return null;
+        Technique sel = Hatsu.selectedTechnique(vd);
+        Technique pick = sel != null && pool.contains(sel) ? sel : pool.get(0);
+        for (Technique old : stolenTechniques(td)) td.setKitValue(STOLEN + Techniques.code(old.id()), 0); // un seul vol à la fois
+        float until = gameTime / 20f + STEAL_SECONDS;
+        td.setKitValue(STOLEN + Techniques.code(pick.id()), until);
+        vd.setKitValue(STOLEN_LOCK + Techniques.code(pick.id()), until);
+        return pick;
+    }
+
     /** Chaîne voleuse de Kurapika : aspire la moitié de l'aura de la cible (8 blocs) et la lui donne ; la cible est affaiblie 5 s. */
     public static final Technique KURAPIKA_STEAL_CHAIN = register(new Techniques.Strike("kurapika_steal_chain", CONJURER, 40, 600,
             8.0, 0.95, 3f, 0f, List.of(new Effect(MobEffects.WEAKNESS, 100, 1)),
@@ -1212,6 +1268,10 @@ public final class Characters {
                 td.setAura(td.aura() - taken);
                 var cd = data(caster);
                 cd.setAura(Math.min(cd.auraMax(), cd.aura() + taken));
+                Technique stolen = stealTechnique(caster, t, caster.level().getGameTime());
+                if (stolen != null && caster instanceof Player p)
+                    p.displayClientMessage(Component.translatable("message.hxh.stole_technique",
+                            Component.translatable(stolen.translationKey()), STEAL_SECONDS), true);
             }
             return hit;
         }

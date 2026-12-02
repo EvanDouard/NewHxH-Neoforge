@@ -154,6 +154,30 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void stealingChainLendsTheTechniqueForAWhile(GameTestHelper helper) {
+        var thief = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 3, 1, 1);
+        var td = com.evandouard.hxh.stats.HunterStats.get(thief);
+        var vd = com.evandouard.hxh.stats.HunterStats.get(victim);
+        td.setKit("kurapika");
+        vd.setKit("gon");
+        long now = helper.getLevel().getGameTime();
+        var stolen = com.evandouard.hxh.hatsu.Characters.stealTechnique(thief, victim, now);
+        helper.assertTrue(stolen != null, "une technique de Gon est volée");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(td).contains(stolen.id()), "elle entre dans la liste du voleur");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.castRefusal(vd, stolen, now) != null
+                && com.evandouard.hxh.hatsu.Characters.isStolenFrom(vd, stolen, now), "la victime ne peut plus la lancer");
+        // un seul vol à la fois
+        var second = com.evandouard.hxh.hatsu.Characters.stealTechnique(thief, victim, now);
+        helper.assertTrue(second != null && second != stolen, "second vol : autre technique");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.Hatsu.techniqueIds(td).contains(stolen.id()), "le premier vol est remplacé");
+        // fin du vol
+        long later = now + 20L * (com.evandouard.hxh.hatsu.Characters.STEAL_SECONDS + 1);
+        helper.assertTrue(!com.evandouard.hxh.hatsu.Characters.isStolenFrom(vd, second, later), "le blocage prend fin");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
