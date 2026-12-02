@@ -78,9 +78,11 @@ public final class CharacterMobTests {
         cloud.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.evandouard.hxh.effect.ModEffects.FEAR, 100));
         cloud.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100));
         com.evandouard.hxh.stats.HunterEvents.stripFear(cloud);
-        var effects = cloud.getPotionContents().customEffects();
-        helper.assertTrue(effects.size() == 1 && effects.get(0).getEffect().is(net.minecraft.world.effect.MobEffects.POISON),
-                "le nuage garde le poison mais plus la Peur");
+        var tag = new net.minecraft.nbt.CompoundTag();
+        cloud.saveWithoutId(tag);
+        var effects = tag.getCompound("potion_contents").getList("custom_effects", 10);
+        helper.assertTrue(effects.size() == 1 && effects.getCompound(0).getString("id").equals("minecraft:poison"),
+                "le nuage garde le poison mais plus la Peur : " + effects);
         helper.succeed();
     }
 

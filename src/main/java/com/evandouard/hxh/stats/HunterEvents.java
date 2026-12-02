@@ -55,12 +55,20 @@ public final class HunterEvents {
     }
 
     /** Réapplique les effets des stats à chaque arrivée dans un monde (connexion, réapparition, dimension). */
-    /** Retire l'effet Peur d'un nuage persistant. */
+    /** Retire l'effet Peur d'un nuage persistant (via ses données sauvegardées, stables d'une version à l'autre). */
     public static void stripFear(net.minecraft.world.entity.AreaEffectCloud cloud) {
-        var contents = cloud.getPotionContents();
-        var kept = contents.customEffects().stream().filter(i -> !i.getEffect().is(com.evandouard.hxh.effect.ModEffects.FEAR)).toList();
-        if (kept.size() == contents.customEffects().size()) return;
-        cloud.setPotionContents(new net.minecraft.world.item.alchemy.PotionContents(contents.potion(), contents.customColor(), kept));
+        var tag = new net.minecraft.nbt.CompoundTag();
+        cloud.saveWithoutId(tag);
+        if (!tag.contains("potion_contents", 10)) return;
+        var contents = tag.getCompound("potion_contents");
+        if (!contents.contains("custom_effects", 9)) return;
+        var list = contents.getList("custom_effects", 10);
+        var kept = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < list.size(); i++)
+            if (!"hxh:fear".equals(list.getCompound(i).getString("id"))) kept.add(list.get(i));
+        if (kept.size() == list.size()) return;
+        contents.put("custom_effects", kept);
+        cloud.load(tag);
     }
 
     private static void onJoinLevel(EntityJoinLevelEvent event) {
