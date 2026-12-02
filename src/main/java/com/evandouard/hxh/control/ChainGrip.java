@@ -34,6 +34,8 @@ import java.util.UUID;
  *     pressions (entre 5 et 40), la progression retombe d'elle-même ;</li>
  *     <li>un mob se libère tout seul, d'autant plus vite que sa Force dépasse la Volonté de Kurapika ;</li>
  *     <li>se libérer nettoie tout de suite la lenteur et la faiblesse de la chaîne ;</li>
+ *     <li>mode maintenu : Kurapika accroupi tient la cible devant lui ; en se relevant il la projette (inertie,
+ *     murs et sol défoncés à l'impact) ;</li>
  *     <li>cible à moins de 15 % d'aura : elle passe en Zetsu et la chaîne ne peut plus être brisée, sans limite de
  *     durée, jusqu'à ce que Kurapika la relâche.</li>
  * </ul>
@@ -43,6 +45,9 @@ public final class ChainGrip {
 
     public static final double MAX_DISTANCE = 10;
     public static final double RANGE = 12;
+    /** Distance devant Kurapika à laquelle la cible est tenue, force du lancer (blocs/tick) et durée minimale de port. */
+    public static final double CARRY_DISTANCE = 3.5, THROW_SPEED = 2.2;
+    public static final int CARRY_MIN_TICKS = 6;
     public static final float ZETSU_BELOW = 0.15f;
     private static final long FOREVER = Long.MAX_VALUE / 4;
 
@@ -52,6 +57,9 @@ public final class ChainGrip {
         public final long until;
         public final int needed;
         public int progress;
+        /** Mode maintenu : Kurapika (accroupi) tient la cible en l'air devant lui ; à la fin il la projette. */
+        public boolean carrying;
+        public int carriedTicks;
 
         Grip(UUID owner, UUID target, boolean jail, long until, int needed) {
             this.owner = owner;
@@ -116,6 +124,34 @@ public final class ChainGrip {
             sync(p, 0, jail ? 0 : g.needed);
         }
         return true;
+    }
+
+    /** Un tick de port : la cible est tirée vers le point tenu devant Kurapika (suit son regard). */
+    public static void carryStep(LivingEntity owner, LivingEntity target, Grip g) {
+        g.carrying = true;
+        g.carriedTicks++;
+        Vec3 hold = owner.getEyePosition().add(owner.getLookAngle().scale(CARRY_DISTANCE)).subtract(0, target.getBbHeight() / 2, 0);
+        Vec3 v = hold.subtract(target.position()).scale(0.5);
+        double max = 1.2;
+        if (v.length() > max) v = v.normalize().scale(max);
+        target.setDeltaMovement(v);
+        target.fallDistance = 0;
+        target.hurtMarked = true;
+    }
+
+    /**
+     * Projette la cible tenue dans le sens du regard de Kurapika, avec de l'inertie : à l'impact elle défonce ce qu'elle
+     * percute (murs, sol) et blesse ce qu'elle touche. La prise prend fin (la recharge démarre).
+     */
+    public static void throwHeld(LivingEntity owner, LivingEntity target, Grip g) {
+        float power = 0.6f + HunterStats.get(owner).level(Stat.STRENGTH) * 0.02f;
+        Vec3 dir = owner.getLookAngle().normalize();
+        release(owner.level(), g, false);
+        target.setDeltaMovement(dir.scale(THROW_SPEED * Math.min(1.5f, power)));
+        target.hurtMarked = true;
+        NenFx.impactOn(owner, target, 1f, NenFx.CONJURER);
+        com.evandouard.hxh.combat.Impacts.watchWallHits(target, com.evandouard.hxh.combat.Impacts.KICK_DIG_RADIUS,
+                com.evandouard.hxh.combat.Impacts.KICK_DIGS, 60);
     }
 
     private static void applyEffects(LivingEntity target) {
@@ -195,6 +231,17 @@ public final class ChainGrip {
                 Vec3 pull = owner.position().subtract(target.position()).normalize().scale(0.6);
                 target.setDeltaMovement(pull.x, Math.max(target.getDeltaMovement().y, 0.1), pull.z);
                 target.hurtMarked = true;
+            }
+            // mode maintenu : Kurapika (joueur) accroupi tient la cible devant lui ; il la lâche en se relevant
+            if (owner instanceof ServerPlayer) {
+                if (owner.isShiftKeyDown()) {
+                    carryStep(owner, target, g);
+                    continue;
+                } else if (g.carrying) {
+                    if (g.carriedTicks >= CARRY_MIN_TICKS) throwHeld(owner, target, g);
+                    else g.carrying = false;
+                    continue;
+                }
             }
             if (now % 20 == 0) applyEffects(target);
             if (now % 40 == 0) NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);

@@ -138,6 +138,23 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainGripCarriesThenThrowsTheTarget(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setNoAi(true);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
+        victim.setNoAi(true);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
+        var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);
+        com.evandouard.hxh.control.ChainGrip.carryStep(kurapika, victim, g);
+        helper.assertTrue(g.carrying && victim.getDeltaMovement().lengthSqr() > 0, "la cible est tirée vers le point tenu : " + victim.getDeltaMovement());
+        com.evandouard.hxh.control.ChainGrip.throwHeld(kurapika, victim, g);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "la prise prend fin au lancer");
+        helper.assertTrue(victim.getDeltaMovement().z > 1.0, "projetée vers l'avant avec de l'inertie : " + victim.getDeltaMovement());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
