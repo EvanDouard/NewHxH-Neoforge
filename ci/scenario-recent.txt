@@ -28,8 +28,8 @@ shot 99zzr4_ile_greed_forme
 cmd hunter jenny set 0
 cmd difficulty peaceful
 cmd gamemode creative
-# --- Minimap : nom de la région à la place des coordonnées (Île de Greed) ---
-cmd gamemode survival
+# --- Minimap : nom de la région à la place des coordonnées (Île de Greed) ; créatif pour ne pas mourir de la chute ---
+cmd gamemode creative
 cmd tp @s 68000 260 81000 0 50
 wait 200
 shot 99zzs_minimap_region_greed
