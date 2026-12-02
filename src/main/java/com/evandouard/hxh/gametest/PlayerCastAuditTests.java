@@ -32,9 +32,9 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public final class PlayerCastAuditTests {
     private static final String TAG = "hxh_playercast";
-    /** Refus admis : tir raté, préalable propre à la technique (Chain Jail avant Jugement…), Copie sans rien à copier. */
+    /** Refus admis : jauge déjà pleine (Taser), tir raté, préalable propre à la technique (Chain Jail avant Jugement…), Copie sans rien à copier. */
     private static final List<String> ALLOWED = List.of("message.hxh.hatsu_missed", "message.hxh.needs_", "message.hxh.ging_",
-            "message.hxh.judgment", "message.hxh.copy_no_ultimate", "message.hxh.pitou_no_hatsu");
+            "message.hxh.judgment", "message.hxh.copy_no_ultimate", "message.hxh.pitou_no_hatsu", "message.hxh.electricity_full");
 
     @GameTest(template = "empty", timeoutTicks = 400, batch = "audit_techniques_joueur")
     public static void everyTechniqueCastsThroughTheRealPlayerPath(GameTestHelper helper) {
