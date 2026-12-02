@@ -205,8 +205,9 @@ public final class FicheTechniques {
             boolean fast = t != null && data(t).level(com.evandouard.hxh.data.Stat.SPEED) >= FAST_TARGET_SPEED;
             // trop vite pour être vu : la statue frappe presque aussitôt ; contre une cible très rapide, la scène
             // passe au ralenti et l'on voit la statue apparaître, puis sa main descendre
-            if (caster.level() instanceof ServerLevel level)
-                Netero.kannon(level, caster, 8f, 0xF0FFFFFF, fast ? SLOW_STRIKE + 20 : 30, "strike", fast ? SLOW_STRIKE - 6 : 3);
+            // statue visible seulement si l'adversaire est assez rapide pour la voir ; sinon le coup part sans elle
+            if (fast && caster.level() instanceof ServerLevel level)
+                Netero.kannon(level, caster, 12f, 0xF0FFFFFF, SLOW_STRIKE + 20, "strike", SLOW_STRIKE - 6);
             if (t == null) return false;
             if (fast) {
                 // le temps ralentit autour de Netero : tout ce qui l'entoure se traîne, lui ne bouge plus

@@ -56,7 +56,7 @@ Illumi (80-82) : technique **Control Needle** (5 contrôles au maximum, durée i
 
 Leorio (85-87) : **Charged Remote Punch** (version chargée, vers le bas). **À faire.**
 
-Netero (92-101) : modèle de la statue trop petit ; Pray and Strike plus rapide, statue absente si l'adversaire n'est pas assez rapide, animation de prière plus lisible ; Zero Hand en gros rayon déflagrateur scintillant de plusieurs secondes sans coût en plus ; Hyakushiki Kannon Première main : statue plus rapide, coup synchro (ou seulement la main qui sort d'un portail) ; 99e main : l'animation de la statue ne correspond pas, on doit la voir tenir le mob pendant 2,5 s. **À faire.**
+Netero (92-101) : modèle de la statue trop petit ; Pray and Strike plus rapide, statue absente si l'adversaire n'est pas assez rapide, animation de prière plus lisible ; Zero Hand en gros rayon déflagrateur scintillant de plusieurs secondes sans coût en plus ; Hyakushiki Kannon Première main : statue plus rapide, coup synchro (ou seulement la main qui sort d'un portail) ; 99e main : l'animation de la statue ne correspond pas, on doit la voir tenir le mob pendant 2,5 s. **Fait** (statue agrandie, Main zéro soutenue 5 s, 99e main tenue 2,5 s, Première main synchro, Pray and Strike sans statue si cible lente).
 
 Hisoka (103-114) : dégâts du passif affichés « -X » en rose, séparés des dégâts rouges ; Bungee Gum : deuxième clic sur un autre mob pour les rapprocher, sneak sur un bloc ou le sol pour attirer vers lui, QTE de martelage pour les joueurs ciblés, mode maintenu comme Chain Jail ; Projectile Return renvoie plus de choses (chaînes de Kurapika et tout petit projectile) et son rendu devient une masse d'aura entre les mains au lieu d'une boule clignotante. **À faire.**
 
