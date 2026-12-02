@@ -142,7 +142,7 @@ public final class CharacterMobTests {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         kurapika.setNoAi(true);
         kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
-        var victim = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 1, 1, 4);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 4);
         victim.setNoAi(true);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
         var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);
