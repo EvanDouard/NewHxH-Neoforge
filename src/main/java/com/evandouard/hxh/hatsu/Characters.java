@@ -1295,8 +1295,8 @@ public final class Characters {
                     inside = f.lengthSqr() > 1e-4 && f.normalize().dot(flat) >= CHAIN_SWEEP_COS;
                 } else {
                     // sur la ligne de visée : distance du centre de la cible au rayon, avec la largeur de la cible
-                    // le rayon traverse le corps de la cible (marge de 0,4 en largeur et 0,8 en hauteur : on vise à la louche)
-                    inside = t.getBoundingBox().inflate(0.4, 0.8, 0.4).clip(eye, eye.add(look.scale(CHAIN_THROW_RANGE))).isPresent();
+                    // le rayon traverse le corps de la cible (marge de 0,4 en largeur et 1,2 en hauteur : on vise à la louche)
+                    inside = t.getBoundingBox().inflate(0.4, 1.2, 0.4).clip(eye, eye.add(look.scale(CHAIN_THROW_RANGE))).isPresent();
                 }
                 if (!inside) continue;
                 Kinds.hurt(caster, t, 7f * power);
