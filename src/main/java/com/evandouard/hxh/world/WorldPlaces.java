@@ -192,6 +192,7 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
                 int[] pos = ints(o.getAsJsonArray("pos"));
                 float yaw = o.has("yaw") ? o.get("yaw").getAsFloat() : 0f;
                 double px = ax + pos[0] + 0.5, py = gy + pos[1], pz = az + pos[2] + 0.5;
+                level.getChunk(((int) Math.floor(px)) >> 4, ((int) Math.floor(pz)) >> 4); // chunk chargé : sinon l'entité n'est pas visible tout de suite
                 net.minecraft.world.entity.Entity ent = net.minecraft.world.entity.EntityType.loadEntityRecursive(tag, level, en -> {
                     en.moveTo(px, py, pz, yaw, 0f);
                     return en;
