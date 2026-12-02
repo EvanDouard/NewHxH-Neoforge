@@ -199,7 +199,7 @@ public final class Techniques {
      * : gros dégâts, plaquée au sol (poussée vers le bas) et onde de choc au point d'impact qui étourdit un peu
      * tout ce qui est autour.
      */
-    public static final Technique LEORIO_CHARGED_PUNCH = register(new Technique("leorio_charged_punch", NenType.EMITTER, 55, 400) {
+    public static final Technique LEORIO_CHARGED_PUNCH = register(new HeldStrike("leorio_charged_punch", NenType.EMITTER, 55, 400, 40, NenFx.EMITTER) {
         @Override
         public net.minecraft.network.chat.Component conditions() {
             return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.target", "14.0");
@@ -210,11 +210,12 @@ public final class Techniques {
             return 14;
         }
 
+        /** Le coup part au relâchement : de 40 % de la force (relâché tout de suite) à 100 % (charge pleine). */
         @Override
-        public boolean perform(LivingEntity caster, float power) {
+        protected void strike(LivingEntity caster, float power, float charge) {
             LivingEntity t = Targeting.inFront(caster, 14, 0.96);
-            if (t == null) return false;
-            return slam(caster, t, power);
+            if (t == null) return;
+            slam(caster, t, power * (0.4f + 0.6f * charge));
         }
     }).requiresNenLevel(15);
 

@@ -261,6 +261,25 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void leorioChargedPunchChargesThenStrikesOnRelease(GameTestHelper helper) {
+        var leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        leorio.setNoAi(true);
+        leorio.setYRot(0f); leorio.setXRot(0f); leorio.setYHeadRot(0f);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 5);
+        victim.setNoAi(true);
+        float before = victim.getHealth();
+        com.evandouard.hxh.hatsu.Techniques.LEORIO_CHARGED_PUNCH.perform(leorio, 1f);
+        helper.assertTrue(com.evandouard.hxh.hatsu.HeldStrike.isHolding(leorio), "le coup se charge");
+        helper.assertTrue(victim.getHealth() == before, "rien ne part tant que la touche est tenue");
+        helper.runAfterDelay(10, () -> {
+            com.evandouard.hxh.hatsu.HeldStrike.release(leorio);
+            helper.assertTrue(!com.evandouard.hxh.hatsu.HeldStrike.isHolding(leorio), "relâché");
+            helper.assertTrue(victim.getHealth() < before, "le coup part au relâchement");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

@@ -145,6 +145,8 @@ public final class Combat {
 
     /** Part de la course libre utilisable au Force 100 (toute), et tunnel minimal (blocs). Au contact : voir {@link Impacts#tunnelLength}. */
     public static final double TUNNEL_SHARE = 1.0, TUNNEL_MIN = 3.0;
+    /** Au-delà de cette pente vers le bas (composante verticale du regard), un coup de pied fort ne creuse pas de tunnel. */
+    public static final double KICK_TUNNEL_MAX_DOWN_AIM = -0.35;
 
     /**
      * Course libre théorique de la cible projetée (distance qu'elle parcourrait sans rien sur sa route), au niveau 100
@@ -260,7 +262,10 @@ public final class Combat {
             Impacts.land(attacker, target, Impacts.tierOf(attacker).down(), () -> {
                 kickFar(attacker, target);
                 double budget = tunnelBudget(attacker, target);
-                if (budget * Impacts.TUNNEL_CROSS_SHARE >= TUNNEL_MIN) Impacts.watchKickTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2);
+                // visé vers le bas : le contact avec le sol est immédiat, donc « la course restante » serait énorme et le
+                // tunnel descendrait à des dizaines de blocs. On s'en tient au cratère d'impact au sol.
+                boolean downward = attacker.getLookAngle().y < KICK_TUNNEL_MAX_DOWN_AIM;
+                if (!downward && budget * Impacts.TUNNEL_CROSS_SHARE >= TUNNEL_MIN) Impacts.watchKickTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2);
                 else Impacts.watchWallHits(target, Impacts.KICK_DIG_RADIUS, Impacts.KICK_DIGS, Impacts.KICK_WATCH_TICKS);
             });
             return target;

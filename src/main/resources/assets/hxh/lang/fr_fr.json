@@ -2190,5 +2190,5 @@
   "message.hxh.chain_broken": "Tu brises la chaîne !",
   "block.hxh.nen_barrier": "Bloc de Nen (quarantaine)",
   "technique.hxh.leorio_charged_punch": "Remote Punch chargé",
-  "technique.hxh.leorio_charged_punch.desc": "Le poing chargé de Leorio s'abat de haut en bas sur la cible (14 blocs) : gros dégâts, plaquage au sol, et onde de choc qui ralentit et blesse ceux qui sont autour."
+  "technique.hxh.leorio_charged_punch.desc": "Maintiens la touche pour charger (jusqu'à 2 s), relâche pour frapper : le poing chargé de Leorio s'abat de haut en bas sur la cible (14 blocs) : gros dégâts, plaquage au sol, et onde de choc qui ralentit et blesse ceux qui sont autour."
 }

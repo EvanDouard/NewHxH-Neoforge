@@ -2190,5 +2190,5 @@
   "message.hxh.chain_broken": "You break the chain!",
   "block.hxh.nen_barrier": "Nen block (quarantine)",
   "technique.hxh.leorio_charged_punch": "Charged Remote Punch",
-  "technique.hxh.leorio_charged_punch.desc": "Leorio's charged fist comes down from above on the target (14 blocks): heavy damage, slammed to the ground, and a shockwave that slows and hurts those around."
+  "technique.hxh.leorio_charged_punch.desc": "Hold to charge (up to 2 s), release to strike: Leorio's charged fist comes down from above on the target (14 blocks): heavy damage, slammed to the ground, and a shockwave that slows and hurts those around."
 }
