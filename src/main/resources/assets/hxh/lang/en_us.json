@@ -502,7 +502,7 @@
   "technique.hxh.killua_godspeed.desc": "Electric reflexes: Speed III for 10 s, and the world around Killua slows down (50 blocks), except those in Godspeed or with a Speed of 90 or more.",
   "technique.hxh.kurapika_chain_jail.desc": "The chain binds the target (Slowness VII) and weakens it for 5 s.",
   "technique.hxh.kurapika_holy_chain.desc": "The thumb chain heals 8 HP.",
-  "technique.hxh.pitou_terpsichora.desc": "Body puppeteering: Strength II, Speed II and Jump II for 10 s.",
+  "technique.hxh.pitou_terpsichora.desc": "On a mob or player in front (8 blocks): its strings take it forever (5 at most, the 6th frees the 1st; a player can break free by mashing jump). With no target: Pitou puppets herself (Strength II, Speed II, Jump II) at an aura cost every second; recasting stops it, and the cooldown starts then.",
   "technique.hxh.pitou_doctor_blythe.desc": "The surgeon doll appears above the wounded one in front of you (or yourself) and stitches them up: 16 HP over 4 s. You stay still during the operation.",
   "technique.hxh.illumi_needle.desc": "A needle that disrupts the body: Slowness III and Nausea for 2 s.",
   "technique.hxh.illumi_transform.desc": "Needles reshape his body: Resistance and Strength for 15 s.",
@@ -2175,5 +2175,6 @@
   "hud.hxh.control_hint": "Mash the jump key to break free",
   "technique.hxh.illumi_control_needle": "Control Needle",
   "technique.hxh.illumi_control_needle.desc": "A needle planted in a mob or a player (10 blocks): it fights for you with no time limit. At most 5 targets: the 6th frees the 1st. A player can break free by mashing the jump key. Fails if the target has more than 10 Nen levels over you.",
-  "technique.hxh.cond.control_needle": "Range %s, max Nen gap %s, up to %s targets"
+  "technique.hxh.cond.control_needle": "Range %s, max Nen gap %s, up to %s targets",
+  "technique.hxh.cond.terpsichora": "Range %s, up to %s targets; on self: %s aura per second"
 }

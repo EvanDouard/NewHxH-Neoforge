@@ -143,10 +143,87 @@ public final class Techniques {
             new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), SoundEvents.ZOMBIE_VILLAGER_CURE)).requiresNenLevel(10);
 
     // ---------- Neferpitou : spécialiste ----------
-    public static final Technique PITOU_TERPSICHORA = register(new SelfBuff("pitou_terpsichora", NenType.SPECIALIST, 60, 600,
-            List.of(new Effect(MobEffects.DAMAGE_BOOST, 200, 1), new Effect(MobEffects.MOVEMENT_SPEED, 200, 1),
-                    new Effect(MobEffects.JUMP, 200, 1)),
-            new Look(Style.PUPPET, NenFx.SPECIALIST, 1.4f), SoundEvents.WARDEN_ROAR)).requiresNenLevel(10);
+    /** Liste des mobs et joueurs tenus par les fils de Terpsichora (5 au plus). */
+    public static final String TERPSICHORA_LIST = "hxh_terpsichora";
+    public static final int TERPSICHORA_MAX = 5;
+    /** Aura que coûte chaque seconde de Terpsichora sur soi. */
+    public static final float TERPSICHORA_DRAIN = 3f;
+
+    /**
+     * Terpsichora : sur un mob ou un joueur en face (8 blocs), ses fils le prennent pour toujours (5 au plus, le 6e
+     * libère le 1er) ; sans cible, Pitou se manipule elle-même (Force II, Vitesse II, Saut II) tant que l'aura suffit,
+     * à bascule : un second lancement coupe, et la recharge démarre alors.
+     */
+    public static final Technique PITOU_TERPSICHORA = register(new Technique("pitou_terpsichora", NenType.SPECIALIST, 60, 600) {
+        private final Look look = new Look(Style.PUPPET, NenFx.SPECIALIST, 1.4f);
+
+        @Override
+        public boolean toggles() {
+            return true;
+        }
+
+        @Override
+        public double aiRange() {
+            return 8;
+        }
+
+        @Override
+        public Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.terpsichora", 8, TERPSICHORA_MAX, Math.round(TERPSICHORA_DRAIN));
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            LivingEntity t = Targeting.inFront(caster, 8, 0.92);
+            if (t != null) {
+                if (!com.evandouard.hxh.control.ControlNeedles.plant(caster, t, TERPSICHORA_LIST, TERPSICHORA_MAX)) {
+                    NenFx.impactOn(caster, t, 0.6f, NenFx.SPECIALIST);
+                    return false;
+                }
+                NenFx.flare(t, 1.0f, NenFx.SPECIALIST);
+                NenFx.puppetStrings(t, NenFx.SPECIALIST, 200);
+                sound(t, SoundEvents.WARDEN_ROAR);
+                return true;
+            }
+            // sur soi : à bascule
+            com.evandouard.hxh.stats.HunterStats.get(caster).setKitValue(FLAG_PREFIX + id(), 1f);
+            applySelf(caster);
+            showSelf(look, caster, 80);
+            sound(caster, SoundEvents.WARDEN_ROAR);
+            return true;
+        }
+
+        @Override
+        public void end(LivingEntity caster) {
+            super.end(caster);
+            caster.removeEffect(MobEffects.DAMAGE_BOOST);
+            caster.removeEffect(MobEffects.MOVEMENT_SPEED);
+            caster.removeEffect(MobEffects.JUMP);
+            NenFx.clear(caster);
+        }
+    }).requiresNenLevel(10);
+
+    /** Renforcements de Terpsichora sur soi (renouvelés chaque seconde tant que la technique dure). */
+    static void applySelf(LivingEntity caster) {
+        caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 1, false, false), caster);
+        caster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, false, false), caster);
+        caster.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 1, false, false), caster);
+    }
+
+    /** Chaque seconde : Terpsichora sur soi coûte de l'aura nette et s'arrête quand elle manque. */
+    public static void tickTerpsichora(LivingEntity caster) {
+        if (caster.tickCount % 20 != 0 || caster.level().isClientSide()) return;
+        var data = com.evandouard.hxh.stats.HunterStats.get(caster);
+        if (!PITOU_TERPSICHORA.isOn(data)) return;
+        if (data.aura() < TERPSICHORA_DRAIN || data.mode() == com.evandouard.hxh.data.NenMode.ZETSU) {
+            PITOU_TERPSICHORA.end(caster);
+            data.setReadyAt(PITOU_TERPSICHORA.id(), caster.level().getGameTime() + PITOU_TERPSICHORA.cooldownFor(data));
+            return;
+        }
+        if (!com.evandouard.hxh.HxHGameRules.noAuraCostActive) data.setAura(data.aura() - TERPSICHORA_DRAIN);
+        applySelf(caster);
+    }
+
     /**
      * Docteur Blythe, maintenu : la poupée-chirurgienne apparaît au-dessus du blessé devant Pitou (ou de Pitou s'il
      * n'y a personne) et le recoud tant que la touche est tenue (2 PV toutes les 0,5 s), en consommant 0,5 d'aura

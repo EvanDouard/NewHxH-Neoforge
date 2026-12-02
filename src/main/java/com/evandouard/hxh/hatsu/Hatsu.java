@@ -162,6 +162,7 @@ public final class Hatsu {
      */
     @Nullable
     public static String castRefusal(HunterData data, Technique technique, long gameTime) {
+        if (technique.isOn(data)) return null; // une technique à bascule en cours se coupe toujours
         if (technique.needsNoNen()) return gameTime < data.readyAt(technique.id()) ? "message.hxh.hatsu_cooldown" : null;
         if (!data.nenUnlocked()) return "message.hxh.nen_locked";
         // la recharge court toujours, Zetsu compris : on l'affiche en premier
@@ -194,6 +195,11 @@ public final class Hatsu {
         if (entity instanceof net.minecraft.server.level.ServerPlayer sp
                 && sp.level().dimension().equals(com.evandouard.hxh.arena.ArenaWorld.DIMENSION)
                 && !com.evandouard.hxh.arena.ArenaManager.inFight(sp)) return "message.hxh.arena_no_hatsu";
+        if (technique.isOn(data)) { // second lancement : on coupe, et la recharge démarre maintenant
+            technique.end(entity);
+            data.setReadyAt(technique.id(), now + technique.cooldownFor(data));
+            return null;
+        }
         String refusal = castRefusal(data, technique, now);
         if (refusal != null) return refusal;
         if (technique.isUltimate() && isCopy(entity, data)) return "message.hxh.copy_no_ultimate";
@@ -224,7 +230,7 @@ public final class Hatsu {
         }
         data.setAura(data.aura() - com.evandouard.hxh.nen.NenCost.cost(data, technique));
         if (technique.usesResource(data) && !com.evandouard.hxh.HxHGameRules.noResourceCostActive) data.addKitValue(technique.resource(), -technique.resourceCost(), Float.MAX_VALUE);
-        int cooldown = technique.cooldownFor(data);
+        int cooldown = technique.isOn(data) ? 0 : technique.cooldownFor(data); // à bascule : la recharge part à l'arrêt
         if ("cheadle".equals(data.kit())) cooldown = Math.round(cooldown * 0.9f); // Secrétaire : recharges −10 %
         data.setReadyAt(technique.id(), now + cooldown);
         Characters.observe(entity, technique); // Ging retient ce qu'il voit

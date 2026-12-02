@@ -125,6 +125,27 @@ public abstract class Technique {
         return false;
     }
 
+    /**
+     * Technique à bascule : un second lancement l'arrête (sans coût), et c'est à l'arrêt que la recharge démarre.
+     * L'état « en cours » est la valeur {@code on:<id>} dans les données Hunter ({@link #FLAG_PREFIX}) ; la technique
+     * l'allume dans {@code perform} et {@link #end} l'éteint.
+     */
+    public boolean toggles() {
+        return false;
+    }
+
+    /** Arrête une technique à bascule en cours (appelée au second lancement, ou quand l'aura manque). */
+    public void end(LivingEntity caster) {
+        com.evandouard.hxh.stats.HunterStats.get(caster).setKitValue(FLAG_PREFIX + id(), 0f);
+    }
+
+    public static final String FLAG_PREFIX = "on:";
+
+    /** Une technique à bascule est-elle en cours chez cette entité ? */
+    public boolean isOn(com.evandouard.hxh.data.HunterData data) {
+        return toggles() && data.kitValue(FLAG_PREFIX + id()) > 0f;
+    }
+
     /** Technique qui part sans Nen : coups de base et coups secrets de famille. */
     public boolean needsNoNen() {
         return isBase() || isFamily();

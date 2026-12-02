@@ -115,6 +115,27 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void terpsichoraTogglesOnSelfAndHoldsFiveTargets(GameTestHelper helper) {
+        var pitou = helper.makeMockServerPlayerInLevel();
+        var data = com.evandouard.hxh.stats.HunterStats.get(pitou);
+        var t = com.evandouard.hxh.hatsu.Techniques.PITOU_TERPSICHORA;
+        // sans cible : à bascule, la recharge démarre à l'arrêt
+        helper.assertTrue(t.perform(pitou, 1f), "Terpsichora sur soi");
+        helper.assertTrue(t.isOn(data) && pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "en cours : Force II");
+        t.end(pitou);
+        helper.assertTrue(!t.isOn(data) && !pitou.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "coupée : plus d'effet");
+        // sur des mobs : 5 au plus
+        Zombie[] z = new Zombie[6];
+        for (int i = 0; i < 6; i++) z[i] = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2 + i % 3, 1, 2 + i / 3);
+        for (Zombie m : z)
+            helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(pitou, m, com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_LIST,
+                    com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_MAX), "fils posés");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.count(pitou, com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_LIST) == 5, "5 au plus");
+        helper.assertTrue(!z[0].getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "le 6e libère le 1er");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

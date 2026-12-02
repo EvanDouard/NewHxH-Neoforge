@@ -25,6 +25,11 @@ public final class ControlNeedles {
 
     /** Plante une aiguille. @return false si la cible ne peut pas être contrôlée. */
     public static boolean plant(LivingEntity caster, LivingEntity target) {
+        return plant(caster, target, LIST, MAX);
+    }
+
+    /** Comme {@link #plant(LivingEntity, LivingEntity)}, avec sa propre liste et son propre maximum (Terpsichora…). */
+    public static boolean plant(LivingEntity caster, LivingEntity target, String listKey, int max) {
         if (!(caster.level() instanceof ServerLevel level) || !Specials.canControl(caster, target) || target == caster) return false;
         if (target instanceof ServerPlayer player) {
             if (!PlayerControl.canControl(caster, player)) return false;
@@ -32,10 +37,10 @@ public final class ControlNeedles {
             return false;
         }
         var tag = caster.getPersistentData();
-        ListTag list = tag.getList(LIST, Tag.TAG_INT_ARRAY);
+        ListTag list = tag.getList(listKey, Tag.TAG_INT_ARRAY);
         // Déjà sous aiguille : rien à faire
         for (Tag t : list) if (NbtUtils.loadUUID(t).equals(target.getUUID())) return true;
-        while (list.size() >= MAX) {
+        while (list.size() >= max) {
             release(level, NbtUtils.loadUUID(list.get(0)));
             list.remove(0);
         }
@@ -48,13 +53,17 @@ public final class ControlNeedles {
             mob.setTarget(null);
         }
         list.add(NbtUtils.createUUID(target.getUUID()));
-        tag.put(LIST, list);
+        tag.put(listKey, list);
         return true;
     }
 
     /** Nombre de cibles sous les aiguilles de ce lanceur. */
     public static int count(LivingEntity caster) {
-        return caster.getPersistentData().getList(LIST, Tag.TAG_INT_ARRAY).size();
+        return count(caster, LIST);
+    }
+
+    public static int count(LivingEntity caster, String listKey) {
+        return caster.getPersistentData().getList(listKey, Tag.TAG_INT_ARRAY).size();
     }
 
     /** Relâche une cible (mob ou joueur). */

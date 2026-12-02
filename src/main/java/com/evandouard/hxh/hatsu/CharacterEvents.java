@@ -44,6 +44,7 @@ public final class CharacterEvents {
         bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, e -> {
             if (!(e.getEntity() instanceof LivingEntity l) || l.level().isClientSide()) return;
             FicheTechniques.tickFlight(l);
+            Techniques.tickTerpsichora(l);
             if (l.getPersistentData().getBoolean(FicheTechniques.PUPPET) && l.tickCount % 20 == 0
                     && !l.getPersistentData().hasUUID(Specials.CONTROLLED_BY)) {
                 if (l.level() instanceof net.minecraft.server.level.ServerLevel level) com.evandouard.hxh.fx.NenFx.dissolve(level, l);
