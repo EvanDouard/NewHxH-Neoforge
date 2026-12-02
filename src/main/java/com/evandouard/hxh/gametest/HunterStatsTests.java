@@ -53,6 +53,8 @@ public final class HunterStatsTests {
         Zombie z = zombie(helper);
         double base = z.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
         double before = z.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        // en combat : un mob garde toute sa vitesse (hors combat il n'en garde qu'une part)
+        z.setTarget(helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 4));
         HunterStats.setLevel(z, Stat.SPEED, 100);
         assertNear(helper, before + base * HunterStats.speedBonus(100),
                 z.getAttributeValue(Attributes.MOVEMENT_SPEED), "Vitesse avec Vitesse 100");
