@@ -1119,10 +1119,16 @@ public final class Characters {
             caster.hurt(caster.damageSources().magic(), 2f);
             data(caster).setKitValue(KitBars.ELECTRICITY, KitBars.ELECTRICITY_MAX);
             NenFx.flare(caster, 1f, NenFx.TRANSMUTER);
+            // la recharge se voit et s'entend : éclairs néon autour du corps pendant 1,5 s et coup de tonnerre
+            NenFx.crackle(caster, NEON_BLUE, 30);
             Kinds.sound(caster, SoundEvents.LIGHTNING_BOLT_IMPACT);
+            Kinds.sound(caster, SoundEvents.LIGHTNING_BOLT_THUNDER);
             return true;
         }
     });
+
+    /** Bleu néon de l'électricité de Killua (contour de Godspeed, recharge du taser). */
+    public static final int NEON_BLUE = 0xFF33CCFF;
 
     /**
      * Corps électrique de Killua : son aura est électrique. Chaque coup au corps à corps dépense 2 d'électricité

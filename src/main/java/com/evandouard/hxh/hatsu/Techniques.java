@@ -103,6 +103,8 @@ public final class Techniques {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             super.perform(caster, power);
+            // contour bleu néon parcouru d'éclairs tant que le Godspeed dure
+            NenFx.crackle(caster, Characters.NEON_BLUE, GODSPEED_TICKS);
             for (LivingEntity e : caster.level().getEntitiesOfClass(LivingEntity.class,
                     caster.getBoundingBox().inflate(GODSPEED_RADIUS), x -> x != caster && x.isAlive() && !x.isSpectator())) {
                 var speed = e.getEffect(MobEffects.MOVEMENT_SPEED);
