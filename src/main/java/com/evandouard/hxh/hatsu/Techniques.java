@@ -161,6 +161,49 @@ public final class Techniques {
     // ---------- Leorio : émission ----------
     public static final Technique LEORIO_REMOTE_PUNCH = register(new Strike("leorio_remote_punch", NenType.EMITTER, 30, 120,
             12, 0.97, 7f, 1.0f, List.of(), new Look(Style.WARP_FIST, NenFx.EMITTER, 1.8f), SoundEvents.PLAYER_ATTACK_KNOCKBACK));
+    /**
+     * Charged Remote Punch : le poing de Leorio, chargé, frappe de haut en bas. Le coup s'abat sur la cible (14 blocs)
+     * : gros dégâts, plaquée au sol (poussée vers le bas) et onde de choc au point d'impact qui étourdit un peu
+     * tout ce qui est autour.
+     */
+    public static final Technique LEORIO_CHARGED_PUNCH = register(new Technique("leorio_charged_punch", NenType.EMITTER, 55, 400) {
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.target", "14.0");
+        }
+
+        @Override
+        public double aiRange() {
+            return 14;
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            LivingEntity t = Targeting.inFront(caster, 14, 0.96);
+            if (t == null) return false;
+            return slam(caster, t, power);
+        }
+    }).requiresNenLevel(15);
+
+    /** Le coup de haut en bas sur {@code t} : dégâts, plaquage au sol, onde de choc autour. */
+    public static boolean slam(LivingEntity caster, LivingEntity t, float power) {
+        // le poing vient de haut : la chaîne de vues part au-dessus de la cible
+        Vec3 top = t.position().add(0, t.getBbHeight() + 3, 0);
+        NenFx.warpFist(caster, t, top, 2.2f, NenFx.EMITTER);
+        t.invulnerableTime = 0;
+        t.hurt(damageFrom(caster), 14f * power);
+        t.setDeltaMovement(t.getDeltaMovement().x * 0.2, -1.6, t.getDeltaMovement().z * 0.2);
+        t.hurtMarked = true;
+        NenFx.impactAt((net.minecraft.server.level.ServerLevel) t.level(), t.position().add(0, 0.2, 0), 2.2f, NenFx.EMITTER);
+        for (LivingEntity e : t.level().getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(3, 1.5, 3),
+                o -> o != caster && o != t && o.isAlive() && !Kinds.isAlly(caster, o))) {
+            e.hurt(damageFrom(caster), 4f * power);
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2), caster);
+        }
+        sound(t, SoundEvents.GENERIC_EXPLODE.value());
+        return true;
+    }
+
     public static final Technique LEORIO_SHOCKWAVE = register(new Blast("leorio_shockwave", NenType.EMITTER, 40, 200,
             4, 4f, 1.2f, new Look(Style.SHOCKWAVE, NenFx.EMITTER, 1f), SoundEvents.GENERIC_EXPLODE.value())).requiresNenLevel(5);
 

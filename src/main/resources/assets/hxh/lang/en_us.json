@@ -2181,5 +2181,7 @@
   "message.hxh.chain_grab": "A chain grips you! Mash the jump key (%s presses).",
   "message.hxh.chain_jail": "A chain binds you and your aura fades: you can no longer break it.",
   "message.hxh.chain_broken": "You break the chain!",
-  "block.hxh.nen_barrier": "Nen block (quarantine)"
+  "block.hxh.nen_barrier": "Nen block (quarantine)",
+  "technique.hxh.leorio_charged_punch": "Charged Remote Punch",
+  "technique.hxh.leorio_charged_punch.desc": "Leorio's charged fist comes down from above on the target (14 blocks): heavy damage, slammed to the ground, and a shockwave that slows and hurts those around."
 }

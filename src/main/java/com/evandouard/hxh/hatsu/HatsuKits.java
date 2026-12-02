@@ -52,7 +52,7 @@ public final class HatsuKits {
             Techniques.ILLUMI_NEEDLE, Techniques.ILLUMI_TRANSFORM,
             Characters.ILLUMI_NEEDLE_BARRAGE, Specials.ILLUMI_CONTROL_NEEDLE);
     public static final HatsuKit LEORIO = playable("leorio", EMITTER, List.of(Passives.DOCTOR),
-            Techniques.LEORIO_REMOTE_PUNCH, Techniques.LEORIO_SHOCKWAVE,
+            Techniques.LEORIO_REMOTE_PUNCH, Techniques.LEORIO_CHARGED_PUNCH, Techniques.LEORIO_SHOCKWAVE,
             Characters.LEORIO_INNER_BLOW,
             Characters.LEORIO_ULTRASOUND);
     public static final HatsuKit NETERO = playable("netero", ENHANCER, List.of(Netero.PRAYER),

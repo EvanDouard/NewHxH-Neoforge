@@ -195,6 +195,20 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void leorioChargedPunchSlamsDownAndShocksNeighbours(GameTestHelper helper) {
+        Zombie leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        Zombie victim = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 5);
+        Zombie bystander = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 5);
+        float before = victim.getHealth(), bystanderBefore = bystander.getHealth();
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.slam(leorio, victim, 1f), "coup donné");
+        helper.assertTrue(victim.getHealth() < before - 10f, "gros dégâts");
+        helper.assertTrue(victim.getDeltaMovement().y < -1.0, "plaquée vers le bas");
+        helper.assertTrue(bystander.getHealth() < bystanderBefore && bystander.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),
+                "l'onde de choc blesse et ralentit les voisins");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void fearDoesNotSpreadThroughCreeperCloud(GameTestHelper helper) {
         var cloud = new net.minecraft.world.entity.AreaEffectCloud(helper.getLevel(), 1, 1, 1);

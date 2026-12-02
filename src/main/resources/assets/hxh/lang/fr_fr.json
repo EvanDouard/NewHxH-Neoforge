@@ -2181,5 +2181,7 @@
   "message.hxh.chain_grab": "Une chaîne t'agrippe ! Martèle la touche de saut (%s pressions).",
   "message.hxh.chain_jail": "Une chaîne te lie et ton aura s'éteint : tu ne peux plus la briser.",
   "message.hxh.chain_broken": "Tu brises la chaîne !",
-  "block.hxh.nen_barrier": "Bloc de Nen (quarantaine)"
+  "block.hxh.nen_barrier": "Bloc de Nen (quarantaine)",
+  "technique.hxh.leorio_charged_punch": "Remote Punch chargé",
+  "technique.hxh.leorio_charged_punch.desc": "Le poing chargé de Leorio s'abat de haut en bas sur la cible (14 blocs) : gros dégâts, plaquage au sol, et onde de choc qui ralentit et blesse ceux qui sont autour."
 }
