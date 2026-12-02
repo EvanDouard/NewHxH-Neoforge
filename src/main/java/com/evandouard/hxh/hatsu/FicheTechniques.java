@@ -755,22 +755,31 @@ public final class FicheTechniques {
         }
     }).requiresNenLevel(10);
 
+    /** Un projectile, un projectile de Nen, ou n'importe quel petit objet lancé à bonne vitesse (hors mobs). */
+    private static boolean isReflectable(net.minecraft.world.entity.Entity e) {
+        if (e instanceof net.minecraft.world.entity.projectile.Projectile || e instanceof NenProjectile) return true;
+        if (e instanceof LivingEntity || e instanceof net.minecraft.world.entity.ExperienceOrb) return false;
+        return e.getBbWidth() <= 0.6f && e.getBbHeight() <= 0.6f && e.getDeltaMovement().lengthSqr() > 0.09;
+    }
+
     /** Renvoie les projectiles qui foncent sur {@code by} (rayon en blocs). Renvoie leur nombre. */
     public static int reflectAround(LivingEntity by, double radius) {
         int n = 0;
         Vec3 eye = by.getEyePosition();
         var box = by.getBoundingBox().inflate(radius);
-        for (var e : by.level().getEntities(by, box, e -> e instanceof net.minecraft.world.entity.projectile.Projectile || e instanceof NenProjectile)) {
+        for (var e : by.level().getEntities(by, box, e -> isReflectable(e))) {
             Vec3 v = e.getDeltaMovement();
             if (v.lengthSqr() < 1e-4 || v.dot(eye.subtract(e.position())) <= 0) continue; // ne vient pas sur lui
             if (e instanceof NenProjectile np) {
                 if (!np.reflect(by)) continue;
-            } else {
-                var p = (net.minecraft.world.entity.projectile.Projectile) e;
+            } else if (e instanceof net.minecraft.world.entity.projectile.Projectile p) {
                 if (p.getOwner() == by) continue;
                 p.setOwner(by);
                 p.setDeltaMovement(v.scale(-1.1));
                 p.hurtMarked = true;
+            } else {
+                e.setDeltaMovement(v.scale(-1.1)); // tout petit projectile qui n'en est pas un (objet, éclat…)
+                e.hurtMarked = true;
             }
             n++;
         }
