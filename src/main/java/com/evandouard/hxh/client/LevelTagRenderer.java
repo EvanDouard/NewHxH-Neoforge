@@ -46,7 +46,7 @@ public final class LevelTagRenderer {
         boolean gyoHealth = SensesClient.localGyoLevel() >= com.evandouard.hxh.nen.NenSenses.GYO_SEE_HEALTH;
         // Sans Nen ni niveau, rien à lire au Gyo… sauf sa vie et son armure à partir du Gyo 40
         boolean noLevel = !en && (data == null || !(entity instanceof Player) && !data.nenUnlocked() && data.hunterLevel() == 0);
-        if (noLevel && !gyoHealth) return;
+        if (noLevel && !gyoHealth && SensesClient.localGyoLevel() < com.evandouard.hxh.nen.NenSenses.GYO_SEE_DURATIONS) return;
         if (entity.distanceToSqr(mc.player) > MAX_DISTANCE * MAX_DISTANCE) return;
 
         int level = data == null ? 0 : data.hunterLevel();
@@ -65,6 +65,19 @@ public final class LevelTagRenderer {
                 || SensesClient.localGyoLevel() >= com.evandouard.hxh.nen.NenSenses.GYO_SEE_HEALTH;
         Component health = seeHealth ? Component.translatable("hud.hxh.health_tag",
                 (int) Math.ceil(entity.getHealth()), (int) Math.ceil(Math.max(entity.getHealth(), entity.getMaxHealth())), entity.getArmorValue()) : null;
+
+        // Gyo très avancé : les deux effets actifs les plus longs, avec leur temps restant
+        Component durations = null;
+        if (SensesClient.localGyoLevel() >= com.evandouard.hxh.nen.NenSenses.GYO_SEE_DURATIONS) {
+            var shown = entity.getActiveEffects().stream()
+                    .filter(e -> !e.isInfiniteDuration() && e.getDuration() > 0)
+                    .sorted((a, b) -> Integer.compare(b.getDuration(), a.getDuration())).limit(2).toList();
+            for (var e : shown) {
+                Component one = Component.translatable("hud.hxh.duration_tag", e.getEffect().value().getDisplayName(),
+                        String.format("%d:%02d", e.getDuration() / 1200, e.getDuration() / 20 % 60));
+                durations = durations == null ? one : durations.copy().append(" · ").append(one);
+            }
+        }
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
@@ -89,6 +102,14 @@ public final class LevelTagRenderer {
             font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, event.getMultiBufferSource(),
                     Font.DisplayMode.SEE_THROUGH, background, event.getPackedLight());
             font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, event.getMultiBufferSource(),
+                    Font.DisplayMode.NORMAL, 0, event.getPackedLight());
+        }
+        if (durations != null) {
+            float dx = -font.width(durations) / 2f;
+            int dy = (noLevel ? 0 : 10) + (health != null ? 10 : 0);
+            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, event.getMultiBufferSource(),
+                    Font.DisplayMode.SEE_THROUGH, background, event.getPackedLight());
+            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, event.getMultiBufferSource(),
                     Font.DisplayMode.NORMAL, 0, event.getPackedLight());
         }
         pose.popPose();

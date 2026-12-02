@@ -36,6 +36,13 @@ public final class NenSensesTests {
     }
 
     @GameTest(template = "empty")
+    public static void gyoThresholdsAreOrdered(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.nen.NenSenses.GYO_SEE_HEALTH < com.evandouard.hxh.nen.NenSenses.GYO_SEE_DURATIONS,
+                "les durées restantes se lisent après la vie et l'armure");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void inComesBeforeZetsu(GameTestHelper helper) {
         Zombie z = nenHusk(helper);
         HunterData d = HunterStats.get(z);

@@ -1444,6 +1444,7 @@
   "command.hxh.shrine_nearest": "Sanctuaire de niveau %s le plus proche : %s %s %s (%s blocs)",
   "effect.hxh.ko": "Ko",
   "effect.hxh.vow": "Serment",
+  "hud.hxh.duration_tag": "%s %s",
   "hud.hxh.health_tag": "PV %s/%s · Armure %s",
   "command.hxh.show.vow_boost": " (serment : %s ×%s)",
   "screen.hxh.vow.pause": "Mettre en pause",

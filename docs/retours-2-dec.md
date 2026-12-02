@@ -36,8 +36,8 @@ Légende : **Fait** (poussé, vérifié par la CI quand c'est écrit), **À fair
 ## Informations et interface de combat
 | # | Demande | État |
 |---|---|---|
-| 20 | À partir d'un certain niveau de Gyo, voir les durées (réanimation de Terpsichora, fin de Godspeed…) | **À faire**. |
-| 22 | À partir d'un certain niveau de Gyo, voir vie et armure des mobs custom | **À faire**. |
+| 20 | À partir d'un certain niveau de Gyo, voir les durées (réanimation de Terpsichora, fin de Godspeed…) | **Fait** : au Gyo 50, les deux effets actifs les plus longs d'une cible avec leur temps restant (m:ss) sous son niveau et sa vie. |
+| 22 | À partir d'un certain niveau de Gyo, voir vie et armure des mobs custom | **Fait** (existait : Gyo 40 / En 30, vie et armure, même sans données Hunter). |
 
 ## Contrôle de joueurs (25-28)
 Choix d'Evan : option (b), le joueur est spectateur de son propre corps et peut essayer de s'en échapper.

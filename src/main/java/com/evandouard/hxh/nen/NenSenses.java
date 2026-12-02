@@ -37,6 +37,8 @@ public final class NenSenses {
     public static final int GYO_SEE_IN_CLEAR = 50;
     /** Vie et armure de la cible affichées : Gyo à partir de ce niveau de maîtrise, ou En à partir de celui-ci. */
     public static final int GYO_SEE_HEALTH = 40, EN_SEE_HEALTH = 30;
+    /** Gyo à partir duquel on lit la durée restante des effets actifs d'une cible (fin de Godspeed, de la Peur…). */
+    public static final int GYO_SEE_DURATIONS = 50;
     /** Type de Nen affiché à côté du niveau. */
     public static final int GYO_SEE_TYPE = 35;
     /** Invisibilité par le Nen (Texture Surprise…) et trajectoire des tirs qui arrivent. */
