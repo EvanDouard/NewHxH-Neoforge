@@ -92,6 +92,15 @@ public abstract class Technique {
         return null;
     }
 
+    /**
+     * Refus qui dépend de l'état du lanceur (un effet actif, par exemple), ou null. Contrairement à
+     * {@link #extraRefusal}, il voit l'entité : il alimente l'encart rouge du HUD et coupe le lancement
+     * avant que l'aura ou une jauge ne soit dépensée.
+     */
+    public String entityRefusal(net.minecraft.world.entity.LivingEntity caster) {
+        return null;
+    }
+
     public String translationKey() {
         return "technique.hxh." + id;
     }

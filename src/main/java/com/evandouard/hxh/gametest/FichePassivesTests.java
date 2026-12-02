@@ -178,6 +178,10 @@ public final class FichePassivesTests {
         helper.assertTrue(yoyo == null || "message.hxh.hatsu_missed".equals(yoyo), "Chargé : le yoyo part (" + yoyo + ")");
         helper.assertTrue(d.kitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY) == 90f, "Le yoyo coûte 10 : " + d.kitValue(com.evandouard.hxh.hatsu.KitBars.ELECTRICITY));
         helper.assertFalse(com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.perform(killua, 1f), "Poing électrique : seulement en Godspeed");
+        helper.assertTrue("message.hxh.needs_godspeed".equals(com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.entityRefusal(killua)),
+                "Poing électrique : refus (rouge) hors Godspeed");
+        killua.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 100, 2));
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.entityRefusal(killua) == null, "En Godspeed : plus de refus");
         helper.succeed();
     }
 

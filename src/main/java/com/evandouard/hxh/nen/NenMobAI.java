@@ -146,7 +146,8 @@ public final class NenMobAI {
         for (int i = 0; i < n; i++) {
             int index = (data.selected() + i) % n;
             Technique t = Techniques.get(kit.techniques().get(index));
-            if (t == null || !t.implemented() || Hatsu.castRefusal(data, t, now) != null) continue;
+            if (t == null || !t.implemented() || Hatsu.castRefusal(data, t, now) != null
+                    || t.entityRefusal(mob) != null) continue;
             // les ultimes restent aux vrais personnages : une copie portée par un mob de Minecraft n'y a pas accès
             if (t.isUltimate() && Hatsu.isCopy(mob, data)) continue;
             boolean useful = t.isHeal() ? mob.getHealth() < mob.getMaxHealth() * 0.7f : distance <= t.aiRange();

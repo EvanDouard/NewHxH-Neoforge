@@ -279,6 +279,7 @@ public final class NenClient {
         if (x < graphics.guiWidth() / 2 + 95) y = graphics.guiHeight() - h - 52;
         long now = mc.level.getGameTime();
         String refusal = Hatsu.castRefusal(data, technique, now);
+        if (refusal == null) refusal = technique.entityRefusal(mc.player);
 
         MangaHud.panel(graphics, x, y, w, h, MangaHud.PAPER, 3);
         graphics.fill(x + 2, y + 2, x + 6, y + h - 2, refusal == null ? 0xFF52D273 : 0xFFFF5A3C);

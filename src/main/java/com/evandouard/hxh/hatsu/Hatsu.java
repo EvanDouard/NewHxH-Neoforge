@@ -202,6 +202,8 @@ public final class Hatsu {
         }
         String refusal = castRefusal(data, technique, now);
         if (refusal != null) return refusal;
+        String stateRefusal = technique.entityRefusal(entity);
+        if (stateRefusal != null) return stateRefusal;
         if (technique.isUltimate() && isCopy(entity, data)) return "message.hxh.copy_no_ultimate";
         String vowRefusal = Vows.entityRefusal(entity, data, technique);
         if (vowRefusal != null) return vowRefusal;

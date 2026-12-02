@@ -1089,13 +1089,13 @@ public final class Characters {
             new Look(Style.CRACKLE, NenFx.TRANSMUTER, 1.4f), SoundEvents.LIGHTNING_BOLT_THUNDER) {
         /** Seulement en Godspeed : la paralysie vient de l'électricité accumulée par le réflexe. */
         @Override
+        public String entityRefusal(LivingEntity caster) {
+            return Techniques.inGodspeed(caster) ? null : "message.hxh.needs_godspeed";
+        }
+
+        @Override
         public boolean perform(LivingEntity caster, float power) {
-            if (!Techniques.inGodspeed(caster)) {
-                if (caster instanceof net.minecraft.world.entity.player.Player p)
-                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.needs_godspeed"), true);
-                return false;
-            }
-            return super.perform(caster, power);
+            return Techniques.inGodspeed(caster) && super.perform(caster, power);
         }
     }).costs(KitBars.ELECTRICITY, 25);
 
