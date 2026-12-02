@@ -38,8 +38,13 @@ public final class ControlNeedles {
         }
         var tag = caster.getPersistentData();
         ListTag list = tag.getList(listKey, Tag.TAG_INT_ARRAY);
-        // Déjà sous aiguille : rien à faire
-        for (Tag t : list) if (NbtUtils.loadUUID(t).equals(target.getUUID())) return true;
+        // Déjà sous aiguille (et vraiment contrôlée) : rien à faire. Une entrée périmée (cible libérée entre-temps) est retirée.
+        for (int i = list.size() - 1; i >= 0; i--) {
+            UUID id = NbtUtils.loadUUID(list.get(i));
+            if (!id.equals(target.getUUID())) continue;
+            if (stillControlled(caster, target)) return true;
+            list.remove(i);
+        }
         while (list.size() >= max) {
             release(level, NbtUtils.loadUUID(list.get(0)));
             list.remove(0);
@@ -57,6 +62,13 @@ public final class ControlNeedles {
         return true;
     }
 
+    /** La cible est-elle réellement tenue par ce lanceur en ce moment (joueur : corps contrôlé ; mob : marque de contrôle) ? */
+    static boolean stillControlled(LivingEntity caster, LivingEntity target) {
+        if (target instanceof ServerPlayer p) return PlayerControl.isControlled(p);
+        var tag = target.getPersistentData();
+        return tag.hasUUID(Specials.CONTROLLED_BY) && tag.getUUID(Specials.CONTROLLED_BY).equals(caster.getUUID());
+    }
+
     /** Nombre de cibles sous les aiguilles de ce lanceur. */
     public static int count(LivingEntity caster) {
         return count(caster, LIST);
@@ -71,6 +83,7 @@ public final class ControlNeedles {
         var e = level.getEntity(id);
         if (e instanceof ServerPlayer player) PlayerControl.release(player, true);
         else if (e instanceof Mob mob) {
+            com.evandouard.hxh.fx.NenFx.clearFx(mob);
             mob.getPersistentData().remove(Specials.CONTROLLED_BY);
             mob.getPersistentData().remove(Specials.CONTROLLED_UNTIL);
             mob.setTarget(null);

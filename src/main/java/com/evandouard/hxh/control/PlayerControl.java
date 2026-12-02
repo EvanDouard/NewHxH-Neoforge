@@ -141,6 +141,7 @@ public final class PlayerControl {
         var found = level.getEntity(h.body);
         player.setCamera(player);
         player.setGameMode(h.gameMode);
+        com.evandouard.hxh.fx.NenFx.clearFx(player); // fils de Terpsichora, etc.
         if (found instanceof LivingEntity body) {
             player.teleportTo(level, body.getX(), body.getY(), body.getZ(), body.getYRot(), body.getXRot());
             player.setHealth(Math.max(1f, Math.min(player.getMaxHealth(), body.getHealth() / body.getMaxHealth() * player.getMaxHealth())));

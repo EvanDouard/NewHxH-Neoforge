@@ -110,12 +110,13 @@ public final class ChainGrip {
         Grip old = holding(owner);
         if (old != null) release(level, old, false);
         HunterData td = HunterStats.get(target);
-        boolean jail = td.nenUnlocked() && td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
+        // prison : plus d'aura (sous 15 %) ou pas de Nen du tout (jamais débloqué)
+        boolean jail = !td.nenUnlocked() || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
         long now = level.getGameTime();
         Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, jail ? FOREVER : now + Math.round(200 * Math.max(0.5f, power)),
                 pressesNeeded(owner, target));
         BY_OWNER.put(owner.getUUID(), g);
-        if (jail) td.setMode(NenMode.ZETSU);
+        if (jail && td.nenUnlocked()) td.setMode(NenMode.ZETSU);
         HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
         applyEffects(target);
         NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);

@@ -208,6 +208,59 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void doctorBlytheHealsAnotherPlayer(GameTestHelper helper) {
+        var pitou = helper.makeMockServerPlayerInLevel();
+        var patient = helper.makeMockServerPlayerInLevel();
+        var a = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5));
+        var b = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 4.5));
+        pitou.moveTo(a.x, a.y, a.z, 0f, 0f);
+        patient.moveTo(b.x, b.y, b.z);
+        patient.setHealth(4f);
+        var pd = com.evandouard.hxh.stats.HunterStats.get(pitou);
+        pd.setNenUnlocked(true);
+        pd.setAuraMax(1000);
+        pd.setAura(1000);
+        float before = patient.getHealth();
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.PITOU_DOCTOR_BLYTHE.perform(pitou, 1f), "poupée lancée");
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(patient.getHealth() > before, "l'autre joueur est soigné : " + before + " -> " + patient.getHealth()
+                    + " (pitou " + pitou.getHealth() + ")");
+            com.evandouard.hxh.hatsu.LingeringNen.releaseDoll(pitou);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void controlNeedleWorksAgainAfterTheVictimFreedItself(GameTestHelper helper) {
+        var illumi = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var player = helper.makeMockServerPlayerInLevel();
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(illumi, player), "première prise de contrôle");
+        helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "contrôlé");
+        com.evandouard.hxh.control.PlayerControl.release(player, false);
+        helper.assertTrue(!com.evandouard.hxh.control.PlayerControl.isControlled(player), "libéré");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(illumi, player), "seconde prise de contrôle acceptée");
+        helper.assertTrue(com.evandouard.hxh.control.PlayerControl.isControlled(player), "de nouveau contrôlé après libération");
+        com.evandouard.hxh.control.PlayerControl.release(player, false);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void controlledPlayersBodyIsNeverAfraid(GameTestHelper helper) {
+        var strong = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var sd = com.evandouard.hxh.stats.HunterStats.get(strong);
+        for (var st : com.evandouard.hxh.data.Stat.values()) sd.setLevel(st, com.evandouard.hxh.data.Stat.MAX_LEVEL);
+        sd.setNenUnlocked(true);
+        sd.setMode(com.evandouard.hxh.data.NenMode.REN);
+        var body = com.evandouard.hxh.registry.ModEntities.PLAYER_DOUBLE.get().create(helper.getLevel());
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1, 1.5));
+        body.moveTo(at.x, at.y, at.z);
+        helper.getLevel().addFreshEntity(body);
+        helper.assertTrue(!com.evandouard.hxh.combat.Combat.applyFearIfThreatened(body), "le corps d'un joueur contrôlé n'a pas peur");
+        helper.assertTrue(!body.hasEffect(com.evandouard.hxh.effect.ModEffects.FEAR), "aucun effet de peur");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
@@ -215,6 +268,14 @@ public final class CharacterMobTests {
         var victim = helper.makeMockServerPlayerInLevel();
         var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 4.5));
         victim.moveTo(at.x, at.y, at.z);
+        // une cible sans Nen débloqué est prise en prison tout de suite (irréversible)
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "la chaîne attrape une cible sans Nen");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "sans Nen : prison");
+        com.evandouard.hxh.control.ChainGrip.end(kurapika);
+        var nd = com.evandouard.hxh.stats.HunterStats.get(victim);
+        nd.setNenUnlocked(true);
+        nd.setAuraMax(100);
+        nd.setAura(100);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "la chaîne attrape la cible en face");
         helper.assertTrue(victim.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "lenteur");
         var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);

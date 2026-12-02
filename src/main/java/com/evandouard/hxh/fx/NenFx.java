@@ -297,6 +297,11 @@ public final class NenFx {
         if (caster.level() instanceof ServerLevel s) send(s, Kind.CLEAR, caster, null, caster.position(), 2f, 0, 1);
     }
 
+    /** Efface seulement les effets visuels en cours du lanceur (sans renvoyer ses invocations). */
+    public static void clearFx(LivingEntity entity) {
+        if (entity.level() instanceof ServerLevel s) send(s, Kind.CLEAR, entity, null, entity.position(), 1f, 0, 1);
+    }
+
     public static void clear(LivingEntity caster) {
         if (caster.level() instanceof ServerLevel s) {
             send(s, Kind.CLEAR, caster, null, caster.position(), 1f, 0, 1);

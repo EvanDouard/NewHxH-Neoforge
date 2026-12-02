@@ -287,7 +287,7 @@ public final class Techniques {
                     return false;
                 }
                 NenFx.flare(t, 1.0f, NenFx.SPECIALIST);
-                NenFx.puppetStrings(t, NenFx.SPECIALIST, 200);
+                NenFx.puppetStrings(t, NenFx.SPECIALIST, 36000); // jusqu'à la libération (effacé alors)
                 sound(t, SoundEvents.WARDEN_ROAR);
                 return true;
             }
