@@ -69,6 +69,12 @@ public final class FicheTechniques {
             return 8;
         }
 
+        /** La chaîne du jugement ne se plante que sur une cible déjà tenue : Chain Jail doit être en cours. */
+        @Override
+        public String entityRefusal(LivingEntity caster) {
+            return Techniques.KURAPIKA_CHAIN_JAIL.isOn(data(caster)) ? null : "message.hxh.needs_chain_jail";
+        }
+
         @Override
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8, 0.92);

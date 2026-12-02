@@ -1196,6 +1196,12 @@ public final class Characters {
     public static final Technique KURAPIKA_STEAL_CHAIN = register(new Techniques.Strike("kurapika_steal_chain", CONJURER, 40, 600,
             8.0, 0.95, 3f, 0f, List.of(new Effect(MobEffects.WEAKNESS, 100, 1)),
             new Look(Style.STEAL_CHAIN, NenFx.CONJURER, 1.2f), SoundEvents.CHAIN_PLACE) {
+        /** Le vol d'aura est un pouvoir des Yeux écarlates. */
+        @Override
+        public String entityRefusal(LivingEntity caster) {
+            return NenAffinity.scarletEyes(caster) ? null : "message.hxh.needs_scarlet_eyes";
+        }
+
         @Override
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8.0, 0.95);

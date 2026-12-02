@@ -48,6 +48,13 @@ public final class FicheTechniquesTests {
         Mob kurapika = mob(helper, EntityType.VINDICATOR, 1, -90f);
         Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
         kit(kurapika, NenType.CONJURER, "kurapika");
+        helper.assertTrue("message.hxh.needs_chain_jail".equals(FicheTechniques.KURAPIKA_JUDGMENT.entityRefusal(kurapika)),
+                "Jugement : Chain Jail d'abord");
+        com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
+                com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f);
+        helper.assertTrue(FicheTechniques.KURAPIKA_JUDGMENT.entityRefusal(kurapika) == null, "Chain Jail en cours : jugement permis");
+        helper.assertTrue("message.hxh.needs_scarlet_eyes".equals(com.evandouard.hxh.hatsu.Characters.KURAPIKA_STEAL_CHAIN.entityRefusal(kurapika)),
+                "Chaîne voleuse : Yeux écarlates requis");
         helper.assertFalse(FicheTechniques.KURAPIKA_JUDGMENT.perform(kurapika, 1f), "Cible à pleine vie : la chaîne ne prend pas");
         target.setHealth(target.getMaxHealth() * 0.1f);
         helper.assertTrue(FicheTechniques.KURAPIKA_JUDGMENT.perform(kurapika, 1f), "Cible affaiblie : la règle est imposée");

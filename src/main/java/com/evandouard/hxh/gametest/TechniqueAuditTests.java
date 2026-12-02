@@ -203,7 +203,12 @@ public final class TechniqueAuditTests {
         long now = caster.level().getGameTime();
         HunterData d = HunterStats.get(caster);
         switch (id) {
-            case "kurapika_judgment_chain" -> target.setHealth(target.getMaxHealth() * 0.1f);
+            case "kurapika_judgment_chain" -> {
+                target.setHealth(target.getMaxHealth() * 0.1f);
+                d.setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f); // Chain Jail en cours
+            }
+            case "kurapika_steal_chain" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    com.evandouard.hxh.effect.ModEffects.SCARLET_EYES, 200, 0));
             case "youpi_king_scythe", "youpi_focused_blast" ->
                     caster.getPersistentData().putLong(com.evandouard.hxh.hatsu.FicheTechniques.RAGE_FORM_UNTIL, now + 200);
             case "pitou_puppeteering" -> com.evandouard.hxh.hatsu.FicheTechniques.onKill(caster, target);

@@ -2046,6 +2046,8 @@
   "hud.hxh.bar.electricity": "Électricité",
   "message.hxh.no_electricity": "Plus d'électricité : recharge-toi au taser.",
   "message.hxh.electricity_full": "Ta jauge d'électricité est déjà pleine.",
+  "message.hxh.needs_chain_jail": "Chain Jail requise d'abord.",
+  "message.hxh.needs_scarlet_eyes": "Seulement sous Yeux écarlates.",
   "message.hxh.needs_godspeed": "Seulement en Godspeed.",
   "technique.hxh.killua_taser": "Taser",
   "technique.hxh.killua_taser.desc": "Killua se décharge son taser dans le corps (2 PV) : la jauge d'électricité se remplit.",
