@@ -14,7 +14,7 @@ Mod id `hxh`, package `com.evandouard.hxh`. Feuille de route : doc « HxH Mod �
 ## Vérification (obligatoire pour chaque ajout)
 L'environnement de Claude n'a pas accès à Maven/Mojang : on ne compile pas en local, on passe par la CI.
 1. Pousser sur `main` → `.github/workflows/ci.yml` compile, lance `runGameTestServer`, puis `runCiClient`
-   sous Xvfb qui joue `ci/scenario-recent.txt` (rapide, quelques minutes) et prend des captures. Le scénario complet `ci/scenario-full.txt` (~30 min) tourne chaque nuit et à la demande (workflow_dispatch, choix `full`).
+   sous Xvfb qui joue `ci/scenario-recent.txt` (rapide, quelques minutes) et prend des captures. Le scénario complet `ci/scenario-full.txt` (~30 min) et la galerie ne tournent que si on les lance à la main (workflow_dispatch).
 2. Lire les résultats : `git fetch origin ci-results` puis `git show origin/ci-results:SUMMARY.md`,
    `ci-report.txt`, logs et `screenshots/*.png`.
 3. Tout ajout testable a un GameTest (`gametest/`) ; tout ajout visible a une ligne `shot` dans `ci/scenario-recent.txt` (à déplacer dans `scenario-full.txt` une fois l'ajout stabilisé).

@@ -1,6 +1,6 @@
 # Scénario RAPIDE joué à chaque push (quelques minutes) : mise en place du monde + captures des ajouts récents.
-# Le scénario complet (ci/scenario-full.txt, ~30 min) tourne chaque nuit et à la demande.
-# Règle : une nouvelle ligne `shot` va ici ; on la déplace dans scenario-full.txt quand l'ajout est stabilisé.
+# Le scénario complet (ci/scenario-full.txt, ~30 min) ne tourne que si on le lance à la main.
+# Règle : seulement les ajouts très récents ; une ligne `shot` stabilisée part dans scenario-full.txt.
 wait 100
 cmd gamerule doDaylightCycle false
 cmd gamerule hxhNenLearning false
@@ -9,28 +9,6 @@ cmd gamerule doMobSpawning false
 cmd hunter family set none
 cmd hunter world hxh
 wait 100
-cmd hunter darkcontinent known
-cmd hunter airship
-wait 10
-shot 99zzk_carte_continent_noir
-pick region:K
-wait 5
-shot 99zzl_carte_continent_noir_kakin
-pick dark:s
-wait 5
-shot 99zzp_carte_continent_noir_point_saherta
-closescreen
-cmd hunter darkcontinent unknown
-cmd hunter airship
-wait 10
-shot 99zzm_carte_classique_padokea_mitene
-pick region:p
-wait 5
-shot 99zzn_carte_padokea
-pick region:n
-wait 5
-shot 99zzo_carte_ngl
-closescreen
 cmd gamemode spectator
 cmd tp @s 33700 170 76800 0 35
 wait 240

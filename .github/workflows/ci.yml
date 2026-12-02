@@ -1,13 +1,11 @@
 name: CI
 
 # À chaque push sur main : compile, lance les tests en jeu (GameTests), lance un vrai
-# client sous écran virtuel qui joue ci/scenario.txt et prend des captures.
+# client sous écran virtuel qui joue ci/scenario-recent.txt (ou scenario-full.txt à la demande) et prend des captures.
 # Tous les résultats (logs, captures, rapport) sont publiés sur la branche ci-results.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 2 * * *'   # chaque nuit : scénario complet
   workflow_dispatch:
     inputs:
       scenario:
@@ -15,6 +13,10 @@ on:
         default: recent
         type: choice
         options: [recent, full]
+      gallery:
+        description: "Lancer aussi la galerie des techniques (~6 min)"
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -61,8 +63,8 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
-          # push : scénario rapide ; nuit : complet ; lancement manuel : au choix
-          SCENARIO: ${{ github.event_name == 'schedule' && 'full' || inputs.scenario || 'recent' }}
+          # push : scénario rapide ; complet seulement si je le demande à la main
+          SCENARIO: ${{ inputs.scenario || 'recent' }}
         run: |
           mkdir -p run-ci
           printf '%s\n' 'onboardAccessibility:false' 'pauseOnLostFocus:false' 'renderDistance:6' \
@@ -129,8 +131,9 @@ jobs:
             commit -qm "CI ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-results
 
-  # Galerie des techniques (en parallèle du job principal) : ci/galerie.txt, publiée sur la branche ci-gallery.
+  # Galerie des techniques (à la demande seulement, en parallèle du job principal) : ci/galerie.txt, publiée sur la branche ci-gallery.
   gallery:
+    if: ${{ inputs.gallery }}   # seulement à la demande
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
