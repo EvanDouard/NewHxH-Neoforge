@@ -1787,7 +1787,7 @@
   "technique.hxh.knuckle_toritaten": "Toritaten",
   "technique.hxh.knuckle_toritaten.desc": "A solid punch that stuns.",
   "technique.hxh.kurapika_chain_throw": "Chain Throw",
-  "technique.hxh.kurapika_chain_throw.desc": "The chain flies out 10 blocks and binds the target.",
+  "technique.hxh.kurapika_chain_throw.desc": "The chain shoots out 10 blocks and binds everything it touches. Alternates a straight shot (everything on the line) and a left-to-right whip (the whole arc in front).",
   "technique.hxh.leorio_ultrasound": "Ultrasound Detection",
   "technique.hxh.leorio_ultrasound.desc": "Reveals living beings within 16 blocks (Glowing 6 s).",
   "technique.hxh.machi_invisible_web": "Invisible Web",

@@ -229,6 +229,28 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 20)
+    public static void chainThrowAlternatesLineAndWhipHittingEverything(GameTestHelper helper) {
+        var kura = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 5, 1, 1);
+        var onLine = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 5);
+        var behind = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 8);
+        var side = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 8, 1, 4);
+        for (var e : new net.minecraft.world.entity.LivingEntity[] {onLine, behind, side}) e.setNoAi(true);
+        kura.setYRot(0f); // vers le sud (+z)
+        kura.setXRot(0f);
+        kura.setYHeadRot(0f);
+        var tech = com.evandouard.hxh.hatsu.Characters.KURAPIKA_CHAIN_THROW;
+        float a = onLine.getHealth(), b = behind.getHealth(), c = side.getHealth();
+        helper.assertTrue(tech.perform(kura, 1f), "fouet lancé");
+        helper.assertTrue(onLine.getHealth() < a && side.getHealth() < c, "le fouet balaie tout l'arc devant");
+        onLine.setHealth(a); behind.setHealth(b); side.setHealth(c);
+        onLine.invulnerableTime = 0; behind.invulnerableTime = 0; side.invulnerableTime = 0;
+        helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
+        helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne");
+        helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
     public static void mobMasterWearsControlledBodyDown(GameTestHelper helper) {
         var mob = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         var player = helper.makeMockServerPlayerInLevel();

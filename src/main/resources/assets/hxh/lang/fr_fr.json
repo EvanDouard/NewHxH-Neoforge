@@ -1787,7 +1787,7 @@
   "technique.hxh.knuckle_toritaten": "Toritaten",
   "technique.hxh.knuckle_toritaten.desc": "Un coup de poing franc qui étourdit.",
   "technique.hxh.kurapika_chain_throw": "Lancer de chaîne",
-  "technique.hxh.kurapika_chain_throw.desc": "La chaîne file à 10 blocs et entrave la cible.",
+  "technique.hxh.kurapika_chain_throw.desc": "La chaîne file à 10 blocs et entrave tout ce qu'elle touche. Alterne un tir droit (tout ce qui est sur la ligne) et un coup de fouet de gauche à droite (tout l'arc devant toi).",
   "technique.hxh.leorio_ultrasound": "Détection par ultrasons",
   "technique.hxh.leorio_ultrasound.desc": "Révèle les êtres vivants dans 16 blocs (Lueur 6 s).",
   "technique.hxh.machi_invisible_web": "Toile invisible",

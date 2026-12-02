@@ -1258,10 +1258,62 @@ public final class Characters {
             3.5, 0.85, 9f, 1.2f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), new Effect(MobEffects.CONFUSION, 80, 0)),
             new Look(Style.IMPACT, NenFx.CONJURER, 1.4f), SoundEvents.PLAYER_ATTACK_CRIT));
 
-    /** Lancer de chaîne de Kurapika : la chaîne file à 10 blocs et entrave la cible. */
-    public static final Technique KURAPIKA_CHAIN_THROW = register(new Techniques.Strike("kurapika_chain_throw", CONJURER, 20, 120,
-            10.0, 0.95, 7f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 1)),
-            new Look(Style.CHAIN_THROW, NenFx.CONJURER, 1f), SoundEvents.CHAIN_HIT));
+    /** Portée du lancer de chaîne (blocs) et demi-angle du balayage (cosinus : environ 55°). */
+    public static final double CHAIN_THROW_RANGE = 10.0, CHAIN_SWEEP_COS = 0.57;
+    private static final String CHAIN_THROW_SWEEP = "hxh_chain_throw_sweep";
+
+    /**
+     * Lancer de chaîne de Kurapika : un tir droit, puis un coup de fouet de gauche à droite, en alternance. Le tir
+     * frappe tout ce qui est sur la ligne (10 blocs) ; le fouet balaie tout l'arc devant lui. Chaque touché est entravé.
+     */
+    public static final Technique KURAPIKA_CHAIN_THROW = register(new Technique("kurapika_chain_throw", CONJURER, 20, 120) {
+        @Override
+        public double aiRange() {
+            return CHAIN_THROW_RANGE;
+        }
+
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.target", "10.0");
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            boolean sweep = !caster.getPersistentData().getBoolean(CHAIN_THROW_SWEEP);
+            caster.getPersistentData().putBoolean(CHAIN_THROW_SWEEP, sweep);
+            net.minecraft.world.phys.Vec3 eye = caster.getEyePosition(), look = caster.getLookAngle();
+            net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
+            flat = flat.lengthSqr() < 1e-4 ? look : flat.normalize();
+            boolean hit = false;
+            for (LivingEntity t : Kinds.enemiesAround(caster, caster.position(), CHAIN_THROW_RANGE)) {
+                net.minecraft.world.phys.Vec3 to = t.getBoundingBox().getCenter().subtract(eye);
+                if (to.lengthSqr() < 1e-4) continue;
+                net.minecraft.world.phys.Vec3 dir = to.normalize();
+                boolean inside;
+                if (sweep) {
+                    net.minecraft.world.phys.Vec3 f = new net.minecraft.world.phys.Vec3(dir.x, 0, dir.z);
+                    inside = f.lengthSqr() > 1e-4 && f.normalize().dot(flat) >= CHAIN_SWEEP_COS;
+                } else {
+                    // sur la ligne de visée : distance du centre de la cible au rayon, avec la largeur de la cible
+                    double along = to.dot(look);
+                    net.minecraft.world.phys.Vec3 closest = eye.add(look.scale(along));
+                    inside = along > 0 && closest.distanceTo(t.getBoundingBox().getCenter()) <= 0.6 + t.getBbWidth() * 0.5;
+                }
+                if (!inside) continue;
+                Kinds.hurt(caster, t, 7f * power);
+                t.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        Math.round(60 * power), 1), caster);
+                NenFx.chain(caster, t, t.position(), NenFx.CONJURER, 14, NenFx.CHAIN_THROW);
+                hit = true;
+            }
+            if (!hit) {
+                // dans le vide : la chaîne claque quand même vers le point visé
+                NenFx.chain(caster, null, eye.add(look.scale(CHAIN_THROW_RANGE)), NenFx.CONJURER, 14, NenFx.CHAIN_THROW);
+            }
+            Kinds.sound(caster, SoundEvents.CHAIN_HIT);
+            return true;
+        }
+    });
 
     /** Détection par ultrasons de Leorio : révèle les êtres vivants dans un rayon de 16 blocs (Lueur 6 s). */
     public static final Technique LEORIO_ULTRASOUND = register(new Kinds.Pulse("leorio_ultrasound", EMITTER, 15, 400,
