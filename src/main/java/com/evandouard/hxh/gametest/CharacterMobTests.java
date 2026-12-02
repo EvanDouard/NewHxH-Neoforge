@@ -247,7 +247,14 @@ public final class CharacterMobTests {
         helper.assertTrue(onLine.getHealth() < a && side.getHealth() < c, "le fouet balaie tout l'arc devant");
         onLine.setHealth(a); behind.setHealth(b); side.setHealth(c);
         // le second tir attend la fin de l'invulnérabilité des porcs touchés par le fouet
+        var posLine = onLine.position();
+        var posBehind = behind.position();
         helper.runAfterDelay(30, () -> {
+            // le fouet les a repoussés : on les remet sur la ligne, immobiles
+            onLine.setPos(posLine);
+            behind.setPos(posBehind);
+            onLine.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            behind.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
             helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
             helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne");
             helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
