@@ -149,16 +149,25 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
-    /** Un mob contrôlé qui n'a rien à combattre rejoint son maître. */
-    @GameTest(template = "empty", timeoutTicks = 260)
+    /** Un mob contrôlé qui n'a rien à combattre se met en marche vers son maître (le tick est appelé à la main : les mobs de test ne tournent pas). */
+    @GameTest(template = "empty", timeoutTicks = 20)
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
         var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1); // au sol, immobile : le chemin existe
         master.setNoAi(true);
-        var pig = helper.spawn(EntityType.PIG, 6, 1, 6); // à 7 blocs : au-delà de la distance de suivi (6), dans la structure
+        var pig = helper.spawn(EntityType.PIG, 6, 1, 6); // à 7 blocs : au-delà de la distance de suivi (6)
         pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
         pig.getPersistentData().putLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL, Long.MAX_VALUE / 4);
-        helper.succeedWhen(() -> helper.assertTrue(pig.distanceTo(master) < 5.5, "le mob contrôlé rejoint son maître : " + pig.distanceTo(master)
-                + " sol " + pig.onGround() + " tick " + pig.tickCount + " enCours " + pig.getNavigation().isInProgress()));
+        pig.setOnGround(true);
+        pig.tickCount = 20;
+        com.evandouard.hxh.hatsu.Specials.tickControlled(pig);
+        helper.assertTrue(pig.getNavigation().isInProgress(), "le mob contrôlé se met en marche vers son maître");
+        helper.assertTrue(pig.getTarget() == null, "il ne vise personne : rien à combattre");
+        // près de son maître (moins de 3 blocs), il s'arrête
+        pig.setPos(master.getX() + 1, master.getY(), master.getZ() + 1);
+        pig.tickCount = 40;
+        com.evandouard.hxh.hatsu.Specials.tickControlled(pig);
+        helper.assertFalse(pig.getNavigation().isInProgress(), "arrivé près du maître, il s'arrête");
+        helper.succeed();
     }
 
     /** Netero : Troisième main remplit la Prière ; Prière rapide remet les autres techniques à zéro. */
