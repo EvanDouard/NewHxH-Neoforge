@@ -59,16 +59,21 @@ public class NenProjectile extends Entity {
 
     /** Lance un projectile depuis les yeux du lanceur, dans la direction où il regarde. */
     public static NenProjectile launch(LivingEntity caster, int kind, float power, float damage, int color) {
+        return launch(caster, kind, power, damage, color, 0f);
+    }
+
+    /** Comme {@link #launch(LivingEntity, int, float, float, int)}, dévié de {@code yawOffsetDeg} degrés à l'horizontale (éventail). */
+    public static NenProjectile launch(LivingEntity caster, int kind, float power, float damage, int color, float yawOffsetDeg) {
         NenProjectile p = new NenProjectile(ModEntities.NEN_PROJECTILE.get(), caster.level());
         p.owner = caster.getUUID();
-        p.dir = caster.getLookAngle().normalize();
+        p.dir = caster.getLookAngle().normalize().yRot(-yawOffsetDeg * net.minecraft.util.Mth.DEG_TO_RAD);
         p.damage = damage;
         p.launchFeetY = caster.getY();
         p.entityData.set(KIND, kind);
         p.entityData.set(POWER, power);
         p.entityData.set(COLOR, color);
         Vec3 start = caster.getEyePosition().add(p.dir.scale(1.0)).add(0, -0.3, 0);
-        p.moveTo(start.x, start.y, start.z, caster.getYRot(), caster.getXRot());
+        p.moveTo(start.x, start.y, start.z, caster.getYRot() + yawOffsetDeg, caster.getXRot());
         p.setDeltaMovement(p.dir.scale(kind == ORB ? ORB_SPEED : BLADE_SPEED));
         caster.level().addFreshEntity(p);
         return p;

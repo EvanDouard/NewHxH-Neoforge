@@ -17,5 +17,7 @@ public class CharacterGeoRenderer extends GeoEntityRenderer<CharacterEntity> {
                        net.minecraft.client.renderer.MultiBufferSource bufferSource, int packedLight) {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         com.evandouard.hxh.client.LevelTagRenderer.render(entity, poseStack, bufferSource, packedLight);
+        // GeckoLib ne publie pas l'évènement vanilla : sans cet appel, aucun chiffre (-N rouge, +N vert) sur les personnages
+        com.evandouard.hxh.client.DamageNumberRenderer.render(entity, poseStack, bufferSource, partialTick);
     }
 }

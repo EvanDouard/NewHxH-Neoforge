@@ -334,6 +334,9 @@ public final class CharacterMobTests {
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "seconde prise");
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "prison");
         helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "la cible passe en Zetsu");
+        helper.assertTrue("message.hxh.jailed_zetsu".equals(com.evandouard.hxh.nen.NenModes.trySetMode(victim, com.evandouard.hxh.data.NenMode.REN)),
+                "prisonnière, la cible ne peut pas quitter le Zetsu");
+        helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "toujours en Zetsu");
         for (int i = 0; i < 100; i++) com.evandouard.hxh.control.ChainGrip.struggle(victim);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) != null, "la prison ne se brise pas en martelant");
         com.evandouard.hxh.control.ChainGrip.end(kurapika);

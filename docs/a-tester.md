@@ -3,6 +3,15 @@
 ## Semaine du 26 nov au 3 déc (dernier run vert : 2772542f, 356 GameTests + scénario client + monde créé par les menus)
 Pour chaque ligne : **quoi faire** → **ce qui doit se passer**.
 
+### Lot du 3 déc (soir)
+- [ ] `/hunter family set ` + Tab : propose les familles (et `none`).
+- [ ] Chaîne voleuse : sans serment Temps de l'Empereur, vole seulement ~15 % de l'aura de la cible ; avec le serment, la moitié + une technique pendant 2 min.
+- [ ] Hisoka : insensible à la peur (passif « Sang-froid »). Cartes : appui bref = 1 carte ; maintenir puis relâcher = éventail de 3 à 7 cartes.
+- [ ] Chain Jail sur une cible à ≤ 20 % de vie : message « Appuie encore sur [touche] pour activer le Jugement » 4 s ; réappuyer lance la Chaîne du jugement (sans la chercher dans la liste).
+- [ ] Gon (et tout personnage GeckoLib, Mike) : chiffres rouges/verts maintenant visibles (soins +N verts).
+- [ ] Mob sans aura (0) ou en Zetsu / prison Chain Jail : plus d'aura visible autour de lui ; en prison il ne peut pas sortir du Zetsu.
+- [ ] Mike : la tête ne doit plus faire de mouvements bizarres (correction du saut ±180° ; non confirmée sans repro, à vérifier en jeu).
+
 ### Combat des personnages (2-3 déc)
 - **Kurapika, Chain Throw** : lancer plusieurs fois → alterne un *tir droit* (un seul ennemi, 11 dégâts, ne traverse pas) et un *fouet de gauche à droite* (arc de 70°, 5 dégâts à tous, la chaîne balaie visiblement). Chaînes visibles seulement avec le Gyo, sauf pour leur lanceur.
 - **Kurapika, Chain Jail / Grab** : appui bref = prise à bascule ; **maintenu accroupi** = on porte la cible, en se relevant on la projette (dégâts au mur). Prison (Zetsu irréversible) sur une cible sans Nen débloqué ou sous 15 % d'aura. Joueur pris : s'évade en martelant.

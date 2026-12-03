@@ -154,5 +154,29 @@ shot 99zzz_illumi_deguise_en_gon
 release key.sneak
 camera first
 cmd kill @e[type=hxh:gon]
+# --- Chiffres de soin sur un personnage GeckoLib (Gon), Mike, éventail de cartes de Hisoka ---
+cmd summon hxh:gon ~ ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["hxh_ci_gon"]}
+wait 5
+cmd damage @e[tag=hxh_ci_gon,limit=1] 8
+wait 3
+cmd effect give @e[tag=hxh_ci_gon,limit=1] minecraft:instant_health 1 0 true
+wait 4
+clearchat
+shot 99zzzc_gon_soin_chiffre_vert
+cmd kill @e[tag=hxh_ci_gon]
+cmd summon hxh:mike ~ ~ ~9 {NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["hxh_ci_mike"]}
+wait 20
+shot 99zzzd_mike_tete
+cmd kill @e[tag=hxh_ci_mike]
+cmd hunter hatsu set hisoka
+cmd hunter hatsu select hisoka_cards
+cmd hunter nen refill
+look 0 0
+hold key.hxh.cast
+wait 25
+release key.hxh.cast
+wait 3
+clearchat
+shot 99zzze_hisoka_eventail_de_cartes
 cmd gamemode creative
 quit

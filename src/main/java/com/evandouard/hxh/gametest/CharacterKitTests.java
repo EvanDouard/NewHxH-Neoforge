@@ -331,14 +331,36 @@ public final class CharacterKitTests {
         float mid = kd.aura();
         boolean ok = com.evandouard.hxh.hatsu.Characters.KURAPIKA_STEAL_CHAIN.perform(kura, 1f);
         helper.assertTrue(ok, "La chaîne voleuse touche la cible");
-        helper.assertTrue(vd.aura() < 60f, "La cible perd de l'aura (" + vd.aura() + ")");
+        helper.assertTrue(vd.aura() < 80f && vd.aura() > 60f, "Sans Temps de l'Empereur : petite part d'aura (" + vd.aura() + ")");
         helper.assertTrue(kd.aura() > mid, "Kurapika en gagne (" + mid + " → " + kd.aura() + ")");
+        // Sous Temps de l'Empereur : la moitié de l'aura (et la technique volée 2 min)
+        kd.setVow(com.evandouard.hxh.hatsu.Vows.Vow.LIFE_PRICE.id(), "", 0L);
+        vd.setAura(80f);
+        com.evandouard.hxh.hatsu.Characters.KURAPIKA_STEAL_CHAIN.perform(kura, 1f);
+        helper.assertTrue(vd.aura() <= 41f, "Sous Temps de l'Empereur : moitié de l'aura (" + vd.aura() + ")");
         Zombie pouf = husk(helper, 8);
         hunter(pouf, NenType.MANIPULATOR, "shaiapouf");
         Zombie prey = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(10, 1, 1));
         prey.setNoGravity(true);
         helper.assertTrue(com.evandouard.hxh.hatsu.Characters.POUF_COCOON.perform(pouf, 1f), "Le cocon part sur la cible");
         helper.assertTrue(prey.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "La cible est immobilisée dans le cocon");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void hisokaIsFearlessAndFansHisCardsWhenCharged(GameTestHelper helper) {
+        Zombie hisoka = husk(helper, 1);
+        hunter(hisoka, NenType.TRANSMUTER, "hisoka");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.fearImmune(hisoka), "Hisoka est insensible à la peur");
+        Zombie other = husk(helper, 4);
+        hunter(other, NenType.ENHANCER, "gon");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.Hatsu.fearImmune(other), "Gon peut avoir peur");
+        var cards = com.evandouard.hxh.hatsu.Techniques.CardThrow.class;
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.CardThrow.cardsFor(0.1f) == 1, "Simple pression : une carte");
+        int fan = com.evandouard.hxh.hatsu.Techniques.CardThrow.cardsFor(1f);
+        helper.assertTrue(fan == com.evandouard.hxh.hatsu.Techniques.CardThrow.FAN_MAX, "Charge pleine : éventail maximal (" + fan + ")");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.CardThrow.cardsFor(0.5f) >= 3, "Charge moyenne : éventail");
+        helper.assertTrue(cards != null && com.evandouard.hxh.hatsu.Techniques.HISOKA_CARDS.isCharged(), "Les cartes se chargent");
         helper.succeed();
     }
 

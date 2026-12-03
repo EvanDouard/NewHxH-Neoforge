@@ -37,6 +37,11 @@ public class Passive {
         return "passive.hxh." + id + ".desc";
     }
 
+    /** Le porteur ne peut jamais avoir peur (effet Peur) : un caractère, pas une question d'aura. */
+    public boolean fearImmune() {
+        return false;
+    }
+
     /** Chaque tick serveur. */
     public void tick(LivingEntity owner) {}
 

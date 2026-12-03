@@ -53,6 +53,37 @@ public final class FicheTechniques {
     public static final String JUDGED_UNTIL = "hxh_judged_until", JUDGED_BY = "hxh_judged_by";
     /** Vie maximale (fraction) sous laquelle la cible peut recevoir la Chaîne du jugement. */
     public static final float JUDGMENT_HEALTH = 0.2f;
+    /** Durée (ticks) du raccourci « appuie encore pour le jugement » après Chain Jail : 4 s. */
+    public static final int JUDGMENT_SHORTCUT_TICKS = 80;
+    private static final String JUDGMENT_SHORTCUT = "hxh_judgment_shortcut";
+
+    /**
+     * Chain Jail vient de saisir {@code target} : si elle est à {@link #JUDGMENT_HEALTH} ou moins, la touche de
+     * technique lance la Chaîne du jugement pendant 4 s (message pour le joueur).
+     * @return vrai si le raccourci est ouvert
+     */
+    public static boolean offerJudgmentShortcut(LivingEntity owner, LivingEntity target) {
+        if (target.getHealth() > target.getMaxHealth() * JUDGMENT_HEALTH) return false;
+        if (!Hatsu.techniqueIds(data(owner)).contains(KURAPIKA_JUDGMENT.id())) return false;
+        owner.getPersistentData().putLong(JUDGMENT_SHORTCUT, owner.level().getGameTime() + JUDGMENT_SHORTCUT_TICKS);
+        if (owner instanceof Player p) {
+            p.displayClientMessage(Component.translatable("message.hxh.judgment_shortcut",
+                    Component.keybind("key.hxh.cast")), true);
+        }
+        return true;
+    }
+
+    public static boolean judgmentShortcutOpen(LivingEntity owner) {
+        return owner.getPersistentData().getLong(JUDGMENT_SHORTCUT) > owner.level().getGameTime()
+                && Techniques.KURAPIKA_CHAIN_JAIL.isOn(data(owner));
+    }
+
+    /** Si le raccourci est ouvert, le referme et renvoie vrai : la touche doit lancer la Chaîne du jugement. */
+    public static boolean consumeJudgmentShortcut(LivingEntity owner) {
+        boolean open = judgmentShortcutOpen(owner);
+        owner.getPersistentData().remove(JUDGMENT_SHORTCUT);
+        return open;
+    }
 
     /**
      * Chaîne du jugement : sur une cible à 20 % de vie ou moins, la chaîne se plante dans son cœur et lui impose une

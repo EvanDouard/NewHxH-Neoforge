@@ -46,11 +46,19 @@ public final class NenModes {
         if (!data.nenUnlocked()) return "message.hxh.nen_locked";
         // Banqueroute (Hakoware de Knuckle) : Zetsu forcé
         if (mode != NenMode.ZETSU && com.evandouard.hxh.hatsu.Specials.bankrupt(entity)) return "message.hxh.bankrupt";
+        // Chain Jail (prison) : le Nen est coupé tant que la chaîne tient
+        if (mode != NenMode.ZETSU && jailed(entity)) return "message.hxh.jailed_zetsu";
         NenLearning.Ability ability = NenLearning.forMode(mode);
         if (ability != null && NenLearning.refusal(entity, ability) != null) return NenLearning.refusal(entity, ability);
         if ((mode == NenMode.REN || mode == NenMode.KEN) && data.aura() < 1) return "message.hxh.no_aura";
         data.setMode(mode);
         return null;
+    }
+
+    /** Retenue par une Chain Jail « prison » : Zetsu forcé (un mob ne peut pas le quitter seul). */
+    public static boolean jailed(LivingEntity entity) {
+        var g = com.evandouard.hxh.control.ChainGrip.holdingTarget(entity);
+        return g != null && g.jail;
     }
 
     /** Le plafond gagné en Ren redescend de tant de points d'aura par tick (vitesse fixe). */
@@ -117,6 +125,9 @@ public final class NenModes {
             if (data.aura() > 0) data.setAura(0);
             return;
         }
+
+        // Chain Jail : le Zetsu tient même si l'IA du mob essaie de reprendre une posture
+        if (data.mode() != NenMode.ZETSU && jailed(entity)) data.setMode(NenMode.ZETSU);
 
         // Ren : le plafond d'aura monte (selon la maîtrise du Ren), sans donner d'aura ; après, il redescend
         // à vitesse fixe (et l'aura au-dessus du plafond retombe avec lui)

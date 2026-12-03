@@ -976,11 +976,14 @@ public final class Techniques {
     }
 
     /** Carte à jouer renforcée lancée comme une lame. */
-    public static final class CardThrow extends Technique {
+    public static final class CardThrow extends HeldStrike {
+        /** Charge minimale (0..1) pour passer de la carte unique à l'éventail. */
+        public static final float FAN_CHARGE = 0.35f;
+        public static final int FAN_MIN = 3, FAN_MAX = 7;
         private final float damage;
 
         CardThrow(String id, NenType category, int cost, int cooldown, float damage) {
-            super(id, category, cost, cooldown);
+            super(id, category, cost, cooldown, 30, NenFx.HISOKA);
             this.damage = damage;
         }
 
@@ -990,11 +993,25 @@ public final class Techniques {
                     (int) NenProjectile.CARD_RANGE);
         }
 
+        /** Nombre de cartes pour une charge donnée : 1 en simple pression, puis 3 à 7 en éventail. */
+        public static int cardsFor(float charge) {
+            if (charge < FAN_CHARGE) return 1;
+            return FAN_MIN + Math.round((FAN_MAX - FAN_MIN) * Math.min(1f, (charge - FAN_CHARGE) / (1f - FAN_CHARGE)));
+        }
+
         @Override
-        public boolean perform(LivingEntity caster, float power) {
-            NenProjectile.launch(caster, NenProjectile.CARD, power, damage * power, NenFx.HISOKA);
+        protected void strike(LivingEntity caster, float power, float charge) {
+            int n = cardsFor(charge);
+            if (n == 1) {
+                NenProjectile.launch(caster, NenProjectile.CARD, power, damage * power, NenFx.HISOKA);
+            } else {
+                float spread = 40f + 30f * charge; // ouverture totale de l'éventail, en degrés
+                for (int i = 0; i < n; i++) {
+                    float off = -spread / 2f + spread * i / (n - 1);
+                    NenProjectile.launch(caster, NenProjectile.CARD, power, damage * power * 0.8f, NenFx.HISOKA, off);
+                }
+            }
             sound(caster, SoundEvents.PLAYER_ATTACK_SWEEP);
-            return true;
         }
     }
 

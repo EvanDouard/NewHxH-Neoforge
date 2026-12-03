@@ -119,6 +119,7 @@ public final class ChainGrip {
         if (jail && td.nenUnlocked()) td.setMode(NenMode.ZETSU);
         HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
         applyEffects(target);
+        com.evandouard.hxh.hatsu.FicheTechniques.offerJudgmentShortcut(owner, target);
         NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);
         if (target instanceof ServerPlayer p) {
             p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);

@@ -101,6 +101,16 @@ public final class Hatsu {
         return kit.passives().stream().filter(Passive::implemented).toList();
     }
 
+    /** Vrai si le personnage choisi est insensible à la peur (même en Zetsu : c'est le caractère, pas l'aura). */
+    public static boolean fearImmune(LivingEntity entity) {
+        if (!entity.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)) return false;
+        HunterData data = HunterStats.get(entity);
+        HatsuKit kit = kitOf(data);
+        if (kit == null) return false;
+        for (Passive p : kit.passives()) if (p.implemented() && p.fearImmune()) return true;
+        return false;
+    }
+
     public static void tickPassives(LivingEntity entity) {
         Specials.cleanup(entity);
         Characters.expireStolen(entity);
@@ -182,8 +192,15 @@ public final class Hatsu {
     /** Lance la technique sélectionnée. @return null si lancée, sinon la clé du refus */
     @Nullable
     public static String cast(LivingEntity entity) {
+        // Raccourci de la Chaîne du jugement : juste après Chain Jail sur une cible à l'agonie, la touche la lance
+        if (FicheTechniques.consumeJudgmentShortcut(entity)) return castTechnique(entity, FicheTechniques.KURAPIKA_JUDGMENT);
+        return castTechnique(entity, selectedTechnique(HunterStats.get(entity)));
+    }
+
+    /** Lance {@code technique} (la sélectionnée, ou un raccourci) avec tous les contrôles. @return null si lancée, sinon la clé du refus */
+    @Nullable
+    public static String castTechnique(LivingEntity entity, @Nullable Technique technique) {
         HunterData data = HunterStats.get(entity);
-        Technique technique = selectedTechnique(data);
         if (technique == null) return "message.hxh.hatsu_none";
         // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
         if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";

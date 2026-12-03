@@ -246,7 +246,14 @@ public final class HunterCommand {
                             return 1;
                         }))
                         .then(Commands.literal("set").requires(src -> src.hasPermission(2))
-                                .then(Commands.argument("id", StringArgumentType.word()).executes(ctx -> {
+                                .then(Commands.argument("id", StringArgumentType.word())
+                                        .suggests((ctx, builder) -> {
+                                            java.util.List<String> ids = new java.util.ArrayList<>(
+                                                    com.evandouard.hxh.family.Families.all().keySet());
+                                            ids.add("none");
+                                            return SharedSuggestionProvider.suggest(ids, builder);
+                                        })
+                                        .executes(ctx -> {
                                     String id = StringArgumentType.getString(ctx, "id");
                                     com.evandouard.hxh.family.Families.set(ctx.getSource().getPlayerOrException(), id.equals("none") ? "" : id);
                                     return 1;

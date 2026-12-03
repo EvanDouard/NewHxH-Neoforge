@@ -41,8 +41,12 @@ public class BeastGeoModel<T extends LivingEntity & GeoAnimatable> extends GeoMo
         GeoBone head = getAnimationProcessor().getBone("head");
         EntityModelData data = state.getData(DataTickets.ENTITY_MODEL_DATA);
         if (head != null && data != null) {
-            head.setRotX(head.getRotX() + data.headPitch() * Mth.DEG_TO_RAD * 0.6f);
-            head.setRotY(head.getRotY() + Mth.clamp(data.netHeadYaw(), -50f, 50f) * Mth.DEG_TO_RAD);
+            // GeckoLib donne tête − corps sans le ramener dans ±180° : au passage ±180° (un chien qui pivote vite sur
+            // lui-même), l'écart saute à ~360° et le clamp collait la tête à fond d'un côté. On le ramène d'abord.
+            float yaw = Mth.clamp(Mth.wrapDegrees(data.netHeadYaw()), -50f, 50f);
+            float pitch = Mth.clamp(Mth.wrapDegrees(data.headPitch()), -40f, 40f);
+            head.setRotX(head.getRotX() + pitch * Mth.DEG_TO_RAD * 0.6f);
+            head.setRotY(head.getRotY() + yaw * Mth.DEG_TO_RAD);
         }
     }
 }

@@ -35,11 +35,13 @@ public class BeastGeoRenderer<T extends LivingEntity & GeoAnimatable> extends Ge
         float s = modelScale * (entity.isBaby() ? 0.5f : 1f);
         if (s == 1f) {
             super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
-            return;
+        } else {
+            poseStack.pushPose();
+            poseStack.scale(s, s, s);
+            super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            poseStack.popPose();
         }
-        poseStack.pushPose();
-        poseStack.scale(s, s, s);
-        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
-        poseStack.popPose();
+        // GeckoLib ne publie pas l'évènement vanilla : chiffres de dégâts et de soin dessinés ici
+        com.evandouard.hxh.client.DamageNumberRenderer.render(entity, poseStack, bufferSource, partialTick);
     }
 }

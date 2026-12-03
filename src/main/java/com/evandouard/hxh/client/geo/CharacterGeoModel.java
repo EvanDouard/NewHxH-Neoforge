@@ -46,8 +46,8 @@ public class CharacterGeoModel extends GeoModel<CharacterEntity> {
         // méditation / prière : la tête suit l'animation (inclinaison), pas le regard
         if (com.evandouard.hxh.mob.HeldPoses.of(e) != null) return;
         if (head != null) {
-            head.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
-            head.setRotY(data.netHeadYaw() * Mth.DEG_TO_RAD);
+            head.setRotX(Mth.wrapDegrees(data.headPitch()) * Mth.DEG_TO_RAD);
+            head.setRotY(Mth.wrapDegrees(data.netHeadYaw()) * Mth.DEG_TO_RAD); // jamais plus d'un demi-tour
         }
     }
 }

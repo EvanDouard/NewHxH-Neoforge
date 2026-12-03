@@ -64,6 +64,28 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
+    /** Chain Jail sur une cible à l'agonie ouvre 4 s le raccourci vers le Jugement ; une cible vaillante non. */
+    @GameTest(template = "empty")
+    public static void chainJailOffersTheJudgmentShortcut(GameTestHelper helper) {
+        Mob kurapika = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(kurapika, NenType.CONJURER, "kurapika");
+        com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
+                com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f);
+        helper.assertFalse(FicheTechniques.offerJudgmentShortcut(kurapika, target), "Cible vaillante : pas de raccourci");
+        target.setHealth(target.getMaxHealth() * 0.1f);
+        helper.assertTrue(FicheTechniques.offerJudgmentShortcut(kurapika, target), "Cible à l'agonie : raccourci ouvert");
+        helper.assertTrue(FicheTechniques.judgmentShortcutOpen(kurapika), "Le raccourci est ouvert");
+        helper.assertTrue(FicheTechniques.consumeJudgmentShortcut(kurapika), "La touche lance le Jugement");
+        helper.assertFalse(FicheTechniques.judgmentShortcutOpen(kurapika), "Le raccourci est consommé");
+        // sans Chain Jail en cours, plus de raccourci
+        FicheTechniques.offerJudgmentShortcut(kurapika, target);
+        com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
+                com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 0f);
+        helper.assertFalse(FicheTechniques.judgmentShortcutOpen(kurapika), "Chain Jail relâchée : raccourci fermé");
+        helper.succeed();
+    }
+
     /** Faux du Roi : refusée hors de la forme de Rage incarnée, qui la débloque. */
     @GameTest(template = "empty")
     public static void kingScytheNeedsRageForm(GameTestHelper helper) {

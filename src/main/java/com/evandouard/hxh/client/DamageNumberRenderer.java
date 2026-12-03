@@ -72,14 +72,20 @@ public final class DamageNumberRenderer {
     }
 
     private static void onRender(RenderLivingEvent.Post<?, ?> event) {
-        LivingEntity entity = event.getEntity();
+        render(event.getEntity(), event.getPoseStack(), event.getMultiBufferSource(), event.getPartialTick());
+    }
+
+    /**
+     * Dessine les chiffres flottants de l'entité. Appelé par l'évènement de rendu vanilla, et à la main par les
+     * rendus GeckoLib (Gon, Mike, PNJ…) qui ne publient pas cet évènement : sans cela leurs soins et coups restaient invisibles.
+     */
+    public static void render(LivingEntity entity, PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, float partialTick) {
         List<Num> list = NUMBERS.get(entity.getId());
         if (list == null || list.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.options.hideGui) return;
-        float time = mc.level.getGameTime() + event.getPartialTick();
+        float time = mc.level.getGameTime() + partialTick;
         Font font = mc.font;
-        PoseStack pose = event.getPoseStack();
         for (Iterator<Num> it = list.iterator(); it.hasNext(); ) {
             Num n = it.next();
             float age = time - n.start;
@@ -121,7 +127,7 @@ public final class DamageNumberRenderer {
             for (Component c : parts) width += font.width(c) + gap;
             float x = -width / 2f;
             for (int i = 0; i < parts.size(); i++) {
-                font.drawInBatch(parts.get(i), x, 0, (alpha << 24) | colors.get(i), true, matrix, event.getMultiBufferSource(),
+                font.drawInBatch(parts.get(i), x, 0, (alpha << 24) | colors.get(i), true, matrix, buffers,
                         Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
                 x += font.width(parts.get(i)) + gap;
             }
@@ -130,7 +136,7 @@ public final class DamageNumberRenderer {
                 pose.pushPose();
                 pose.scale(0.7f, 0.7f, 0.7f);
                 font.drawInBatch(b, -font.width(b) / 2f, parts.isEmpty() ? 0 : 13, (alpha << 24) | 0xB0B0B0, true,
-                        pose.last().pose(), event.getMultiBufferSource(), Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+                        pose.last().pose(), buffers, Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
                 pose.popPose();
             }
             pose.popPose();

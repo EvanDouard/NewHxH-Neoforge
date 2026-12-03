@@ -100,6 +100,14 @@ public final class Passives {
         }
     };
 
+    /** Hisoka — Sang-froid : il ne peut jamais avoir peur. */
+    public static final Passive HISOKA_FEARLESS = new Passive("hisoka_fearless", true) {
+        @Override
+        public boolean fearImmune() {
+            return true;
+        }
+    };
+
     /** Hisoka — Frisson du combat : plus l'adversaire a de vie max, plus ses coups font mal (+1 % par PV au-delà de 20, max +30 %). */
     public static final Passive HISOKA_THRILL = new Passive("hisoka_thrill", true) {
         @Override

@@ -155,6 +155,7 @@ public final class AuraClient {
         if (e.isInvisible() || !e.hasData(ModAttachments.HUNTER)) return null;
         HunterData d = e.getData(ModAttachments.HUNTER);
         if (!d.nenUnlocked() || d.mode() == NenMode.ZETSU) return null;
+        if (d.aura() <= 0.05f) return null; // plus une goutte d'aura : plus rien autour du corps
         int viewerGyo = SensesClient.localGyoLevel();
         if (d.mode() == NenMode.IN && viewerGyo < com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN) return null;
         int color = (d.healing() ? 0x7CFF8A : d.auraColor()) & 0xFFFFFF;

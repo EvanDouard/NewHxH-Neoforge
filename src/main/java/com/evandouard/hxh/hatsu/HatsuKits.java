@@ -58,7 +58,7 @@ public final class HatsuKits {
     public static final HatsuKit NETERO = playable("netero", ENHANCER, List.of(Netero.PRAYER),
             FicheTechniques.NETERO_FIRST_HAND, FicheTechniques.NETERO_99TH_HAND, FicheTechniques.NETERO_THIRD_HAND,
             FicheTechniques.NETERO_PRAY_STRIKE, Netero.ZERO_HAND);
-    public static final HatsuKit HISOKA = playable("hisoka", TRANSMUTER, List.of(Passives.HISOKA_THRILL),
+    public static final HatsuKit HISOKA = playable("hisoka", TRANSMUTER, List.of(Passives.HISOKA_THRILL, Passives.HISOKA_FEARLESS),
             Techniques.HISOKA_BUNGEE_GUM, Techniques.HISOKA_CARDS, Techniques.HISOKA_TEXTURE_SURPRISE,
             FicheTechniques.HISOKA_ELASTIC_TRAP, FicheTechniques.HISOKA_PROJECTILE_RETURN);
 
