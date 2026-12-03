@@ -104,21 +104,28 @@ cmd kill @e[type=hxh:gon]
 cmd hunter hatsu set kurapika
 cmd hunter hatsu select kurapika_chain_throw
 cmd hunter nen refill
-cmd summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
-cmd summon minecraft:villager ~-2 ~ ~4 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
+cmd summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd summon minecraft:villager ~-3 ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd summon minecraft:villager ~3 ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
 look 0 0
-camera front
-clearchat
+camera back
+wait 20
 cmd hunter hatsu cast
-wait 3
+wait 2
+clearchat
 shot 99zzx_chaine_balayage_debut
 wait 2
+clearchat
 shot 99zzx2_chaine_balayage_milieu
 wait 60
+cmd kill @e[type=minecraft:villager]
+cmd summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd summon minecraft:villager ~ ~ ~8 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
 cmd hunter nen refill
-clearchat
+wait 10
 cmd hunter hatsu cast
-wait 3
+wait 2
+clearchat
 shot 99zzy_chaine_tir_droit
 cmd kill @e[type=minecraft:villager]
 camera first
