@@ -159,6 +159,7 @@ public final class FicheTechniquesTests {
     public static void puppeteeringHasNoTimeLimitAndHoldsFive(GameTestHelper helper) {
         Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
         kit(pitou, NenType.SPECIALIST, "neferpitou");
+        pitou.setInvulnerable(true); // pillards et vindicateurs sont des monstres : les personnages des tests voisins les attaqueraient
         for (int i = 0; i < 6; i++) {
             Mob victim = mob(helper, EntityType.PILLAGER, 3, 90f);
             FicheTechniques.onKill(pitou, victim);
@@ -172,6 +173,8 @@ public final class FicheTechniquesTests {
         helper.assertTrue(puppets.stream().filter(m -> m.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY))
                 .allMatch(m -> m.getPersistentData().getLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL) > helper.getLevel().getGameTime() + 100000),
                 "sans limite de durée");
+        puppets.forEach(m -> m.discard());
+        pitou.discard();
         helper.succeed();
     }
 
