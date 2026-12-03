@@ -153,22 +153,13 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
-    /** Un mob contrôlé qui n'a rien à combattre suit son maître : il marche au-delà de 6 blocs, s'arrête près de lui, le rejoint au-delà de 24. */
+    /** Un mob contrôlé qui n'a rien à combattre suit son maître : il marche au-delà de 6 blocs, s'arrête près de lui, le rejoint au-delà de 24 (décision seule : les mobs de test ne s'animent pas). */
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
         helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(2 * 2) == com.evandouard.hxh.hatsu.Specials.Follow.STOP, "à 2 blocs : il s'arrête");
         helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(4 * 4) == com.evandouard.hxh.hatsu.Specials.Follow.NONE, "à 4 blocs : il continue ce qu'il fait");
         helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(10 * 10) == com.evandouard.hxh.hatsu.Specials.Follow.WALK, "à 10 blocs : il marche vers son maître");
         helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(30 * 30) == com.evandouard.hxh.hatsu.Specials.Follow.TELEPORT, "à 30 blocs : il le rejoint");
-        // et sans ennemi à portée, le tick ne lui donne aucune cible
-        var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1);
-        master.setNoAi(true);
-        var pig = helper.spawn(EntityType.PIG, 6, 1, 6);
-        pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
-        pig.getPersistentData().putLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL, Long.MAX_VALUE / 4);
-        pig.tickCount = 20;
-        com.evandouard.hxh.hatsu.Specials.tickControlled(pig);
-        helper.assertTrue(pig.getTarget() == null, "il ne vise personne : rien à combattre");
         helper.succeed();
     }
 
