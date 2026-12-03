@@ -116,9 +116,12 @@ public final class Disguise {
     }
 
     private static void broadcast(LivingEntity e, String key) {
-        if (e.level().isClientSide()) return;
+        if (!(e.level() instanceof ServerLevel level)) return;
         var payload = new DisguisePayload(e.getId(), key);
-        if (e instanceof ServerPlayer sp) PacketDistributor.sendToPlayersTrackingEntityAndSelf(sp, payload);
-        else PacketDistributor.sendToPlayersTrackingEntity(e, payload);
+        // aux joueurs proches (et à lui-même) ; un joueur sans canal réseau (joueur simulé des tests) est ignoré
+        for (ServerPlayer sp : level.players()) {
+            if ((sp == e || sp.distanceToSqr(e) < 128 * 128) && sp.connection != null && sp.connection.hasChannel(payload))
+                PacketDistributor.sendToPlayer(sp, payload);
+        }
     }
 }
