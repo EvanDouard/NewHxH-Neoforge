@@ -30,9 +30,11 @@ public final class Disguise {
     /** Préfixe de la clé quand on copie un joueur : {@code player:<uuid>} ; sinon c'est l'identifiant du type d'entité. */
     public static final String PLAYER = "player:";
 
-    /** Prend l'apparence de {@code target}. @return false si c'est impossible (soi-même, cible inconnue). */
-    public static boolean start(LivingEntity caster, LivingEntity target) {
-        if (!(caster.level() instanceof ServerLevel level) || target == null || target == caster) return false;
+    public static final String MEM_KEY = "hxh_disguise_mem", MEM_ORGS = "hxh_disguise_mem_orgs", MEM_NAME = "hxh_disguise_mem_name";
+
+    /** Copie (garde en mémoire) l'apparence et les organisations de {@code target}, sans encore les prendre. @return false si c'est impossible. */
+    public static boolean remember(LivingEntity caster, LivingEntity target) {
+        if (!(caster.level() instanceof ServerLevel) || target == null || target == caster) return false;
         String key = key(target);
         if (key.isEmpty()) key = target instanceof net.minecraft.world.entity.player.Player p
                 ? PLAYER + p.getUUID() : EntityType.getKey(target.getType()).toString();
@@ -41,11 +43,35 @@ public final class Disguise {
         ListTag list = new ListTag();
         for (String o : orgs) list.add(StringTag.valueOf(o));
         var tag = caster.getPersistentData();
-        tag.putString(KEY, key);
-        tag.putLong(UNTIL, level.getGameTime() + TICKS);
-        tag.put(ORGS, list);
-        broadcast(caster, key);
+        tag.putString(MEM_KEY, key);
+        tag.putString(MEM_NAME, target.getName().getString());
+        tag.put(MEM_ORGS, list);
         return true;
+    }
+
+    /** Ce qui est gardé en mémoire (clé de l'apparence), ou « ». */
+    public static String remembered(LivingEntity e) {
+        return e.getPersistentData().getString(MEM_KEY);
+    }
+
+    public static String rememberedName(LivingEntity e) {
+        return e.getPersistentData().getString(MEM_NAME);
+    }
+
+    /** Prend, pour {@link #TICKS}, l'apparence gardée en mémoire. @return false si la mémoire est vide. */
+    public static boolean apply(LivingEntity caster) {
+        if (!(caster.level() instanceof ServerLevel level) || remembered(caster).isEmpty()) return false;
+        var tag = caster.getPersistentData();
+        tag.putString(KEY, tag.getString(MEM_KEY));
+        tag.putLong(UNTIL, level.getGameTime() + TICKS);
+        tag.put(ORGS, tag.getList(MEM_ORGS, Tag.TAG_STRING).copy());
+        broadcast(caster, tag.getString(KEY));
+        return true;
+    }
+
+    /** Copie puis prend tout de suite l'apparence de {@code target}. */
+    public static boolean start(LivingEntity caster, LivingEntity target) {
+        return remember(caster, target) && apply(caster);
     }
 
     /** Reprend sa vraie apparence. */

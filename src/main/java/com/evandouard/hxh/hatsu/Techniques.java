@@ -245,42 +245,66 @@ public final class Techniques {
     public static final Technique ILLUMI_NEEDLE = register(new Strike("illumi_needle", NenType.MANIPULATOR, 25, 100,
             12, 0.97, 3f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 2), new Effect(MobEffects.CONFUSION, 40, 0)),
             new Look(Style.NEEDLE, NenFx.MANIPULATOR, 1f), SoundEvents.ARROW_HIT));
+    /** Charge de la métamorphose d'Illumi accroupi pour prendre l'apparence gardée en mémoire (1,5 s). */
+    public static final int DISGUISE_CHARGE_TICKS = 30;
+
     /**
-     * Aiguilles de métamorphose d'Illumi. Normalement : Résistance et Force 15 s. Accroupi : il se plante les aiguilles
-     * pour prendre, 60 s, le physique et les organisations du joueur ou de l'entité visé (Gon, Netero…) ; seul un
-     * Gyo très avancé perce la supercherie. Accroupi pendant un déguisement : il reprend sa vraie apparence.
+     * Aiguilles de métamorphose d'Illumi. Normalement : Résistance et Force 15 s. Accroupi, c'est autre chose :
+     * <ul>
+     *   <li>un appui bref sur un joueur ou une entité visé la <b>copie</b> et la garde en mémoire ;</li>
+     *   <li>maintenue jusqu'à la fin de la charge (1,5 s), la technique <b>applique</b> la copie en mémoire : 60 s de
+     *       physique et d'organisations copiés, que seul un Gyo très avancé perce ;</li>
+     *   <li>un appui bref sans cible, déguisé, reprend sa vraie forme.</li>
+     * </ul>
      */
-    public static final Technique ILLUMI_TRANSFORM = register(new SelfBuff("illumi_transform", NenType.MANIPULATOR, 50, 600,
-            List.of(new Effect(MobEffects.DAMAGE_RESISTANCE, 300, 0), new Effect(MobEffects.DAMAGE_BOOST, 300, 0)),
-            new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), SoundEvents.ZOMBIE_VILLAGER_CURE) {
+    public static final Technique ILLUMI_TRANSFORM = register(new HeldStrike("illumi_transform", NenType.MANIPULATOR, 50, 600,
+            DISGUISE_CHARGE_TICKS, NenFx.DARK) {
         @Override
         public net.minecraft.network.chat.Component conditions() {
             return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.disguise", 12, Disguise.TICKS / 20);
         }
 
         @Override
-        public boolean perform(LivingEntity caster, float power) {
-            if (!caster.isShiftKeyDown()) return super.perform(caster, power);
-            if (!Disguise.key(caster).isEmpty()) {
-                Disguise.end(caster);
-                tell(caster, "message.hxh.disguise_off");
-                return true;
+        protected void strike(LivingEntity caster, float power, float charge) {
+            var data = com.evandouard.hxh.stats.HunterStats.get(caster);
+            if (!caster.isShiftKeyDown()) {
+                // technique de base : Résistance et Force
+                for (Effect e : List.of(new Effect(MobEffects.DAMAGE_RESISTANCE, 300, 0), new Effect(MobEffects.DAMAGE_BOOST, 300, 0)))
+                    caster.addEffect(e.create(power), caster);
+                showSelf(new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), caster, 300);
+                sound(caster, SoundEvents.ZOMBIE_VILLAGER_CURE);
+                return;
+            }
+            // accroupi : la copie et la reprise de forme ne coûtent pas de recharge
+            data.setReadyAt(id(), caster.level().getGameTime());
+            if (charge >= 1f) { // maintenue : on applique ce qui est en mémoire
+                if (!Disguise.apply(caster)) {
+                    tell(caster, "message.hxh.disguise_nothing_copied");
+                    return;
+                }
+                data.setReadyAt(id(), caster.level().getGameTime() + cooldownTicks());
+                showSelf(new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), caster, 40);
+                sound(caster, SoundEvents.ZOMBIE_VILLAGER_CURE);
+                tell(caster, "message.hxh.disguise_on", Disguise.rememberedName(caster));
+                return;
             }
             LivingEntity target = Targeting.inFront(caster, 12, 0.9);
-            if (target == null || !Disguise.start(caster, target)) {
+            if (target != null && Disguise.remember(caster, target)) {
+                NenFx.flare(caster, 0.8f, NenFx.DARK);
+                sound(caster, SoundEvents.ARROW_HIT);
+                tell(caster, "message.hxh.disguise_copied", Disguise.rememberedName(caster));
+            } else if (!Disguise.key(caster).isEmpty()) {
+                Disguise.end(caster);
+                tell(caster, "message.hxh.disguise_off");
+            } else {
                 tell(caster, "message.hxh.disguise_no_target");
-                return false;
             }
-            showSelf(new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), caster, 40);
-            sound(caster, SoundEvents.ZOMBIE_VILLAGER_CURE);
-            tell(caster, "message.hxh.disguise_on");
-            return true;
         }
     }).requiresNenLevel(10);
 
-    private static void tell(LivingEntity caster, String key) {
+    private static void tell(LivingEntity caster, String key, Object... args) {
         if (caster instanceof net.minecraft.world.entity.player.Player p)
-            p.displayClientMessage(net.minecraft.network.chat.Component.translatable(key), true);
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable(key, args), true);
     }
 
     // ---------- Neferpitou : spécialiste ----------

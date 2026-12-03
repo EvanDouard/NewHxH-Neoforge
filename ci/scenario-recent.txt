@@ -129,7 +129,7 @@ clearchat
 shot 99zzy_chaine_tir_droit
 cmd kill @e[type=minecraft:villager]
 camera first
-# --- Illumi accroupi : il prend l'apparence de Gon (vu de dos, le vrai Gon devant lui) ---
+# --- Illumi accroupi : appui bref = copie de Gon, maintenir = applique la copie (vu de dos) ---
 cmd hunter hatsu set illumi
 cmd hunter hatsu select illumi_transform
 cmd hunter nen refill
@@ -137,8 +137,16 @@ cmd summon hxh:gon ~ ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
 look 0 0
 hold key.sneak
 wait 10
-cmd hunter hatsu cast
-wait 6
+key key.hxh.cast
+wait 4
+shot 99zzza_illumi_copie_gon
+cmd hunter nen refill
+hold key.hxh.cast
+wait 15
+shot 99zzzb_illumi_charge_deguisement
+wait 30
+release key.hxh.cast
+wait 4
 camera back
 clearchat
 wait 10
