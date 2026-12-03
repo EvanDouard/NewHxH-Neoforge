@@ -1,5 +1,48 @@
 # À tester (ajouts non vérifiés)
 
+## Semaine du 26 nov au 3 déc (dernier run vert : 2772542f, 356 GameTests + scénario client + monde créé par les menus)
+Pour chaque ligne : **quoi faire** → **ce qui doit se passer**.
+
+### Combat des personnages (2-3 déc)
+- **Kurapika, Chain Throw** : lancer plusieurs fois → alterne un *tir droit* (un seul ennemi, 11 dégâts, ne traverse pas) et un *fouet de gauche à droite* (arc de 70°, 5 dégâts à tous, la chaîne balaie visiblement). Chaînes visibles seulement avec le Gyo, sauf pour leur lanceur.
+- **Kurapika, Chain Jail / Grab** : appui bref = prise à bascule ; **maintenu accroupi** = on porte la cible, en se relevant on la projette (dégâts au mur). Prison (Zetsu irréversible) sur une cible sans Nen débloqué ou sous 15 % d'aura. Joueur pris : s'évade en martelant.
+- **Kurapika, Chaîne voleuse** → vole la technique sélectionnée de la cible 60 s (elle ne peut plus la lancer). **Chaîne sacrée** soigne le mob/joueur en face. **Jugement** exige Chain Jail.
+- **Hisoka, Bungee Gum** → second clic sur un autre mob = les relie ; accroupi sur un bloc = ancre ; **maintenu** : porter puis projeter ; un joueur collé se libère en martelant le saut. **Renvoi de projectile** : masse d'aura stable dans les mains, flash seulement quand quelque chose rebondit ; renvoie aussi les petits objets lancés.
+- **Leorio, Charged Remote Punch** → maintenir pour charger, relâcher pour frapper (portée 14, plus fort si chargé, plaquage au sol + onde).
+- **Netero** → Main zéro en faisceau 5 s ; 99e main : la statue tient la cible 2,5 s ; Pray and Strike sans statue contre une cible lente ; statue agrandie.
+- **Killua** → Yoyo Strike en yoyo de Nen (fil + disque) ; éclairs néon + tonnerre à la recharge ; contour bleu néon en Godspeed ; poing électrique refusé hors Godspeed.
+- **Cheadle** → Quarantaine : vrais blocs de Nen indestructibles, blocs d'origine restitués, cible sans téléportation tant que le cube tient ; bistouri de Nen.
+- **Pitou** → Bond en saut de renard ; **Marionnette** : *durée illimitée, 5 au plus* (la 6e défait la 1re), marionnette plus grande sur petits mobs ; **Terpsichora** (fils d'aura) : 5 cibles, infinie, fils jusqu'à la libération.
+- **Doctor Blythe** : un joueur soigne un mob pacifique (capture CI) ; *sur un autre joueur : non reproduit en jeu*, dis-moi les conditions si ça échoue.
+
+### Contrôle et équipes
+- **Illumi, aiguille de contrôle** (mobs et joueurs, 5 cibles, durée infinie) : un joueur contrôlé devient spectateur, son corps (double) reste, il se libère en martelant (barre à l'écran) ; le corps s'use (1 PV/s) ; rejouable après libération.
+- **Équipe du maître** : l'entité contrôlée *perd ses organisations d'origine* et prend celles du maître ; le maître et sa brigade ne s'attaquent pas ; elle les retrouve à la libération.
+- **Mobs contrôlés** : ils suivent leur maître (marchent au-delà de 6 blocs, le rejoignent au-delà de 24), défendent contre ce qui le frappe, sinon attaquent l'hostile le plus proche.
+- **Illumi, métamorphose (aiguilles)** : debout = résistance + force 15 s. **Accroupi, appui bref sur une cible = copie en mémoire** (message « Copié »), **accroupi maintenu 1,5 s = applique la copie** 60 s (physique du modèle copié + ses organisations, message « Tu as pris l'apparence de … »). Appui bref sans cible déguisé = reprend sa forme. Un Gyo de maîtrise ≥ 80 voit la vraie forme. *À regarder en jeu : animation de marche du modèle copié, copie d'un joueur (peau).*
+
+### Divers combat / interface
+- **Coup de pied** : vers le bas = cratère (pas de tunnel) ; sinon tunnel = un quart de la course restante. *Règle à confirmer : 25 ou 12,5 blocs ?*
+- **Mobs rapides** : vitesse réduite hors combat, pleine en combat. Dégâts du passif d'Hisoka en rose. **Gyo 50** : durée restante des effets d'une cible + étiquette (niveau, vie, armure) *aussi sur Gon/Killua et tous les personnages GeckoLib*.
+- **Menu des techniques (K)** : choisir la technique active, retirer une technique ajoutée/copiée, liste noire ; en créatif, ajout libre.
+- **Animations de combat** à la Epic Fight (joueurs, PNJ, personnages GeckoLib) ; poses de méditation et de prière de Netero.
+
+### Monde HxH (26-28 nov, 2 déc)
+- **Plages** : biome `hxh:beach` *sans grottes ni failles* (2-3 déc) ; plages seulement près de la mer.
+- **Monde ×20** (échelle unique), îles remodelées (Greed Island, Baleine, Baleine Noire), pas de lacs de lave en surface, biomes d'après les descriptions (désert autour de la Cité Météore, jungle au pied de Kukuroo), plus de structures vanilla.
+- **Lieux ébauchés** : QG de la Mafia, Masadora, Padokea, Gorteau Est (palais), village de l'île de la Baleine ; villes de Greed Island, Yorknew résidentiel.
+- **Dirigeable** : billets selon la distance, deux cartes (Continent Noir connu), arrivée dans un lieu bâti, sans plateforme parasite. **Minimap** (touche M, zoom +/-, réglages au carnet), région à côté des coordonnées, guide d'examen au village de la Baleine.
+- **Commande** `/hunter world hxh|normal` (mémoire de position). **Succès** : licence, monstres, Nen, Tour, régions, fabrication, achat.
+- **Organisations** multiples, « Utilisateurs de Nen » automatique, Fourmis-Chimères hostiles à vue, solidarité des membres attaqués. **Peur** : accès de panique (zoom par à-coups, vision en tunnel).
+
+### Personnages et modèles (26-29 nov)
+- Modèles GeckoLib : bestiaire (renard-ours, Mike refait d'après l'anime 2011, Great Stamp, aigle-araignée, Kiriko, singe, fourmi), invocations (Cookie, démons de Razor, soldats de fumée, Blinky, clown de Kite, bombe de Genthru), nouveaux PNJ (Shizuku, Franklin, Tsezguerra, Botobai, Bushidora, Gotoh, Satotz, Canary, Alluka, Hanzo, Tonpa), gardes royaux et Roi refaits, passe « ressemblance ≥ 18 » sur ~35 personnages.
+- 19 techniques de la fiche d'Evan ajoutées le 29 nov (électricité/taser de Killua, Garde royale et Nen post mortem de Pitou, En de Nobunaga, Archéologue de Ging, Piège élastique, protocole de quarantaine, Soins renforcés…), Hakoware à 10 %. 41 techniques ont un rendu visuel propre.
+
+### Ce que la CI ne prouve pas
+Aucune ligne ci-dessus n'est jugée « bonne » par la CI sur le *ressenti* (timings, lisibilité, équilibrage) : les GameTests vérifient les effets mesurables, les captures montrent un instant. Les mobs ne s'animent pas dans les GameTests : le suivi du maître n'est testé que sur sa règle de décision.
+
+
 Run vert du 14 nov (8afd8ea) : 168 GameTests, formes de l'En depuis l'écran, yeux du Gyo et écarlates, clans, types de Nen.
 
 La CI a été bloquée (facturation) le 12 novembre ; le dépôt est public depuis le soir et elle tourne de nouveau.
