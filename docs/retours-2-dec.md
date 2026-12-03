@@ -61,3 +61,15 @@ Netero (92-101) : modèle de la statue trop petit ; Pray and Strike plus rapide,
 Hisoka (103-114) : dégâts du passif affichés « -X » en rose, séparés des dégâts rouges ; Bungee Gum : deuxième clic sur un autre mob pour les rapprocher, sneak sur un bloc ou le sol pour attirer vers lui, QTE de martelage pour les joueurs ciblés, mode maintenu comme Chain Jail ; Projectile Return renvoie plus de choses (chaînes de Kurapika et tout petit projectile) et son rendu devient une masse d'aura entre les mains au lieu d'une boule clignotante. **Partiel** : fait = dégâts du Frisson en rose "-X" à part. Bungee Gum : 2e clic sur un autre mob (rapprochés), accroupi sur un bloc (cible attirée). QTE de martelage joueurs et mode maintenu faits (accroupi : porter, se relever : projeter). Projectile Return : masse d'aura tenue entre les mains (plus de boule qui clignote), flash seulement au rebond ; renvoie déjà tout petit projectile ; les chaînes de Kurapika (instantanées) n'ont rien à renvoyer.
 
 Cheadle (119-123) : Protocole de quarantaine en vrais blocs indestructibles (murs, plafond et sol), blocs d'origine remis à la fin, activable puis désactivable en recliquant (recharge au moment de la désactivation) ; Outils chirurgicaux : lance les cartes d'Hisoka au lieu d'outils adaptés. **À faire.**
+
+## Retours du 3 déc (nuit)
+| Retour | Statut |
+|---|---|
+| Kick qui enfonce très profond, pas toujours pareil | **Fait** : visé vers le bas (pente > 20°), plus de tunnel (le contact est immédiat, la « course restante » donnait ~25 blocs) ; cratère au sol seulement. |
+| Kurapika sur les mobs sans Nen débloqué | **Fait** : prison (irréversible) dès que le Nen n'est pas débloqué, comme sous 15 % d'aura. |
+| Charged Remote Punch pas chargé | **Fait** : maintenir pour charger (2 s), relâcher pour frapper (40 % → 100 % de la force). |
+| Clone du joueur contrôlé en mode peur | **Fait** : le corps d'un joueur contrôlé n'a jamais peur. |
+| Impossible d'être recontrôlé (après reset, après libération) | **Fait** : cause = l'aiguille gardait la cible dans sa liste après libération et répondait « déjà contrôlée » sans rien faire. Test `controlNeedleWorksAgainAfterTheVictimFreedItself`. |
+| Fils de Terpsichora qui disparaissent | **Fait** : ils durent jusqu'à la libération (capture CI à 15 s). |
+| Doctor Blythe ne soigne pas un autre joueur | **Non reproduit** : test à deux joueurs vert (`doctorBlytheHealsAnotherPlayer`) ; à revérifier en jeu (conditions : distance, vie de la cible). |
+| CI complète | **Fait** : `PlayerCastAuditTests` (128 techniques lancées par un joueur via la vraie touche), nouveaux GameTests, captures Terpsichora et Renvoi de projectile. |
