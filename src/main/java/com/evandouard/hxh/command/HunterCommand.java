@@ -435,7 +435,7 @@ public final class HunterCommand {
                 .then(Commands.literal("spawn").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("preset", StringArgumentType.string())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(
-                                        com.evandouard.hxh.mob.MobPresets.all().keySet().stream().map(ResourceLocation::getPath), b))
+                                        java.util.stream.Stream.concat(com.evandouard.hxh.mob.MobPresets.all().keySet().stream().map(ResourceLocation::getPath), java.util.stream.Stream.of("dummy")), b))
                                 .executes(ctx -> spawnPreset(ctx.getSource(), StringArgumentType.getString(ctx, "preset"),
                                         ctx.getSource().getPosition(), 1))
                                 .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())

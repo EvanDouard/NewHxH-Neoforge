@@ -58,6 +58,7 @@ public class MobPresetTests {
         helper.assertTrue(archer.getMainHandItem().is(net.minecraft.world.item.Items.BOW), "Arc en main");
 
         helper.assertTrue(MobPresets.get("hxh:mannequin") != null, "Identifiant complet accepté");
+        helper.assertTrue(MobPresets.get("dummy") == MobPresets.get("mannequin"), "« dummy » est un alias du mannequin");
         helper.assertTrue(MobPresets.get("inexistant") == null, "Nom inconnu refusé");
         brute.discard();
         nen.discard();

@@ -78,6 +78,7 @@ public final class MobPresets extends SimpleJsonResourceReloadListener {
     /** Par identifiant complet, ou par nom seul ({@code zombie_costaud} = {@code hxh:zombie_costaud}). */
     @Nullable
     public static MobPreset get(String name) {
+        if (name.equals("dummy") || name.equals("mannequin_d'entrainement")) name = "mannequin"; // alias anglais
         ResourceLocation id = ResourceLocation.tryParse(name.contains(":") ? name : HxHMod.MODID + ":" + name);
         return id == null ? null : PRESETS.get(id);
     }
