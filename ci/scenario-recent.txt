@@ -178,5 +178,23 @@ release key.hxh.cast
 wait 3
 clearchat
 shot 99zzze_hisoka_eventail_de_cartes
+# --- Jajanken : boule dans la main (vue de dessus et vue basse), bras armé pendant la charge ---
+cmd hunter hatsu set gon
+cmd hunter hatsu select gon_rock
+cmd hunter nen refill
+camera first
+look 0 0
+hold key.hxh.cast
+wait 30
+shot 99zzzf_jajanken_charge_main_vue_normale
+look 0 80
+wait 3
+shot 99zzzg_jajanken_charge_main_regard_bas
+camera back
+wait 3
+shot 99zzzh_jajanken_charge_bras_arme
+camera first
+release key.hxh.cast
+wait 5
 cmd gamemode creative
 quit

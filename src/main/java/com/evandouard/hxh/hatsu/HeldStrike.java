@@ -75,6 +75,14 @@ public abstract class HeldStrike extends Technique {
         for (LivingEntity c : done) release(c);
     }
 
+    /** Frappé (dégâts réels) pendant la charge : le coup est annulé, la recharge démarre. */
+    public static void interrupt(LivingEntity caster) {
+        Hold h = HOLDING.remove(caster);
+        if (h == null) return;
+        HunterStats.get(caster).setReadyAt(h.technique().id(), caster.level().getGameTime() + h.technique().cooldownTicks());
+        if (caster instanceof Player p) p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.hxh.charge_interrupted"), true);
+    }
+
     /** Touche relâchée : le coup part. */
     public static void release(LivingEntity caster) {
         float charge = charge(caster);

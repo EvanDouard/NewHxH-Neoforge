@@ -158,12 +158,33 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
         return false;
     }
 
+    /** Profondeur maximale (blocs) de remplissage sous le lieu. */
+    static final int FOUNDATION_DEPTH = 16;
+
+    /**
+     * Hauteur du sol du lieu : on échantillonne le relief sur son emprise et on prend le 30e centile (au-dessus du niveau
+     * de la mer). Avant, seule la hauteur de l'ancre comptait : sur une pente, le village flottait au-dessus du terrain
+     * sur une plateforme de pierre.
+     */
+    static int groundLevel(ServerLevel level, JsonObject j, int ax, int az) {
+        int[] c = j.has("clear") ? ints(j.getAsJsonArray("clear")) : new int[]{-16, 0, -16, 16, 0, 16};
+        int x0 = ax + Math.min(c[0], c[3]), x1 = ax + Math.max(c[0], c[3]);
+        int z0 = az + Math.min(c[2], c[5]), z1 = az + Math.max(c[2], c[5]);
+        java.util.List<Integer> hs = new java.util.ArrayList<>();
+        int step = 6;
+        for (int x = x0; x <= x1 + step - 1; x += step)
+            for (int z = z0; z <= z1 + step - 1; z += step)
+                hs.add(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Math.min(x, x1), Math.min(z, z1)));
+        java.util.Collections.sort(hs);
+        int h = hs.get(Math.min(hs.size() - 1, hs.size() * 3 / 10));
+        return Math.max(h, level.getSeaLevel() + 1);
+    }
+
     /** Bâtit le lieu avec son ancre en (ax, az). @return la hauteur du sol (y = 0 relatif) */
     public static int build(ServerLevel level, Place p, int ax, int az) {
         level.getChunk(ax >> 4, az >> 4);
-        int gy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ax, az);
-        gy = Math.max(gy, level.getSeaLevel() + 1);
         JsonObject j = p.json();
+        int gy = groundLevel(level, j, ax, az);
         HolderLookup<Block> blocks = level.holderLookup(Registries.BLOCK);
         if (j.has("clear")) box(level, ax, gy, az, ints(j.getAsJsonArray("clear")), Blocks.AIR.defaultBlockState(), false);
         removeWildlife(level, p, ax, gy, az);
@@ -172,7 +193,18 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
         if (j.has("foundation")) {
             JsonArray f = j.getAsJsonArray("foundation");
             BlockState state = parse(blocks, f.get(4).getAsString());
-            box(level, ax, gy, az, new int[]{f.get(0).getAsInt(), -6, f.get(1).getAsInt(), f.get(2).getAsInt(), -1, f.get(3).getAsInt()}, state, false);
+            // Chaque colonne se remplit vers le bas jusqu'au terrain solide (au plus FOUNDATION_DEPTH) : le lieu épouse le
+            // relief au lieu de flotter sur une plateforme quand le sol descend.
+            int fx0 = Math.min(f.get(0).getAsInt(), f.get(2).getAsInt()), fx1 = Math.max(f.get(0).getAsInt(), f.get(2).getAsInt());
+            int fz0 = Math.min(f.get(1).getAsInt(), f.get(3).getAsInt()), fz1 = Math.max(f.get(1).getAsInt(), f.get(3).getAsInt());
+            for (int x = fx0; x <= fx1; x++)
+                for (int z = fz0; z <= fz1; z++)
+                    for (int y = -1; y >= -FOUNDATION_DEPTH; y--) {
+                        BlockPos fp = new BlockPos(ax + x, gy + y, az + z);
+                        BlockState cur = level.getBlockState(fp);
+                        if (cur.blocksMotion() && !cur.is(net.minecraft.tags.BlockTags.LEAVES) && !cur.is(net.minecraft.tags.BlockTags.LOGS)) break;
+                        level.setBlock(fp, state, Block.UPDATE_CLIENTS);
+                    }
         }
         if (j.has("fills")) for (JsonElement e : j.getAsJsonArray("fills")) {
             JsonObject o = e.getAsJsonObject();

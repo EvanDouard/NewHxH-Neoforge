@@ -52,6 +52,8 @@ public final class NenCharge {
         CHARGING.put(entity, new Charge(technique, power, entity.level().getGameTime(), new float[]{0}));
         root(entity, true);
         NenFx.chargeOrb(entity, technique.color, technique.maxTicks + 2, technique.epic);
+        // le bras recule et reste armé tant qu'on maintient (même pose que la frappe chargée)
+        com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.CHARGE);
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_ACTIVATE,
                 SoundSource.PLAYERS, 0.6f, 1.6f);
     }
@@ -93,6 +95,33 @@ public final class NenCharge {
         for (LivingEntity entity : release) release(entity);
     }
 
+    /** Multiplicateur de force selon le temps tenu : 0,5 à 1,5 (en plus de l'aura dépensée). */
+    public static float chargeFactor(long held, int maxTicks) {
+        return 0.5f + Math.min(1f, Math.max(0f, held / (float) maxTicks));
+    }
+
+    /** Frappé (dégâts réels) pendant la charge : elle s'interrompt, rien n'est lancé, la recharge démarre. */
+    public static void interrupt(LivingEntity entity) {
+        Charge c = CHARGING.remove(entity);
+        if (c == null) return;
+        root(entity, false);
+        NenFx.clear(entity);
+        HunterStats.get(entity).setReadyAt(c.technique().id(), entity.level().getGameTime() + c.technique().cooldownTicks() / 2);
+        com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.STOP);
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_DEACTIVATE,
+                SoundSource.PLAYERS, 0.7f, 1.2f);
+        if (entity instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.charge_interrupted"), true);
+    }
+
+    public static void registerEvents(net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class, e -> {
+            if (e.getNewDamage() > 0f && !e.getEntity().level().isClientSide()) {
+                interrupt(e.getEntity());
+                HeldStrike.interrupt(e.getEntity());
+            }
+        });
+    }
+
     /** Relâche : la boule part, d'autant plus forte qu'on y a mis d'aura. */
     public static void release(LivingEntity entity) {
         Charge c = CHARGING.remove(entity);
@@ -108,12 +137,15 @@ public final class NenCharge {
         if (spent < t.minSpent && entity instanceof Player) {
             // Trop court : le poing se relâche sans rien lancer
             if (entity instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.charge_too_short"), true);
+            com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.STOP);
             return;
         }
         // Ryu poussé vers l'attaque : la boule est plus grosse et frappe plus fort (×1,5 à 100 %)
         float ryu = com.evandouard.hxh.nen.NenDefense.ryuSpecialFactor(entity);
-        float damage = (t.baseDamage + spent * t.damagePerAura) * c.power() * ryu;
-        NenProjectile orb = NenProjectile.launch(entity, NenProjectile.ORB, spent * c.power() * t.blastScale * ryu, damage,
+        // Charge pleine = plus de dégâts et une plus grosse explosion qu'une demi-charge : ×0,5 (relâché aussitôt) à ×1,5 (plein)
+        float factor = chargeFactor(entity.level().getGameTime() - c.start(), t.maxTicks);
+        float damage = (t.baseDamage + spent * t.damagePerAura) * c.power() * ryu * factor;
+        NenProjectile orb = NenProjectile.launch(entity, NenProjectile.ORB, spent * c.power() * t.blastScale * ryu * factor, damage,
                 t.epic ? 0xFFFFFFFF : t.color);
         orb.setEpic(t.epic); // seul le Jajanken ultime creuse et fait des cratères
         Vec3 at = entity.getEyePosition().add(entity.getLookAngle());

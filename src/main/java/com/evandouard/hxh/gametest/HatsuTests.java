@@ -104,6 +104,28 @@ public final class HatsuTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void chargeIsInterruptedByRealDamageAndScalesWithHoldTime(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.chargeFactor(100, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100)
+                && com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(5, 100),
+                "Plus on charge, plus c'est fort");
+        Zombie gon = husk(helper, 0);
+        HunterData d = hunter(gon, NenType.ENHANCER, "gon");
+        d.setSelected(0);
+        helper.assertTrue(Hatsu.cast(gon) == null, "La Pierre commence à charger");
+        helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
+        helper.runAfterDelay(10, () -> {
+            gon.invulnerableTime = 0;
+            gon.hurt(gon.damageSources().generic(), 3f);
+            helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "Touché : la charge s'interrompt");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class,
+                    gon.getBoundingBox().inflate(8)).isEmpty(), "Aucune boule lancée");
+            helper.assertTrue(gon.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > 0, "Plus figé");
+            helper.assertTrue(d.readyAt("gon_rock") > helper.getLevel().getGameTime(), "La recharge démarre");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void hugeOrbBlastIsCappedAndSpreadOverTicks(GameTestHelper helper) {
         // Jajanken ultime avec une énorme aura (serments, Volonté) : le rayon d'explosion est plafonné (plus de lag)

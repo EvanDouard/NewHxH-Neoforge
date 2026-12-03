@@ -2052,6 +2052,7 @@
   "message.hxh.steal_needs_emperor": "Sans le Temps de l'Empereur, tu ne voles qu'un peu d'aura.",
   "message.hxh.judgment_shortcut": "Appuie encore sur %s pour activer le Jugement",
   "message.hxh.jailed_zetsu": "Retenu par la Chain Jail : impossible de sortir du Zetsu.",
+  "message.hxh.charge_interrupted": "Charge interrompue : tu as été touché !",
   "message.hxh.stole_technique": "Technique volée : %s (%s s).",
   "message.hxh.technique_stolen": "Cette technique t'a été volée.",
   "message.hxh.needs_chain_jail": "Chain Jail requise d'abord.",

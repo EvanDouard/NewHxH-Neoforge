@@ -1155,20 +1155,24 @@ public final class NenFxClient {
         Vec3 at;
         boolean self = firstPerson(src);
         if (self) {
-            // à droite, devant : visible sans boucher la vue
-            at = src.getEyePosition(c.pt).add(look.scale(6.0)).add(right.scale(2.6)).add(0, -0.2, 0);
-            half *= 0.6f;
+            // Dans la main : repère de la CAMÉRA (devant, à droite, en bas), donc toujours au bout du bras, même en
+            // regardant le sol (avant, point fixe à 6 blocs dans le regard : il passait sous le terrain et disparaissait)
+            Vector3f fwd = c.camera.getLookVector(), up = c.camera.getUpVector(), left = c.camera.getLeftVector();
+            at = c.cam.add(fwd.x() * 0.85 - left.x() * 0.42 - up.x() * 0.36,
+                    fwd.y() * 0.85 - left.y() * 0.42 - up.y() * 0.36,
+                    fwd.z() * 0.85 - left.z() * 0.42 - up.z() * 0.36);
+            half *= epic ? 0.1f : 0.17f;
         } else {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         AuraOrb3D.render(mesh(c), at, half, color, age, epic && blinding);
-        if (flash > 0) billboard(c, RenderType.eyes(GLOW), at, epic ? 4f : 1.6f, 0, 0xFFFFFFFF, flash);
+        if (flash > 0) billboard(c, RenderType.eyes(GLOW), at, (self ? 0.35f : 1f) * (epic ? 4f : 1.6f), 0, 0xFFFFFFFF, flash);
         if (blinding) {
             // Petite étoile incandescente : grand halo blanc qui palpite, rayons tournants
             float pulse = 0.85f + 0.15f * Mth.sin(age * 1.7f);
-            billboard(c, RenderType.eyes(GLOW), at, (self ? 2.2f : 5f) * pulse, 0, 0xFFFFFFFF, 1f);
-            billboard(c, RenderType.eyes(IMPACT), at, (self ? 1.6f : 3.2f) * pulse, age * 0.12f, 0xFFFFF4C8, 0.9f);
+            billboard(c, RenderType.eyes(GLOW), at, (self ? 0.7f : 5f) * pulse, 0, 0xFFFFFFFF, 1f);
+            billboard(c, RenderType.eyes(IMPACT), at, (self ? 0.5f : 3.2f) * pulse, age * 0.12f, 0xFFFFF4C8, 0.9f);
             if (!self) {
                 // Ceux qui la regardent sont éblouis
                 Vec3 to = at.subtract(c.cam);

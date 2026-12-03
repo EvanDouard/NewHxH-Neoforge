@@ -3,6 +3,12 @@
 ## Semaine du 26 nov au 3 déc (dernier run vert : 2772542f, 356 GameTests + scénario client + monde créé par les menus)
 Pour chaque ligne : **quoi faire** → **ce qui doit se passer**.
 
+### Jajanken et village (3 déc, nuit)
+- [ ] Jajanken : la boule de charge est dans la main (bas-droite de l'écran), visible même en regardant le sol ; le bras recule pendant la charge (même pose que la frappe chargée).
+- [ ] Jajanken : charge pleine = plus de dégâts et explosion plus grosse qu'une demi-charge (×0,5 relâché aussitôt, ×1,5 à pleine charge, en plus de l'aura dépensée). Note : avec 100 d'aura max, la charge s'arrête avant le maximum.
+- [ ] Gon (ou n'importe qui) qui charge Pierre / Pierre ultime / coup chargé et prend des dégâts > 0 : la charge est annulée, rien n'est lancé, demi-recharge. Dégâts à 0 : pas d'interruption.
+- [ ] Village de l'île de la Baleine : posé sur le relief (30e centile de la hauteur sur l'emprise, fondations jusqu'au sol solide, 16 blocs max) au lieu d'une plateforme flottante. À vérifier aussi pour les autres lieux (Kukuroo, etc.).
+
 ### Lot du 3 déc (soir)
 - [ ] `/hunter family set ` + Tab : propose les familles (et `none`).
 - [ ] Chaîne voleuse : sans serment Temps de l'Empereur, vole seulement ~15 % de l'aura de la cible ; avec le serment, la moitié + une technique pendant 2 min.
