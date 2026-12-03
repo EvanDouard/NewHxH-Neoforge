@@ -158,11 +158,12 @@ public final class CharacterMobTests {
     public static void chainGripEndingWhileCarryingKeepsNoMomentum(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         kurapika.setNoAi(true);
-        kurapika.setYRot(0f); kurapika.setXRot(-30f); kurapika.setYHeadRot(0f);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
         var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 4);
         victim.setNoAi(true);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
         var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);
+        kurapika.setXRot(-30f); // il lève le regard une fois la cible prise
         com.evandouard.hxh.control.ChainGrip.carryStep(kurapika, victim, g);
         helper.assertTrue(victim.getDeltaMovement().y > 0, "portée vers le haut : " + victim.getDeltaMovement());
         com.evandouard.hxh.control.ChainGrip.end(kurapika);
