@@ -106,15 +106,17 @@ public final class FicheTechniquesTests {
     public static void illumiDisguiseCopiesThenAppliesAfterACharge(GameTestHelper helper) {
         // Illumi est un joueur : un mob relâche de lui-même avant la charge pleine
         var illumi = helper.makeMockServerPlayerInLevel();
-        Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
-        kit(target, NenType.TRANSMUTER, "feitan"); // membre du Ryodan
-        target.setInvulnerable(true); // sinon les personnages des tests voisins (Association) le prennent pour cible
-        illumi.moveTo(target.getX() - 3, target.getY(), target.getZ(), -90f, 0f); // face à la cible (vers l'est)
+        // la cible est un joueur de la ligue des Zodiaques (alliée de l'Association : les personnages des tests voisins ne l'attaquent pas)
+        var target = helper.makeMockServerPlayerInLevel();
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 2.5));
+        target.moveTo(at.x, at.y, at.z, 90f, 0f);
+        com.evandouard.hxh.org.Organizations.join(target, "zodiaques");
+        illumi.moveTo(at.x - 3, at.y, at.z, -90f, 0f); // face à la cible (vers l'est)
         illumi.setYHeadRot(-90f);
         HunterStats.get(illumi).setKit("illumi");
         var tech = com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM;
-        helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(target).contains("ryodan"), "la cible est du Ryodan");
-        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "Illumi n'en est pas, avant");
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(target).contains("zodiaques"), "la cible est des Zodiaques");
+        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("zodiaques"), "Illumi n'en est pas, avant");
         // debout : technique de base, aucun déguisement
         tech.perform(illumi, 1f);
         com.evandouard.hxh.hatsu.HeldStrike.release(illumi);
@@ -125,31 +127,31 @@ public final class FicheTechniquesTests {
         // accroupi, appui bref sur la cible : copie, sans déguisement
         tech.perform(illumi, 1f);
         com.evandouard.hxh.hatsu.HeldStrike.release(illumi);
-        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.remembered(illumi).equals("minecraft:pillager"), "copié : " + com.evandouard.hxh.hatsu.Disguise.remembered(illumi));
+        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.remembered(illumi).equals("player:" + target.getUUID()), "copié : " + com.evandouard.hxh.hatsu.Disguise.remembered(illumi));
         helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "copier ne déguise pas encore");
-        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "pas encore les organisations");
+        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("zodiaques"), "pas encore les organisations");
         // maintenu : au bout de la charge, la copie s'applique
         tech.perform(illumi, 1f);
         illumi.setYRot(90f); illumi.setYHeadRot(90f); // il ne regarde plus la cible : la mémoire seule compte
         helper.runAfterDelay(com.evandouard.hxh.hatsu.Techniques.DISGUISE_CHARGE_TICKS + 2, () -> {
             helper.assertTrue(com.evandouard.hxh.hatsu.HeldStrike.charge(illumi) >= 1f, "charge pleine");
             com.evandouard.hxh.hatsu.HeldStrike.release(illumi);
-            helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).equals("minecraft:pillager"), "déguisé après la charge");
-            helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "organisations copiées");
+            helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).equals("player:" + target.getUUID()), "déguisé après la charge");
+            helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("zodiaques"), "organisations copiées");
             helper.assertTrue(illumi.getPersistentData().getLong(com.evandouard.hxh.hatsu.Disguise.UNTIL) - helper.getLevel().getGameTime() > 1100, "pour 60 s");
             // appui bref sans cible : il reprend sa forme (la copie reste en mémoire)
             tech.perform(illumi, 1f);
             com.evandouard.hxh.hatsu.HeldStrike.release(illumi);
             helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "plus déguisé");
-            helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.remembered(illumi).equals("minecraft:pillager"), "la copie reste en mémoire");
-            helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "organisations d'origine rendues");
+            helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.remembered(illumi).equals("player:" + target.getUUID()), "la copie reste en mémoire");
+            helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("zodiaques"), "organisations d'origine rendues");
             // expiration
             com.evandouard.hxh.hatsu.Disguise.apply(illumi);
             illumi.getPersistentData().putLong(com.evandouard.hxh.hatsu.Disguise.UNTIL, helper.getLevel().getGameTime() - 1);
             helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "expiré après 60 s");
-            helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "expiré : organisations rendues");
+            helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("zodiaques"), "expiré : organisations rendues");
             target.discard();
-            illumi.discard(); // déguisé en Ryodan, il aurait attiré les personnages des tests voisins
+            illumi.discard();
             helper.succeed();
         });
     }
