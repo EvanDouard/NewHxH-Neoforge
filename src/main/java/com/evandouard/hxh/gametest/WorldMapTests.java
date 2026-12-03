@@ -81,7 +81,8 @@ public final class WorldMapTests {
         var beach = biomes.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("hxh", "beach")));
         helper.assertTrue(beach.isPresent(), "le biome hxh:beach existe");
-        helper.assertTrue(!beach.get().value().getGenerationSettings().getCarvers().iterator().hasNext(), "aucun carver sur la plage");
+        for (var stage : net.minecraft.world.level.levelgen.GenerationStep.Carving.values())
+            helper.assertTrue(!beach.get().value().getGenerationSettings().getCarvers(stage).iterator().hasNext(), "aucun carver sur la plage (" + stage + ")");
         helper.succeed();
     }
 
