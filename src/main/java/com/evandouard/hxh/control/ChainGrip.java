@@ -43,12 +43,13 @@ import java.util.UUID;
 public final class ChainGrip {
     private ChainGrip() {}
 
-    public static final double MAX_DISTANCE = 10;
+    public static final double MAX_DISTANCE = 6;
     public static final double RANGE = 12;
     /** Distance devant Kurapika à laquelle la cible est tenue, force du lancer (blocs/tick) et durée minimale de port. */
     public static final double CARRY_DISTANCE = 3.5, THROW_SPEED = 2.2;
     public static final int CARRY_MIN_TICKS = 6;
     public static final float ZETSU_BELOW = 0.15f;
+    public static final int JAIL_COLOR = 0xFFB35CFF;
     private static final long FOREVER = Long.MAX_VALUE / 4;
 
     public static final class Grip {
@@ -120,7 +121,7 @@ public final class ChainGrip {
         HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
         applyEffects(target);
         com.evandouard.hxh.hatsu.FicheTechniques.offerJudgmentShortcut(owner, target);
-        NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);
+        showChain(owner, target, jail);
         if (target instanceof ServerPlayer p) {
             p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);
             sync(p, 0, jail ? 0 : g.needed);
@@ -166,6 +167,12 @@ public final class ChainGrip {
                 com.evandouard.hxh.combat.Impacts.KICK_DIGS, 60);
     }
 
+    /** Chaîne classique : un anneau et un crochet ; prison (Zetsu) : cage de chaînes violette. */
+    private static void showChain(LivingEntity owner, LivingEntity target, boolean jail) {
+        NenFx.chain(owner, target, target.getBoundingBox().getCenter(), jail ? JAIL_COLOR : NenFx.CONJURER, 60,
+                jail ? NenFx.CHAIN_JAIL : NenFx.CHAIN_BIND);
+    }
+
     private static void applyEffects(LivingEntity target) {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, false));
@@ -205,6 +212,12 @@ public final class ChainGrip {
             }
             if (target instanceof LivingEntity t) {
                 clearEffects(t);
+                if (g.carrying) { // plus de port : aucune inertie héritée du port (ne s'envole pas)
+                    g.carrying = false;
+                    Vec3 dm = t.getDeltaMovement();
+                    t.setDeltaMovement(0, Math.min(0, dm.y), 0);
+                    t.hurtMarked = true;
+                }
                 if (t instanceof ServerPlayer p) {
                     sync(p, 0, 0);
                     if (broken) p.displayClientMessage(Component.translatable("message.hxh.chain_broken"), true);
@@ -237,12 +250,28 @@ public final class ChainGrip {
                 release(level, g, false);
                 continue;
             }
-            // trop loin : la chaîne tire la cible vers Kurapika
+            // trop loin : la chaîne est tendue, la cible suit Kurapika au même tick (sans décoller)
             double dist = owner.distanceTo(target);
-            if (dist > MAX_DISTANCE) {
-                Vec3 pull = owner.position().subtract(target.position()).normalize().scale(0.6);
-                target.setDeltaMovement(pull.x, Math.max(target.getDeltaMovement().y, 0.1), pull.z);
-                target.hurtMarked = true;
+            if (dist > MAX_DISTANCE && !g.carrying) {
+                Vec3 off = owner.position().subtract(target.position());
+                Vec3 flat = new Vec3(off.x, 0, off.z);
+                if (flat.lengthSqr() > 1e-6) {
+                    Vec3 step = flat.normalize().scale(Math.min(dist - MAX_DISTANCE, 4));
+                    if (target instanceof ServerPlayer tp) tp.teleportTo(target.getX() + step.x, target.getY(), target.getZ() + step.z);
+                    else target.move(net.minecraft.world.entity.MoverType.SELF, step);
+                    Vec3 dm = target.getDeltaMovement();
+                    target.setDeltaMovement(0, Math.min(0, dm.y), 0);
+                    target.hurtMarked = true;
+                }
+            }
+            // un mob se débat seul, même porté : s'il se libère, la technique s'arrête net
+            if (!g.jail && !(target instanceof ServerPlayer) && now % 10 == 0) {
+                int str = HunterStats.get(target).level(Stat.STRENGTH), will = HunterStats.get(owner).level(Stat.WILLPOWER);
+                if (target.getRandom().nextFloat() < (str + 1f) / (str + will + 6f) * 0.5f) g.progress++;
+                if (g.progress >= g.needed) {
+                    release(level, g, true);
+                    continue;
+                }
             }
             // mode maintenu : Kurapika (joueur) accroupi tient la cible devant lui ; il la lâche en se relevant
             if (owner instanceof ServerPlayer) {
@@ -256,7 +285,7 @@ public final class ChainGrip {
                 }
             }
             if (now % 20 == 0) applyEffects(target);
-            if (now % 40 == 0) NenFx.chain(owner, target, target.getBoundingBox().getCenter(), NenFx.CONJURER, 60, NenFx.CHAIN_JAIL);
+            if (now % 40 == 0) showChain(owner, target, g.jail);
             if (g.jail) {
                 HunterData td = HunterStats.get(target);
                 if (td.nenUnlocked() && td.mode() != NenMode.ZETSU) td.setMode(NenMode.ZETSU);
@@ -266,11 +295,6 @@ public final class ChainGrip {
             if (now % 10 == 0 && g.progress > 0 && target instanceof ServerPlayer p) {
                 g.progress--;
                 sync(p, g.progress, g.needed);
-            }
-            if (!(target instanceof ServerPlayer) && now % 10 == 0) {
-                int str = HunterStats.get(target).level(Stat.STRENGTH), will = HunterStats.get(owner).level(Stat.WILLPOWER);
-                if (target.getRandom().nextFloat() < (str + 1f) / (str + will + 6f) * 0.5f) g.progress++;
-                if (g.progress >= g.needed) release(level, g, true);
             }
         }
     }

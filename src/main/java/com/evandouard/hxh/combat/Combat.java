@@ -426,6 +426,10 @@ public final class Combat {
         if (entity instanceof com.evandouard.hxh.npc.NpcEntity) return false; // PNJ de quête : imperturbables
         if (entity instanceof com.evandouard.hxh.control.PlayerDoubleEntity) return false; // corps d'un joueur contrôlé : pas de peur
         if (com.evandouard.hxh.hatsu.Hatsu.fearImmune(entity)) return false; // Hisoka : sang-froid
+        if (com.evandouard.hxh.hatsu.Specials.masterOf(entity) != null) { // sous contrôle : plus de peur (surtout pas de son maître)
+            entity.removeEffect(ModEffects.FEAR);
+            return false;
+        }
         Map.Entry<LivingEntity, Integer> source = fearSource(entity);
         if (source == null) return false;
         int gap = source.getValue();

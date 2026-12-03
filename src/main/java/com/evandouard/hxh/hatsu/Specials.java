@@ -439,7 +439,17 @@ public final class Specials {
 
     /** L'antenne prend-elle ? Pas si la cible a plus de {@link #CONTROL_GAP} niveaux de Nen de plus que Shalnark. */
     public static boolean canControl(LivingEntity shalnark, LivingEntity target) {
-        return data(target).nenLevel() <= data(shalnark).nenLevel() + CONTROL_GAP;
+        return !isControlled(target) && data(target).nenLevel() <= data(shalnark).nenLevel() + CONTROL_GAP;
+    }
+
+    /**
+     * Cette entité est-elle déjà sous le contrôle de quelqu'un (aiguille, Marionnette, Terpsichora, antenne, Voix noire,
+     * corps de joueur contrôlé) ? Une cible déjà contrôlée ne peut jamais être contrôlée une seconde fois, par aucun Nen.
+     */
+    public static boolean isControlled(LivingEntity e) {
+        if (com.evandouard.hxh.control.PlayerControl.isControlled(e)) return true;
+        var tag = e.getPersistentData();
+        return tag.hasUUID(CONTROLLED_BY) && tag.getLong(CONTROLLED_UNTIL) >= e.level().getGameTime();
     }
 
     /** Chaque seconde, un mob contrôlé attaque le plus proche ennemi de son maître. */

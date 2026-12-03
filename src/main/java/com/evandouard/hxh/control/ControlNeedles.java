@@ -30,7 +30,10 @@ public final class ControlNeedles {
 
     /** Comme {@link #plant(LivingEntity, LivingEntity)}, avec sa propre liste et son propre maximum (Terpsichora…). */
     public static boolean plant(LivingEntity caster, LivingEntity target, String listKey, int max) {
-        if (!(caster.level() instanceof ServerLevel level) || !Specials.canControl(caster, target) || target == caster) return false;
+        if (!(caster.level() instanceof ServerLevel level) || target == caster) return false;
+        // déjà sous CETTE aiguille et vraiment tenue : rien à refaire (sans repasser par la règle « jamais deux fois »)
+        if (listed(caster, target, listKey) && stillControlled(caster, target)) return true;
+        if (!Specials.canControl(caster, target)) return false;
         if (target instanceof ServerPlayer player) {
             if (!PlayerControl.canControl(caster, player)) return false;
         } else if (!(target instanceof Mob)) {
@@ -61,10 +64,17 @@ public final class ControlNeedles {
             mob.getPersistentData().putUUID(Specials.CONTROLLED_BY, caster.getUUID());
             mob.getPersistentData().putLong(Specials.CONTROLLED_UNTIL, FOREVER);
             mob.setTarget(null);
+            mob.removeEffect(com.evandouard.hxh.effect.ModEffects.FEAR); // sous contrôle, plus de peur de son maître
         }
         list.add(NbtUtils.createUUID(target.getUUID()));
         tag.put(listKey, list);
         return true;
+    }
+
+    private static boolean listed(LivingEntity caster, LivingEntity target, String listKey) {
+        ListTag list = caster.getPersistentData().getList(listKey, Tag.TAG_INT_ARRAY);
+        for (int i = 0; i < list.size(); i++) if (NbtUtils.loadUUID(list.get(i)).equals(target.getUUID())) return true;
+        return false;
     }
 
     /** La cible est-elle réellement tenue par ce lanceur en ce moment (joueur : corps contrôlé ; mob : marque de contrôle) ? */

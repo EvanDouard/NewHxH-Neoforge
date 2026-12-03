@@ -151,14 +151,26 @@ public final class FicheTechniques {
     // =====================================================================
     /** Dernier mob tué par Pitou : type, position et instant (pour la Marionnette). */
     public static final String LAST_KILL_TYPE = "hxh_last_kill_type", LAST_KILL_AT = "hxh_last_kill_at",
-            LAST_KILL_X = "hxh_last_kill_x", LAST_KILL_Y = "hxh_last_kill_y", LAST_KILL_Z = "hxh_last_kill_z";
+            LAST_KILL_GEAR = "hxh_last_kill_gear", LAST_KILL_X = "hxh_last_kill_x", LAST_KILL_Y = "hxh_last_kill_y", LAST_KILL_Z = "hxh_last_kill_z";
     /** Délai pendant lequel le cadavre peut encore être manipulé (ticks). */
     public static final int PUPPET_WINDOW = 400;
 
     /** Appelé quand une entité en tue une autre : retient le cadavre pour la Marionnette de Pitou. */
     public static void onKill(LivingEntity killer, LivingEntity dead) {
         if (dead instanceof Player || !(dead instanceof Mob)) return;
+        // une marionnette déjà relevée une fois ne se relève plus : on ne peut pas boucler tuer / relever
+        if (dead.getPersistentData().getBoolean(PUPPET)) {
+            killer.getPersistentData().remove(LAST_KILL_TYPE);
+            return;
+        }
         var tag = killer.getPersistentData();
+        // l'équipement (arme, armure) du mort : il reviendra avec
+        var gear = new net.minecraft.nbt.CompoundTag();
+        for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            var st = dead.getItemBySlot(slot);
+            if (!st.isEmpty()) gear.put(slot.getName(), st.save(dead.registryAccess()));
+        }
+        tag.put(LAST_KILL_GEAR, gear);
         tag.putString(LAST_KILL_TYPE, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString());
         tag.putLong(LAST_KILL_AT, killer.level().getGameTime());
         tag.putDouble(LAST_KILL_X, dead.getX());
@@ -191,6 +203,14 @@ public final class FicheTechniques {
             puppet.moveTo(tag.getDouble(LAST_KILL_X), tag.getDouble(LAST_KILL_Y), tag.getDouble(LAST_KILL_Z), caster.getYRot(), 0);
             puppet.setPersistenceRequired();
             puppet.getPersistentData().putBoolean(PUPPET, true);
+            // il revient avec son arme et son armure
+            var gear = tag.getCompound(LAST_KILL_GEAR);
+            for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+                if (!gear.contains(slot.getName())) continue;
+                net.minecraft.world.item.ItemStack.parse(level.registryAccess(), gear.get(slot.getName()))
+                        .ifPresent(st -> puppet.setItemSlot(slot, st));
+                puppet.setDropChance(slot, 0f);
+            }
             level.addFreshEntity(puppet);
             // contrôle sans limite de durée, 5 marionnettes au plus (la 6e défait la 1re), comme les aiguilles d'Illumi
             if (!com.evandouard.hxh.control.ControlNeedles.plant(caster, puppet, PUPPETS_LIST, PUPPETS_MAX)) {

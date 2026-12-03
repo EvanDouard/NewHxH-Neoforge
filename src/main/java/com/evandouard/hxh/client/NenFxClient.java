@@ -810,12 +810,31 @@ public final class NenFxClient {
             PENDING.add(localFx(NenFx.Kind.IMPACT, to, 0.7f, f.color, 6));
         }
         if (variant == NenFx.CHAIN_JUDGMENT && age >= 5f) judgmentHeart(c, f, tgt, age);
-        if (variant == NenFx.CHAIN_JAIL && age >= 4f) jailWrap(c, f, tgt, age, fade);
+        if (variant == NenFx.CHAIN_JAIL && age >= 4f) jailWrap(c, f, tgt, age, fade, 3, true);
+        if (variant == NenFx.CHAIN_BIND && age >= 4f) jailWrap(c, f, tgt, age, fade, 1, false);
+        if (variant == NenFx.CHAIN_HOLY && age >= 3f) holyMotes(c, f, tgt, age, fade);
+    }
+
+    /** Chaîne sainte : des particules de lumière montent le long du corps soigné. */
+    private static void holyMotes(Ctx c, Fx f, Entity tgt, float age, float fade) {
+        Vec3 base = tgt.getPosition(c.pt);
+        for (int k = 0; k < 7; k++) {
+            double u = (age * 0.05 + k / 7.0) % 1.0;
+            double a0 = k * 2.4 + age * 0.2;
+            double r = tgt.getBbWidth() * 0.55;
+            Vec3 p = base.add(Math.cos(a0) * r, u * tgt.getBbHeight(), Math.sin(a0) * r);
+            billboard(c, RenderType.eyes(GLOW), p, 0.1f, 0, NenFx.HEAL, fade * (1f - (float) u) * 0.9f);
+        }
+        billboard(c, RenderType.eyes(GLOW), center(tgt, c.pt), tgt.getBbHeight() * 0.7f, 0, NenFx.HEAL, fade * 0.25f);
     }
 
     /** Point de la chaîne à la distance {@code s} : le lancer fouette en arc, les autres filent droit. */
     private static Vec3 along(Vec3 from, Vec3 dir, Vec3[] n, double s, double len, double dist, int variant, float age) {
         Vec3 p = from.add(dir.scale(s));
+        if (variant == NenFx.CHAIN_HOLY) { // ondule doucement, comme un ruban de lumière
+            double u = len < 1e-3 ? 0 : s / len;
+            p = p.add(n[1].scale(Math.sin(u * Math.PI * 3 - age * 0.5) * 0.15 * Math.sin(u * Math.PI)));
+        }
         if (variant == NenFx.CHAIN_THROW) {
             double u = len < 1e-3 ? 0 : s / len;
             double whip = Math.sin(u * Math.PI) * Math.min(1.2, dist * 0.18) * (1 - ease(age / 4f) * 0.7);
@@ -845,18 +864,22 @@ public final class NenFxClient {
                 Mesh3D.tube(m, Mesh3D.solid(m), java.util.List.of(base.subtract(nn[0].scale(0.1)), base.add(nn[0].scale(0.1))),
                         0.02f, 0.02f, rgb, fade, 6, true); // garde
             }
+            case NenFx.CHAIN_HOLY -> {
+                billboard(c, RenderType.eyes(GLOW), tip, 0.36f, 0, NenFx.HEAL, fade * (0.6f + 0.3f * Mth.sin(age * 0.5f)));
+                billboard(c, RenderType.entityTranslucent(CROSS), tip, 0.2f, age * 0.1f, 0xFFFFFFFF, fade);
+            }
             default -> billboard(c, RenderType.entityTranslucent(CLAW), tip, 0.2f, age * 0.5f, color, fade);
         }
     }
 
     /** Chain Jail : trois anneaux de maillons qui se serrent autour du corps, et les bras plaqués. */
-    private static void jailWrap(Ctx c, Fx f, Entity tgt, float age, float fade) {
+    private static void jailWrap(Ctx c, Fx f, Entity tgt, float age, float fade, int rings, boolean cage) {
         float wrap = ease((age - 4f) / 5f);
         float tighten = 1.35f - 0.55f * ease((age - 6f) / 8f); // le cercle se resserre
         Vec3 base = tgt.getPosition(c.pt);
         double radius = Math.max(0.3, tgt.getBbWidth() * 0.62) * tighten;
-        for (int ring = 0; ring < 3; ring++) {
-            double y = tgt.getBbHeight() * (0.32 + 0.2 * ring);
+        for (int ring = 0; ring < rings; ring++) {
+            double y = tgt.getBbHeight() * (rings == 1 ? 0.5 : 0.32 + 0.2 * ring);
             int links = (int) Math.ceil(Mth.TWO_PI * radius / 0.19);
             int shown = (int) (links * wrap);
             for (int i = 0; i < shown; i++) {
@@ -866,6 +889,16 @@ public final class NenFxClient {
                 Vec3 p = base.add(radial.scale(radius)).add(0, y, 0);
                 link(c, p, tangent, i % 2 == 0 ? new Vec3(0, 1, 0) : radial, 0.26f, 0.13f, f.color, fade);
             }
+        }
+        if (cage) { // barreaux verticaux de chaîne + lueur violette : la prison
+            for (int bar = 0; bar < 6; bar++) {
+                double a0 = bar * Mth.TWO_PI / 6 + 0.3;
+                Vec3 col = base.add(Math.cos(a0) * radius, 0, Math.sin(a0) * radius);
+                for (int i = 0; i < (int) (tgt.getBbHeight() / 0.19 * wrap); i++)
+                    link(c, col.add(0, 0.1 + i * 0.19, 0), new Vec3(0, 1, 0), i % 2 == 0 ? new Vec3(Math.cos(a0), 0, Math.sin(a0)) : new Vec3(-Math.sin(a0), 0, Math.cos(a0)), 0.26f, 0.12f, f.color, fade);
+            }
+            if (!firstPerson(tgt))
+                billboard(c, RenderType.eyes(GLOW), center(tgt, c.pt), tgt.getBbHeight() * 0.8f, 0, f.color, fade * (0.22f + 0.1f * Mth.sin(age * 0.3f)));
         }
     }
 

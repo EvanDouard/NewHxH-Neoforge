@@ -202,6 +202,42 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
+    /** Marionnette : le mort revient avec son arme ; une marionnette tuée ne se relève plus ; une cible déjà contrôlée ne l'est jamais deux fois ; plus de peur. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void puppetKeepsItsWeaponIsRaisedOnceAndNeverControlledTwice(GameTestHelper helper) {
+        Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pitou, NenType.SPECIALIST, "neferpitou");
+        pitou.setInvulnerable(true);
+        Mob victim = mob(helper, EntityType.PILLAGER, 3, 90f);
+        victim.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+        FicheTechniques.onKill(pitou, victim);
+        victim.discard();
+        helper.assertTrue(FicheTechniques.PITOU_PUPPETEERING.perform(pitou, 1f), "première marionnette");
+        var puppets = helper.getLevel().getEntitiesOfClass(Mob.class, pitou.getBoundingBox().inflate(12),
+                m -> m.getPersistentData().getBoolean(FicheTechniques.PUPPET));
+        helper.assertTrue(puppets.size() == 1, "une marionnette");
+        Mob puppet = puppets.get(0);
+        helper.assertTrue(puppet.getMainHandItem().is(net.minecraft.world.item.Items.IRON_SWORD), "elle revient avec son arme");
+        // contrôlée par Pitou : plus de peur, et aucun autre contrôle (aiguille d'Illumi…) ne la reprend
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.isControlled(puppet), "la marionnette est contrôlée");
+        puppet.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.evandouard.hxh.effect.ModEffects.FEAR, 100));
+        com.evandouard.hxh.combat.Combat.applyFearIfThreatened(puppet);
+        helper.assertTrue(!puppet.hasEffect(com.evandouard.hxh.effect.ModEffects.FEAR), "sous contrôle : la peur est levée");
+        Mob illumi = mob(helper, EntityType.VINDICATOR, 5, -90f);
+        kit(illumi, NenType.MANIPULATOR, "illumi");
+        illumi.setInvulnerable(true);
+        helper.assertTrue(!com.evandouard.hxh.control.ControlNeedles.plant(illumi, puppet), "déjà contrôlée : aucune aiguille ne la reprend");
+        helper.assertTrue(!com.evandouard.hxh.control.ControlNeedles.plant(pitou, puppet, com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_LIST,
+                com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_MAX), "Terpsichora ne reprend pas non plus une marionnette");
+        // une marionnette tuée ne laisse pas de cadavre à relever
+        FicheTechniques.onKill(pitou, puppet);
+        helper.assertTrue(!pitou.getPersistentData().contains(FicheTechniques.LAST_KILL_TYPE), "pas de seconde marionnette avec la même dépouille");
+        puppet.discard();
+        illumi.discard();
+        pitou.discard();
+        helper.succeed();
+    }
+
     /** Un mob contrôlé qui n'a rien à combattre suit son maître : il marche au-delà de 6 blocs, s'arrête près de lui, le rejoint au-delà de 24 (décision seule : les mobs de test ne s'animent pas). */
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {

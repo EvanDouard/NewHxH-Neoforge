@@ -154,6 +154,24 @@ public final class CharacterMobTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainGripEndingWhileCarryingKeepsNoMomentum(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setNoAi(true);
+        kurapika.setYRot(0f); kurapika.setXRot(-30f); kurapika.setYHeadRot(0f);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 4);
+        victim.setNoAi(true);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
+        var g = com.evandouard.hxh.control.ChainGrip.holding(kurapika);
+        com.evandouard.hxh.control.ChainGrip.carryStep(kurapika, victim, g);
+        helper.assertTrue(victim.getDeltaMovement().y > 0, "portée vers le haut : " + victim.getDeltaMovement());
+        com.evandouard.hxh.control.ChainGrip.end(kurapika);
+        helper.assertTrue(!g.carrying && victim.getDeltaMovement().y <= 0 && victim.getDeltaMovement().horizontalDistanceSqr() < 1e-6,
+                "la prise finie, plus d'élan : " + victim.getDeltaMovement());
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.MAX_DISTANCE <= 6, "laisse courte (quelques blocs)");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void stealingChainLendsTheTechniqueForAWhile(GameTestHelper helper) {
         var thief = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

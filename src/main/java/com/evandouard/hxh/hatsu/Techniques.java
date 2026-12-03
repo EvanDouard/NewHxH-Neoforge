@@ -207,7 +207,7 @@ public final class Techniques {
                 showSelf(new Look(Style.HOLY_CHAIN, NenFx.CONJURER, 1f), caster, 40);
             } else {
                 t.heal(8f * power);
-                NenFx.chain(caster, t, t.getBoundingBox().getCenter(), NenFx.CONJURER, 20);
+                NenFx.chain(caster, t, t.getBoundingBox().getCenter(), NenFx.HEAL, 24, NenFx.CHAIN_HOLY);
                 NenFx.flare(t, 1f, NenFx.CONJURER);
             }
             sound(caster, SoundEvents.CHAIN_PLACE);
