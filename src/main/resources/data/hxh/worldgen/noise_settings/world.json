@@ -84,7 +84,7 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:beach",
+                        "hxh:beach",
                         "minecraft:ocean",
                         "minecraft:deep_ocean"
                       ]
@@ -140,7 +140,7 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:beach",
+                        "hxh:beach",
                         "minecraft:ocean",
                         "minecraft:deep_ocean"
                       ]

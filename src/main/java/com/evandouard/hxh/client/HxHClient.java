@@ -17,6 +17,7 @@ public final class HxHClient {
         NenClient.register(modEventBus);
         MinimapClient.register(modEventBus);
         LevelTagRenderer.register();
+        DisguiseClient.register();
         DamageNumberRenderer.register();
         CombatAnimClient.register();
         FearClient.register();

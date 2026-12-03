@@ -74,6 +74,17 @@ public final class WorldMapTests {
         helper.succeed();
     }
 
+    /** Les plages du monde n'ont ni grotte ni faille (leur biome n'a aucun carver) et la carte les utilise. */
+    @GameTest(template = "empty")
+    public static void beachesHaveNoCavesOrRavines(GameTestHelper helper) {
+        var biomes = helper.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        var beach = biomes.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("hxh", "beach")));
+        helper.assertTrue(beach.isPresent(), "le biome hxh:beach existe");
+        helper.assertTrue(!beach.get().value().getGenerationSettings().getCarvers().iterator().hasNext(), "aucun carver sur la plage");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void placesOverrideRegionBiome(GameTestHelper helper) {
         var biomes = helper.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);

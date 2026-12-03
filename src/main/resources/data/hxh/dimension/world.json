@@ -7,7 +7,7 @@
       "type": "hxh:world_map",
       "ocean": "minecraft:ocean",
       "deep_ocean": "minecraft:deep_ocean",
-      "beach": "minecraft:beach",
+      "beach": "hxh:beach",
       "land": "minecraft:plains",
       "minbo": "minecraft:taiga",
       "kukanyu": "minecraft:swamp",

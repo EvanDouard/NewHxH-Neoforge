@@ -98,6 +98,68 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
+    /** Métamorphose d'Illumi accroupi : il copie l'apparence et les organisations de la cible, 60 s, ou jusqu'à ce qu'il se reforme. */
+    @GameTest(template = "empty", timeoutTicks = 30)
+    public static void illumiDisguiseCopiesTheTargetsOrganizations(GameTestHelper helper) {
+        Mob illumi = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(illumi, NenType.MANIPULATOR, "illumi");
+        Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(target, NenType.TRANSMUTER, "feitan"); // membre du Ryodan
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(target).contains("ryodan"), "la cible est du Ryodan");
+        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "Illumi n'en est pas, avant");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM.perform(illumi, 1f), "sans accroupi : les aiguilles de force (inchangé)");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "debout : pas de déguisement");
+        illumi.setShiftKeyDown(true);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM.perform(illumi, 1f), "accroupi : déguisement");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).equals("minecraft:pillager"),
+                "il a l'apparence de la cible : " + com.evandouard.hxh.hatsu.Disguise.key(illumi));
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "il a copié ses organisations");
+        helper.assertTrue(illumi.getPersistentData().getLong(com.evandouard.hxh.hatsu.Disguise.UNTIL) - helper.getLevel().getGameTime() > 1100,
+                "pour 60 s");
+        // accroupi sous déguisement : il se reforme
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM.perform(illumi, 1f), "reprend sa forme");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "plus déguisé");
+        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "ses organisations d'origine reviennent");
+        // expiration
+        com.evandouard.hxh.hatsu.Disguise.start(illumi, target);
+        illumi.getPersistentData().putLong(com.evandouard.hxh.hatsu.Disguise.UNTIL, helper.getLevel().getGameTime() - 1);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "expiré après 60 s");
+        helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "expiré : organisations rendues");
+        helper.succeed();
+    }
+
+    /** Marionnette : sans limite de durée, 5 au plus (la 6e défait la 1re). */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void puppeteeringHasNoTimeLimitAndHoldsFive(GameTestHelper helper) {
+        Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pitou, NenType.SPECIALIST, "neferpitou");
+        for (int i = 0; i < 6; i++) {
+            Mob victim = mob(helper, EntityType.PILLAGER, 3, 90f);
+            FicheTechniques.onKill(pitou, victim);
+            victim.discard();
+            helper.assertTrue(FicheTechniques.PITOU_PUPPETEERING.perform(pitou, 1f), "marionnette " + (i + 1));
+        }
+        var puppets = helper.getLevel().getEntitiesOfClass(Mob.class, pitou.getBoundingBox().inflate(12),
+                m -> m.getPersistentData().getBoolean(FicheTechniques.PUPPET));
+        long held = puppets.stream().filter(m -> m.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY)).count();
+        helper.assertTrue(held == 5, "5 marionnettes tenues, pas plus : " + held);
+        helper.assertTrue(puppets.stream().filter(m -> m.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY))
+                .allMatch(m -> m.getPersistentData().getLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL) > helper.getLevel().getGameTime() + 100000),
+                "sans limite de durée");
+        helper.succeed();
+    }
+
+    /** Un mob contrôlé qui n'a rien à combattre rejoint son maître. */
+    @GameTest(template = "empty", timeoutTicks = 260)
+    public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
+        Mob master = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        master.setNoAi(true);
+        var pig = helper.spawn(EntityType.PIG, 14, 1, 1);
+        pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
+        pig.getPersistentData().putLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL, Long.MAX_VALUE / 4);
+        helper.succeedWhen(() -> helper.assertTrue(pig.distanceTo(master) < 9, "le mob contrôlé rejoint son maître : " + pig.distanceTo(master)));
+    }
+
     /** Netero : Troisième main remplit la Prière ; Prière rapide remet les autres techniques à zéro. */
     @GameTest(template = "empty")
     public static void neteroThirdHandFillsThePrayerGauge(GameTestHelper helper) {

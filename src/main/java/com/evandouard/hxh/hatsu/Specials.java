@@ -460,19 +460,49 @@ public final class Specials {
             mob.setTarget(null);
             return;
         }
+        LivingEntity masterEntity = m instanceof LivingEntity ml ? ml : null;
+        // 1) venger / aider le maître : ce qui l'a frappé en dernier, ou ce qu'il a frappé en dernier
         LivingEntity best = null;
+        if (masterEntity != null) {
+            for (LivingEntity c : new LivingEntity[] {masterEntity.getLastHurtByMob(), masterEntity.getLastHurtMob()}) {
+                if (c != null && c.isAlive() && c != mob && !forbiddenTarget(mob, c) && c.distanceToSqr(mob) < 24 * 24
+                        && masterEntity.tickCount - Math.max(masterEntity.getLastHurtByMobTimestamp(), masterEntity.getLastHurtMobTimestamp()) < 200) {
+                    best = c;
+                    break;
+                }
+            }
+        }
+        // 2) sinon l'ennemi hostile le plus proche (hors alliés et organisations du maître)
         double bd = 16 * 16;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(16), e -> e.isAlive() && e != mob)) {
-            if (e.getUUID().equals(master) || (m instanceof LivingEntity ml && Kinds.isAlly(ml, e))) continue;
-            if (!(e instanceof net.minecraft.world.entity.monster.Enemy)) continue;
-            double d = e.distanceToSqr(mob);
-            if (d < bd) {
-                bd = d;
-                best = e;
+        if (best == null) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(16), e -> e.isAlive() && e != mob)) {
+                if (e.getUUID().equals(master) || (masterEntity != null && Kinds.isAlly(masterEntity, e))) continue;
+                if (!(e instanceof net.minecraft.world.entity.monster.Enemy)) continue;
+                double d = e.distanceToSqr(mob);
+                if (d < bd) {
+                    bd = d;
+                    best = e;
+                }
             }
         }
         mob.setTarget(best);
+        // 3) rien à combattre : il suit son maître (se rapproche au-delà de 6 blocs, le rejoint s'il est trop loin)
+        if (best == null && masterEntity != null && masterEntity.level() == mob.level()) {
+            double dist2 = mob.distanceToSqr(masterEntity);
+            if (dist2 > FOLLOW_TELEPORT * FOLLOW_TELEPORT) {
+                mob.getNavigation().stop();
+                mob.teleportTo(masterEntity.getX() + (mob.getRandom().nextDouble() - 0.5) * 3, masterEntity.getY(),
+                        masterEntity.getZ() + (mob.getRandom().nextDouble() - 0.5) * 3);
+            } else if (dist2 > FOLLOW_NEAR * FOLLOW_NEAR) {
+                mob.getNavigation().moveTo(masterEntity, 1.3);
+            } else if (dist2 < 9) {
+                mob.getNavigation().stop();
+            }
+        }
     }
+
+    /** Un mob contrôlé sans ennemi suit son maître : il s'en approche au-delà de {@code FOLLOW_NEAR} blocs, se téléporte au-delà de {@code FOLLOW_TELEPORT}. */
+    public static final double FOLLOW_NEAR = 6, FOLLOW_TELEPORT = 24;
 
     /**
      * Le maître qui contrôle cette entité (mob sous Voix noire, aiguille d'Illumi, Terpsichora… ou corps d'un joueur

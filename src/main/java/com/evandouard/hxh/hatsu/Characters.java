@@ -1318,13 +1318,16 @@ public final class Characters {
             3.5, 0.85, 9f, 1.2f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), new Effect(MobEffects.CONFUSION, 80, 0)),
             new Look(Style.IMPACT, NenFx.CONJURER, 1.4f), SoundEvents.PLAYER_ATTACK_CRIT));
 
-    /** Portée du lancer de chaîne (blocs) et demi-angle du balayage (cosinus : environ 55°). */
-    public static final double CHAIN_THROW_RANGE = 10.0, CHAIN_SWEEP_COS = 0.57;
+    /** Portée du lancer de chaîne (blocs) et demi-angle du balayage (cosinus : environ 70°). */
+    public static final double CHAIN_THROW_RANGE = 10.0, CHAIN_SWEEP_COS = 0.34;
+    /** Dégâts du tir droit (un seul ennemi, le premier sur la ligne) et du balayage (tout l'arc, plus faible). */
+    public static final float CHAIN_STRAIGHT_DAMAGE = 11f, CHAIN_SWEEP_DAMAGE = 5f;
     private static final String CHAIN_THROW_SWEEP = "hxh_chain_throw_sweep";
 
     /**
-     * Lancer de chaîne de Kurapika : un tir droit, puis un coup de fouet de gauche à droite, en alternance. Le tir
-     * frappe tout ce qui est sur la ligne (10 blocs) ; le fouet balaie tout l'arc devant lui. Chaque touché est entravé.
+     * Lancer de chaîne de Kurapika, deux variantes en alternance. Le tir droit frappe seulement le premier ennemi
+     * sur la ligne, fort (11) et sans zone ; le balayage fouette de gauche à droite tout l'arc devant lui (70° de
+     * chaque côté, 10 blocs), moins fort (5). Chaque touché est entravé (plus longtemps par le tir droit).
      */
     public static final Technique KURAPIKA_CHAIN_THROW = register(new Technique("kurapika_chain_throw", CONJURER, 20, 120) {
         @Override
@@ -1345,32 +1348,44 @@ public final class Characters {
             net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
             flat = flat.lengthSqr() < 1e-4 ? look : flat.normalize();
             boolean hit = false;
+            LivingEntity first = null;
+            double firstDist = Double.MAX_VALUE;
             for (LivingEntity t : Kinds.enemiesAround(caster, caster.position(), CHAIN_THROW_RANGE)) {
                 net.minecraft.world.phys.Vec3 to = t.getBoundingBox().getCenter().subtract(eye);
                 if (to.lengthSqr() < 1e-4) continue;
-                net.minecraft.world.phys.Vec3 dir = to.normalize();
-                boolean inside;
                 if (sweep) {
+                    net.minecraft.world.phys.Vec3 dir = to.normalize();
                     net.minecraft.world.phys.Vec3 f = new net.minecraft.world.phys.Vec3(dir.x, 0, dir.z);
-                    inside = f.lengthSqr() > 1e-4 && f.normalize().dot(flat) >= CHAIN_SWEEP_COS;
-                } else {
-                    // sur la ligne de visée : distance du centre de la cible au rayon, avec la largeur de la cible
-                    // le rayon traverse le corps de la cible (marge de 0,4 en largeur et 1,2 en hauteur : on vise à la louche)
-                    inside = t.getBoundingBox().inflate(0.4, 1.2, 0.4).clip(eye, eye.add(look.scale(CHAIN_THROW_RANGE))).isPresent();
+                    if (f.lengthSqr() > 1e-4 && f.normalize().dot(flat) >= CHAIN_SWEEP_COS) {
+                        whip(caster, t, CHAIN_SWEEP_DAMAGE * power, 40, power);
+                        hit = true;
+                    }
+                } else if (t.getBoundingBox().inflate(0.4, 1.2, 0.4).clip(eye, eye.add(look.scale(CHAIN_THROW_RANGE))).isPresent()
+                        && to.lengthSqr() < firstDist) {
+                    first = t; // sur la ligne de visée : le plus proche seulement
+                    firstDist = to.lengthSqr();
                 }
-                if (!inside) continue;
-                Kinds.hurt(caster, t, 7f * power);
-                t.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                        Math.round(60 * power), 1), caster);
-                NenFx.chain(caster, t, t.position(), NenFx.CONJURER, 14, NenFx.CHAIN_THROW);
+            }
+            if (first != null) {
+                whip(caster, first, CHAIN_STRAIGHT_DAMAGE * power, 70, power);
+                NenFx.chain(caster, first, first.position(), NenFx.CONJURER, 14, NenFx.CHAIN_THROW);
                 hit = true;
             }
-            if (!hit) {
+            if (sweep) {
+                // un seul balayage visible, de gauche à droite, quel que soit le nombre de touchés
+                NenFx.chain(caster, null, eye.add(flat.scale(CHAIN_THROW_RANGE)), NenFx.CONJURER, 14, NenFx.CHAIN_SWEEP);
+            } else if (!hit) {
                 // dans le vide : la chaîne claque quand même vers le point visé
                 NenFx.chain(caster, null, eye.add(look.scale(CHAIN_THROW_RANGE)), NenFx.CONJURER, 14, NenFx.CHAIN_THROW);
             }
             Kinds.sound(caster, SoundEvents.CHAIN_HIT);
             return true;
+        }
+
+        private void whip(LivingEntity caster, LivingEntity t, float damage, int slowTicks, float power) {
+            Kinds.hurt(caster, t, damage);
+            t.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                    Math.round(slowTicks * power), 1), caster);
         }
     });
 

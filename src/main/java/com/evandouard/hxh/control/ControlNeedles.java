@@ -45,6 +45,11 @@ public final class ControlNeedles {
             if (stillControlled(caster, target)) return true;
             list.remove(i);
         }
+        // on retire d'abord les entrées mortes ou relâchées (une marionnette défaite libère sa place)
+        for (int i = list.size() - 1; i >= 0; i--) {
+            var e = level.getEntity(NbtUtils.loadUUID(list.get(i)));
+            if (!(e instanceof LivingEntity le) || !le.isAlive() || !stillControlled(caster, le)) list.remove(i);
+        }
         while (list.size() >= max) {
             release(level, NbtUtils.loadUUID(list.get(0)));
             list.remove(0);

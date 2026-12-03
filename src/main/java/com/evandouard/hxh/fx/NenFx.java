@@ -343,7 +343,7 @@ public final class NenFx {
     }
 
     /** Variantes de {@link Kind#CHAIN} (passées dans la taille) : chaque chaîne de Kurapika a sa pointe et sa fin. */
-    public static final int CHAIN_JAIL = 1, CHAIN_THROW = 2, CHAIN_STEAL = 3, CHAIN_JUDGMENT = 4, THREAD = 5, YOYO = 6;
+    public static final int CHAIN_JAIL = 1, CHAIN_THROW = 2, CHAIN_STEAL = 3, CHAIN_JUDGMENT = 4, THREAD = 5, YOYO = 6, CHAIN_SWEEP = 7;
 
     public static void chain(LivingEntity source, LivingEntity target, Vec3 at, int color, int duration) {
         chain(source, target, at, color, duration, CHAIN_JAIL);

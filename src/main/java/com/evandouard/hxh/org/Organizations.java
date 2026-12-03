@@ -69,6 +69,9 @@ public final class Organizations extends SimpleJsonResourceReloadListener {
         // Une entité contrôlée (Illumi, Pitou, Shalnark…) est dans l'équipe de son maître : mêmes organisations, mêmes ennemis
         net.minecraft.world.entity.LivingEntity master = depth < 3 ? com.evandouard.hxh.hatsu.Specials.masterOf(e) : null;
         if (master != null) return memberships(master, depth + 1);
+        // Illumi déguisé (Métamorphose) : les organisations de celui dont il a pris l'apparence
+        java.util.Set<String> disguised = com.evandouard.hxh.hatsu.Disguise.orgs(e);
+        if (disguised != null) return disguised;
         java.util.Set<String> out = new java.util.LinkedHashSet<>();
         if (e instanceof ServerPlayer sp) out.addAll(QuestManager.data(sp).organizations());
         boolean hasHunter = e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER);

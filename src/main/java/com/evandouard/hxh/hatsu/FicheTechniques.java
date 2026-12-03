@@ -159,14 +159,17 @@ public final class FicheTechniques {
             if (!(e instanceof Mob puppet)) return false;
             puppet.moveTo(tag.getDouble(LAST_KILL_X), tag.getDouble(LAST_KILL_Y), tag.getDouble(LAST_KILL_Z), caster.getYRot(), 0);
             puppet.setPersistenceRequired();
-            puppet.getPersistentData().putUUID(Specials.CONTROLLED_BY, caster.getUUID());
-            puppet.getPersistentData().putLong(Specials.CONTROLLED_UNTIL, level.getGameTime() + Math.round(600 * power));
             puppet.getPersistentData().putBoolean(PUPPET, true);
             level.addFreshEntity(puppet);
+            // contrôle sans limite de durée, 5 marionnettes au plus (la 6e défait la 1re), comme les aiguilles d'Illumi
+            if (!com.evandouard.hxh.control.ControlNeedles.plant(caster, puppet, PUPPETS_LIST, PUPPETS_MAX)) {
+                puppet.discard();
+                return false;
+            }
             tag.remove(LAST_KILL_TYPE);
             // marionnette lisible même sur un petit mob (taille minimale), et aura d'éclairs pour la distinguer de Terpsichora
-            NenFx.puppetStrings(puppet, NenFx.SPECIALIST, Math.round(600 * power), 1.0f);
-            NenFx.crackle(puppet, NenFx.SPECIALIST, Math.round(600 * power));
+            NenFx.puppetStrings(puppet, NenFx.SPECIALIST, 36000, 1.0f);
+            NenFx.crackle(puppet, NenFx.SPECIALIST, 36000);
             NenFx.flare(puppet, 1.0f, NenFx.SPECIALIST);
             Kinds.sound(puppet, SoundEvents.ZOMBIE_VILLAGER_CONVERTED);
             return true;
@@ -175,6 +178,9 @@ public final class FicheTechniques {
 
     /** Marionnette de Pitou : se défait (disparaît) quand le contrôle prend fin. */
     public static final String PUPPET = "hxh_pitou_puppet";
+    /** Marionnettes tenues par Pitou : sans limite de durée, 5 au plus. */
+    public static final String PUPPETS_LIST = "hxh_puppets";
+    public static final int PUPPETS_MAX = 5;
 
     // =====================================================================
     // Netero — Prière et attaque, mains de Kannon, Prière rapide

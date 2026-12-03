@@ -245,9 +245,43 @@ public final class Techniques {
     public static final Technique ILLUMI_NEEDLE = register(new Strike("illumi_needle", NenType.MANIPULATOR, 25, 100,
             12, 0.97, 3f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 2), new Effect(MobEffects.CONFUSION, 40, 0)),
             new Look(Style.NEEDLE, NenFx.MANIPULATOR, 1f), SoundEvents.ARROW_HIT));
+    /**
+     * Aiguilles de métamorphose d'Illumi. Normalement : Résistance et Force 15 s. Accroupi : il se plante les aiguilles
+     * pour prendre, 60 s, le physique et les organisations du joueur ou de l'entité visé (Gon, Netero…) ; seul un
+     * Gyo très avancé perce la supercherie. Accroupi pendant un déguisement : il reprend sa vraie apparence.
+     */
     public static final Technique ILLUMI_TRANSFORM = register(new SelfBuff("illumi_transform", NenType.MANIPULATOR, 50, 600,
             List.of(new Effect(MobEffects.DAMAGE_RESISTANCE, 300, 0), new Effect(MobEffects.DAMAGE_BOOST, 300, 0)),
-            new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), SoundEvents.ZOMBIE_VILLAGER_CURE)).requiresNenLevel(10);
+            new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), SoundEvents.ZOMBIE_VILLAGER_CURE) {
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.disguise", 12, Disguise.TICKS / 20);
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!caster.isShiftKeyDown()) return super.perform(caster, power);
+            if (!Disguise.key(caster).isEmpty()) {
+                Disguise.end(caster);
+                tell(caster, "message.hxh.disguise_off");
+                return true;
+            }
+            LivingEntity target = Targeting.inFront(caster, 12, 0.9);
+            if (target == null || !Disguise.start(caster, target)) {
+                tell(caster, "message.hxh.disguise_no_target");
+                return false;
+            }
+            showSelf(new Look(Style.NEEDLE_CROWN, NenFx.DARK, 1f), caster, 40);
+            sound(caster, SoundEvents.ZOMBIE_VILLAGER_CURE);
+            tell(caster, "message.hxh.disguise_on");
+            return true;
+        }
+    }).requiresNenLevel(10);
+
+    private static void tell(LivingEntity caster, String key) {
+        if (caster instanceof net.minecraft.world.entity.player.Player p)
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable(key), true);
+    }
 
     // ---------- Neferpitou : spécialiste ----------
     /** Liste des mobs et joueurs tenus par les fils de Terpsichora (5 au plus). */

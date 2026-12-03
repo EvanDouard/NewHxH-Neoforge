@@ -749,6 +749,10 @@ public final class NenFxClient {
             yoyo(c, f, age);
             return;
         }
+        if (variant == NenFx.CHAIN_SWEEP) {
+            chainSweep(c, f, age);
+            return;
+        }
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
         // Les chaînes de Nen ne se voient qu'avec le Gyo (ou si on est celui qui les tient)
@@ -885,6 +889,53 @@ public final class NenFxClient {
     }
 
     /** Fils de Nen (Machi, toiles) : fils fins et brillants qui se tendent puis enserrent, sans maillons. */
+    /** Fait tourner un vecteur horizontal vers la droite de {@code deg} degrés (négatif : vers la gauche). */
+    private static Vec3 yawRight(Vec3 v, double deg) {
+        double r = Math.toRadians(deg), cs = Math.cos(r), sn = Math.sin(r);
+        return new Vec3(v.x * cs - v.z * sn, v.y, v.z * cs + v.x * sn);
+    }
+
+    /**
+     * Balayage de Chain Throw : la chaîne part sur la gauche du lanceur et fouette vers sa droite (de -70° à +70°),
+     * le bout en avance et le reste de la chaîne qui traîne derrière, puis elle revient.
+     */
+    private static void chainSweep(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        if (!SensesClient.localGyo() && src != Minecraft.getInstance().player) return;
+        Vec3 from = src != null ? hand(src, c.pt) : f.at;
+        Vec3 d = f.at.subtract(from);
+        Vec3 flat = new Vec3(d.x, 0, d.z);
+        double len = flat.length();
+        if (len < 0.5) return;
+        flat = flat.scale(1 / len);
+        float fade = age > f.duration - 4 ? Math.max(0, (f.duration - age) / 4f) : 1f;
+        float out = ease(age / 2f) * (1f - ease((age - 10f) / 4f));
+        if (out < 0.01f) return;
+        double angle = -70 + 140 * ease(age / 8f); // la pointe passe de la gauche à la droite
+        double reach = len * out;
+        float linkLen = 0.26f, step = 0.19f;
+        Vec3[] n = normals(flat);
+        Vec3 prev = from;
+        for (int i = 0; ; i++) {
+            double s0 = i * step + linkLen / 2;
+            if (s0 > reach) break;
+            double u = s0 / len;
+            // la chaîne traîne : plus on s'éloigne de la main, plus l'angle est en retard sur la pointe
+            Vec3 dir = yawRight(flat, angle - 38 * u * (1 - ease((age - 8f) / 4f)));
+            Vec3 p = from.add(dir.scale(s0)).add(0, Math.sin(u * Math.PI) * 0.15, 0);
+            Vec3 tangent = p.subtract(prev);
+            tangent = tangent.lengthSqr() < 1e-6 ? dir : tangent.normalize();
+            link(c, p, tangent, i % 2 == 0 ? n[0] : n[1], linkLen, 0.13f, f.color, fade);
+            prev = p;
+        }
+        Mesh3D.sphere(mesh(c), Mesh3D.solid(mesh(c)), prev, 0.1f, 0xD8DCE6, fade, 5, 8, null, true, false);
+        // à l'impact (milieu du balayage), une onde au sol devant le lanceur
+        if (!f.impactDone && age >= 4f) {
+            f.impactDone = true;
+            PENDING.add(localFx(NenFx.Kind.SHOCKWAVE, from.add(flat.scale(len * 0.6)).add(0, -1.2, 0), 0.9f, f.color, 8));
+        }
+    }
+
     /** Yoyo de Nen : le disque file vers la cible, claque, et revient à la main en tirant son fil. */
     private static void yoyo(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);

@@ -402,7 +402,7 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
-    public static void chainThrowAlternatesLineAndWhipHittingEverything(GameTestHelper helper) {
+    public static void chainThrowAlternatesWhipAreaAndStraightSingleTarget(GameTestHelper helper) {
         var kura = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 5, 1, 1);
         var onLine = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 5);
         var behind = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 5, 1, 8);
@@ -417,7 +417,8 @@ public final class CharacterMobTests {
         var tech = com.evandouard.hxh.hatsu.Characters.KURAPIKA_CHAIN_THROW;
         float a = onLine.getHealth(), b = behind.getHealth(), c = side.getHealth();
         helper.assertTrue(tech.perform(kura, 1f), "fouet lancé");
-        helper.assertTrue(onLine.getHealth() < a && side.getHealth() < c, "le fouet balaie tout l'arc devant");
+        helper.assertTrue(onLine.getHealth() < a && side.getHealth() < c && behind.getHealth() < b, "le fouet balaie tout l'arc devant");
+        float whipLoss = a - onLine.getHealth();
         onLine.setHealth(a); behind.setHealth(b); side.setHealth(c);
         // le second tir attend la fin de l'invulnérabilité des porcs touchés par le fouet
         var posLine = onLine.position();
@@ -429,9 +430,9 @@ public final class CharacterMobTests {
             onLine.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
             behind.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
             helper.assertTrue(tech.perform(kura, 1f), "tir droit lancé");
-            helper.assertTrue(onLine.getHealth() < a && behind.getHealth() < b, "le tir droit touche tout ce qui est sur la ligne : ligne " + onLine.getHealth() + "/" + a + " derrière "
-                    + behind.getHealth() + "/" + b + " vivants " + onLine.isAlive() + behind.isAlive() + " pos " + onLine.position()
-                    + " " + behind.position() + " kura " + kura.position() + " yaw " + kura.getYRot());
+            helper.assertTrue(onLine.getHealth() < a, "le tir droit touche le premier sur la ligne");
+            helper.assertTrue(behind.getHealth() == b, "le tir droit ne traverse pas : celui de derrière est épargné");
+            helper.assertTrue(a - onLine.getHealth() > whipLoss, "le tir droit fait plus mal que le fouet : " + (a - onLine.getHealth()) + " contre " + whipLoss);
             helper.assertTrue(side.getHealth() == c, "le tir droit ne touche pas ce qui est sur le côté");
             helper.succeed();
         });
