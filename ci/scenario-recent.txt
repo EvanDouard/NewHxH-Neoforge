@@ -57,5 +57,30 @@ shot 99zzt_docteur_blythe_sur_mob
 camera first
 release key.hxh.cast
 wait 10
+# --- Terpsichora sur un mob : les fils doivent rester bien après 10 s (jusqu'à la libération) ---
+cmd kill @e[type=minecraft:pig]
+cmd hunter nen refill
+cmd hunter hatsu set neferpitou
+cmd hunter hatsu select pitou_terpsichora
+cmd summon minecraft:pig ~ ~ ~3 {NoAI:1b}
+clearchat
+wait 40
+key key.hxh.cast
+wait 300
+camera back
+wait 2
+shot 99zzu_terpsichora_fils_apres_15s
+camera first
+# --- Renvoi de projectile d'Hisoka : une masse d'aura tenue entre les mains ---
+cmd kill @e[type=minecraft:pig]
+cmd hunter nen refill
+cmd hunter hatsu set hisoka
+cmd hunter hatsu select hisoka_projectile_return
+key key.hxh.cast
+wait 30
+camera back
+wait 2
+shot 99zzv_hisoka_masse_daura
+camera first
 cmd gamemode creative
 quit
