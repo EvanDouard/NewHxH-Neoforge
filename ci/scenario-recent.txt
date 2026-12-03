@@ -202,4 +202,15 @@ release key.hxh.cast
 wait 5
 look 0 0
 cmd gamemode creative
+# métamorphose d'Illumi : le corps copié doit se voir (squelette, puis Gon)
+cmd hunter disguise minecraft:skeleton
+camera back
+wait 15
+clearchat
+shot 99zzzi_metamorphose_squelette
+cmd hunter disguise hxh:gon
+wait 15
+shot 99zzzj_metamorphose_gon
+cmd hunter disguise clear
+camera first
 quit

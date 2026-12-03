@@ -239,6 +239,15 @@ public final class HunterCommand {
                                             p.blockPosition().offset(0, 0, 6), IntegerArgumentType.getInteger(ctx, "tier"), false) != null ? 1 : 0;
                                 }))))
                 // Familles : liste ; fixer la famille d'un joueur (admin)
+                .then(Commands.literal("disguise").requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("clear").executes(ctx -> {
+                            com.evandouard.hxh.hatsu.Disguise.end(ctx.getSource().getPlayerOrException());
+                            return 1;
+                        }))
+                        .then(Commands.argument("type", StringArgumentType.greedyString()).executes(ctx -> {
+                            String type = StringArgumentType.getString(ctx, "type");
+                            return com.evandouard.hxh.hatsu.Disguise.startAs(ctx.getSource().getPlayerOrException(), type, type) ? 1 : 0;
+                        })))
                 .then(Commands.literal("family")
                         .then(Commands.literal("list").executes(ctx -> {
                             ctx.getSource().sendSuccess(() -> Component.translatable("family.hxh.list",

@@ -74,6 +74,20 @@ public final class Disguise {
         return remember(caster, target) && apply(caster);
     }
 
+    /** Dev/CI : prend tout de suite l'apparence du type d'entité {@code typeKey} (ex. {@code hxh:gon}), sans organisations. */
+    public static boolean startAs(LivingEntity caster, String typeKey, String name) {
+        if (!(caster.level() instanceof ServerLevel level)) return false;
+        var tag = caster.getPersistentData();
+        tag.putString(MEM_KEY, typeKey);
+        tag.putString(MEM_NAME, name);
+        tag.put(MEM_ORGS, new ListTag());
+        tag.putString(KEY, typeKey);
+        tag.putLong(UNTIL, level.getGameTime() + TICKS);
+        tag.put(ORGS, new ListTag());
+        broadcast(caster, typeKey);
+        return true;
+    }
+
     /** Reprend sa vraie apparence. */
     public static void end(LivingEntity caster) {
         var tag = caster.getPersistentData();

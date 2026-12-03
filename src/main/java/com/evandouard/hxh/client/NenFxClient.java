@@ -96,9 +96,9 @@ public final class NenFxClient {
             boolean all = p.size() > 1.5f;
             Vec3 where = new Vec3(p.x(), p.y(), p.z());
             ACTIVE.removeIf(f -> (f.source == p.source()
-                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK
+                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL
                     || f.kind == NenFx.Kind.SPRITE
-                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK))
+                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL))
                     // changement de kit : les images posées au sol par ce personnage (démons, soldats…) partent aussi
                     || (all && f.kind == NenFx.Kind.SPRITE && f.source < 0 && f.at.distanceToSqr(where) < 30 * 30));
             return;
