@@ -154,13 +154,11 @@ public final class FicheTechniquesTests {
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
         var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1); // au sol, immobile : le chemin existe
         master.setNoAi(true);
-        var pig = helper.spawn(EntityType.PIG, 14, 1, 1);
+        var pig = helper.spawn(EntityType.PIG, 6, 1, 6); // à 7 blocs : au-delà de la distance de suivi (6), dans la structure
         pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
         pig.getPersistentData().putLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL, Long.MAX_VALUE / 4);
-        helper.succeedWhen(() -> helper.assertTrue(pig.distanceTo(master) < 9, "le mob contrôlé rejoint son maître : " + pig.distanceTo(master)
-                + " pig " + pig.position() + " sol " + pig.onGround() + " ia " + pig.isNoAi() + " vivant " + pig.isAlive() + " tick " + pig.tickCount
-                + " chemin " + (pig.getNavigation().createPath(master, 1) != null) + " enCours " + pig.getNavigation().isInProgress()
-                + " maitre " + com.evandouard.hxh.hatsu.Specials.masterOf(pig) + " cible " + pig.getTarget()));
+        helper.succeedWhen(() -> helper.assertTrue(pig.distanceTo(master) < 5.5, "le mob contrôlé rejoint son maître : " + pig.distanceTo(master)
+                + " sol " + pig.onGround() + " tick " + pig.tickCount + " enCours " + pig.getNavigation().isInProgress()));
     }
 
     /** Netero : Troisième main remplit la Prière ; Prière rapide remet les autres techniques à zéro. */

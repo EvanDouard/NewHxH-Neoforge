@@ -117,7 +117,7 @@ shot 99zzx_chaine_balayage_debut
 wait 2
 clearchat
 shot 99zzx2_chaine_balayage_milieu
-wait 60
+wait 110
 cmd kill @e[type=minecraft:villager]
 cmd summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
 cmd summon minecraft:villager ~ ~ ~8 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
