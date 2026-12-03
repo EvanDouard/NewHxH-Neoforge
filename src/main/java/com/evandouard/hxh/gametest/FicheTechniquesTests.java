@@ -149,6 +149,7 @@ public final class FicheTechniquesTests {
             helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "expiré après 60 s");
             helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "expiré : organisations rendues");
             target.discard();
+            illumi.discard(); // déguisé en Ryodan, il aurait attiré les personnages des tests voisins
             helper.succeed();
         });
     }
