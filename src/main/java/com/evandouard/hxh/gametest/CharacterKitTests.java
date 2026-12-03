@@ -253,9 +253,14 @@ public final class CharacterKitTests {
         close.setNoGravity(true);
         close.setPos(close.getX(), killua.getY(), close.getZ());
         killua.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 100, 2)); // Godspeed
-        com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.perform(killua, 1f);
-        helper.assertTrue(close.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN) || close.isDeadOrDying()
-                || close.getHealth() < close.getMaxHealth(), "Le poing électrique touche");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.KILLUA_ELECTRIC_FIST.perform(killua, 1f), "Le poing se charge");
+        helper.assertTrue(com.evandouard.hxh.hatsu.LoadedFist.isLoaded(killua), "la main est chargée");
+        helper.assertFalse(close.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "rien ne part tant qu'on ne frappe pas");
+        // le prochain coup décharge à l'impact
+        close.hurt(killua.damageSources().mobAttack(killua), 3f);
+        helper.assertTrue(close.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN) || close.isDeadOrDying(),
+                "Le poing électrique paralyse à l'impact");
+        helper.assertFalse(com.evandouard.hxh.hatsu.LoadedFist.isLoaded(killua), "la charge est consommée par le coup");
         helper.succeed();
     }
 

@@ -16,6 +16,8 @@ import software.bernie.geckolib.model.data.EntityModelData;
  * texture d'expression {@code <id>_froid} si elle existe (regard d'assassin de Killua).
  */
 public class CharacterGeoModel extends GeoModel<CharacterEntity> {
+    private static final java.util.Map<ResourceLocation, Boolean> NEON = new java.util.HashMap<>();
+
     @Override
     public ResourceLocation getModelResource(CharacterEntity e) {
         return NpcGeoModel.geo(e.modelId());
@@ -23,6 +25,12 @@ public class CharacterGeoModel extends GeoModel<CharacterEntity> {
 
     @Override
     public ResourceLocation getTextureResource(CharacterEntity e) {
+        // Godspeed : variante néon du modèle (même modèle, contours et lignes de néon bleu), si le personnage en a une
+        var speed = e.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        if (speed != null && speed.getAmplifier() >= 2) {
+            ResourceLocation neon = NpcGeoModel.texture(e.modelId() + "_neon");
+            if (NEON.computeIfAbsent(neon, r -> Minecraft.getInstance().getResourceManager().getResource(r).isPresent())) return neon;
+        }
         if (e.isAggressive()) {
             ResourceLocation cold = NpcGeoModel.texture(e.modelId() + "_froid");
             if (Minecraft.getInstance().getResourceManager().getResource(cold).isPresent()) return cold;

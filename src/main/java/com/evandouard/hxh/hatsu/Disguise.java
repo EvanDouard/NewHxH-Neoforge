@@ -66,7 +66,13 @@ public final class Disguise {
         tag.putLong(UNTIL, level.getGameTime() + TICKS);
         tag.put(ORGS, tag.getList(MEM_ORGS, Tag.TAG_STRING).copy());
         broadcast(caster, tag.getString(KEY));
+        showBar(caster);
         return true;
+    }
+
+    private static void showBar(LivingEntity caster) {
+        com.evandouard.hxh.network.StateHud.show(caster, "transformation",
+                net.minecraft.network.chat.Component.translatable("hud.hxh.state.transformation"), TICKS, 0x9B59D0);
     }
 
     /** Copie puis prend tout de suite l'apparence de {@code target}. */
@@ -85,6 +91,7 @@ public final class Disguise {
         tag.putLong(UNTIL, level.getGameTime() + TICKS);
         tag.put(ORGS, new ListTag());
         broadcast(caster, typeKey);
+        showBar(caster);
         return true;
     }
 
@@ -96,6 +103,7 @@ public final class Disguise {
         tag.remove(UNTIL);
         tag.remove(ORGS);
         broadcast(caster, "");
+        com.evandouard.hxh.network.StateHud.clear(caster, "transformation");
     }
 
     /** Clé de l'apparence copiée, ou « » si l'entité n'est pas déguisée (ou si le déguisement a expiré). */

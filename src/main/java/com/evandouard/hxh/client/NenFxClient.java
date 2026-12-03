@@ -55,6 +55,8 @@ public final class NenFxClient {
         Vec3 offset, dir;
         /** Godspeed : positions récentes du corps (et leur instant), pour des traînées qui suivent la trajectoire. */
         java.util.ArrayDeque<double[]> trail;
+        /** Godspeed : images rémanentes (x, y, z, orientation, instant), style Sandevistan. */
+        java.util.ArrayDeque<double[]> ghosts;
         boolean impactDone;
 
         Fx(NenFx.Payload p, long start) {
@@ -726,11 +728,49 @@ public final class NenFxClient {
                 }
             }
         }
+        if (longCharge) afterimages(c, f, src, base);
         for (int k = 0; k < (longCharge ? 6 : 3); k++) {
             int s = f.seed + frame * 13 + k * 101;
             Vec3 a = base.add((hash(s, 1) - 0.5) * w * 1.4, hash(s, 2) * h, (hash(s, 3) - 0.5) * w * 1.4);
             Vec3 b = a.add((hash(s, 4) - 0.5) * 0.9, (hash(s, 5) - 0.5) * 0.9, (hash(s, 6) - 0.5) * 0.9);
             zigzag(c, a, b, 4, 0.15f, s, 0.07f, f.color, 0.9f);
+        }
+    }
+
+    /** Durée de vie (ticks) et nombre maximal des images rémanentes du Godspeed. */
+    private static final float GHOST_TICKS = 50f;
+    private static final int GHOST_MAX = 9;
+
+    /**
+     * Godspeed façon Sandevistan : toutes les quelques ticks de mouvement, une silhouette néon de Killua reste sur
+     * place quelques secondes en s'estompant.
+     */
+    private static void afterimages(Ctx c, Fx f, Entity src, Vec3 base) {
+        float now = c.now + c.pt;
+        if (f.ghosts == null) f.ghosts = new java.util.ArrayDeque<>();
+        double[] last = f.ghosts.peekLast();
+        float yawNow = src instanceof LivingEntity l ? Mth.lerp(c.pt, l.yBodyRotO, l.yBodyRot) : src.getYRot();
+        if (last == null || (now - last[4] > 2.5f && Math.abs(last[0] - base.x) + Math.abs(last[2] - base.z) > 0.45))
+            f.ghosts.addLast(new double[]{base.x, base.y, base.z, yawNow, now});
+        while (!f.ghosts.isEmpty() && (now - f.ghosts.peekFirst()[4] > GHOST_TICKS || f.ghosts.size() > GHOST_MAX)) f.ghosts.pollFirst();
+        Mesh3D.Ctx m = mesh(c);
+        float h = src.getBbHeight();
+        int rgb = f.color & 0xFFFFFF;
+        for (double[] g : f.ghosts) {
+            float life = 1f - (now - (float) g[4]) / GHOST_TICKS;
+            if (life <= 0.02f) continue;
+            float alpha = 0.5f * life * life;
+            float yaw = (float) g[3] * Mth.DEG_TO_RAD;
+            Vec3 o = new Vec3(g[0], g[1], g[2]);
+            Vec3 side = new Vec3(Mth.cos(yaw), 0, Mth.sin(yaw)), fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+            java.util.function.BiFunction<Double, Double, Vec3> at = (sx, y) -> o.add(side.scale(sx)).add(0, y * h, 0);
+            var vc = Mesh3D.glow(m);
+            Mesh3D.sphere(m, vc, at.apply(0.0, 0.88), h * 0.12f, rgb, alpha, 5, 6, null, false, true);
+            Mesh3D.tube(m, vc, List.of(at.apply(0.0, 0.7), at.apply(0.0, 0.4)), h * 0.12f, h * 0.1f, rgb, alpha, 6, false);
+            for (int k = -1; k <= 1; k += 2) {
+                Mesh3D.tube(m, vc, List.of(at.apply(k * 0.09, 0.4), at.apply(k * 0.09, 0.0)), h * 0.065f, h * 0.05f, rgb, alpha, 5, false);
+                Mesh3D.tube(m, vc, List.of(at.apply(k * 0.2, 0.68), at.apply(k * 0.22, 0.4).add(fwd.scale(0.1))), h * 0.05f, h * 0.04f, rgb, alpha, 5, false);
+            }
         }
     }
 

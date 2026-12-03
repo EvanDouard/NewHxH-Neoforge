@@ -1086,10 +1086,16 @@ public final class Characters {
             5.0, 0.9, 7f, 0.8f, List.of(), new Look(Style.YOYO, NEON_BLUE, 1f), SoundEvents.PLAYER_ATTACK_KNOCKBACK))
             .costs(KitBars.ELECTRICITY, 10);
 
-    /** Poing électrique de Killua : un coup chargé d'électricité qui paralyse un instant. */
-    public static final Technique KILLUA_ELECTRIC_FIST = register(new Techniques.Strike("killua_electric_fist", TRANSMUTER, 20, 140,
-            3.5, 0.85, 9f, 0.3f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 40, 4)),
-            new Look(Style.CRACKLE, NenFx.TRANSMUTER, 1.4f), SoundEvents.LIGHTNING_BOLT_THUNDER) {
+    /**
+     * Poing électrique de Killua : seulement en Godspeed, la technique charge la main d'électricité (orbe néon dans la
+     * main) ; le prochain coup porté la décharge à l'impact (paralysie, image d'impact). Voir {@link LoadedFist}.
+     */
+    public static final Technique KILLUA_ELECTRIC_FIST = register(new Technique("killua_electric_fist", TRANSMUTER, 20, 140) {
+        @Override
+        public double aiRange() {
+            return 3.5;
+        }
+
         /** Seulement en Godspeed : la paralysie vient de l'électricité accumulée par le réflexe. */
         @Override
         public String entityRefusal(LivingEntity caster) {
@@ -1098,7 +1104,9 @@ public final class Characters {
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            return Techniques.inGodspeed(caster) && super.perform(caster, power);
+            if (!Techniques.inGodspeed(caster)) return false;
+            LoadedFist.load(caster, NEON_BLUE);
+            return true;
         }
     }).costs(KitBars.ELECTRICITY, 25);
 
@@ -1148,7 +1156,8 @@ public final class Characters {
             var d = data(owner);
             if (d.kitValue(KitBars.ELECTRICITY) < 2) return amount;
             d.addKitValue(KitBars.ELECTRICITY, -2, KitBars.ELECTRICITY_MAX);
-            NenFx.mark(owner, target, NenFx.TRANSMUTER, 10);
+            // petites étincelles néon sur la cible, comme si elle prenait une décharge
+            NenFx.crackle(target, NEON_BLUE, 8);
             return amount * 1.15f;
         }
     };
