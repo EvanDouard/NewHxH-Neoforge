@@ -105,6 +105,8 @@ public final class FicheTechniquesTests {
         kit(illumi, NenType.MANIPULATOR, "illumi");
         Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
         kit(target, NenType.TRANSMUTER, "feitan"); // membre du Ryodan
+        illumi.setInvulnerable(true); // sinon les personnages des tests voisins (Association) les prennent pour cible
+        target.setInvulnerable(true);
         helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(target).contains("ryodan"), "la cible est du Ryodan");
         helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "Illumi n'en est pas, avant");
         helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM.perform(illumi, 1f), "sans accroupi : les aiguilles de force (inchangé)");
@@ -125,6 +127,8 @@ public final class FicheTechniquesTests {
         illumi.getPersistentData().putLong(com.evandouard.hxh.hatsu.Disguise.UNTIL, helper.getLevel().getGameTime() - 1);
         helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "expiré après 60 s");
         helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "expiré : organisations rendues");
+        illumi.discard();
+        target.discard();
         helper.succeed();
     }
 
@@ -149,24 +153,22 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
-    /** Un mob contrôlé qui n'a rien à combattre se met en marche vers son maître (le tick est appelé à la main : les mobs de test ne tournent pas). */
+    /** Un mob contrôlé qui n'a rien à combattre suit son maître : il marche au-delà de 6 blocs, s'arrête près de lui, le rejoint au-delà de 24. */
     @GameTest(template = "empty", timeoutTicks = 20)
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
-        var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1); // au sol, immobile : le chemin existe
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(2 * 2) == com.evandouard.hxh.hatsu.Specials.Follow.STOP, "à 2 blocs : il s'arrête");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(4 * 4) == com.evandouard.hxh.hatsu.Specials.Follow.NONE, "à 4 blocs : il continue ce qu'il fait");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(10 * 10) == com.evandouard.hxh.hatsu.Specials.Follow.WALK, "à 10 blocs : il marche vers son maître");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.followAction(30 * 30) == com.evandouard.hxh.hatsu.Specials.Follow.TELEPORT, "à 30 blocs : il le rejoint");
+        // et sans ennemi à portée, le tick ne lui donne aucune cible
+        var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1);
         master.setNoAi(true);
-        var pig = helper.spawn(EntityType.PIG, 6, 1, 6); // à 7 blocs : au-delà de la distance de suivi (6)
+        var pig = helper.spawn(EntityType.PIG, 6, 1, 6);
         pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
         pig.getPersistentData().putLong(com.evandouard.hxh.hatsu.Specials.CONTROLLED_UNTIL, Long.MAX_VALUE / 4);
-        pig.setOnGround(true);
         pig.tickCount = 20;
         com.evandouard.hxh.hatsu.Specials.tickControlled(pig);
-        helper.assertTrue(pig.getNavigation().isInProgress(), "le mob contrôlé se met en marche vers son maître");
         helper.assertTrue(pig.getTarget() == null, "il ne vise personne : rien à combattre");
-        // près de son maître (moins de 3 blocs), il s'arrête
-        pig.setPos(master.getX() + 1, master.getY(), master.getZ() + 1);
-        pig.tickCount = 40;
-        com.evandouard.hxh.hatsu.Specials.tickControlled(pig);
-        helper.assertFalse(pig.getNavigation().isInProgress(), "arrivé près du maître, il s'arrête");
         helper.succeed();
     }
 

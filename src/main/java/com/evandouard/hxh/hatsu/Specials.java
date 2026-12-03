@@ -488,17 +488,26 @@ public final class Specials {
         mob.setTarget(best);
         // 3) rien à combattre : il suit son maître (se rapproche au-delà de 6 blocs, le rejoint s'il est trop loin)
         if (best == null && masterEntity != null && masterEntity.level() == mob.level()) {
-            double dist2 = mob.distanceToSqr(masterEntity);
-            if (dist2 > FOLLOW_TELEPORT * FOLLOW_TELEPORT) {
-                mob.getNavigation().stop();
-                mob.teleportTo(masterEntity.getX() + (mob.getRandom().nextDouble() - 0.5) * 3, masterEntity.getY(),
-                        masterEntity.getZ() + (mob.getRandom().nextDouble() - 0.5) * 3);
-            } else if (dist2 > FOLLOW_NEAR * FOLLOW_NEAR) {
-                mob.getNavigation().moveTo(masterEntity, 1.3);
-            } else if (dist2 < 9) {
-                mob.getNavigation().stop();
+            switch (followAction(mob.distanceToSqr(masterEntity))) {
+                case TELEPORT -> {
+                    mob.getNavigation().stop();
+                    mob.teleportTo(masterEntity.getX() + (mob.getRandom().nextDouble() - 0.5) * 3, masterEntity.getY(),
+                            masterEntity.getZ() + (mob.getRandom().nextDouble() - 0.5) * 3);
+                }
+                case WALK -> mob.getNavigation().moveTo(masterEntity, 1.3);
+                case STOP -> mob.getNavigation().stop();
+                default -> { }
             }
         }
+    }
+
+    public enum Follow { NONE, WALK, STOP, TELEPORT }
+
+    /** Que fait un mob contrôlé, sans ennemi, à cette distance (au carré) de son maître ? */
+    public static Follow followAction(double distSqr) {
+        if (distSqr > FOLLOW_TELEPORT * FOLLOW_TELEPORT) return Follow.TELEPORT;
+        if (distSqr > FOLLOW_NEAR * FOLLOW_NEAR) return Follow.WALK;
+        return distSqr < 9 ? Follow.STOP : Follow.NONE;
     }
 
     /** Un mob contrôlé sans ennemi suit son maître : il s'en approche au-delà de {@code FOLLOW_NEAR} blocs, se téléporte au-delà de {@code FOLLOW_TELEPORT}. */
