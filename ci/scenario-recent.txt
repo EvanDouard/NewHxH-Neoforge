@@ -212,5 +212,30 @@ cmd hunter disguise hxh:gon
 wait 15
 shot 99zzzj_metamorphose_gon
 cmd hunter disguise clear
+# Killua : Godspeed (images rémanentes), puis Poing électrique chargé dans la main
+cmd hunter hatsu set killua
+cmd hunter nen refill
+cmd hunter hatsu select killua_godspeed
+cmd hunter hatsu cast
+camera back
+cmd tp @s ~1 ~ ~
+wait 3
+cmd tp @s ~1 ~ ~
+wait 3
+cmd tp @s ~1 ~ ~
+wait 3
+cmd tp @s ~1 ~ ~
+wait 3
+clearchat
+shot 99zzzk_godspeed_images_remanentes
+cmd hunter nen refill
+cmd hunter hatsu select killua_electric_fist
+cmd hunter hatsu cast
 camera first
+wait 6
+clearchat
+shot 99zzzl_poing_electrique_charge_main
+camera back
+wait 2
+shot 99zzzm_poing_electrique_charge_vue_externe
 quit

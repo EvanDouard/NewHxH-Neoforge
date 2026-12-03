@@ -146,6 +146,8 @@ public final class CharacterKitTests {
         ownArrow.setOwner(killua);
         helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KILLUA_FASTER.perform(killua, 1f), "Faster ! Faster ! part");
         helper.assertTrue(com.evandouard.hxh.hatsu.TimeSlow.active(killua), "La bulle est ouverte");
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)
+                && player.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN), "Un joueur dans la bulle est freiné (Lenteur + Fatigue)");
         // la bulle suit le lanceur : on la met à jour comme le fait le serveur à chaque tick
         helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(killua), "Killua agit normalement");
         helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(far), "Hors du rayon : temps normal");

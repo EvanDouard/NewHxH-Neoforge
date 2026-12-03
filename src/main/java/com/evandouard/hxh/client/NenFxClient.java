@@ -1020,14 +1020,32 @@ public final class NenFxClient {
         float fade = age > f.duration - 4 ? Math.max(0, (f.duration - age) / 4f) : 1f;
         float out = ease(age / 4f) * (1f - ease((age - 8f) / 6f)); // part, claque, revient
         Vec3 disc = from.add(d.scale(out));
-        ribbon(c, RenderType.eyes(GLOW), from, disc, 0.03f, 0xFFFFFFFF, fade * 0.9f);
         Vec3 axis = d.normalize();
         Mesh3D.Ctx m = mesh(c);
         int rgb = f.color & 0xFFFFFF;
-        Mesh3D.torus(m, Mesh3D.glow(m), disc, axis.cross(new Vec3(0, 1, 0)).lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : axis.cross(new Vec3(0, 1, 0)).normalize(),
-                0.2f, 0.07f, rgb, fade * 0.95f, 20, 6, false);
-        Mesh3D.sphere(m, Mesh3D.solid(m), disc, 0.1f, 0xE8F6FF, fade, 5, 8, null, true, false);
-        billboard(c, RenderType.eyes(GLOW), disc, 0.5f, age * 0.7f, 0xFF8FE3FF, fade * 0.5f);
+        // ficelle : un câble fin qui ploie légèrement, plus tendu à mesure que le yoyo file
+        List<Vec3> cord = new java.util.ArrayList<>();
+        double len = disc.subtract(from).length();
+        for (int i = 0; i <= 10; i++) {
+            double t = i / 10.0;
+            double sag = Math.sin(t * Math.PI) * 0.06 * (1 - out) + Math.sin(t * Math.PI) * Math.sin(age * 1.3 + t * 6) * 0.01;
+            cord.add(from.lerp(disc, t).add(0, -sag * Math.min(1, len), 0));
+        }
+        Mesh3D.tube(m, Mesh3D.solid(m), cord, 0.012f, 0.012f, 0xF2F6FF, fade, 4, false);
+        Mesh3D.tube(m, Mesh3D.glow(m), cord, 0.03f, 0.03f, rgb, fade * 0.35f, 5, false);
+        // le yoyo : deux flasques à rebord lumineux, un axe central, qui tourne autour de la ficelle
+        Vec3 side = axis.cross(new Vec3(0, 1, 0));
+        side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
+        Vec3 up = axis.cross(side).normalize();
+        double spin = age * 0.9;
+        Vec3 spinAxis = side.scale(Math.cos(spin)).add(up.scale(Math.sin(spin))); // l'axe du yoyo roule autour de la ficelle
+        Vec3 hub0 = disc.subtract(spinAxis.scale(0.06)), hub1 = disc.add(spinAxis.scale(0.06));
+        for (Vec3 face : new Vec3[]{hub0, hub1}) {
+            Mesh3D.torus(m, Mesh3D.glow(m), face, spinAxis, 0.17f, 0.035f, rgb, fade * 0.95f, 18, 5, false);
+            Mesh3D.torus(m, Mesh3D.solid(m), face, spinAxis, 0.12f, 0.03f, 0xD8E6F2, fade, 14, 5, true);
+        }
+        Mesh3D.tube(m, Mesh3D.solid(m), List.of(hub0, hub1), 0.05f, 0.05f, 0xFFFFFF, fade, 8, true);
+        billboard(c, RenderType.eyes(GLOW), disc, 0.4f, 0, 0xFF8FE3FF, fade * 0.3f);
         if (tgt != null && !f.impactDone && age >= 3f) {
             f.impactDone = true;
             PENDING.add(localFx(NenFx.Kind.IMPACT, to, 0.8f, f.color, 6));
