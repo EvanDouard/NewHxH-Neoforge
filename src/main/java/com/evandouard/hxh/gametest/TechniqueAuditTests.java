@@ -214,7 +214,7 @@ public final class TechniqueAuditTests {
             case "pitou_puppeteering" -> com.evandouard.hxh.hatsu.FicheTechniques.onKill(caster, target);
             case "netero_quick_prayer", "netero_third_hand" -> d.setKitValue(KitBars.PRAYER, 0);
             case "phinks_ripper_cyclotron" -> d.setKitValue(com.evandouard.hxh.hatsu.Specials.TURNS, 0);
-            case "killua_electric_fist" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+            case "killua_electric_fist", "killua_faster_faster" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                     net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 200, 2)); // seulement en Godspeed
             case "ging_copy" -> caster.getPersistentData().putString(com.evandouard.hxh.hatsu.Characters.GING_SEEN, "leorio_inner_blow");
             case "chrollo_skill_hunter" -> target.getPersistentData().putString(com.evandouard.hxh.hatsu.Specials.LAST_TECHNIQUE, "gon_paper");

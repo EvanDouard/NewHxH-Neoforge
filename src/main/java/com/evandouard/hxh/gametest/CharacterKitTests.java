@@ -105,19 +105,68 @@ public final class CharacterKitTests {
         helper.succeed();
     }
 
+    /** Godspeed : 1 minute de vitesse, sans plus ralentir le monde (c'est le rôle de Faster ! Faster !). */
     @GameTest(template = "empty")
-    public static void godspeedSlowsTheWorldExceptFastOnes(GameTestHelper helper) {
+    public static void godspeedLastsAMinuteAndFasterFasterNeedsIt(GameTestHelper helper) {
         Zombie killua = husk(helper, 0);
         hunter(killua, NenType.TRANSMUTER, "killua");
-        Zombie slow = husk(helper, 5);
-        Zombie fast = husk(helper, 6);
-        com.evandouard.hxh.stats.HunterStats.setLevel(fast, com.evandouard.hxh.data.Stat.SPEED, 90);
+        Zombie other = husk(helper, 5);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KILLUA_FASTER.entityRefusal(killua) != null, "Faster ! Faster ! : refusé hors Godspeed");
         helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KILLUA_GODSPEED.perform(killua, 1f), "Le Godspeed part");
-        helper.assertTrue(killua.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED), "Killua file");
-        helper.assertTrue(!killua.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Killua n'est pas ralenti");
-        helper.assertTrue(slow.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Le monde autour est ralenti");
-        helper.assertTrue(!fast.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Vitesse 90 : pas ralenti");
+        var speed = killua.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        helper.assertTrue(speed != null && speed.getDuration() >= 1100, "Godspeed : une minute (" + (speed == null ? 0 : speed.getDuration()) + ")");
+        helper.assertTrue(!other.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Le Godspeed seul ne ralentit plus personne");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KILLUA_FASTER.entityRefusal(killua) == null, "Faster ! Faster ! permis en Godspeed");
         helper.succeed();
+    }
+
+    /**
+     * Vrai ralentissement du temps : mobs, mobs à Nen, entités personnalisées, flèches (de squelette) et joueur — ceux
+     * de la bulle sautent des ticks, le lanceur, ses projectiles, les lointains et les joueurs (freinés par effets) non.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void fasterFasterSlowsEverythingInTheBubble(GameTestHelper helper) {
+        Zombie killua = husk(helper, 0);
+        hunter(killua, NenType.TRANSMUTER, "killua");
+        killua.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 200, 2));
+        java.util.List<net.minecraft.world.entity.Entity> inside = new java.util.ArrayList<>();
+        for (int i = 0; i < 8; i++) inside.add(husk(helper, 3)); // mobs classiques
+        Zombie nenMob = husk(helper, 3);
+        hunter(nenMob, NenType.ENHANCER, "gon"); // mob avec Nen
+        inside.add(nenMob);
+        var custom = helper.spawn(net.minecraft.world.entity.EntityType.byString("hxh:gon").orElseThrow(), 3, 1, 3); // entité personnalisée
+        inside.add(custom);
+        var customNen = helper.spawn(net.minecraft.world.entity.EntityType.byString("hxh:killua").orElseThrow(), 3, 1, 4); // personnalisée avec Nen
+        inside.add(customNen);
+        var far = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        far.setPos(far.getX() + 60, far.getY(), far.getZ());
+        var player = helper.makeMockServerPlayerInLevel();
+        var skelArrow = helper.spawn(net.minecraft.world.entity.EntityType.ARROW, 4, 2, 4);
+        var ownArrow = helper.spawn(net.minecraft.world.entity.EntityType.ARROW, 4, 2, 5);
+        ownArrow.setOwner(killua);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.KILLUA_FASTER.perform(killua, 1f), "Faster ! Faster ! part");
+        helper.assertTrue(com.evandouard.hxh.hatsu.TimeSlow.active(killua), "La bulle est ouverte");
+        // la bulle suit le lanceur : on la met à jour comme le fait le serveur à chaque tick
+        helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(killua), "Killua agit normalement");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(far), "Hors du rayon : temps normal");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(player), "Un joueur n'est pas gelé tick par tick");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(ownArrow), "Les projectiles de Killua vont à pleine vitesse");
+        int skipped = 0, kept = 0;
+        for (var e : inside) { if (com.evandouard.hxh.hatsu.TimeSlow.skipsTick(e)) skipped++; else kept++; }
+        helper.assertTrue(skipped > 0 && kept > 0, "Les entités de la bulle sautent des ticks (" + skipped + " sautent, " + kept + " tiquent)");
+        // une flèche dans la bulle avance bien plus lentement qu'une flèche hors de la bulle
+        skelArrow.setNoGravity(true);
+        skelArrow.setDeltaMovement(0.5, 0, 0);
+        var freeArrow = helper.spawn(net.minecraft.world.entity.EntityType.ARROW, 4, 2, 6);
+        freeArrow.setPos(freeArrow.getX() + 60, freeArrow.getY(), freeArrow.getZ());
+        freeArrow.setNoGravity(true);
+        freeArrow.setDeltaMovement(0.5, 0, 0);
+        double x0 = skelArrow.getX(), x1 = freeArrow.getX();
+        helper.runAfterDelay(24, () -> {
+            double slow = skelArrow.getX() - x0, free = freeArrow.getX() - x1;
+            helper.assertTrue(free > 3 && slow < free * 0.6, "Flèche ralentie dans la bulle : " + slow + " contre " + free + " dehors");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty")

@@ -39,7 +39,7 @@ public final class HatsuKits {
     public static final HatsuKit GON = playable("gon", ENHANCER, List.of(Passives.GON_WILD_INSTINCT),
             Techniques.GON_ROCK, Techniques.GON_SCISSORS, Techniques.GON_PAPER, Techniques.GON_ROCK_EPIC);
     public static final HatsuKit KILLUA = playable("killua", TRANSMUTER, List.of(Passives.ZOLDYCK_BODY, Characters.KILLUA_ELECTRIC_BODY),
-            Techniques.KILLUA_THUNDERBOLT, Techniques.KILLUA_GODSPEED,
+            Techniques.KILLUA_THUNDERBOLT, Techniques.KILLUA_GODSPEED, Techniques.KILLUA_FASTER,
             Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST, Characters.KILLUA_TASER);
     public static final HatsuKit KURAPIKA = playable("kurapika", CONJURER, List.of(), // passif retiré pour le moment (28 nov), à repenser
             Techniques.KURAPIKA_CHAIN_JAIL, Techniques.KURAPIKA_HOLY_CHAIN,

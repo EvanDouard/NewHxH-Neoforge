@@ -34,7 +34,7 @@ public final class NenAffinity {
         NenType EN = NenType.ENHANCER, TR = NenType.TRANSMUTER, CO = NenType.CONJURER, SP = NenType.SPECIALIST,
                 MA = NenType.MANIPULATOR, EM = NenType.EMITTER;
         two("gon_scissors", EN); two("gon_paper", EN);
-        two("killua_thunderbolt", EM); two("killua_godspeed", MA);
+        two("killua_thunderbolt", EM); two("killua_godspeed", MA); two("killua_faster_faster", MA);
         two("kurapika_chain_jail", MA); two("kurapika_holy_chain", EN);
         two("illumi_transform", TR);
         two("pitou_terpsichora", MA); two("pitou_doctor_blythe", CO);

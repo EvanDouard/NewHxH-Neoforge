@@ -89,13 +89,15 @@ public final class Techniques {
     /** Thunderbolt : maintenu, l'électricité frappe en continu ; plus on tient, plus ça coûte (voir {@link ThunderHold}). */
     public static final Technique KILLUA_THUNDERBOLT = register(new ThunderHold.Technique_("killua_thunderbolt", NenType.TRANSMUTER, 10, 120))
             .costs(KitBars.ELECTRICITY, 15);
-    /** Rayon, durée (ticks) et vitesse (niveau de la stat) au-delà de laquelle on échappe au ralentissement du Godspeed. */
-    public static final double GODSPEED_RADIUS = 50;
-    public static final int GODSPEED_TICKS = 200, GODSPEED_IMMUNE_SPEED = 90;
+    /** Durée du Godspeed : 1 minute. */
+    public static final int GODSPEED_TICKS = 1200;
+    /** Faster ! Faster ! : rayon (blocs), durée (ticks) et rythme (1 tick sur N) du temps ralenti. */
+    public static final double FASTER_RADIUS = 24;
+    public static final int FASTER_TICKS = 200, FASTER_PERIOD = 4;
 
     /**
-     * Godspeed : Killua file (Vitesse III) et le monde autour de lui se ralentit (50 blocs, Lenteur IV 10 s), sauf ceux
-     * qui sont eux-mêmes en Godspeed ou dont la Vitesse est de 90 ou plus.
+     * Godspeed : Killua file (Vitesse III) pendant 1 minute, contour bleu néon parcouru d'éclairs et barre de durée à
+     * l'écran. Il ouvre l'accès à Faster ! Faster !, au Poing électrique et au Taser.
      */
     public static final Technique KILLUA_GODSPEED = register(new SelfBuff("killua_godspeed", NenType.TRANSMUTER, 50, 600,
             List.of(new Effect(MobEffects.MOVEMENT_SPEED, GODSPEED_TICKS, 2)),
@@ -105,17 +107,39 @@ public final class Techniques {
             super.perform(caster, power);
             // contour bleu néon parcouru d'éclairs tant que le Godspeed dure
             NenFx.crackle(caster, Characters.NEON_BLUE, GODSPEED_TICKS);
-            for (LivingEntity e : caster.level().getEntitiesOfClass(LivingEntity.class,
-                    caster.getBoundingBox().inflate(GODSPEED_RADIUS), x -> x != caster && x.isAlive() && !x.isSpectator())) {
-                var speed = e.getEffect(MobEffects.MOVEMENT_SPEED);
-                boolean inGodspeed = speed != null && speed.getAmplifier() >= 2;
-                if (inGodspeed || com.evandouard.hxh.stats.HunterStats.get(e).level(com.evandouard.hxh.data.Stat.SPEED) >= GODSPEED_IMMUNE_SPEED)
-                    continue;
-                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, GODSPEED_TICKS, 3, false, false, true), caster);
-            }
+            com.evandouard.hxh.network.StateHud.show(caster, "godspeed",
+                    net.minecraft.network.chat.Component.translatable("hud.hxh.state.godspeed"), GODSPEED_TICKS, Characters.NEON_BLUE & 0xFFFFFF);
             return true;
         }
     }).costs(KitBars.ELECTRICITY, 40).requiresNenLevel(10);
+
+    /**
+     * Faster ! Faster ! : seulement en Godspeed. Le temps ralentit autour de Killua pendant 10 s ({@link TimeSlow}) : tout
+     * ce qui bouge dans 24 blocs — mobs, entités personnalisées, flèches — n'avance qu'une fois sur quatre. Killua, lui,
+     * agit normalement et peut lancer toutes ses techniques.
+     */
+    public static final Technique KILLUA_FASTER = register(new Technique("killua_faster_faster", NenType.TRANSMUTER, 60, 1200) {
+        @Override
+        public String entityRefusal(LivingEntity caster) {
+            return inGodspeed(caster) ? null : "message.hxh.needs_godspeed";
+        }
+
+        @Override
+        public net.minecraft.network.chat.Component conditions() {
+            return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.godspeed");
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!inGodspeed(caster)) return false;
+            TimeSlow.start(caster, FASTER_RADIUS, FASTER_TICKS, FASTER_PERIOD);
+            NenFx.timeSlow(caster, (float) FASTER_RADIUS, FASTER_TICKS);
+            com.evandouard.hxh.network.StateHud.show(caster, "faster_faster",
+                    net.minecraft.network.chat.Component.translatable("hud.hxh.state.faster_faster"), FASTER_TICKS, 0xE8D9A8);
+            sound(caster, SoundEvents.BELL_RESONATE);
+            return true;
+        }
+    }).costs(KitBars.ELECTRICITY, 30).requiresNenLevel(20);
 
     /** Killua est en Godspeed (Vitesse III ou plus). */
     public static boolean inGodspeed(LivingEntity e) {
