@@ -10,4 +10,12 @@ public class CharacterGeoRenderer extends GeoEntityRenderer<CharacterEntity> {
         super(context, new CharacterGeoModel());
         this.shadowRadius = 0.45f;
     }
+
+    /** GeckoLib ne publie pas l'évènement de rendu vanilla : l'étiquette du Gyo (niveau, vie, armure) est dessinée ici. */
+    @Override
+    public void render(CharacterEntity entity, float entityYaw, float partialTick, com.mojang.blaze3d.vertex.PoseStack poseStack,
+                       net.minecraft.client.renderer.MultiBufferSource bufferSource, int packedLight) {
+        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        com.evandouard.hxh.client.LevelTagRenderer.render(entity, poseStack, bufferSource, packedLight);
+    }
 }

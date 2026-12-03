@@ -36,8 +36,15 @@ public final class LevelTagRenderer {
     }
 
     private static void onRender(RenderLivingEvent.Post<?, ?> event) {
+        render(event.getEntity(), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
+    }
+
+    /**
+     * Dessine l'étiquette (niveau, vie/armure, durées). Appelé par l'évènement de rendu des entités vanilla, et à la main
+     * par le rendu GeckoLib des personnages (Gon, Killua…) qui ne publie pas cet évènement.
+     */
+    public static void render(LivingEntity entity, PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource buffers, int packedLight) {
         Minecraft mc = Minecraft.getInstance();
-        LivingEntity entity = event.getEntity();
         if (mc.player == null || entity == mc.player || entity.isInvisible() || mc.options.hideGui) return;
         // Dans l'En : tout ce qui vit est senti, avec son nom et son niveau ; sinon le niveau se lit avec le Gyo
         boolean en = SensesClient.inLocalEn(entity);
@@ -79,7 +86,7 @@ public final class LevelTagRenderer {
             }
         }
 
-        PoseStack pose = event.getPoseStack();
+        PoseStack pose = poseStack;
         pose.pushPose();
         // Au-dessus de la tête, et encore au-dessus si un nom est déjà affiché
         double y = entity.getBbHeight() + 0.5 + (entity.shouldShowName() && !en ? 0.3 : 0);
@@ -91,26 +98,26 @@ public final class LevelTagRenderer {
         float x = -font.width(text) / 2f;
         int background = (int) (mc.options.getBackgroundOpacity(0.25f) * 255f) << 24;
         if (!noLevel) {
-            font.drawInBatch(text, x, 0, colorFor(level, mine), false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.SEE_THROUGH, background, event.getPackedLight());
-            font.drawInBatch(text, x, 0, colorFor(level, mine), false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.NORMAL, 0, event.getPackedLight());
+            font.drawInBatch(text, x, 0, colorFor(level, mine), false, matrix, buffers,
+                    Font.DisplayMode.SEE_THROUGH, background, packedLight);
+            font.drawInBatch(text, x, 0, colorFor(level, mine), false, matrix, buffers,
+                    Font.DisplayMode.NORMAL, 0, packedLight);
         }
         if (health != null) {
             float hx = -font.width(health) / 2f;
             int hy = noLevel ? 0 : 10;
-            font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.SEE_THROUGH, background, event.getPackedLight());
-            font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.NORMAL, 0, event.getPackedLight());
+            font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, buffers,
+                    Font.DisplayMode.SEE_THROUGH, background, packedLight);
+            font.drawInBatch(health, hx, hy, 0xFFFF6B6B, false, matrix, buffers,
+                    Font.DisplayMode.NORMAL, 0, packedLight);
         }
         if (durations != null) {
             float dx = -font.width(durations) / 2f;
             int dy = (noLevel ? 0 : 10) + (health != null ? 10 : 0);
-            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.SEE_THROUGH, background, event.getPackedLight());
-            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, event.getMultiBufferSource(),
-                    Font.DisplayMode.NORMAL, 0, event.getPackedLight());
+            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, buffers,
+                    Font.DisplayMode.SEE_THROUGH, background, packedLight);
+            font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, buffers,
+                    Font.DisplayMode.NORMAL, 0, packedLight);
         }
         pose.popPose();
     }

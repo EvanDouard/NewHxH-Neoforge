@@ -88,5 +88,16 @@ camera front
 wait 2
 shot 99zzv_hisoka_masse_daura
 camera first
+# --- Gyo 50 sur un personnage mob (Gon) : niveau, vie, armure et durées au-dessus de lui ---
+cmd hunter nen level 60
+cmd hunter nen mastery gyo 50
+cmd summon hxh:gon ~ ~ ~4 {NoAI:1b,Rotation:[180f,0f]}
+cmd effect give @e[type=hxh:gon,limit=1] minecraft:speed 120 0 true
+key key.hxh.gyo
+look 0 0
+clearchat
+wait 60
+shot 99zzw_gyo_50_sur_gon
+key key.hxh.gyo
 cmd gamemode creative
 quit

@@ -29,6 +29,7 @@ public final class Kinds {
     /** Allié : pour un joueur, les autres joueurs et ses bêtes apprivoisées ; pour un mob, ceux de son espèce. */
     public static boolean isAlly(LivingEntity caster, LivingEntity e) {
         if (e == caster) return true;
+        if (Specials.controlBond(caster, e)) return true; // contrôleur, contrôlé, ou contrôlés par le même
         if (caster instanceof Player cp) {
             // joueurs : toujours alliés, sauf membres d'organisations ennemies (Brigade Fantôme contre Association…)
             if (e instanceof Player ep) return !com.evandouard.hxh.org.Organizations.enemies(cp, ep);

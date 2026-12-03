@@ -62,6 +62,13 @@ public final class Organizations extends SimpleJsonResourceReloadListener {
 
     /** Toutes les organisations d'une entité : celles rejointes (joueur), celles de son kit ou de son espèce (mob), et les automatiques (Nen). */
     public static java.util.Set<String> memberships(net.minecraft.world.entity.LivingEntity e) {
+        return memberships(e, 0);
+    }
+
+    private static java.util.Set<String> memberships(net.minecraft.world.entity.LivingEntity e, int depth) {
+        // Une entité contrôlée (Illumi, Pitou, Shalnark…) est dans l'équipe de son maître : mêmes organisations, mêmes ennemis
+        net.minecraft.world.entity.LivingEntity master = depth < 3 ? com.evandouard.hxh.hatsu.Specials.masterOf(e) : null;
+        if (master != null) return memberships(master, depth + 1);
         java.util.Set<String> out = new java.util.LinkedHashSet<>();
         if (e instanceof ServerPlayer sp) out.addAll(QuestManager.data(sp).organizations());
         boolean hasHunter = e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER);

@@ -280,6 +280,28 @@ public final class CharacterMobTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void controlledEntityJoinsTheMastersTeam(GameTestHelper helper) {
+        var master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        com.evandouard.hxh.stats.HunterStats.get(master).setKit("hisoka"); // Brigade Fantôme
+        var comrade = helper.spawn(net.minecraft.world.entity.EntityType.SKELETON, 2, 1, 1);
+        com.evandouard.hxh.stats.HunterStats.get(comrade).setKit("chrollo"); // Brigade Fantôme aussi
+        var stranger = helper.spawn(net.minecraft.world.entity.EntityType.SPIDER, 3, 1, 1);
+        var puppet = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 1);
+        helper.assertTrue(!com.evandouard.hxh.org.Organizations.memberships(puppet).contains("ryodan"), "libre : pas dans la Brigade");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(master, puppet), "contrôle");
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(puppet).contains("ryodan"),
+                "le contrôlé a les organisations de son maître");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.forbiddenTarget(puppet, comrade), "il n'attaque pas la Brigade");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.forbiddenTarget(puppet, master), "ni son maître");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.Specials.forbiddenTarget(puppet, stranger), "mais bien un inconnu");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Kinds.isAlly(master, puppet) && com.evandouard.hxh.hatsu.Kinds.isAlly(puppet, master),
+                "alliés pour les techniques");
+        com.evandouard.hxh.control.ControlNeedles.release((net.minecraft.server.level.ServerLevel) helper.getLevel(), puppet.getUUID());
+        helper.assertTrue(!com.evandouard.hxh.org.Organizations.memberships(puppet).contains("ryodan"), "libéré : plus dans la Brigade");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripHoldsBreaksAndJailsInZetsu(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

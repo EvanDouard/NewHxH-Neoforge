@@ -79,7 +79,7 @@ public final class ControlNeedles {
     }
 
     /** Relâche une cible (mob ou joueur). */
-    private static void release(ServerLevel level, UUID id) {
+    public static void release(ServerLevel level, UUID id) {
         var e = level.getEntity(id);
         if (e instanceof ServerPlayer player) PlayerControl.release(player, true);
         else if (e instanceof Mob mob) {

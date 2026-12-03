@@ -474,13 +474,35 @@ public final class Specials {
         mob.setTarget(best);
     }
 
-    /** Un mob contrôlé ne prend jamais pour cible son maître ni ses alliés. */
+    /**
+     * Le maître qui contrôle cette entité (mob sous Voix noire, aiguille d'Illumi, Terpsichora… ou corps d'un joueur
+     * contrôlé), ou null. Même règle pour tous les Nen de contrôle : la cible entre dans l'équipe de son maître.
+     */
+    public static LivingEntity masterOf(LivingEntity e) {
+        var tag = e.getPersistentData();
+        if (!tag.hasUUID(CONTROLLED_BY) || !(e.level() instanceof ServerLevel l)) return null;
+        return l.getEntity(tag.getUUID(CONTROLLED_BY)) instanceof LivingEntity m && m != e ? m : null;
+    }
+
+    /** Liés par un contrôle : l'un contrôle l'autre, ou ils ont le même maître. */
+    public static boolean controlBond(LivingEntity a, LivingEntity b) {
+        LivingEntity ma = masterOf(a), mb = masterOf(b);
+        return ma == b || mb == a || (ma != null && ma == mb);
+    }
+
+    /**
+     * Un mob contrôlé ne prend jamais pour cible son maître, ses alliés ni les membres des organisations de son maître
+     * (un clone d'Illumi de la Brigade n'attaque pas la Brigade).
+     */
     public static boolean forbiddenTarget(Mob mob, LivingEntity target) {
         var tag = mob.getPersistentData();
         if (!tag.hasUUID(CONTROLLED_BY) || target == null) return false;
         if (target.getUUID().equals(tag.getUUID(CONTROLLED_BY))) return true;
-        var m = mob.level() instanceof ServerLevel l ? l.getEntity(tag.getUUID(CONTROLLED_BY)) : null;
-        return m instanceof LivingEntity ml && Kinds.isAlly(ml, target);
+        var m = masterOf(mob);
+        if (m == null) return false;
+        if (Kinds.isAlly(m, target) || controlBond(mob, target)) return true;
+        return !java.util.Collections.disjoint(com.evandouard.hxh.org.Organizations.memberships(m),
+                com.evandouard.hxh.org.Organizations.memberships(target));
     }
 
     /** Pilote automatique : 15 s surpuissant (Force II, vitesse II, Résistance), puis 10 s épuisé. */
