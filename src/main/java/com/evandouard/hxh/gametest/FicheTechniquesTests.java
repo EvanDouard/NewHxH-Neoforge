@@ -104,12 +104,14 @@ public final class FicheTechniquesTests {
      */
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void illumiDisguiseCopiesThenAppliesAfterACharge(GameTestHelper helper) {
-        Mob illumi = mob(helper, EntityType.VINDICATOR, 1, -90f);
-        kit(illumi, NenType.MANIPULATOR, "illumi");
+        // Illumi est un joueur : un mob relâche de lui-même avant la charge pleine
+        var illumi = helper.makeMockServerPlayerInLevel();
         Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
         kit(target, NenType.TRANSMUTER, "feitan"); // membre du Ryodan
-        illumi.setInvulnerable(true); // sinon les personnages des tests voisins (Association) les prennent pour cible
-        target.setInvulnerable(true);
+        target.setInvulnerable(true); // sinon les personnages des tests voisins (Association) le prennent pour cible
+        illumi.moveTo(target.getX() - 3, target.getY(), target.getZ(), -90f, 0f); // face à la cible (vers l'est)
+        illumi.setYHeadRot(-90f);
+        HunterStats.get(illumi).setKit("illumi");
         var tech = com.evandouard.hxh.hatsu.Techniques.ILLUMI_TRANSFORM;
         helper.assertTrue(com.evandouard.hxh.org.Organizations.memberships(target).contains("ryodan"), "la cible est du Ryodan");
         helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "Illumi n'en est pas, avant");
@@ -146,7 +148,6 @@ public final class FicheTechniquesTests {
             illumi.getPersistentData().putLong(com.evandouard.hxh.hatsu.Disguise.UNTIL, helper.getLevel().getGameTime() - 1);
             helper.assertTrue(com.evandouard.hxh.hatsu.Disguise.key(illumi).isEmpty(), "expiré après 60 s");
             helper.assertFalse(com.evandouard.hxh.org.Organizations.memberships(illumi).contains("ryodan"), "expiré : organisations rendues");
-            illumi.discard();
             target.discard();
             helper.succeed();
         });
