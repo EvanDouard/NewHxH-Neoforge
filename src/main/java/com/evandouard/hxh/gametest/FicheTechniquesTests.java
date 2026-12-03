@@ -152,7 +152,7 @@ public final class FicheTechniquesTests {
     /** Un mob contrôlé qui n'a rien à combattre rejoint son maître. */
     @GameTest(template = "empty", timeoutTicks = 260)
     public static void controlledMobFollowsItsMaster(GameTestHelper helper) {
-        Mob master = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        var master = helper.spawn(EntityType.VILLAGER, 1, 1, 1); // au sol, immobile : le chemin existe
         master.setNoAi(true);
         var pig = helper.spawn(EntityType.PIG, 14, 1, 1);
         pig.getPersistentData().putUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY, master.getUUID());
