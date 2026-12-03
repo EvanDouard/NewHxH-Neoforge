@@ -68,7 +68,7 @@ wait 40
 key key.hxh.cast
 wait 20
 # on recule pour voir le mob contrôlé sans que le joueur le cache
-cmd tp @s ~ ~ ~-5 0 0
+cmd tp @s ~ ~ ~-3 0 0
 wait 280
 clearchat
 camera back
