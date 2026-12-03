@@ -1406,50 +1406,99 @@ public final class Characters {
             5, 2f, 0f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 100, 3)),
             new Look(Style.THREAD, 0xFFE6E6F0, 1.2f), SoundEvents.SPIDER_AMBIENT));
 
-    /** Délai (ticks) entre le saut de Pitou et son atterrissage en frappe. */
-    public static final int POUNCE_AIR_TICKS = 12;
+    /** Délai maximal (ticks) entre le saut de Pitou et son atterrissage en frappe. */
+    public static final int POUNCE_AIR_TICKS = 60;
+    /** Poussée verticale du bond : environ 7 blocs de haut ; l'avance horizontale est d'environ 1 bloc. */
+    public static final double POUNCE_UP = 1.1, POUNCE_FORWARD = 0.09, POUNCE_DIVE_SPEED = 2.4;
 
     /**
-     * Bond de Pitou : saut de renard en arc vers l'avant ; elle retombe en frappe, avec un impact fort (onde de
-     * choc, dégâts de zone et projection) à l'endroit où elle atterrit.
+     * Direction du plongeon de Pitou : droit vers le point visé ({@code aim}) depuis {@code from}, toujours vers le
+     * bas (si le regard est au-dessus, elle plonge à la verticale).
+     */
+    public static net.minecraft.world.phys.Vec3 diveDirection(net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 aim) {
+        net.minecraft.world.phys.Vec3 d = aim.subtract(from);
+        if (d.lengthSqr() < 1e-4) return new net.minecraft.world.phys.Vec3(0, -1, 0);
+        d = d.normalize();
+        if (d.y > -0.5) d = new net.minecraft.world.phys.Vec3(d.x, -0.5, d.z).normalize();
+        return d;
+    }
+
+    /**
+     * Bond de Pitou : un saut de 7 blocs de haut en avançant d'un seul bloc, puis, au sommet, un plongeon droit vers
+     * le point visé au curseur. Elle s'écrase avec un impact fort (onde de choc, dégâts de zone, projection) qui
+     * fait trembler les blocs alentour.
      */
     public static final Technique PITOU_POUNCE = register(new Technique("pitou_pounce", NenType.SPECIALIST, 20, 140) {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             net.minecraft.world.phys.Vec3 look = caster.getLookAngle();
-            net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
-            caster.setDeltaMovement(dir.x * 1.5, 0.62, dir.z * 1.5);
+            net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
+            dir = dir.lengthSqr() < 1e-4 ? net.minecraft.world.phys.Vec3.ZERO : dir.normalize();
+            caster.setDeltaMovement(dir.x * POUNCE_FORWARD, POUNCE_UP, dir.z * POUNCE_FORWARD);
             caster.hurtMarked = true;
             Kinds.sound(caster, SoundEvents.PHANTOM_SWOOP);
             NenFx.flare(caster, 1f, NenFx.SPECIALIST);
-            // la frappe a lieu à l'atterrissage : dès qu'elle touche le sol, ou au plus tard à la fin du saut
-            for (int i = 6; i <= POUNCE_AIR_TICKS + 8; i++) {
+            var data = caster.getPersistentData();
+            data.putBoolean("hxh_pounced", false);
+            data.putBoolean("hxh_diving", false);
+            for (int i = 4; i <= POUNCE_AIR_TICKS; i++) {
                 final int k = i;
                 NenTasks.later(i, () -> {
-                    if (!caster.isAlive() || caster.getPersistentData().getBoolean("hxh_pounced")) return;
-                    if (!caster.onGround() && k < POUNCE_AIR_TICKS + 8) return;
-                    caster.getPersistentData().putBoolean("hxh_pounced", true);
-                    slamDown(caster, power);
+                    if (!caster.isAlive() || data.getBoolean("hxh_pounced")) return;
+                    caster.fallDistance = 0; // le plongeon ne blesse pas Pitou
+                    if (k >= POUNCE_AIR_TICKS) { // filet de sécurité : l'impact a toujours lieu
+                        data.putBoolean("hxh_pounced", true);
+                        slamDown(caster, power);
+                        return;
+                    }
+                    if (!data.getBoolean("hxh_diving")) {
+                        // au sommet du saut : plongeon vers le curseur
+                        if (caster.getDeltaMovement().y <= 0 && !caster.onGround() && k > 6) {
+                            net.minecraft.world.phys.Vec3 eye = caster.getEyePosition();
+                            net.minecraft.world.phys.Vec3 far = eye.add(caster.getLookAngle().scale(48));
+                            var hit = caster.level().clip(new net.minecraft.world.level.ClipContext(eye, far,
+                                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, caster));
+                            net.minecraft.world.phys.Vec3 v = diveDirection(caster.position(), hit.getLocation()).scale(POUNCE_DIVE_SPEED);
+                            caster.setDeltaMovement(v);
+                            caster.hurtMarked = true;
+                            data.putBoolean("hxh_diving", true);
+                            Kinds.sound(caster, SoundEvents.PLAYER_ATTACK_KNOCKBACK);
+                        } else if (caster.onGround() && k > 6) {
+                            data.putBoolean("hxh_pounced", true); // retombée sans plongeon
+                            slamDown(caster, power);
+                        }
+                        return;
+                    }
+                    if (caster.onGround() || caster.verticalCollision || caster.horizontalCollision || k >= POUNCE_AIR_TICKS) {
+                        data.putBoolean("hxh_pounced", true);
+                        slamDown(caster, power);
+                    }
                 });
             }
-            caster.getPersistentData().remove("hxh_pounced");
             return true;
         }
 
         private void slamDown(LivingEntity caster, float power) {
             if (!(caster.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
             net.minecraft.world.phys.Vec3 at = caster.position();
-            for (LivingEntity t : Kinds.enemiesAround(caster, at.add(0, 1, 0), 3.5)) {
-                Kinds.hurt(caster, t, 12f * power);
+            for (LivingEntity t : Kinds.enemiesAround(caster, at.add(0, 1, 0), 4.5)) {
+                Kinds.hurt(caster, t, 14f * power);
                 net.minecraft.world.phys.Vec3 away = t.position().subtract(at).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) {
                     away = away.normalize().scale(1.2 * power);
-                    t.setDeltaMovement(away.x, 0.45, away.z);
+                    t.setDeltaMovement(away.x, 0.55, away.z);
                     t.hurtMarked = true;
                 }
             }
-            NenFx.impactAt(level, at.add(0, 0.2, 0), 2.2f, NenFx.SPECIALIST);
-            NenFx.shockwaveAt(level, at.add(0, 0.1, 0), 4.5f, NenFx.SPECIALIST);
+            caster.setDeltaMovement(0, 0, 0);
+            caster.hurtMarked = true;
+            caster.fallDistance = 0;
+            var below = level.getBlockState(net.minecraft.core.BlockPos.containing(at.x, at.y - 0.5, at.z));
+            int color = below.getMapColor(level, net.minecraft.core.BlockPos.containing(at.x, at.y - 0.5, at.z)).col;
+            NenFx.impactAt(level, at.add(0, 0.2, 0), 2.6f, NenFx.SPECIALIST);
+            NenFx.shockwaveAt(level, at.add(0, 0.1, 0), 6f, NenFx.SPECIALIST);
+            NenFx.quake(level, at, 7f); // les blocs alentour tremblent
+            NenFx.debris(level, at, 28, color);
             Kinds.sound(caster, SoundEvents.GENERIC_EXPLODE.value());
         }
     });

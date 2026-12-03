@@ -15,6 +15,12 @@ public enum CombatAnim {
     CHARGED_PUNCH(16),
     /** Coup de pied (appui court sur la touche Frappe). */
     KICK(12),
+    /** Lancer d'un projectile de Nen (aiguille, éclair) : le bras se lève puis fouette vers l'avant. */
+    THROW(9),
+    /** Bond de Pitou : accroupie, détente vers le ciel, puis plongeon tête la première. */
+    POUNCE(34),
+    /** Griffes croisées : les deux bras balaient vers l'intérieur. */
+    CLAWS(10),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

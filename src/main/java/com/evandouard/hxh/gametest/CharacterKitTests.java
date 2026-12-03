@@ -295,8 +295,13 @@ public final class CharacterKitTests {
         Zombie pitou = husk(helper, 10);
         hunter(pitou, NenType.SPECIALIST, "neferpitou");
         helper.assertTrue(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.perform(pitou, 1f), "Le bond part");
-        helper.assertTrue(pitou.getDeltaMovement().x > 0.5, "Pitou bondit vers l'avant (est) : " + pitou.getDeltaMovement().x);
-        helper.assertTrue(pitou.getDeltaMovement().y > 0.4, "Saut de renard : arc haut : " + pitou.getDeltaMovement().y);
+        helper.assertTrue(pitou.getDeltaMovement().x > 0.02 && pitou.getDeltaMovement().x < 0.2,
+                "Pitou n'avance que d'un bloc environ (est) : " + pitou.getDeltaMovement().x);
+        helper.assertTrue(pitou.getDeltaMovement().y > 1.0, "Grand saut (~7 blocs) : " + pitou.getDeltaMovement().y);
+        var dive = com.evandouard.hxh.hatsu.Characters.diveDirection(new net.minecraft.world.phys.Vec3(0, 8, 0), new net.minecraft.world.phys.Vec3(4, 0, 0));
+        helper.assertTrue(dive.y < -0.5 && dive.x > 0 && Math.abs(dive.length() - 1) < 1e-6, "plongeon vers le curseur : " + dive);
+        var up = com.evandouard.hxh.hatsu.Characters.diveDirection(new net.minecraft.world.phys.Vec3(0, 8, 0), new net.minecraft.world.phys.Vec3(4, 20, 0));
+        helper.assertTrue(up.y <= -0.5, "regard vers le haut : plongeon quand même vers le bas : " + up);
         // L'impact a lieu à l'atterrissage, pas au départ
         var victim = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(11, 1, 1)); // pas un zombie : les zombies sont alliés
         victim.setNoGravity(true);

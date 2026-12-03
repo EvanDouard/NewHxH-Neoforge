@@ -177,6 +177,45 @@ public final class CombatAnimClient {
             key(12f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
+    /** Lancer : le bras se lève derrière l'épaule puis fouette devant, poignet détendu. */
+    private static final CombatPose.Key[] THROW = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(2f, guard().body(-0.18f, 0.22f).rArm(-2.5f, -0.1f, 0.25f).elbows(-1.6f, -1.2f).lArm(-1.3f, 0.45f, 0f)
+                    .rLeg(0.3f, 0f, 0.08f).lLeg(-0.3f, 0f, -0.08f).move(0.05f, -0.03f), CombatPose.Ease.SMOOTH),
+            key(3.4f, guard().body(0.4f, -0.2f).rArm(-HP - 0.12f, -0.05f, 0f).aim(1f, 0f).elbows(0f, -1.2f)
+                    .lArm(0.5f, 0.3f, -0.3f).rLeg(0.4f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f).move(0.05f, 0.12f), CombatPose.Ease.SNAP),
+            key(5f, guard().body(0.4f, -0.2f).rArm(-HP - 0.15f, -0.05f, 0f).aim(1f, 0f).elbows(0f, -1.2f)
+                    .lArm(0.5f, 0.3f, -0.3f).move(0.05f, 0.13f), CombatPose.Ease.LINEAR),
+            key(9f, guard().weight(0f), CombatPose.Ease.RECOVER),
+    };
+
+    /** Bond de Pitou : détente, montée bras levés, puis plongeon tête la première, bras devant. */
+    private static final CombatPose.Key[] POUNCE = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(3f, guard().body(-0.4f, 0f).rArm(0.8f, 0f, 0.4f).lArm(0.8f, 0f, -0.4f).rLeg(0.5f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .elbows(-0.4f, -0.4f).knees(1.2f, 1.2f).move(0.25f, -0.05f), CombatPose.Ease.SMOOTH),
+            key(8f, guard().body(-0.15f, 0f).rArm(-2.6f, 0.5f, 0.4f).lArm(-2.6f, -0.5f, -0.4f).rLeg(-0.7f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .elbows(-0.3f, -0.3f).knees(1.0f, 0.8f), CombatPose.Ease.SMOOTH),
+            key(13f, guard().body(-0.4f, 0f).rArm(-2.9f, 0.6f, 0.5f).lArm(-2.9f, -0.6f, -0.5f).rLeg(-0.5f, 0f, 0.1f).lLeg(-0.3f, 0f, -0.1f)
+                    .elbows(-0.2f, -0.2f).knees(0.8f, 0.6f), CombatPose.Ease.SMOOTH),
+            key(15f, guard().body(1.1f, 0f).nod(0.1f).rArm(-HP - 0.7f, -0.3f, 0f).lArm(-HP - 0.7f, 0.3f, 0f).rLeg(0.7f, 0f, 0.1f).lLeg(0.5f, 0f, -0.1f)
+                    .elbows(0f, 0f).knees(0.2f, 0.4f).move(0f, 0.2f), CombatPose.Ease.SNAP),
+            key(26f, guard().body(1.1f, 0f).nod(0.1f).rArm(-HP - 0.7f, -0.3f, 0f).lArm(-HP - 0.7f, 0.3f, 0f).rLeg(0.7f, 0f, 0.1f).lLeg(0.5f, 0f, -0.1f)
+                    .elbows(0f, 0f).knees(0.2f, 0.4f).move(0f, 0.2f), CombatPose.Ease.LINEAR),
+            key(34f, guard().weight(0f), CombatPose.Ease.RECOVER),
+    };
+
+    /** Griffes : les deux bras s'écartent puis balaient en croix vers l'avant. */
+    private static final CombatPose.Key[] CLAWS = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(2f, guard().body(-0.15f, 0f).rArm(-1.3f, 0.9f, 0.3f).lArm(-1.3f, -0.9f, -0.3f).elbows(-0.8f, -0.8f)
+                    .knees(0.3f, 0.3f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(4f, guard().body(0.4f, 0f).rArm(-1.4f, -0.7f, 0f).lArm(-1.4f, 0.7f, 0f).elbows(0f, 0f)
+                    .rLeg(0.4f, 0f, 0.08f).lLeg(-0.3f, 0f, -0.08f).move(0.05f, 0.14f), CombatPose.Ease.SNAP),
+            key(6f, guard().body(0.4f, 0f).rArm(-1.4f, -0.7f, 0f).lArm(-1.4f, 0.7f, 0f).move(0.05f, 0.14f), CombatPose.Ease.LINEAR),
+            key(10f, guard().weight(0f), CombatPose.Ease.RECOVER),
+    };
+
     /** Pose du coup {@code p} à l'instant {@code t}, dans le bon sens pour l'entité (droitier / gaucher). */
     private static CombatPose evaluate(Playing p, LivingEntity entity, float t) {
         boolean rightMain = entity.getMainArm() == HumanoidArm.RIGHT;
@@ -187,6 +226,9 @@ public final class CombatAnimClient {
             case CHARGE -> CombatPose.sample(CHARGE, t);
             case CHARGED_PUNCH -> CombatPose.sample(CHARGED, t);
             case KICK -> CombatPose.sample(KICK, t);
+            case THROW -> CombatPose.sample(THROW, t);
+            case POUNCE -> CombatPose.sample(POUNCE, t);
+            case CLAWS -> CombatPose.sample(CLAWS, t);
             default -> guard().weight(0f);
         };
         if (!rightMain) pose = pose.mirror();
@@ -408,6 +450,16 @@ public final class CombatAnimClient {
                 arm(renderer, event, mainSide, k, Math.max(0f, 1f - t / 2f), 0.7f);
             }
             case KICK -> arm(renderer, event, mainSide, 0f, 0f, 0f); // la jambe ne se voit pas en vue subjective
+            case THROW -> arm(renderer, event, mainSide, Math.max(0f, strike(t, 1.5f, 1.5f, 2f, 5f)), 0f, 0.6f);
+            case CLAWS -> {
+                arm(renderer, event, mainSide, Math.max(0f, strike(t, 1f, 1.2f, 1.2f, 4f)), 0f, 0.5f);
+                arm(renderer, event, offSide, Math.max(0f, strike(t - 1f, 1f, 1.2f, 1.2f, 4f)), 0f, 0.5f);
+            }
+            case POUNCE -> {
+                float k = CombatPose.Ease.SMOOTH.apply((t - 12f) / 3f) * (1f - CombatPose.Ease.RECOVER.apply((t - 26f) / 8f));
+                arm(renderer, event, mainSide, Math.max(0f, k), 0f, 0.6f);
+                arm(renderer, event, offSide, Math.max(0f, k), 0f, 0.6f);
+            }
             default -> {}
         }
     }

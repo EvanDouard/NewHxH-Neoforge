@@ -28,7 +28,17 @@ public final class TechniqueAccents {
         ACCENTS.put(id, a);
     }
 
+    /** Animation du corps jouée au lancement (lancers, bond, griffes) : le lanceur fait visiblement le geste. */
+    private static final Map<String, com.evandouard.hxh.combat.CombatAnim> BODY_ANIMS = Map.of(
+            "killua_thunderbolt", com.evandouard.hxh.combat.CombatAnim.THROW,
+            "illumi_needle", com.evandouard.hxh.combat.CombatAnim.THROW,
+            "illumi_needle_barrage", com.evandouard.hxh.combat.CombatAnim.THROW,
+            "pitou_claws", com.evandouard.hxh.combat.CombatAnim.CLAWS,
+            "pitou_pounce", com.evandouard.hxh.combat.CombatAnim.POUNCE);
+
     public static void play(Technique t, LivingEntity caster, boolean hit) {
+        var body = BODY_ANIMS.get(t.id());
+        if (body != null) com.evandouard.hxh.combat.CombatAnimations.play(caster, body);
         Accent a = ACCENTS.get(t.id());
         if (a == null || !(caster.level() instanceof ServerLevel level)) return;
         LivingEntity target = Targeting.inFront(caster, 16, 0.8);
