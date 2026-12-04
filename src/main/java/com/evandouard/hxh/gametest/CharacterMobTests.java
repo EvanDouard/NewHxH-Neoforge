@@ -392,6 +392,9 @@ public final class CharacterMobTests {
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void pitouPounceNeedsTheGroundAndSneakDashes(GameTestHelper helper) {
+        for (var q : net.minecraft.core.BlockPos.betweenClosed(new net.minecraft.core.BlockPos(-1, 1, -1), new net.minecraft.core.BlockPos(9, 7, 16)))
+            if (helper.getBlockState(q).is(net.minecraft.world.level.block.Blocks.BARRIER))
+                helper.getLevel().setBlock(helper.absolutePos(q), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
         Zombie pitou = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 2, 2);
         pitou.setNoGravity(true);
         pitou.setOnGround(false);
