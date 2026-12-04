@@ -176,7 +176,8 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
             for (int z = z0; z <= z1 + step - 1; z += step)
                 hs.add(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Math.min(x, x1), Math.min(z, z1)));
         java.util.Collections.sort(hs);
-        int h = hs.get(Math.min(hs.size() - 1, hs.size() / 2));
+        // avec fondation (le relief est comblé sous le lieu) on vise haut pour ne pas creuser les collines ; sinon, médiane
+        int h = hs.get(Math.min(hs.size() - 1, hs.size() * (j.has("foundation") ? 7 : 5) / 10));
         return Math.max(h, level.getSeaLevel() + 1);
     }
 

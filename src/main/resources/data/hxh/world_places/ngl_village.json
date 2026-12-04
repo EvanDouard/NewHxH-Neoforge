@@ -9,6 +9,7 @@
   20,
   80
  ],
+  "foundation": [0, 0, 80, 80, "minecraft:dirt"],
  "fills": [
   {
    "box": [
