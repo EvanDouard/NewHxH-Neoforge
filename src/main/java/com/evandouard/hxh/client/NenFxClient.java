@@ -1598,15 +1598,27 @@ public final class NenFxClient {
                 spin = Mth.sin(time * 0.4f + ph) * 0.9f;
             }
             case FEAR -> {
-                // à côté de la tête, qui tremble d'autant plus que la peur est forte
+                // plus de goutte : le corps frissonne (traits de tremblement qui vibrent autour) et de la sueur froide
+                // perle de la tête et tombe ; plus la peur est forte, plus ça vibre
                 if (src == null) return;
-                Vec3 base = src.getPosition(c.pt).add(0, src.getBbHeight() * 0.8, 0);
-                Vec3 right = Vec3.directionFromRotation(0, (src instanceof LivingEntity le ? le.yHeadRot : src.getYRot()) + 90);
-                float shake = f.size * 0.06f;
-                // grosse goutte sur le côté de la tête : elle ne cache plus les statistiques que Gyo affiche au-dessus
-                at = base.add(right.scale(0.85)).add(Mth.sin(time * 2.7f) * shake, Mth.sin(time * 3.1f) * shake * 0.5f, 0);
-                alpha = Math.min(1f, alpha * 1.5f);
-                size = 0.9f + 0.25f * f.size;
+                Vec3 base = src.getPosition(c.pt);
+                float h = src.getBbHeight(), w = Math.max(0.4f, src.getBbWidth());
+                float vib = 0.03f + 0.025f * f.size;
+                float a = Math.min(1f, alpha * 1.4f);
+                for (int k = 0; k < 6; k++) {
+                    double ang = k * Math.PI / 3 + hash(f.seed, k) * 0.8;
+                    double rad = w * 0.75 + 0.05 * Mth.sin(time * 1.3f + k);
+                    float jit = Mth.sin(time * 9f + k * 2.1f) * vib;
+                    double y0 = h * (0.3 + 0.35 * hash(f.seed, k + 9));
+                    Vec3 p = base.add(Math.cos(ang) * rad + jit, y0, Math.sin(ang) * rad + jit);
+                    ribbon(c, RenderType.eyes(GLOW), p, p.add(0, h * 0.18, 0), 0.025f, 0xFFB4C8FF, a * 0.55f);
+                }
+                for (int k = 0; k < 2; k++) {
+                    float fall = (time * 0.035f + k * 0.5f) % 1f;
+                    Vec3 d = base.add(Math.cos(k * 2.6 + 1) * w * 0.35, h * 0.95 - fall * h * 0.45, Math.sin(k * 2.6 + 1) * w * 0.35);
+                    billboard(c, RenderType.eyes(GLOW), d, 0.07f, 0, 0xFF8CC8FF, a * (1f - fall));
+                }
+                return;
             }
             case CLOWN, HEART -> {
                 Vec3 base = src != null ? src.getPosition(c.pt).add(0, src.getBbHeight() + 0.7, 0) : f.at;

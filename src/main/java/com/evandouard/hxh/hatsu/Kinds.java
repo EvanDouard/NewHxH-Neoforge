@@ -36,8 +36,8 @@ public final class Kinds {
             return e instanceof TamableAnimal t && t.isOwnedBy(caster);
         }
         if (e.getType() == caster.getType()) return true;
-        String look = Disguise.key(e); // déguisé en un des leurs (Métamorphose d'Illumi)
-        return !look.isEmpty() && look.equals(net.minecraft.world.entity.EntityType.getKey(caster.getType()).toString());
+        String look = Disguise.key(e); // déguisé en créature (Métamorphose d'Illumi) : les mobs l'épargnent
+        return !look.isEmpty() && !look.startsWith(Disguise.PLAYER);
     }
 
     /** Ennemis autour d'un point (les alliés du lanceur sont épargnés). */
