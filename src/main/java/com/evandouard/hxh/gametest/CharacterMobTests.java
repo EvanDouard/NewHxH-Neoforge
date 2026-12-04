@@ -417,9 +417,9 @@ public final class CharacterMobTests {
     public static void jajankenOrbsClashAndTheUltimateBeatsTheClassic(GameTestHelper helper) {
         Zombie gon = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         Zombie rival = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 8, 1, 8);
-        var orbEpic = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 400f, 40f, 0xFFFFFFFF);
+        var orbEpic = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 60f, 4f, 0xFFFFFFFF);
         orbEpic.setEpic(true);
-        var orbClassic = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 200f, 20f, 0xFFFF8800);
+        var orbClassic = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 30f, 2f, 0xFFFF8800);
         var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 12, 4.5));
         orbEpic.setPos(at.x, at.y, at.z);
         orbClassic.setPos(at.x + 0.5, at.y, at.z);
@@ -436,8 +436,8 @@ public final class CharacterMobTests {
     public static void twoEqualJajankenOrbsAnnihilateEachOther(GameTestHelper helper) {
         Zombie gon = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         Zombie rival = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 8, 1, 8);
-        var a = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 200f, 20f, 0xFFFF8800);
-        var b = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 180f, 20f, 0xFFFF8800);
+        var a = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 30f, 2f, 0xFFFF8800);
+        var b = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 27f, 2f, 0xFFFF8800);
         var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 12, 4.5));
         a.setPos(at.x, at.y, at.z);
         b.setPos(at.x + 0.5, at.y, at.z);
