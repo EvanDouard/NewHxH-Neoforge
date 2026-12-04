@@ -21,6 +21,8 @@ public enum CombatAnim {
     POUNCE(34),
     /** Griffes croisées : les deux bras balaient vers l'intérieur. */
     CLAWS(10),
+    /** Ruée de Pitou : corps couché vers l'avant, bras en arrière, jambes tendues, fonce en ligne droite. */
+    DASH(14),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

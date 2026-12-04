@@ -391,6 +391,24 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void pitouPounceNeedsTheGroundAndSneakDashes(GameTestHelper helper) {
+        Zombie pitou = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 2, 2);
+        pitou.setNoGravity(true);
+        pitou.setOnGround(false);
+        helper.assertTrue("message.hxh.pounce_air".equals(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.entityRefusal(pitou)), "pas de bond en l'air");
+        pitou.setOnGround(true);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.entityRefusal(pitou) == null, "bond permis au sol");
+        pitou.setYRot(0f); pitou.setYHeadRot(0f);
+        pitou.setShiftKeyDown(true);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.perform(pitou, 1f), "la ruée part");
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(pitou.getDeltaMovement().z > 0.5, "la ruée file droit devant");
+            helper.assertTrue(Math.abs(pitou.getDeltaMovement().y) < 0.2, "à hauteur constante");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void cheadleQuarantineBuildsRealBlocksAndRestoresThem(GameTestHelper helper) {
         Zombie cheadle = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 4, 2, 4);
         Zombie target = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 6, 2, 4);

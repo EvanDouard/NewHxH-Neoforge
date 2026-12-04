@@ -1419,6 +1419,9 @@ public final class Characters {
     public static final int POUNCE_AIR_TICKS = 60;
     /** Poussée verticale du bond : environ 7 blocs de haut ; l'avance horizontale est d'environ 1 bloc. */
     public static final double POUNCE_UP = 1.1, POUNCE_FORWARD = 0.09, POUNCE_DIVE_SPEED = 2.4;
+    /** Ruée (sneak + bond) : vitesse (blocs/tick) × ticks ≈ 10 blocs. Dégâts du bond : fall/7, plafonné à ×3. */
+    public static final double DASH_SPEED = 1.7, POUNCE_REFERENCE_FALL = 7, POUNCE_MAX_FACTOR = 3;
+    public static final int DASH_TICKS = 6;
 
     /**
      * Direction du plongeon de Pitou : droit vers le point visé ({@code aim}) depuis {@code from}, toujours vers le
@@ -1438,11 +1441,19 @@ public final class Characters {
      * fait trembler les blocs alentour.
      */
     public static final Technique PITOU_POUNCE = register(new Technique("pitou_pounce", NenType.SPECIALIST, 20, 140) {
+        /** Pas de second bond en l'air : il faut avoir les pieds au sol (ou dans l'eau). */
+        @Override
+        public String entityRefusal(LivingEntity caster) {
+            return caster.onGround() || caster.isInWater() ? null : "message.hxh.pounce_air";
+        }
+
         @Override
         public boolean perform(LivingEntity caster, float power) {
+            if (caster.isShiftKeyDown()) return dash(caster, power);
             net.minecraft.world.phys.Vec3 look = caster.getLookAngle();
             net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
             dir = dir.lengthSqr() < 1e-4 ? net.minecraft.world.phys.Vec3.ZERO : dir.normalize();
+            data0(caster).putDouble("hxh_pounce_apex", caster.getY());
             caster.setDeltaMovement(dir.x * POUNCE_FORWARD, POUNCE_UP, dir.z * POUNCE_FORWARD);
             caster.hurtMarked = true;
             Kinds.sound(caster, SoundEvents.PHANTOM_SWOOP);
@@ -1455,6 +1466,7 @@ public final class Characters {
                 NenTasks.later(i, () -> {
                     if (!caster.isAlive() || data.getBoolean("hxh_pounced")) return;
                     caster.fallDistance = 0; // le plongeon ne blesse pas Pitou
+                    data.putDouble("hxh_pounce_apex", Math.max(data.getDouble("hxh_pounce_apex"), caster.getY()));
                     if (k >= POUNCE_AIR_TICKS) { // filet de sécurité : l'impact a toujours lieu
                         data.putBoolean("hxh_pounced", true);
                         slamDown(caster, power);
@@ -1487,11 +1499,55 @@ public final class Characters {
             return true;
         }
 
+        private static net.minecraft.nbt.CompoundTag data0(LivingEntity e) {
+            return e.getPersistentData();
+        }
+
+        /**
+         * Ruée : environ 10 blocs en ligne droite devant soi (comme Pitou qui se contracte pour percer le palais),
+         * qui défonce ce qu'elle percute (le mur devant) et blesse ceux qu'elle traverse.
+         */
+        private boolean dash(LivingEntity caster, float power) {
+            net.minecraft.world.phys.Vec3 look = caster.getLookAngle();
+            net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
+            if (dir.lengthSqr() < 1e-4) return false;
+            final net.minecraft.world.phys.Vec3 step = dir.normalize().scale(DASH_SPEED);
+            Kinds.sound(caster, SoundEvents.PHANTOM_SWOOP);
+            NenFx.flare(caster, 1f, NenFx.SPECIALIST);
+            com.evandouard.hxh.combat.CombatAnimations.play(caster, com.evandouard.hxh.combat.CombatAnim.DASH);
+            com.evandouard.hxh.combat.Impacts.watchWallHits(caster, com.evandouard.hxh.combat.Impacts.KICK_DIG_RADIUS,
+                    com.evandouard.hxh.combat.Impacts.KICK_DIGS, DASH_TICKS + 4);
+            java.util.Set<java.util.UUID> hit = new java.util.HashSet<>();
+            for (int i = 1; i <= DASH_TICKS; i++) {
+                NenTasks.later(i, () -> {
+                    if (!caster.isAlive()) return;
+                    caster.setDeltaMovement(step.x, 0.0, step.z); // reste à hauteur constante
+                    caster.hurtMarked = true;
+                    caster.fallDistance = 0;
+                    for (LivingEntity t : Kinds.enemiesAround(caster, caster.position().add(0, 1, 0), 2.2)) {
+                        if (!hit.add(t.getUUID())) continue;
+                        Kinds.hurt(caster, t, 10f * power);
+                        t.setDeltaMovement(step.x * 0.8, 0.3, step.z * 0.8);
+                        t.hurtMarked = true;
+                    }
+                });
+            }
+            NenTasks.later(DASH_TICKS + 1, () -> {
+                if (!caster.isAlive()) return;
+                caster.setDeltaMovement(step.x * 0.1, Math.min(0, caster.getDeltaMovement().y), step.z * 0.1);
+                caster.hurtMarked = true;
+            });
+            return true;
+        }
+
         private void slamDown(LivingEntity caster, float power) {
             if (!(caster.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
             net.minecraft.world.phys.Vec3 at = caster.position();
+            // plus on tombe de haut (depuis le sommet du bond), plus l'impact est fort : x1 sur 7 blocs, plafonné à x3
+            double fall = Math.max(0, caster.getPersistentData().getDouble("hxh_pounce_apex") - at.y);
+            float heightFactor = (float) Math.max(0.6, Math.min(POUNCE_MAX_FACTOR, fall / POUNCE_REFERENCE_FALL));
             for (LivingEntity t : Kinds.enemiesAround(caster, at.add(0, 1, 0), 4.5)) {
-                Kinds.hurt(caster, t, 14f * power);
+                Kinds.hurt(caster, t, 14f * power * heightFactor);
                 net.minecraft.world.phys.Vec3 away = t.position().subtract(at).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) {
                     away = away.normalize().scale(1.2 * power);

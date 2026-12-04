@@ -205,6 +205,18 @@ public final class CombatAnimClient {
             key(34f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
+    /** Ruée de Pitou : contraction puis jambes tendues, corps à l'horizontale, bras repliés en arrière. */
+    private static final CombatPose.Key[] DASH = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(2f, guard().body(0.5f, 0f).rArm(0.6f, 0f, 0.3f).lArm(0.6f, 0f, -0.3f).rLeg(0.5f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .elbows(-0.5f, -0.5f).knees(1.3f, 1.3f).move(0.2f, -0.05f), CombatPose.Ease.SMOOTH),
+            key(4f, guard().body(1.3f, 0f).nod(0.15f).rArm(1.2f, 0f, 0.35f).lArm(1.2f, 0f, -0.35f).rLeg(0.15f, 0f, 0.05f).lLeg(0.1f, 0f, -0.05f)
+                    .elbows(0f, 0f).knees(0f, 0f).move(0f, 0.2f), CombatPose.Ease.SNAP),
+            key(10f, guard().body(1.3f, 0f).nod(0.15f).rArm(1.2f, 0f, 0.35f).lArm(1.2f, 0f, -0.35f).rLeg(0.15f, 0f, 0.05f).lLeg(0.1f, 0f, -0.05f)
+                    .move(0f, 0.2f), CombatPose.Ease.LINEAR),
+            key(14f, guard().weight(0f), CombatPose.Ease.RECOVER),
+    };
+
     /** Griffes : les deux bras s'écartent puis balaient en croix vers l'avant. */
     private static final CombatPose.Key[] CLAWS = {
             key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
@@ -229,6 +241,7 @@ public final class CombatAnimClient {
             case THROW -> CombatPose.sample(THROW, t);
             case POUNCE -> CombatPose.sample(POUNCE, t);
             case CLAWS -> CombatPose.sample(CLAWS, t);
+            case DASH -> CombatPose.sample(DASH, t);
             default -> guard().weight(0f);
         };
         if (!rightMain) pose = pose.mirror();
