@@ -279,8 +279,8 @@ public final class CharacterMobTests {
         helper.assertTrue(!body.hasEffect(com.evandouard.hxh.effect.ModEffects.FEAR), "aucun effet de peur");
         helper.succeed();
     }
+
     @GameTest(template = "empty", timeoutTicks = 40, batch = "isolated_leorio_charged")
-    @GameTest(template = "empty", timeoutTicks = 40)
     public static void leorioChargedPunchChargesThenStrikesOnRelease(GameTestHelper helper) {
         var leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         leorio.setNoAi(true);
