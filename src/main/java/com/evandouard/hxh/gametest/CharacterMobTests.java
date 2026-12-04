@@ -364,6 +364,33 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainGripJailsLowHpTogglesAndSilencesTheCaptive(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
+        var victim = helper.makeMockServerPlayerInLevel();
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 4.5));
+        victim.moveTo(at.x, at.y, at.z);
+        var vd = com.evandouard.hxh.stats.HunterStats.get(victim);
+        vd.setNenUnlocked(true);
+        vd.setAuraMax(100);
+        vd.setAura(100);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
+        helper.assertTrue(!com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "PV pleins, aura pleine : prise normale");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holdingTarget(victim) != null, "cible enchaînée (ses capacités sont refusées)");
+        // relancer sur la même cible la retire
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "relance");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "relancer sur la cible retire la chaîne");
+        // PV sous 10 % : prison
+        victim.setHealth(victim.getMaxHealth() * 0.05f);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise à l'agonie");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "PV sous 10 % : prison");
+        helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "Zetsu forcé");
+        com.evandouard.hxh.control.ChainGrip.end(kurapika);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holdingTarget(victim) == null, "relâchée");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void cheadleQuarantineBuildsRealBlocksAndRestoresThem(GameTestHelper helper) {
         Zombie cheadle = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 4, 2, 4);
         Zombie target = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 6, 2, 4);

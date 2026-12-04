@@ -48,7 +48,7 @@ public final class ChainGrip {
     /** Distance devant Kurapika à laquelle la cible est tenue, force du lancer (blocs/tick) et durée minimale de port. */
     public static final double CARRY_DISTANCE = 3.5, THROW_SPEED = 2.2;
     public static final int CARRY_MIN_TICKS = 6;
-    public static final float ZETSU_BELOW = 0.15f;
+    public static final float ZETSU_BELOW = 0.15f, ZETSU_HP_BELOW = 0.10f;
     public static final int JAIL_COLOR = 0xFFB35CFF;
     private static final long FOREVER = Long.MAX_VALUE / 4;
 
@@ -109,10 +109,14 @@ public final class ChainGrip {
         LivingEntity target = Targeting.inFront(owner, RANGE, 0.95);
         if (target == null) return false;
         Grip old = holding(owner);
-        if (old != null) release(level, old, false);
+        if (old != null) {
+            release(level, old, false);
+            if (old.target.equals(target.getUUID())) return true; // relancer la chaîne sur sa cible la retire
+        }
         HunterData td = HunterStats.get(target);
-        // prison : plus d'aura (sous 15 %) ou pas de Nen du tout (jamais débloqué)
-        boolean jail = !td.nenUnlocked() || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
+        // prison : plus d'aura (sous 15 %), PV sous 10 % ou pas de Nen du tout (jamais débloqué)
+        boolean lowHp = target.getMaxHealth() > 0 && target.getHealth() / target.getMaxHealth() < ZETSU_HP_BELOW;
+        boolean jail = !td.nenUnlocked() || lowHp || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
         long now = level.getGameTime();
         Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, jail ? FOREVER : now + Math.round(200 * Math.max(0.5f, power)),
                 pressesNeeded(owner, target));
@@ -126,6 +130,7 @@ public final class ChainGrip {
             p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);
             sync(p, 0, jail ? 0 : g.needed);
         }
+        syncOwner(owner, g);
         return true;
     }
 
@@ -190,7 +195,10 @@ public final class ChainGrip {
         if (g.jail) return true; // Zetsu : rien à faire
         g.progress++;
         if (g.progress >= g.needed) release(player.level(), g, true);
-        else sync(player, g.progress, g.needed);
+        else {
+            sync(player, g.progress, g.needed);
+            if (player.level() instanceof ServerLevel sl && sl.getEntity(g.owner) instanceof LivingEntity o) syncOwner(o, g);
+        }
         return true;
     }
 
@@ -205,6 +213,7 @@ public final class ChainGrip {
         if (BY_OWNER.remove(g.owner, g) && level instanceof ServerLevel sl) {
             var owner = sl.getEntity(g.owner);
             var target = sl.getEntity(g.target);
+            if (owner instanceof ServerPlayer op) sync(op, 0, 0);
             if (owner instanceof LivingEntity o) {
                 HunterData od = HunterStats.get(o);
                 od.setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 0f);
@@ -212,6 +221,7 @@ public final class ChainGrip {
             }
             if (target instanceof LivingEntity t) {
                 clearEffects(t);
+                if (broken) g.carrying = true; // libérée : on coupe aussi tout port et toute inertie héritée
                 if (g.carrying) { // plus de port : aucune inertie héritée du port (ne s'envole pas)
                     g.carrying = false;
                     Vec3 dm = t.getDeltaMovement();
@@ -225,6 +235,11 @@ public final class ChainGrip {
                 if (broken) NenFx.impactOn((LivingEntity) (owner instanceof LivingEntity ? owner : t), t, 0.8f, NenFx.CONJURER);
             }
         }
+    }
+
+    /** Kurapika (joueur) voit monter la barre de sa cible : besoin négatif = vue du lanceur. */
+    private static void syncOwner(LivingEntity owner, Grip g) {
+        if (owner instanceof ServerPlayer op) sync(op, g.jail ? 0 : g.progress, g.jail ? 0 : -g.needed);
     }
 
     public static void sync(ServerPlayer player, int progress, int needed) {
@@ -268,6 +283,7 @@ public final class ChainGrip {
             if (!g.jail && !(target instanceof ServerPlayer) && now % 10 == 0) {
                 int str = HunterStats.get(target).level(Stat.STRENGTH), will = HunterStats.get(owner).level(Stat.WILLPOWER);
                 if (target.getRandom().nextFloat() < (str + 1f) / (str + will + 6f) * 0.5f) g.progress++;
+                syncOwner(owner, g);
                 if (g.progress >= g.needed) {
                     release(level, g, true);
                     continue;
@@ -295,6 +311,7 @@ public final class ChainGrip {
             if (now % 10 == 0 && g.progress > 0 && target instanceof ServerPlayer p) {
                 g.progress--;
                 sync(p, g.progress, g.needed);
+                syncOwner(owner, g);
             }
         }
     }

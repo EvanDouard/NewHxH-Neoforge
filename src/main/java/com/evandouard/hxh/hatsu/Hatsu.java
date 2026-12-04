@@ -221,6 +221,7 @@ public final class Hatsu {
             data.setReadyAt(technique.id(), now + technique.cooldownFor(data));
             return null;
         }
+        if (com.evandouard.hxh.control.ChainGrip.holdingTarget(entity) != null) return "message.hxh.chain_held"; // enchaîné : aucune capacité
         String refusal = castRefusal(data, technique, now);
         if (refusal != null) return refusal;
         String stateRefusal = technique.entityRefusal(entity);

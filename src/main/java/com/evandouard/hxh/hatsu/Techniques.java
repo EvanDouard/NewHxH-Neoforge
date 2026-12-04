@@ -204,7 +204,7 @@ public final class Techniques {
             LivingEntity t = Targeting.inFront(caster, HOLY_CHAIN_RANGE, 0.9);
             if (t == null || t == caster) {
                 caster.heal(8f * power);
-                showSelf(new Look(Style.HOLY_CHAIN, NenFx.CONJURER, 1f), caster, 40);
+                showSelf(new Look(Style.HOLY_CHAIN, NenFx.HEAL, 1f), caster, 40);
             } else {
                 t.heal(8f * power);
                 NenFx.chain(caster, t, t.getBoundingBox().getCenter(), NenFx.HEAL, 24, NenFx.CHAIN_HOLY);
