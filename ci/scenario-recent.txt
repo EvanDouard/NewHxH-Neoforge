@@ -255,11 +255,11 @@ cmd hunter hatsu set gon
 cmd hunter nen refill
 cmd hunter hatsu select gon_rock
 camera first
+cmd hunter hatsu cast
 cmd tp @s ~ ~ ~ 0 -90
-hold key.hxh.cast
 wait 30
 clearchat
 shot 99zzzo_jajanken_regard_en_haut
-release key.hxh.cast
+cmd hunter hatsu release
 wait 10
 quit

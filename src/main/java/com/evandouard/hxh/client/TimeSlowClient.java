@@ -17,6 +17,8 @@ import org.joml.Matrix4f;
 public final class TimeSlowClient {
     private static long seenAt = -1;
     private static float strength, left;
+    /** Version de Killua : voile bleu et bords sombres, sans le cadran d'horloge de Netero. */
+    private static boolean blue;
 
     private TimeSlowClient() {}
 
@@ -27,6 +29,11 @@ public final class TimeSlowClient {
 
     /** Le joueur local est dans le dôme (appelé pendant le dessin du monde). */
     static void inside(float ticksLeft, float fade) {
+        inside(ticksLeft, fade, false);
+    }
+
+    static void inside(float ticksLeft, float fade, boolean blueStyle) {
+        blue = blueStyle;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (seenAt < 0 || mc.level.getGameTime() - seenAt > 2) MangaHud.listener.accept("[hud] Temps ralenti");
@@ -46,6 +53,19 @@ public final class TimeSlowClient {
         float age = mc.level.getGameTime() + pt;
         int w = g.guiWidth(), h = g.guiHeight();
         float s = Mth.clamp(strength, 0f, 1f);
+        if (blue) {
+            // bulle de Killua : voile bleu, bords qui s'assombrissent, fines lignes de balayage qui glissent doucement
+            g.fill(0, 0, w, h, ((int) (s * 55) << 24) | 0x2A6BD8);
+            int edge = Math.max(8, h / 5);
+            int dark = ((int) (s * 110) << 24) | 0x0A1E50;
+            g.fillGradient(0, 0, w, edge, dark, 0);
+            g.fillGradient(0, h - edge, w, h, 0, dark);
+            for (int k = 0; k < 5; k++) {
+                int y = (int) ((k * h / 5f + age * 0.35f) % h);
+                g.fill(0, y, w, y + 1, ((int) (s * 45) << 24) | 0x9CCBFF);
+            }
+            return;
+        }
         // sépia
         g.fill(0, 0, w, h, ((int) (s * 95) << 24) | 0x6B5428);
         // bandes de « traîne » qui descendent lentement

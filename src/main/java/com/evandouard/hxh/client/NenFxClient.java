@@ -1155,7 +1155,7 @@ public final class NenFxClient {
         }
         Mesh3D.torus(m, Mesh3D.glow(m), f.at.add(0, 0.06, 0), new Vec3(0, 1, 0), r, 0.05f, rgb, fade * 0.5f, 64, 5, false);
         var me = Minecraft.getInstance().player;
-        if (me != null && me.position().distanceTo(f.at) < f.size) TimeSlowClient.inside(f.duration - age, fade);
+        if (me != null && me.position().distanceTo(f.at) < f.size) TimeSlowClient.inside(f.duration - age, fade, true);
     }
 
     /**
