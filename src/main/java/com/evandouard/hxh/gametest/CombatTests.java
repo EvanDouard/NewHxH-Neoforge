@@ -437,4 +437,16 @@ public final class CombatTests {
             helper.succeed();
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void slowedTimeStretchesTheStrikeBar(GameTestHelper helper) {
+        var z = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        Combat.startStrike(z);
+        helper.runAfterDelay(12, () -> {
+            long before = Combat.heldTicks(z);
+            Combat.delayCharge(z, 8);
+            helper.assertTrue(Combat.heldTicks(z) == before - 8, "La barre de frappe prend du retard sous le temps ralenti");
+            helper.succeed();
+        });
+    }
 }

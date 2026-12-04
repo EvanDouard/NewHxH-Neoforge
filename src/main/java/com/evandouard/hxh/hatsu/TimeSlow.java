@@ -153,6 +153,7 @@ public final class TimeSlow {
         long now = level.getGameTime();
         for (String id : Techniques.all().keySet()) if (data.readyAt(id) > now) data.setReadyAt(id, data.readyAt(id) + shift);
         HeldStrike.delay(victim, shift);
+        com.evandouard.hxh.combat.Combat.delayCharge(victim, shift);
     }
 
     public static void registerEvents(IEventBus bus) {
@@ -179,8 +180,8 @@ public final class TimeSlow {
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(z.center, z.center).inflate(r),
                         x -> x != owner && x.position().distanceToSqr(z.center) <= z.radiusSq && !Techniques.inGodspeed(x))) {
                     stretchTimers(level, z, v);
-                    if (level.getGameTime() % 20 == 0)
-                        v.addEffect(new MobEffectInstance(com.evandouard.hxh.effect.ModEffects.TIME_SLOWED, 40, 0, false, true, true), owner);
+                    if (level.getGameTime() % 10 == 0)
+                        v.addEffect(new MobEffectInstance(com.evandouard.hxh.effect.ModEffects.TIME_SLOWED, 14, 0, false, true, true), owner);
                 }
             }
         });

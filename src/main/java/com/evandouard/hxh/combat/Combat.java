@@ -310,6 +310,17 @@ public final class Combat {
         CombatAnimations.play(attacker, CombatAnim.CHARGE); // le bras ne recule qu'après un appui « long »
     }
 
+    /** Temps ralenti : la frappe en cours d'armement prend {@code ticks} de retard (la barre avance moins vite). */
+    public static void delayCharge(LivingEntity attacker, long ticks) {
+        CHARGE_START.computeIfPresent(attacker, (k, v) -> v + ticks);
+    }
+
+    /** Ticks de maintien de la frappe en cours d'armement, ou -1. */
+    public static long heldTicks(LivingEntity attacker) {
+        Long start = CHARGE_START.get(attacker);
+        return start == null ? -1 : attacker.level().getGameTime() - start;
+    }
+
     /** Touche Frappe maintenue (frappe en cours d'armement). */
     public static boolean isCharging(LivingEntity attacker) {
         return CHARGE_START.containsKey(attacker);

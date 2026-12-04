@@ -51,6 +51,8 @@ public final class NenClient {
     private static boolean strikeWasDown = false;
     /** Tick de jeu où la touche Frappe a été enfoncée (pour dessiner la barre), -1 si relâchée. */
     private static long strikeStart = -1;
+    /** Retard accumulé de la barre de frappe quand Killua ralentit le temps (même règle que le serveur). */
+    private static double strikeSlowDebt;
 
     private static final int WATER_COLOR = 0xFF3F76E4;
 
@@ -196,6 +198,11 @@ public final class NenClient {
             strikeWasDown = charging;
             boolean ready = Hatsu.castRefusal(me, com.evandouard.hxh.hatsu.Techniques.BASIC_CHARGED, mc.level.getGameTime()) == null;
             strikeStart = charging && ready ? mc.level.getGameTime() : -1;
+            strikeSlowDebt = 0;
+        }
+        if (strikeStart >= 0 && mc.player.hasEffect(com.evandouard.hxh.effect.ModEffects.TIME_SLOWED)) {
+            strikeSlowDebt += 1.0 - 1.0 / com.evandouard.hxh.hatsu.Techniques.FASTER_PERIOD; // le curseur monte plus lentement
+            while (strikeSlowDebt >= 1) { strikeStart++; strikeSlowDebt--; }
         }
         // Soin : touche maintenue, on n'envoie que les changements d'état
         boolean healDown = HEAL.isDown();
