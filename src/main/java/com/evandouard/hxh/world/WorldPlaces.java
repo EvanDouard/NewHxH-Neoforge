@@ -162,7 +162,7 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
     static final int FOUNDATION_DEPTH = 16;
 
     /**
-     * Hauteur du sol du lieu : on échantillonne le relief sur son emprise et on prend le 30e centile (au-dessus du niveau
+     * Hauteur du sol du lieu : on échantillonne le relief sur son emprise et on prend la médiane (au-dessus du niveau
      * de la mer). Avant, seule la hauteur de l'ancre comptait : sur une pente, le village flottait au-dessus du terrain
      * sur une plateforme de pierre.
      */
@@ -176,7 +176,7 @@ public final class WorldPlaces extends SimpleJsonResourceReloadListener {
             for (int z = z0; z <= z1 + step - 1; z += step)
                 hs.add(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Math.min(x, x1), Math.min(z, z1)));
         java.util.Collections.sort(hs);
-        int h = hs.get(Math.min(hs.size() - 1, hs.size() * 3 / 10));
+        int h = hs.get(Math.min(hs.size() - 1, hs.size() / 2));
         return Math.max(h, level.getSeaLevel() + 1);
     }
 
