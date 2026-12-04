@@ -74,7 +74,7 @@ public final class Techniques {
      * moins 30 à charger), plus de dégâts, explosion et trace 1,6 fois plus grosses.
      */
     public static final Technique GON_ROCK_EPIC = register(new ChargedOrb("gon_rock_epic", NenType.ENHANCER, 40, 400,
-            1.5f, 80, 30f, 10f, 0.25f, NenFx.ENHANCER).epic(1.6f)).requiresNenLevel(60);
+            1.5f, 160, 30f, 10f, 0.25f, NenFx.ENHANCER).epic(1.6f)).requiresNenLevel(60);
     /** Jajanken : Ciseaux. Lame d'aura qui file tout droit (14 blocs) jusqu'à toucher un bloc ou une cible. */
     public static final Technique GON_SCISSORS = register(new Blade("gon_scissors", NenType.TRANSMUTER, 25, 100,
             7f, NenFx.TRANSMUTER)).requiresNenLevel(5);

@@ -30,7 +30,7 @@ public final class LoadedFist {
     public static void load(LivingEntity entity, int color) {
         entity.getPersistentData().putLong(UNTIL, entity.level().getGameTime() + TICKS);
         NenFx.clear(entity); // pas de double orbe si on recharge
-        NenFx.chargeOrb(entity, color, TICKS, false);
+        NenFx.shidori(entity, color, TICKS);
         NenFx.crackle(entity, color, 20);
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_POWER_SELECT,
                 SoundSource.PLAYERS, 0.8f, 1.8f);

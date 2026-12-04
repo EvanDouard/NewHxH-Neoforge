@@ -30,7 +30,7 @@ public final class TechniqueAccents {
 
     /** Animation du corps jouée au lancement (lancers, bond, griffes) : le lanceur fait visiblement le geste. */
     private static final Map<String, com.evandouard.hxh.combat.CombatAnim> BODY_ANIMS = Map.of(
-            "killua_thunderbolt", com.evandouard.hxh.combat.CombatAnim.THROW,
+            "killua_thunderbolt", com.evandouard.hxh.combat.CombatAnim.THUNDER_HOLD,
             "illumi_needle", com.evandouard.hxh.combat.CombatAnim.THROW,
             "illumi_needle_barrage", com.evandouard.hxh.combat.CombatAnim.THROW,
             "pitou_claws", com.evandouard.hxh.combat.CombatAnim.CLAWS,

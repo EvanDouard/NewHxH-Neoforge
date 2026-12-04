@@ -246,6 +246,19 @@ public final class Mesh3D {
         }
     }
 
+    /** Boîte (parallélépipède) de centre {@code center} et de demi-arêtes {@code hx}, {@code hy}, {@code hz} (silhouettes anguleuses). */
+    public static void box(Ctx c, VertexConsumer vc, Vec3 center, Vec3 hx, Vec3 hy, Vec3 hz, int rgb, float alpha, boolean lit) {
+        Vec3[][] axes = {{hx, hy, hz}, {hy, hz, hx}, {hz, hx, hy}};
+        for (Vec3[] ax : axes) {
+            for (int sign = -1; sign <= 1; sign += 2) {
+                Vec3 mid = center.add(ax[2].scale(sign));
+                Vec3 n = ax[2].normalize().scale(sign);
+                quadShaded(c, vc, mid.subtract(ax[0]).subtract(ax[1]), mid.add(ax[0]).subtract(ax[1]), mid.add(ax[0]).add(ax[1]),
+                        mid.subtract(ax[0]).add(ax[1]), n, n, n, n, rgb, alpha, lit, false);
+            }
+        }
+    }
+
     /** Cône (pointe en {@code tip}), pour les lames, les crocs, les pointes d'aiguille. */
     public static void cone(Ctx c, VertexConsumer vc, Vec3 base, Vec3 tip, float radius, int rgb, float alpha, int sides, boolean lit) {
         Vec3 axis = tip.subtract(base);

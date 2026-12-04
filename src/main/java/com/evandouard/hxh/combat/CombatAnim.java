@@ -23,6 +23,8 @@ public enum CombatAnim {
     CLAWS(10),
     /** Ruée de Pitou : corps couché vers l'avant, bras en arrière, jambes tendues, fonce en ligne droite. */
     DASH(14),
+    /** Thunderbolt maintenu : le bras reste tendu vers l'avant, éclairs au bout, tant que la touche est tenue. */
+    THUNDER_HOLD(120),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

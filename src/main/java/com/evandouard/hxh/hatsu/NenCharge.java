@@ -100,6 +100,15 @@ public final class NenCharge {
         return 0.5f + Math.min(1f, Math.max(0f, held / (float) maxTicks));
     }
 
+    /**
+     * Facteur de l'ultime : la charge peut aller deux fois plus loin. À 50 % du temps on retrouve l'ancien maximum
+     * (×1,5), à 100 % le double (×3) ; en dessous, ×0,5 au minimum.
+     */
+    public static float chargeFactorEpic(long held, int maxTicks) {
+        float half = Math.max(1f, maxTicks / 2f);
+        return Math.max(0.5f, 1.5f * Math.min(2f, Math.max(0f, held / half)));
+    }
+
     /** Frappé (dégâts réels) pendant la charge : elle s'interrompt, rien n'est lancé, la recharge démarre. */
     public static void interrupt(LivingEntity entity) {
         Charge c = CHARGING.remove(entity);
@@ -143,7 +152,8 @@ public final class NenCharge {
         // Ryu poussé vers l'attaque : la boule est plus grosse et frappe plus fort (×1,5 à 100 %)
         float ryu = com.evandouard.hxh.nen.NenDefense.ryuSpecialFactor(entity);
         // Charge pleine = plus de dégâts et une plus grosse explosion qu'une demi-charge : ×0,5 (relâché aussitôt) à ×1,5 (plein)
-        float factor = chargeFactor(entity.level().getGameTime() - c.start(), t.maxTicks);
+        long heldTicks = entity.level().getGameTime() - c.start();
+        float factor = t.epic ? chargeFactorEpic(heldTicks, t.maxTicks) : chargeFactor(heldTicks, t.maxTicks);
         float damage = (t.baseDamage + spent * t.damagePerAura) * c.power() * ryu * factor;
         NenProjectile orb = NenProjectile.launch(entity, NenProjectile.ORB, spent * c.power() * t.blastScale * ryu * factor, damage,
                 t.epic ? 0xFFFFFFFF : t.color);

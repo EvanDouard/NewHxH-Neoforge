@@ -114,7 +114,52 @@ public class NenProjectile extends Entity {
 
     /** Rayon de la boule (blocs) selon l'aura chargée. */
     public float radius() {
-        return kind() == ORB ? 0.6f + Math.min(2.4f, power() / 45f) : 0.6f;
+        if (kind() != ORB) return 0.6f;
+        // au-delà de la charge maximale de la Pierre classique (300), seul le Jajanken ultime continue de grossir
+        return 0.6f + Math.min(2.4f, power() / 45f) + Math.min(2.4f, Math.max(0f, power() - 300f) / 150f);
+    }
+
+    /** Deux boules dont la force diffère de moins de 40 % se percutent de plein fouet. */
+    public static final float CLASH_RATIO = 0.6f;
+
+    /** Rang d'une boule dans un choc : l'ultime écrase la Pierre classique. */
+    private int rank() {
+        return epic ? 2 : 1;
+    }
+
+    /**
+     * Choc entre Jajanken : l'ultime écrase la Pierre classique ; à rang égal, des forces proches s'annulent dans une
+     * explosion commune, sinon la plus forte continue (amputée de la moitié de la force de l'autre).
+     * @return true si cette boule a disparu
+     */
+    private boolean clash(ServerLevel level, @Nullable LivingEntity caster) {
+        for (NenProjectile o : level.getEntitiesOfClass(NenProjectile.class, getBoundingBox().inflate(radius() + 3), e -> e != this)) {
+            if (o.kind() != ORB || o.isRemoved() || isRemoved() || o.owner == null || o.owner.equals(owner)) continue;
+            if (position().distanceTo(o.position()) > radius() + o.radius()) continue;
+            LivingEntity oc = level.getEntity(o.owner) instanceof LivingEntity l ? l : null;
+            if (rank() != o.rank()) {
+                NenProjectile loser = rank() < o.rank() ? this : o, winner = loser == this ? o : this;
+                LivingEntity lc = loser == this ? caster : oc;
+                loser.explode(level, lc);
+                NenFx.shockwaveAt(level, winner.position(), 5f, winner.color());
+                return loser == this;
+            }
+            float hi = Math.max(power(), o.power()), lo = Math.min(power(), o.power());
+            if (hi > 0 && lo / hi >= CLASH_RATIO) { // à force égale : les deux boules s'annulent au point de contact
+                Vec3 mid = position().add(o.position()).scale(0.5);
+                setPos(mid);
+                o.setPos(mid);
+                o.explode(level, oc);
+                explode(level, caster);
+                NenFx.shockwaveAt(level, mid, Math.min(18f, 6f + hi / 40f), 0xFFFFFFFF);
+                return true;
+            }
+            NenProjectile loser = power() < o.power() ? this : o, winner = loser == this ? o : this;
+            winner.entityData.set(POWER, Math.max(1f, winner.power() - loser.power() * 0.5f));
+            loser.explode(level, loser == this ? caster : oc);
+            return loser == this;
+        }
+        return false;
     }
 
     @Override
@@ -143,6 +188,7 @@ public class NenProjectile extends Entity {
             return;
         }
 
+        if (kind() == ORB && clash(level, caster)) return;
         Vec3 next = position().add(v);
         // Bloc sur le chemin : creusé (Pierre, règle active) ou fin de course
         if (kind() == ORB) {

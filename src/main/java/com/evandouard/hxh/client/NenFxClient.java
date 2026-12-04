@@ -98,9 +98,9 @@ public final class NenFxClient {
             boolean all = p.size() > 1.5f;
             Vec3 where = new Vec3(p.x(), p.y(), p.z());
             ACTIVE.removeIf(f -> (f.source == p.source()
-                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL
+                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL
                     || f.kind == NenFx.Kind.SPRITE
-                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL))
+                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL))
                     // changement de kit : les images posées au sol par ce personnage (démons, soldats…) partent aussi
                     || (all && f.kind == NenFx.Kind.SPRITE && f.source < 0 && f.at.distanceToSqr(where) < 30 * 30));
             return;
@@ -213,6 +213,7 @@ public final class NenFxClient {
             case DEBRIS -> debris(c, f, age);
             case TIME_SLOW -> timeSlow(c, f, age);
             case TIME_SPHERE -> timeSphere(c, f, age);
+            case SHIDORI -> shidori(c, f, age);
             case CLEAR, IMPACT_FRAME -> {}
         }
     }
@@ -414,14 +415,20 @@ public final class NenFxClient {
     }
 
     /** Main droite (approximative) d'une entité : d'où partent chaînes, boules et aiguilles. */
+    /** Droite de l'entité à l'horizontale (cap seul) : stable même en regardant droit en haut ou en bas. */
+    static Vec3 horizontalRight(Entity e, float pt) {
+        double r = e.getViewYRot(pt) * Mth.DEG_TO_RAD;
+        return new Vec3(-Math.cos(r), 0, -Math.sin(r));
+    }
+
     static Vec3 hand(Entity e, float pt) {
         if (firstPerson(e)) {
             // Vue subjective : là où l'on voit sa main à l'écran (devant, en bas à droite)
+            // la droite vient du cap horizontal seul (pas du produit avec le regard, qui s'annule en visant le ciel ou le sol)
             Vec3 look = e.getViewVector(pt);
-            Vec3 right = look.cross(new Vec3(0, 1, 0));
-            right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+            Vec3 right = horizontalRight(e, pt);
             Vec3 up = right.cross(look).normalize();
-            return e.getEyePosition(pt).add(look.scale(0.9)).add(right.scale(0.35)).add(up.scale(-0.3));
+            return e.getEyePosition(pt).add(look.scale(0.9)).add(right.scale(0.35)).add(up.scale(-0.17));
         }
         float yaw = e instanceof LivingEntity l ? Mth.rotLerp(pt, l.yBodyRotO, l.yBodyRot) : e.getViewYRot(pt);
         double r = yaw * Mth.DEG_TO_RAD;
@@ -741,6 +748,12 @@ public final class NenFxClient {
     /** Durée de vie (ticks) et nombre maximal des images rémanentes du Godspeed. */
     private static final float GHOST_TICKS = 50f;
     private static final int GHOST_MAX = 9;
+    /** Boîtes de la silhouette (centre x, y, z puis demi-arêtes x, y, z), en blocs d'un modèle de joueur : jambes, torse, bras, tête. */
+    private static final double[][] GHOST_PARTS = {
+            {-0.125, 0.375, 0, 0.125, 0.375, 0.125}, {0.125, 0.375, 0, 0.125, 0.375, 0.125},
+            {0, 1.125, 0, 0.25, 0.375, 0.125},
+            {-0.375, 1.125, 0, 0.125, 0.375, 0.125}, {0.375, 1.125, 0, 0.125, 0.375, 0.125},
+            {0, 1.55, 0, 0.25, 0.25, 0.25}};
 
     /**
      * Godspeed façon Sandevistan : toutes les quelques ticks de mouvement, une silhouette néon de Killua reste sur
@@ -757,6 +770,7 @@ public final class NenFxClient {
         Mesh3D.Ctx m = mesh(c);
         float h = src.getBbHeight();
         int rgb = f.color & 0xFFFFFF;
+        boolean spiky = !(src instanceof net.minecraft.world.entity.player.Player) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(src.getType()).getPath().contains("killua");
         for (double[] g : f.ghosts) {
             float life = 1f - (now - (float) g[4]) / GHOST_TICKS;
             if (life <= 0.02f) continue;
@@ -764,13 +778,19 @@ public final class NenFxClient {
             float yaw = (float) g[3] * Mth.DEG_TO_RAD;
             Vec3 o = new Vec3(g[0], g[1], g[2]);
             Vec3 side = new Vec3(Mth.cos(yaw), 0, Mth.sin(yaw)), fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
-            java.util.function.BiFunction<Double, Double, Vec3> at = (sx, y) -> o.add(side.scale(sx)).add(0, y * h, 0);
             var vc = Mesh3D.glow(m);
-            Mesh3D.sphere(m, vc, at.apply(0.0, 0.88), h * 0.12f, rgb, alpha, 5, 6, null, false, true);
-            Mesh3D.tube(m, vc, List.of(at.apply(0.0, 0.7), at.apply(0.0, 0.4)), h * 0.12f, h * 0.1f, rgb, alpha, 6, false);
-            for (int k = -1; k <= 1; k += 2) {
-                Mesh3D.tube(m, vc, List.of(at.apply(k * 0.09, 0.4), at.apply(k * 0.09, 0.0)), h * 0.065f, h * 0.05f, rgb, alpha, 5, false);
-                Mesh3D.tube(m, vc, List.of(at.apply(k * 0.2, 0.68), at.apply(k * 0.22, 0.4).add(fwd.scale(0.1))), h * 0.05f, h * 0.04f, rgb, alpha, 5, false);
+            // silhouette anguleuse (modèle de joueur : 1,8 bloc) : tête carrée, torse, bras et jambes en rectangles
+            float u = h / 1.8f;
+            Vec3 up = new Vec3(0, 1, 0);
+            for (double[] bx : GHOST_PARTS) {
+                Vec3 ctr = o.add(side.scale(bx[0] * u)).add(0, bx[1] * u, 0).add(fwd.scale(bx[2] * u));
+                Mesh3D.box(m, vc, ctr, side.scale(bx[3] * u), up.scale(bx[4] * u), fwd.scale(bx[5] * u), rgb, alpha, false);
+            }
+            if (spiky) { // cheveux en pointes de Killua
+                for (int k = -2; k <= 2; k++) {
+                    Vec3 root = o.add(side.scale(k * 0.1 * u)).add(0, 1.78 * u, 0);
+                    Mesh3D.cone(m, vc, root, root.add(side.scale(k * 0.07 * u)).add(0, 0.3 * u, 0).add(fwd.scale(-0.05 * u)), 0.06f * u, rgb, alpha, 4, false);
+                }
             }
         }
     }
@@ -1138,6 +1158,46 @@ public final class NenFxClient {
         if (me != null && me.position().distanceTo(f.at) < f.size) TimeSlowClient.inside(f.duration - age, fade);
     }
 
+    /**
+     * Poing électrique : une boule de foudre blanche au cœur bleu dans la main, hérissée d'arcs qui crépitent dans tous
+     * les sens (un peu plus vers l'avant), sans rien de la sphère d'aura du Jajanken.
+     */
+    private static void shidori(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        if (src == null) return;
+        boolean self = firstPerson(src);
+        Vec3 at = hand(src, c.pt);
+        Vec3 look = src.getViewVector(c.pt);
+        float fade = age > f.duration - 6 ? Math.max(0f, (f.duration - age) / 6f) : Math.min(1f, age / 3f);
+        float scale = self ? 0.35f : 1f;
+        float pulse = 0.85f + 0.15f * Mth.sin(age * 3.1f);
+        int frame = f.seed + (int) (age * 1.5f);
+        Mesh3D.Ctx m = mesh(c);
+        Mesh3D.sphere(m, Mesh3D.glow(m), at, 0.11f * scale * pulse, 0xFFFFFF, fade * 0.95f, 6, 10, null, false, false);
+        Mesh3D.sphere(m, Mesh3D.glow(m), at, 0.26f * scale, f.color & 0xFFFFFF, fade * 0.28f, 6, 12, null, false, true);
+        billboard(c, RenderType.eyes(GLOW), at, 0.7f * scale * pulse, 0, f.color, fade * 0.7f);
+        // arcs : une dizaine d'éclairs qui changent à chaque image, plus longs vers l'avant
+        for (int k = 0; k < 11; k++) {
+            int s = frame * 31 + k * 977;
+            Vec3 d = new Vec3(hash(s, 1) - 0.5, hash(s, 2) - 0.5, hash(s, 3) - 0.5).normalize().add(look.scale(0.55)).normalize();
+            float len = (0.35f + hash(s, 4) * 0.55f) * scale * (self ? 1.5f : 1f);
+            Vec3 tip = at.add(d.scale(len));
+            zigzag(c, at, tip, 4, 0.2f * scale, s, 0.045f * scale, k % 3 == 0 ? 0xFFFFFFFF : f.color, fade * 0.95f);
+            if (k % 2 == 0) { // une fourche à mi-course
+                Vec3 mid = at.add(d.scale(len * 0.55));
+                Vec3 side = new Vec3(hash(s, 5) - 0.5, hash(s, 6) - 0.5, hash(s, 7) - 0.5).normalize();
+                zigzag(c, mid, mid.add(side.scale(len * 0.45f)), 3, 0.15f * scale, s + 7, 0.03f * scale, f.color, fade * 0.8f);
+            }
+        }
+        if (!self) { // vu de l'extérieur : quelques étincelles qui s'échappent vers l'avant
+            for (int k = 0; k < 3; k++) {
+                int s = frame * 17 + k * 331;
+                Vec3 a = at.add(look.scale(0.2 + hash(s, 1) * 0.5)).add((hash(s, 2) - 0.5) * 0.5, (hash(s, 3) - 0.5) * 0.5, (hash(s, 4) - 0.5) * 0.5);
+                billboard(c, RenderType.eyes(GLOW), a, 0.1f, 0, 0xFFFFFFFF, fade * 0.8f);
+            }
+        }
+    }
+
     /** Poitrine (côté cœur) d'une entité. */
     private static Vec3 chest(Entity e, float pt) {
         float yaw = (e instanceof LivingEntity l ? Mth.lerp(pt, l.yBodyRotO, l.yBodyRot) : e.getViewYRot(pt)) * Mth.DEG_TO_RAD;
@@ -1263,8 +1323,7 @@ public final class NenFxClient {
             }
         }
         Vec3 look = src.getViewVector(c.pt);
-        Vec3 right = look.cross(new Vec3(0, 1, 0));
-        right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+        Vec3 right = horizontalRight(src, c.pt);
         Vec3 at;
         boolean self = firstPerson(src);
         if (self) {

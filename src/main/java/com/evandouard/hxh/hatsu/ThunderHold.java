@@ -94,6 +94,7 @@ public final class ThunderHold {
         Hold h = HOLDING.remove(caster);
         if (h == null) return;
         NenFx.clear(caster);
+        com.evandouard.hxh.combat.CombatAnimations.play(caster, com.evandouard.hxh.combat.CombatAnim.STOP); // le bras retombe au relâchement
         HunterData data = HunterStats.get(caster);
         data.setReadyAt(h.technique().id(), caster.level().getGameTime() + h.technique().cooldownTicks());
         if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.thunder_released"), true);

@@ -205,6 +205,18 @@ public final class CombatAnimClient {
             key(34f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
+    /** Thunderbolt tenu : le bras part en arrière puis reste tendu devant, légèrement tremblant, jusqu'au relâchement. */
+    private static final CombatPose.Key[] THUNDER_HOLD = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(2f, guard().body(-0.18f, 0.22f).rArm(-2.5f, -0.1f, 0.25f).elbows(-1.6f, -1.2f).lArm(-1.3f, 0.45f, 0f)
+                    .rLeg(0.3f, 0f, 0.08f).lLeg(-0.3f, 0f, -0.08f).move(0.05f, -0.03f), CombatPose.Ease.SMOOTH),
+            key(4f, guard().body(0.4f, -0.2f).rArm(-HP - 0.12f, -0.05f, 0f).aim(1f, 0f).elbows(0f, -1.2f)
+                    .lArm(0.5f, 0.3f, -0.3f).rLeg(0.4f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f).move(0.05f, 0.12f), CombatPose.Ease.SNAP),
+            key(116f, guard().body(0.4f, -0.2f).rArm(-HP - 0.12f, -0.05f, 0f).aim(1f, 0f).elbows(0f, -1.2f)
+                    .lArm(0.5f, 0.3f, -0.3f).rLeg(0.4f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f).move(0.05f, 0.12f), CombatPose.Ease.LINEAR),
+            key(120f, guard().weight(0f), CombatPose.Ease.RECOVER),
+    };
+
     /** Ruée de Pitou : contraction puis jambes tendues, corps à l'horizontale, bras repliés en arrière. */
     private static final CombatPose.Key[] DASH = {
             key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
@@ -242,6 +254,7 @@ public final class CombatAnimClient {
             case POUNCE -> CombatPose.sample(POUNCE, t);
             case CLAWS -> CombatPose.sample(CLAWS, t);
             case DASH -> CombatPose.sample(DASH, t);
+            case THUNDER_HOLD -> CombatPose.sample(THUNDER_HOLD, t);
             default -> guard().weight(0f);
         };
         if (!rightMain) pose = pose.mirror();
@@ -464,6 +477,7 @@ public final class CombatAnimClient {
             }
             case KICK -> arm(renderer, event, mainSide, 0f, 0f, 0f); // la jambe ne se voit pas en vue subjective
             case THROW -> arm(renderer, event, mainSide, Math.max(0f, strike(t, 1.5f, 1.5f, 2f, 5f)), 0f, 0.6f);
+            case THUNDER_HOLD -> arm(renderer, event, mainSide, Math.min(1f, Math.max(0f, t / 3f)) * (1f - CombatPose.Ease.RECOVER.apply((t - 116f) / 4f)), 0f, 0.6f);
             case CLAWS -> {
                 arm(renderer, event, mainSide, Math.max(0f, strike(t, 1f, 1.2f, 1.2f, 4f)), 0f, 0.5f);
                 arm(renderer, event, offSide, Math.max(0f, strike(t - 1f, 1f, 1.2f, 1.2f, 4f)), 0f, 0.5f);

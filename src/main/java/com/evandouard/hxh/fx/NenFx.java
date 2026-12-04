@@ -87,7 +87,9 @@ public final class NenFx {
          */
         TIME_SLOW,
         /** Bulle de Killua (Faster ! Faster !) : sphère bleue fixe au point où elle a été ouverte. */
-        TIME_SPHERE
+        TIME_SPHERE,
+        /** Poing électrique de Killua : une boule de foudre crépitante dans la main (façon Chidori), arcs jaillissant vers l'avant. */
+        SHIDORI
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -346,6 +348,10 @@ public final class NenFx {
 
     public static void timeSphere(LivingEntity source, float radius, int duration) {
         if (source.level() instanceof ServerLevel s) send(s, Kind.TIME_SPHERE, source, null, source.position(), radius, 0xFF4AA8FF, duration);
+    }
+
+    public static void shidori(LivingEntity caster, int color, int duration) {
+        if (caster.level() instanceof ServerLevel s) send(s, Kind.SHIDORI, caster, null, caster.position(), 1f, color, duration);
     }
 
     /** Variantes de {@link Kind#CHAIN} (passées dans la taille) : chaque chaîne de Kurapika a sa pointe et sa fin. */

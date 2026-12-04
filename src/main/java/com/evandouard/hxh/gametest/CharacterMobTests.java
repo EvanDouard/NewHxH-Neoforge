@@ -408,6 +408,52 @@ public final class CharacterMobTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void jajankenOrbsClashAndTheUltimateBeatsTheClassic(GameTestHelper helper) {
+        Zombie gon = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        Zombie rival = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 8, 1, 8);
+        var orbEpic = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 400f, 40f, 0xFFFFFFFF);
+        orbEpic.setEpic(true);
+        var orbClassic = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 200f, 20f, 0xFFFF8800);
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 3, 4.5));
+        orbEpic.setPos(at.x, at.y, at.z);
+        orbClassic.setPos(at.x + 0.5, at.y, at.z);
+        orbEpic.setDeltaMovement(0, 0, 0);
+        orbClassic.setDeltaMovement(0, 0, 0);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(orbClassic.isRemoved(), "la Pierre classique est écrasée par l'ultime");
+            helper.assertTrue(!orbEpic.isRemoved(), "l'ultime continue sa route");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void twoEqualJajankenOrbsAnnihilateEachOther(GameTestHelper helper) {
+        Zombie gon = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        Zombie rival = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 8, 1, 8);
+        var a = com.evandouard.hxh.hatsu.NenProjectile.launch(gon, com.evandouard.hxh.hatsu.NenProjectile.ORB, 200f, 20f, 0xFFFF8800);
+        var b = com.evandouard.hxh.hatsu.NenProjectile.launch(rival, com.evandouard.hxh.hatsu.NenProjectile.ORB, 180f, 20f, 0xFFFF8800);
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 3, 4.5));
+        a.setPos(at.x, at.y, at.z);
+        b.setPos(at.x + 0.5, at.y, at.z);
+        a.setDeltaMovement(0, 0, 0);
+        b.setDeltaMovement(0, 0, 0);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(a.isRemoved() && b.isRemoved(), "deux forces proches : les deux boules s'annulent");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void ultimateJajankenChargesTwiceAsLong(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.GON_ROCK_EPIC instanceof com.evandouard.hxh.hatsu.Techniques.ChargedOrb o
+                && o.cooldownTicks() > 0, "technique ultime présente");
+        float half = com.evandouard.hxh.hatsu.NenCharge.chargeFactorEpic(80, 160), full = com.evandouard.hxh.hatsu.NenCharge.chargeFactorEpic(160, 160);
+        helper.assertTrue(Math.abs(half - 1.5f) < 1e-3, "à 50 % : l'ancien maximum (x1,5)");
+        helper.assertTrue(Math.abs(full - 3f) < 1e-3, "à 100 % : le double (x3)");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void cheadleQuarantineBuildsRealBlocksAndRestoresThem(GameTestHelper helper) {
         Zombie cheadle = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 4, 2, 4);
