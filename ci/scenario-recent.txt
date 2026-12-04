@@ -238,4 +238,28 @@ shot 99zzzl_poing_electrique_charge_main
 camera back
 wait 2
 shot 99zzzm_poing_electrique_charge_vue_externe
+# Killua : Faster ! Faster ! (sphère bleue fixe, effet Temps ralenti sur les victimes)
+cmd hunter hatsu select killua_godspeed
+cmd hunter nen refill
+cmd hunter hatsu cast
+wait 5
+cmd hunter nen refill
+cmd hunter hatsu select killua_faster_faster
+cmd hunter hatsu cast
+camera back
+wait 30
+clearchat
+shot 99zzzn_faster_faster_sphere_bleue
+# Gon : le Jajanken chargé reste dans la main quand on regarde droit en haut
+cmd hunter hatsu set gon
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock
+camera first
+cmd tp @s ~ ~ ~ 0 -90
+hold key.hxh.cast
+wait 30
+clearchat
+shot 99zzzo_jajanken_regard_en_haut
+release key.hxh.cast
+wait 10
 quit

@@ -69,10 +69,15 @@ public final class CombatAnimClient {
 
     /** Animation en cours d'une entité, ou null. */
     private static Playing current(LivingEntity entity) {
-        Playing p = PLAYING.get(entity.getId());
+        int id = entity.getId();
+        Playing p = PLAYING.get(id);
+        if (p == null) { // sous une apparence empruntée (Illumi en squelette…), le double rendu porte les gestes de l'original
+            id = DisguiseClient.sourceId(entity);
+            p = id < 0 ? null : PLAYING.get(id);
+        }
         if (p == null || entity.level() == null) return null;
         if (entity.level().getGameTime() - p.start() > p.anim().duration) {
-            PLAYING.remove(entity.getId());
+            PLAYING.remove(id);
             return null;
         }
         return p;

@@ -83,6 +83,13 @@ public final class DisguiseClient {
         event.setCanceled(true);
     }
 
+    /** Identifiant de l'entité réelle que ce double d'apparence représente, ou -1 si ce n'est pas un double. */
+    public static int sourceId(LivingEntity maybeDummy) {
+        if (DUMMIES.isEmpty()) return -1;
+        for (var en : DUMMIES.entrySet()) if (en.getValue().entity == maybeDummy) return en.getKey();
+        return -1;
+    }
+
     private static Dummy dummy(LivingEntity e, String key) {
         Dummy d = DUMMIES.get(e.getId());
         if (d != null && d.key.equals(key) && d.entity.level() == e.level()) return d;
