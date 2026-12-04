@@ -135,7 +135,7 @@ public final class Techniques {
             TimeSlow.start(caster, FASTER_RADIUS, FASTER_TICKS, FASTER_PERIOD);
             NenFx.timeSphere(caster, (float) FASTER_RADIUS, FASTER_TICKS);
             com.evandouard.hxh.network.StateHud.show(caster, "faster_faster",
-                    net.minecraft.network.chat.Component.translatable("hud.hxh.state.faster_faster"), FASTER_TICKS, 0xE8D9A8);
+                    net.minecraft.network.chat.Component.translatable("hud.hxh.state.faster_faster"), FASTER_TICKS, 0x4AA8FF);
             sound(caster, SoundEvents.BELL_RESONATE);
             return true;
         }
