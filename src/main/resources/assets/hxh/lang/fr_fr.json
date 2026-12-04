@@ -2055,7 +2055,7 @@
   "message.hxh.steal_needs_emperor": "Sans le Temps de l'Empereur, tu ne voles qu'un peu d'aura.",
   "message.hxh.judgment_shortcut": "Appuie encore sur %s pour activer le Jugement",
   "message.hxh.chain_held": "Enchaîné par la Chain Jail : aucune capacité tant que la chaîne tient.",
-  "message.hxh.pounce_air": "Pitou doit avoir les pieds au sol pour bondir.",
+  "message.hxh.needs_ground": "Pitou doit avoir les pieds au sol pour bondir.",
   "message.hxh.jailed_zetsu": "Retenu par la Chain Jail : impossible de sortir du Zetsu.",
   "message.hxh.charge_interrupted": "Charge interrompue : tu as été touché !",
   "technique.hxh.killua_faster_faster": "Faster ! Faster !",

@@ -1444,7 +1444,7 @@ public final class Characters {
         /** Pas de second bond en l'air : il faut avoir les pieds au sol (ou dans l'eau). */
         @Override
         public String entityRefusal(LivingEntity caster) {
-            return caster.onGround() || caster.isInWater() ? null : "message.hxh.pounce_air";
+            return caster.onGround() || caster.isInWater() ? null : "message.hxh.needs_ground";
         }
 
         @Override

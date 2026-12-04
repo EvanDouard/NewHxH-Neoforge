@@ -2055,7 +2055,7 @@
   "message.hxh.steal_needs_emperor": "Without Emperor Time you only steal a little aura.",
   "message.hxh.judgment_shortcut": "Press %s again to activate Judgment",
   "message.hxh.chain_held": "Bound by Chain Jail: no abilities while the chain holds.",
-  "message.hxh.pounce_air": "Pitou needs to be on the ground to pounce.",
+  "message.hxh.needs_ground": "Pitou needs to be on the ground to pounce.",
   "message.hxh.jailed_zetsu": "Held by Chain Jail: you cannot leave Zetsu.",
   "message.hxh.charge_interrupted": "Charge interrupted: you were hit!",
   "technique.hxh.killua_faster_faster": "Faster! Faster!",
