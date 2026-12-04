@@ -141,6 +141,7 @@ public final class CharacterKitTests {
         var far = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         far.setPos(far.getX() + 60, far.getY(), far.getZ());
         var player = helper.makeMockServerPlayerInLevel();
+        player.setPos(killua.getX() + 3, killua.getY(), killua.getZ()); // dans la bulle (le joueur simulé naît loin)
         var skelArrow = helper.spawn(net.minecraft.world.entity.EntityType.ARROW, 4, 2, 4);
         var ownArrow = helper.spawn(net.minecraft.world.entity.EntityType.ARROW, 4, 2, 5);
         ownArrow.setOwner(killua);
