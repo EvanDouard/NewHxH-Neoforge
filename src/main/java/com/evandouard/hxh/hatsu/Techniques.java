@@ -288,10 +288,19 @@ public final class Techniques {
             return net.minecraft.network.chat.Component.translatable("technique.hxh.cond.disguise", 12, Disguise.TICKS / 20);
         }
 
+        /** Accroupi au début de la charge OU au relâchement : c'est la copie / la métamorphose (pas la technique de base). */
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            if (!isHolding(caster)) caster.getPersistentData().putBoolean("hxh_transform_sneak", caster.isShiftKeyDown());
+            return super.perform(caster, power);
+        }
+
         @Override
         protected void strike(LivingEntity caster, float power, float charge) {
             var data = com.evandouard.hxh.stats.HunterStats.get(caster);
-            if (!caster.isShiftKeyDown()) {
+            boolean sneaking = caster.isShiftKeyDown() || caster.getPersistentData().getBoolean("hxh_transform_sneak");
+            caster.getPersistentData().remove("hxh_transform_sneak");
+            if (!sneaking) {
                 // technique de base : Résistance et Force
                 for (Effect e : List.of(new Effect(MobEffects.DAMAGE_RESISTANCE, 300, 0), new Effect(MobEffects.DAMAGE_BOOST, 300, 0)))
                     caster.addEffect(e.create(power), caster);
