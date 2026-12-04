@@ -60,6 +60,8 @@ public final class HunterCommand {
                 .then(statCommand())
                 // Tout au maximum : stats, Nen, maîtrises, soin, aura (tests)
                 .then(targeted("max", HunterCommand::maxAll).requires(s -> s.hasPermission(2)))
+                .then(targeted("lowmax", e -> scaledMax(e, 0.15)).requires(s -> s.hasPermission(2)))
+                .then(targeted("midmax", e -> scaledMax(e, 0.50)).requires(s -> s.hasPermission(2)))
                 .then(nenCommand())
                 .then(hatsuCommand())
                 // Ging : oublier une copie (liste noire) ou la reprendre de la liste noire — pour soi, sans droits
@@ -573,6 +575,27 @@ public final class HunterCommand {
         int spawned = n;
         source.sendSuccess(() -> Component.translatable("command.hxh.spawned", spawned, Component.translatable(preset.nameKey())), true);
         return n;
+    }
+
+    /** Comme /hunter max, mais à {@code fraction} du niveau maximum partout (15 % : lowmax, 50 % : midmax). */
+    private static void scaledMax(LivingEntity entity, double fraction) {
+        HunterData d = HunterStats.get(entity);
+        for (Stat s : Stat.values()) d.setLevel(s, Math.max(1, (int) Math.round(Stat.MAX_LEVEL * fraction)));
+        if (d.nenType() == null) d.setNenType(NenType.ENHANCER);
+        if (!d.nenUnlocked()) NenModes.unlock(entity);
+        d.setNenRevealed(true);
+        d.setNenLevel(Math.max(1, (int) Math.round(com.evandouard.hxh.data.Mastery.MAX_LEVEL * fraction)));
+        for (com.evandouard.hxh.data.Mastery m : com.evandouard.hxh.data.Mastery.values()) {
+            d.setMasteryLevel(m, Math.max(1, (int) Math.round(com.evandouard.hxh.data.Mastery.MAX_LEVEL * fraction)));
+        }
+        d.setHealUnlocked(true);
+        d.setHealLevel(Math.max(1, (int) Math.round(HunterData.HEAL_MAX_LEVEL * fraction)));
+        com.evandouard.hxh.nen.NenLearning.learnAll(entity);
+        com.evandouard.hxh.family.Families.setClanLevel(entity, (int) Math.round(HunterData.CLAN_MAX * fraction));
+        d.setAuraMax(NenModes.computeAuraMax(d));
+        d.setAura(d.auraMax());
+        HunterStats.applyAttributes(entity);
+        entity.setHealth(entity.getMaxHealth());
     }
 
     private static void maxAll(LivingEntity entity) {

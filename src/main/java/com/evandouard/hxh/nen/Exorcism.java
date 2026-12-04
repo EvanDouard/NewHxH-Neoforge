@@ -40,7 +40,8 @@ public final class Exorcism {
     public static final String BOMB = "hxh_countdown_bomb";
     public static final int PRICE_PER_CURSE = 300;
     /** Rancune posthume : chance qu'un manieur de Nen tué (niveau de Nen ≥ 20) maudisse son tueur, et durée. */
-    public static final float CURSE_CHANCE = 0.1f;
+    /** Rare : réservée aux personnages nommés (pas aux mobs ordinaires) vaincus. */
+    public static final float CURSE_CHANCE = 0.3f;
     public static final int CURSE_MIN_NEN = 20;
     public static final int CURSE_TICKS = 24000;
 
@@ -115,7 +116,8 @@ public final class Exorcism {
     private static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (dead.level().isClientSide() || !(event.getSource().getEntity() instanceof Player killer)) return;
-        if (!dead.hasData(ModAttachments.HUNTER) || dead instanceof Player) return;
+        if (!(dead instanceof com.evandouard.hxh.mob.CharacterEntity)) return; // seulement certains kills spéciaux
+        if (!dead.hasData(ModAttachments.HUNTER)) return;
         HunterData d = HunterStats.get(dead);
         if (!d.nenUnlocked() || d.nenLevel() < CURSE_MIN_NEN) return;
         if (dead.getRandom().nextFloat() >= CURSE_CHANCE) return;

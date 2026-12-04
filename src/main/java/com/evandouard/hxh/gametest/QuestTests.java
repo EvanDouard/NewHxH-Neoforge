@@ -1012,6 +1012,29 @@ public final class QuestTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void kurapikaAttacksTheTroupeOnSightButNotTheOtherWay(GameTestHelper helper) {
+        var kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        var hisoka = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(3, 1, 1));
+        kurapika.setNoAi(true); hisoka.setNoAi(true);
+        com.evandouard.hxh.stats.HunterStats.get(kurapika).setKit("kurapika");
+        com.evandouard.hxh.stats.HunterStats.get(hisoka).setKit("hisoka");
+        var orgs = com.evandouard.hxh.org.Organizations.class;
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.attacksOnSight(kurapika, hisoka), "Kurapika attaque la Brigade à vue");
+        helper.assertTrue(!com.evandouard.hxh.org.Organizations.attacksOnSight(hisoka, kurapika), "À sens unique : la Brigade n'attaque pas Kurapika à vue");
+        // Illumi déguisé en membre de la Brigade : pris pour tel
+        var illumi = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        illumi.setNoAi(true);
+        var tag = illumi.getPersistentData();
+        tag.putString(com.evandouard.hxh.hatsu.Disguise.KEY, "minecraft:zombie");
+        tag.putLong(com.evandouard.hxh.hatsu.Disguise.UNTIL, helper.getLevel().getGameTime() + 100);
+        var list = new net.minecraft.nbt.ListTag();
+        list.add(net.minecraft.nbt.StringTag.valueOf("ryodan"));
+        tag.put(com.evandouard.hxh.hatsu.Disguise.ORGS, list);
+        helper.assertTrue(com.evandouard.hxh.org.Organizations.attacksOnSight(kurapika, illumi), "Déguisé en Brigade : Kurapika l'attaque à vue");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void nenUsersAreHuntedByChimeraAnts(GameTestHelper helper) {
         helper.assertTrue(com.evandouard.hxh.org.Organizations.get("nen_user") != null && com.evandouard.hxh.org.Organizations.get("fourmis_chimeres") != null, "Organisations chargées");

@@ -33,7 +33,7 @@ public final class Sprites3D {
             case SMOKE_SOLDIER -> smokeSoldier(c, at, size * 0.5f, rgb, time, alpha);
             case HEART -> heart(c, at, size * 0.4f, 0xFF5C9E, time, alpha);
             case NOTE -> note(c, at, size * 0.4f, rgb, time, alpha);
-            case FEAR -> drop(c, at, size * 0.18f, 0x8CC8FF, alpha);
+            case FEAR -> drop(c, at, size * 0.32f, 0x8CC8FF, alpha);
             case STAFF -> staff(c, at, size * 0.5f, spin, alpha);
             case SCYTHE -> scythe(c, at, size * 0.5f, fwd, spin, alpha);
             case BLINKY -> blinky(c, at, size * 0.5f, fwd, time, alpha);

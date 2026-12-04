@@ -322,6 +322,9 @@ public final class AuraClient {
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (!(entity instanceof net.minecraft.world.entity.projectile.Projectile p) || p.getOwner() == mc.player) continue;
             if (p.onGround() || p.distanceToSqr(cam) > 48 * 48) continue;
+            // plantée dans un bloc ou un mob : elle ne bouge plus, son rayon ne doit pas rester
+            if (p.position().distanceToSqr(p.xo, p.yo, p.zo) < 1e-6 && p.tickCount > 2) continue;
+            if (p instanceof net.minecraft.world.entity.projectile.AbstractArrow aa && aa.getDeltaMovement().lengthSqr() < 0.04) continue;
             Vec3 v = p.getDeltaMovement();
             if (v.lengthSqr() < 0.04) continue;
             Vec3 start = p.getPosition(pt);

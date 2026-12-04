@@ -59,6 +59,12 @@ public final class CharacterEvents {
         bus.addListener(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent.class, e -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.Mob m && Specials.forbiddenTarget(m, e.getNewAboutToBeSetTarget()))
                 e.setCanceled(true);
+            // Métamorphose d'Illumi : déguisé en squelette, il est un des leurs, les squelettes ne l'attaquent pas
+            var wanted = e.getNewAboutToBeSetTarget();
+            if (wanted != null && e.getEntity() instanceof net.minecraft.world.entity.Mob m2) {
+                String look = Disguise.key(wanted);
+                if (!look.isEmpty() && look.equals(net.minecraft.world.entity.EntityType.getKey(m2.getType()).toString())) e.setCanceled(true);
+            }
         });
         // Technicien (Shalnark) : un objet de plus, parfois
         bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDropsEvent.class, e -> {

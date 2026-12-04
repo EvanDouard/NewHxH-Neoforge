@@ -35,7 +35,9 @@ public final class Kinds {
             if (e instanceof Player ep) return !com.evandouard.hxh.org.Organizations.enemies(cp, ep);
             return e instanceof TamableAnimal t && t.isOwnedBy(caster);
         }
-        return e.getType() == caster.getType();
+        if (e.getType() == caster.getType()) return true;
+        String look = Disguise.key(e); // déguisé en un des leurs (Métamorphose d'Illumi)
+        return !look.isEmpty() && look.equals(net.minecraft.world.entity.EntityType.getKey(caster.getType()).toString());
     }
 
     /** Ennemis autour d'un point (les alliés du lanceur sont épargnés). */

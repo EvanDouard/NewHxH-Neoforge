@@ -1,0 +1,19 @@
+{
+  "name": {
+    "fr": "Vengeance de Kurapika",
+    "en": "Kurapika's Vengeance"
+  },
+  "color": "#E04A4A",
+  "allies": [],
+  "enemies": [
+    "ryodan"
+  ],
+  "description": {
+    "fr": "Kurapika attaque à vue tous les membres de la Brigade Fantôme. La haine ne va que dans un sens.",
+    "en": "Kurapika attacks every Phantom Troupe member on sight. The hatred only goes one way."
+  },
+  "member_kits": [
+    "kurapika"
+  ],
+  "hostile_on_sight": true
+}

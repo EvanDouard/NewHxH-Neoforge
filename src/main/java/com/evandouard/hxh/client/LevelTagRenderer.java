@@ -86,6 +86,12 @@ public final class LevelTagRenderer {
             }
         }
 
+        // Gyo au maximum : l'aura actuelle de ceux qui manient le Nen
+        Component aura = null;
+        if (data != null && data.nenUnlocked() && SensesClient.localGyoLevel() >= com.evandouard.hxh.nen.NenSenses.GYO_SEE_ZETSU) {
+            aura = Component.translatable("hud.hxh.aura_tag", (int) Math.ceil(data.aura()), (int) Math.ceil(data.auraMax()));
+        }
+
         PoseStack pose = poseStack;
         pose.pushPose();
         // Au-dessus de la tête, et encore au-dessus si un nom est déjà affiché
@@ -117,6 +123,14 @@ public final class LevelTagRenderer {
             font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, buffers,
                     Font.DisplayMode.SEE_THROUGH, background, packedLight);
             font.drawInBatch(durations, dx, dy, 0xFF9AD0FF, false, matrix, buffers,
+                    Font.DisplayMode.NORMAL, 0, packedLight);
+        }
+        if (aura != null) {
+            float ax = -font.width(aura) / 2f;
+            int ay = (noLevel ? 0 : 10) + (health != null ? 10 : 0) + (durations != null ? 10 : 0);
+            font.drawInBatch(aura, ax, ay, 0xFF7FE3FF, false, matrix, buffers,
+                    Font.DisplayMode.SEE_THROUGH, background, packedLight);
+            font.drawInBatch(aura, ax, ay, 0xFF7FE3FF, false, matrix, buffers,
                     Font.DisplayMode.NORMAL, 0, packedLight);
         }
         pose.popPose();

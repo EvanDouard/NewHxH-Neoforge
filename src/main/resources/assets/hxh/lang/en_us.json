@@ -1447,6 +1447,7 @@
   "effect.hxh.ko": "Ko",
   "effect.hxh.vow": "Vow",
   "hud.hxh.duration_tag": "%s %s",
+  "hud.hxh.aura_tag": "Aura %s/%s",
   "hud.hxh.health_tag": "HP %s/%s · Armor %s",
   "command.hxh.show.vow_boost": " (vow: %s ×%s)",
   "screen.hxh.vow.pause": "Pause",

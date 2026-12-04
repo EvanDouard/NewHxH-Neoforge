@@ -1519,10 +1519,11 @@ public final class NenFxClient {
             case FEAR -> {
                 // à côté de la tête, qui tremble d'autant plus que la peur est forte
                 if (src == null) return;
-                Vec3 base = src.getPosition(c.pt).add(0, src.getBbHeight() + 0.25, 0);
+                Vec3 base = src.getPosition(c.pt).add(0, src.getBbHeight() * 0.8, 0);
                 Vec3 right = Vec3.directionFromRotation(0, (src instanceof LivingEntity le ? le.yHeadRot : src.getYRot()) + 90);
                 float shake = f.size * 0.06f;
-                at = base.add(right.scale(0.45)).add(Mth.sin(time * 2.7f) * shake, Mth.sin(time * 3.1f) * shake * 0.5f, 0);
+                // grosse goutte sur le côté de la tête : elle ne cache plus les statistiques que Gyo affiche au-dessus
+                at = base.add(right.scale(0.85)).add(Mth.sin(time * 2.7f) * shake, Mth.sin(time * 3.1f) * shake * 0.5f, 0);
                 alpha = Math.min(1f, alpha * 1.5f);
                 size = 0.9f + 0.25f * f.size;
             }
