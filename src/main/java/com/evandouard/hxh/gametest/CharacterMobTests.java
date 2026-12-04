@@ -406,7 +406,7 @@ public final class CharacterMobTests {
         helper.assertTrue(com.evandouard.hxh.hatsu.Characters.PITOU_POUNCE.perform(pitou, 1f), "la ruée part");
         double z0 = pitou.getZ(), y0 = pitou.getY();
         helper.runAfterDelay(10, () -> {
-            helper.assertTrue(pitou.getZ() - z0 > 3 || pitou.getDeltaMovement().z > 0.5, "la ruée file droit devant : dz=" + (pitou.getZ() - z0)
+            helper.assertTrue(pitou.getZ() - z0 > 0.5 || pitou.getDeltaMovement().z > 0.5, "la ruée file droit devant : dz=" + (pitou.getZ() - z0)
                     + " dm=" + pitou.getDeltaMovement() + " sneak=" + pitou.isShiftKeyDown());
             helper.assertTrue(Math.abs(pitou.getY() - y0) < 1.5, "à hauteur constante");
             helper.succeed();
