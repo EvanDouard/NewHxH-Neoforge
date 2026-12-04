@@ -93,7 +93,7 @@ public final class Techniques {
     public static final int GODSPEED_TICKS = 1200;
     /** Faster ! Faster ! : rayon (blocs), durée (ticks) et rythme (1 tick sur N) du temps ralenti. */
     public static final double FASTER_RADIUS = 24;
-    public static final int FASTER_TICKS = 200, FASTER_PERIOD = 4;
+    public static final int FASTER_TICKS = 200, FASTER_PERIOD = 12;
 
     /**
      * Godspeed : Killua file (Vitesse III) pendant 1 minute, contour bleu néon parcouru d'éclairs et barre de durée à
@@ -133,7 +133,7 @@ public final class Techniques {
         public boolean perform(LivingEntity caster, float power) {
             if (!inGodspeed(caster)) return false;
             TimeSlow.start(caster, FASTER_RADIUS, FASTER_TICKS, FASTER_PERIOD);
-            NenFx.timeSlow(caster, (float) FASTER_RADIUS, FASTER_TICKS);
+            NenFx.timeSphere(caster, (float) FASTER_RADIUS, FASTER_TICKS);
             com.evandouard.hxh.network.StateHud.show(caster, "faster_faster",
                     net.minecraft.network.chat.Component.translatable("hud.hxh.state.faster_faster"), FASTER_TICKS, 0xE8D9A8);
             sound(caster, SoundEvents.BELL_RESONATE);

@@ -85,7 +85,9 @@ public final class NenFx {
          * Temps ralenti autour du lanceur (Prière de Netero contre une cible très rapide) : dôme gris et cadran autour
          * de lui, et pour les joueurs dedans l'écran passe en sépia, avec des aiguilles d'horloge au bord. Taille = rayon.
          */
-        TIME_SLOW
+        TIME_SLOW,
+        /** Bulle de Killua (Faster ! Faster !) : sphère bleue fixe au point où elle a été ouverte. */
+        TIME_SPHERE
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -340,6 +342,10 @@ public final class NenFx {
 
     public static void timeSlow(LivingEntity source, float radius, int duration) {
         if (source.level() instanceof ServerLevel s) send(s, Kind.TIME_SLOW, source, null, source.position(), radius, 0xFFE8D9A8, duration);
+    }
+
+    public static void timeSphere(LivingEntity source, float radius, int duration) {
+        if (source.level() instanceof ServerLevel s) send(s, Kind.TIME_SPHERE, source, null, source.position(), radius, 0xFF4AA8FF, duration);
     }
 
     /** Variantes de {@link Kind#CHAIN} (passées dans la taille) : chaque chaîne de Kurapika a sa pointe et sa fin. */

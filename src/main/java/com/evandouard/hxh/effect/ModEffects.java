@@ -39,6 +39,14 @@ public final class ModEffects {
             .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, HxHMod.id("nen_curse_damage"),
                     -0.15, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /**
+     * Temps ralenti (Faster ! Faster ! de Killua) : repère visible pour qui est pris dans la bulle, afin de comprendre
+     * que c'est Killua qui le freine et non un bug. Le ralentissement lui-même est porté par TimeSlow.
+     */
+    public static final DeferredHolder<MobEffect, MobEffect> TIME_SLOWED = EFFECTS.register("time_slowed", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x4A8BFF) {}
+            .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, HxHMod.id("time_slowed_speed"),
+                    -0.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
     private ModEffects() {}
 
     public static final class CurseEffect extends MobEffect {

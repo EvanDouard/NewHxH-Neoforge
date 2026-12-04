@@ -167,7 +167,8 @@ public final class CharacterKitTests {
         double x0 = skelArrow.getX(), x1 = freeArrow.getX();
         helper.runAfterDelay(24, () -> {
             double slow = skelArrow.getX() - x0, free = freeArrow.getX() - x1;
-            helper.assertTrue(free > 3 && slow < free * 0.6, "Flèche ralentie dans la bulle : " + slow + " contre " + free + " dehors");
+            helper.assertTrue(free > 3 && slow < free * 0.2, "Flèche ralentie dans la bulle : " + slow + " contre " + free + " dehors");
+            helper.assertTrue(player.hasEffect(com.evandouard.hxh.effect.ModEffects.TIME_SLOWED), "Le joueur ralenti voit l'effet Temps ralenti");
             helper.succeed();
         });
     }

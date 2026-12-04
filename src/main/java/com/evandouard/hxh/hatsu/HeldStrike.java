@@ -45,6 +45,12 @@ public abstract class HeldStrike extends Technique {
         return true;
     }
 
+    /** Retarde la charge en cours de {@code ticks} (temps ralenti : la jauge avance moins vite). */
+    public static void delay(LivingEntity e, long ticks) {
+        Hold h = HOLDING.get(e);
+        if (h != null) HOLDING.put(e, new Hold(h.technique(), h.power(), h.start() + ticks));
+    }
+
     public static boolean isHolding(LivingEntity e) {
         return HOLDING.containsKey(e);
     }

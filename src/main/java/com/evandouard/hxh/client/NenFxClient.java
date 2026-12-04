@@ -212,6 +212,7 @@ public final class NenFxClient {
             case DIVINATION -> divination(c, f, age);
             case DEBRIS -> debris(c, f, age);
             case TIME_SLOW -> timeSlow(c, f, age);
+            case TIME_SPHERE -> timeSphere(c, f, age);
             case CLEAR, IMPACT_FRAME -> {}
         }
     }
@@ -1114,6 +1115,27 @@ public final class NenFxClient {
         // voile pour qui est dedans
         var me = Minecraft.getInstance().player;
         if (me != null && me.position().distanceTo(base) < f.size) TimeSlowClient.inside(f.duration - age, fade);
+    }
+
+    /**
+     * Bulle de Killua : une sphère bleue, fixe là où elle s'est ouverte (pas de cadran), dont la peau se tend en
+     * coquille translucide, traversée de quelques anneaux fins qui dérivent lentement.
+     */
+    private static void timeSphere(Ctx c, Fx f, float age) {
+        Vec3 center = f.at.add(0, 0.2, 0);
+        float in = ease(age / 8f), fade = age > f.duration - 10 ? (f.duration - age) / 10f : 1f;
+        float r = f.size * in;
+        Mesh3D.Ctx m = mesh(c);
+        int rgb = f.color & 0xFFFFFF;
+        Mesh3D.sphere(m, Mesh3D.glow(m), center, r, rgb, fade * 0.16f, 14, 28, null, false, true);
+        for (int k = 0; k < 3; k++) {
+            double a0 = age * 0.006 + k * Math.PI / 3, a1 = k * 1.1 + age * 0.004;
+            Vec3 axis = new Vec3(Math.cos(a0) * 0.6, Math.sin(a1) * 0.8, Math.sin(a0) * 0.6).normalize();
+            Mesh3D.torus(m, Mesh3D.glow(m), center, axis, r, 0.03f, rgb, fade * 0.35f, 64, 4, false);
+        }
+        Mesh3D.torus(m, Mesh3D.glow(m), f.at.add(0, 0.06, 0), new Vec3(0, 1, 0), r, 0.05f, rgb, fade * 0.5f, 64, 5, false);
+        var me = Minecraft.getInstance().player;
+        if (me != null && me.position().distanceTo(f.at) < f.size) TimeSlowClient.inside(f.duration - age, fade);
     }
 
     /** Poitrine (côté cœur) d'une entité. */

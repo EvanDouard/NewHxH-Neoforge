@@ -57,8 +57,8 @@ public final class TimeSlow {
         ZONES.add(new Zone(caster.getUUID(), level.dimension(), level.getGameTime() + ticks, radius, period, caster.position()));
         // les joueurs pris dedans : freinés (le serveur ne peut pas sauter leur tick)
         for (Player p : level.getEntitiesOfClass(Player.class, caster.getBoundingBox().inflate(radius), x -> x != caster)) {
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 2, false, false, true), caster);
-            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ticks, 2, false, false, true), caster);
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 4, false, false, true), caster);
+            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ticks, 3, false, false, true), caster);
         }
     }
 
@@ -91,8 +91,76 @@ public final class TimeSlow {
         return false;
     }
 
+    /** Zone qui ralentit cette entité (bulle ouverte, dans le rayon, ni lanceur ni ses projectiles), ou null. */
+    private static Zone slowingZone(Entity entity) {
+        if (ZONES.isEmpty() || entity instanceof Player || entity.level().isClientSide()) return null;
+        long now = entity.level().getGameTime();
+        for (Zone z : ZONES) {
+            if (z.end <= now || !z.dimension.equals(entity.level().dimension())) continue;
+            if (entity.getUUID().equals(z.owner)) continue;
+            if (entity instanceof Projectile pr && pr.getOwner() != null && pr.getOwner().getUUID().equals(z.owner)) continue;
+            if (entity.position().distanceToSqr(z.center) > z.radiusSq) continue;
+            if (entity instanceof LivingEntity le && Techniques.inGodspeed(le)) continue;
+            return z;
+        }
+        return null;
+    }
+
+    private static final String SAVED_V = "hxh_slow_v", SAVED_GRAVITY = "hxh_slow_nograv";
+    private static final java.util.Map<UUID, Double> DEBT = new java.util.HashMap<>();
+
+    /**
+     * Un projectile ne saute pas son tick (le client le ferait avancer à pleine vitesse tout seul) : sa vitesse est
+     * divisée par la période, sans gravité, et rendue intacte en sortant de la bulle.
+     */
+    private static void slowProjectile(Projectile p) {
+        Zone z = slowingZone(p);
+        var data = p.getPersistentData();
+        if (z == null) {
+            if (data.contains(SAVED_V)) { // sorti de la bulle (ou bulle finie) : vitesse et gravité d'origine
+                var v = data.getList(SAVED_V, 6);
+                p.setDeltaMovement(v.getDouble(0), v.getDouble(1), v.getDouble(2));
+                p.setNoGravity(data.getBoolean(SAVED_GRAVITY));
+                data.remove(SAVED_V);
+                data.remove(SAVED_GRAVITY);
+                p.hurtMarked = true;
+            }
+            return;
+        }
+        if (!data.contains(SAVED_V)) {
+            Vec3 v = p.getDeltaMovement();
+            var list = new net.minecraft.nbt.ListTag();
+            list.add(net.minecraft.nbt.DoubleTag.valueOf(v.x));
+            list.add(net.minecraft.nbt.DoubleTag.valueOf(v.y));
+            list.add(net.minecraft.nbt.DoubleTag.valueOf(v.z));
+            data.put(SAVED_V, list);
+            data.putBoolean(SAVED_GRAVITY, p.isNoGravity());
+            p.setNoGravity(true);
+            p.setDeltaMovement(v.scale(1.0 / z.period));
+            p.hurtMarked = true;
+        } else if (p.getDeltaMovement().lengthSqr() < 1e-8) {
+            data.remove(SAVED_V); // planté : plus rien à ralentir
+        }
+    }
+
+    /** Étire les temps de recharge et la charge en cours de ceux qui sont dans la bulle (ils avancent {@code period} fois moins vite). */
+    private static void stretchTimers(ServerLevel level, Zone z, LivingEntity victim) {
+        double debt = DEBT.merge(victim.getUUID(), 1.0 - 1.0 / z.period, Double::sum);
+        long shift = (long) debt;
+        if (shift <= 0) return;
+        DEBT.put(victim.getUUID(), debt - shift);
+        var data = com.evandouard.hxh.stats.HunterStats.get(victim);
+        long now = level.getGameTime();
+        for (String id : Techniques.all().keySet()) if (data.readyAt(id) > now) data.setReadyAt(id, data.readyAt(id) + shift);
+        HeldStrike.delay(victim, shift);
+    }
+
     public static void registerEvents(IEventBus bus) {
         bus.addListener(EntityTickEvent.Pre.class, e -> {
+            if (e.getEntity() instanceof Projectile p) {
+                if (!p.level().isClientSide()) slowProjectile(p);
+                return; // jamais de tick sauté : le client avance seul, d'où la vitesse réduite
+            }
             if (skipsTick(e.getEntity())) e.setCanceled(true);
         });
         bus.addListener(ServerTickEvent.Post.class, e -> {
@@ -105,8 +173,15 @@ public final class TimeSlow {
                     continue;
                 }
                 Entity owner = level.getEntity(z.owner);
-                if (owner == null || !owner.isAlive()) it.remove();
-                else z.center = owner.position();
+                if (owner == null || !owner.isAlive()) { it.remove(); continue; }
+                // la bulle reste là où elle s'est ouverte (la sphère visible ne bouge pas non plus)
+                double r = Math.sqrt(z.radiusSq);
+                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(z.center, z.center).inflate(r),
+                        x -> x != owner && x.position().distanceToSqr(z.center) <= z.radiusSq && !Techniques.inGodspeed(x))) {
+                    stretchTimers(level, z, v);
+                    if (level.getGameTime() % 20 == 0)
+                        v.addEffect(new MobEffectInstance(com.evandouard.hxh.effect.ModEffects.TIME_SLOWED, 40, 0, false, true, true), owner);
+                }
             }
         });
     }
