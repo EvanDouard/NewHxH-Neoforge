@@ -462,11 +462,14 @@ public final class NenFxClient {
      * il reste au même endroit quel que soit le champ de vision (le Godspeed l'élargit et ramenait l'effet vers le centre).
      */
     static Vec3 handOnScreen(Ctx c, double nx, double ny) {
-        Vector3f look = c.camera.getLookVector(), left = c.camera.getLeftVector(), up = c.camera.getUpVector();
-        double x = nx * SCREEN_DEPTH / c.projX, y = ny * SCREEN_DEPTH / c.projY;
-        return c.cam.add(look.x() * SCREEN_DEPTH - left.x() * x + up.x() * y,
-                look.y() * SCREEN_DEPTH - left.y() * x + up.y() * y,
-                look.z() * SCREEN_DEPTH - left.z() * x + up.z() * y);
+        // Calcul exact avec les matrices réellement utilisées pour dessiner (modèle-vue : rotation de la caméra, balancement de la marche ;
+        // projection : champ de vision du Godspeed) : le point d'écran (nx, ny) -> un point du monde, sans approximation sur les vecteurs de la caméra
+        Matrix4f mv = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix());
+        Matrix4f proj = c.eventProj;
+        float px = proj.m00(), py = proj.m11();
+        Vector3f view = new Vector3f((float) (nx * SCREEN_DEPTH / px), (float) (ny * SCREEN_DEPTH / py), (float) -SCREEN_DEPTH);
+        Vector3f w = mv.invert().transformPosition(view);
+        return c.cam.add(w.x(), w.y(), w.z());
     }
 
     private static int DIAG_COUNT;
@@ -475,7 +478,7 @@ public final class NenFxClient {
     private static void diagnose(Ctx c, Vec3 at) {
         try {
             Matrix4f pe = new Matrix4f(c.eventProj), pr = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix());
-            Matrix4f mv = new Matrix4f(c.pose.last().pose());
+            Matrix4f mv = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix());
             Vector3f v = new Vector3f((float) (at.x - c.cam.x), (float) (at.y - c.cam.y), (float) (at.z - c.cam.z));
             Vector3f view = mv.transformPosition(new Vector3f(v));
             Vector3f ne = pe.transformProject(new Vector3f(view)), nr = pr.transformProject(new Vector3f(view));
@@ -1246,7 +1249,7 @@ public final class NenFxClient {
         Entity src = entity(f.source);
         if (src == null) return;
         boolean self = firstPerson(src);
-        Vec3 at = self ? handOnScreen(c, 0.50, -0.40) : hand(src, c.pt);
+        Vec3 at = self ? handOnScreen(c, 0.55, -0.45) : hand(src, c.pt);
         if (self && DIAG_COUNT++ % 15 == 0) diagnose(c, at);
         Vec3 look = src.getViewVector(c.pt);
         float fade = age > f.duration - 6 ? Math.max(0f, (f.duration - age) / 6f) : Math.min(1f, age / 3f);
@@ -1410,7 +1413,7 @@ public final class NenFxClient {
         if (self) {
             // Dans la main, là où on la voit à l'écran (même repère que les chaînes) : toujours devant le bras, même en
             // regardant le sol (avant, point fixe à 6 blocs dans le regard : il passait sous le terrain et disparaissait)
-            at = handOnScreen(c, 0.54, -0.30);
+            at = handOnScreen(c, 0.56, -0.32);
             half *= (epic ? 0.14f : 0.26f) * handScale(c);
         } else {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
