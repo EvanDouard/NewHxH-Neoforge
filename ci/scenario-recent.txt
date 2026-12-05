@@ -321,6 +321,7 @@ shot 99zzzs1_kite_clown_bouche_ralentit
 wait 24
 clearchat
 shot 99zzzs2_kite_clown_resultat_arme_apparait
+camera front
 cmd hunter crazyslot 1
 wait 70
 clearchat
@@ -338,7 +339,7 @@ camera first
 wait 6
 clearchat
 shot 99zzzt02b_kite_arme_2_faux_subjective
-camera back
+camera front
 cmd hunter hatsu cast
 wait 7
 clearchat
@@ -361,7 +362,7 @@ camera first
 wait 6
 clearchat
 shot 99zzzt04b_kite_arme_4_carabine_subjective
-camera back
+camera front
 cmd hunter hatsu cast
 wait 7
 clearchat
@@ -420,7 +421,7 @@ camera first
 wait 6
 clearchat
 shot 99zzzt10b_kite_arme_10_bazooka_subjective
-camera back
+camera front
 cmd hunter hatsu cast
 wait 7
 clearchat
@@ -430,6 +431,7 @@ cmd hunter crazyslot 1
 wait 70
 cmd hunter hatsu cast
 wait 60
+camera back
 cmd gamemode creative
 cmd effect clear @s
 # galerie : le clown puis les dix armes, vues de face puis de trois quarts

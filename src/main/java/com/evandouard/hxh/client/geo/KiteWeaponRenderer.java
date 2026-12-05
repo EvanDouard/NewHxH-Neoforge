@@ -44,7 +44,7 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
                 ps.translate(0.0, GUN[i] ? 0.02 : 0.12, 0.0);
                 ps.mulPose(Axis.XP.rotationDegrees(GUN[i] ? 0f : -24f));
                 ps.mulPose(Axis.YP.rotationDegrees(GUN[i] ? 8f : 0f));
-                s *= 1.15f;
+                s *= 0.6f;
                 ps.scale(s, s, s);
             }
             case GUI -> {
