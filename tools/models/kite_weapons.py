@@ -62,7 +62,7 @@ def clown_face(ctx):
         mat(ORANGE, 1.0, noise=3)(ctx)
 
 
-BLADE_ROLL = 90.0      # roulis de la lame autour de l'axe du manche (0 = bombe vers l'avant-haut, 90 = balayage latéral devant Kite)
+BLADE_ROLL = -90.0      # roulis de la lame autour de l'axe du manche (0 = bombe vers l'avant-haut, 90 = balayage latéral devant Kite)
 
 
 def scythe():
