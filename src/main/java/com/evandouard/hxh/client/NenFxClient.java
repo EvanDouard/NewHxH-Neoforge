@@ -157,11 +157,6 @@ public final class NenFxClient {
         c.projX = event.getProjectionMatrix().m00();
         c.projY = event.getProjectionMatrix().m11();
         c.eventProj = new Matrix4f(event.getProjectionMatrix());
-        try {
-            KiteWeapons3D.renderAll(c); // arme de Crazy Slot en main (indépendante des effets en cours)
-        } catch (RuntimeException ex) {
-            HxHMod.LOGGER.warn("[HxH] Arme de Kite ignorée", ex);
-        }
         Iterator<Fx> it = ACTIVE.iterator();
         while (it.hasNext()) {
             Fx f = it.next();

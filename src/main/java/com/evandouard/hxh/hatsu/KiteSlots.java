@@ -5,6 +5,8 @@ import com.evandouard.hxh.fx.NenFx;
 import com.evandouard.hxh.hatsu.Techniques.Effect;
 import com.evandouard.hxh.hatsu.Techniques.Look;
 import com.evandouard.hxh.hatsu.Techniques.Style;
+import com.evandouard.hxh.summon.NenSummonEntity;
+import com.evandouard.hxh.summon.NenSummons;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -55,7 +57,6 @@ public final class KiteSlots {
                 public boolean perform(LivingEntity caster, float power) {
                     boolean r = super.perform(caster, power);
                     if (caster.level() instanceof ServerLevel lv) {
-                        NenFx.sprite(lv, NenFx.Sprite.SCYTHE, caster, caster.position(), 2.6f, 0xFFDDE6F0, 24);
                         cutTrees(lv, caster);
                     }
                     return r;
@@ -153,9 +154,42 @@ public final class KiteSlots {
         d.putInt(SPIN_PICK, n);
         d.putLong(SPIN_END, p.level().getGameTime() + SPIN_TICKS);
         d.putInt(SLOT_TAG, p.getInventory().selected);
-        if (p.level() instanceof ServerLevel lv) NenFx.sprite(lv, NenFx.Sprite.CLOWN, p, p.position(), 1.3f, 0xFFFF6FB5, SPIN_TICKS + 10);
+        if (p.level() instanceof ServerLevel lv) showClown(lv, p, n);
         NenFx.flare(p, 0.8f, 0xFFFF6FB5);
         p.sendSystemMessage(Component.translatable("message.hxh.kite_clown.spin").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+    }
+
+    /** Échelle de chaque arme tenue (le modèle est en pixels : 16 = 1 bloc) pour une main de 1,8 bloc de haut. */
+    private static final float[] WEAPON_SCALE = {0.40f, 0.50f, 0.42f, 0.36f, 0.42f, 0.42f, 0.34f, 0.42f, 0.42f, 0.36f};
+
+    /** Le clown apparaît devant et à gauche de Kite, tourné vers lui : la roulette tourne puis s'arrête sur le numéro. */
+    private static void showClown(ServerLevel lv, LivingEntity kite, int n) {
+        var old = NenSummons.find(lv, NenSummons.CLOWN, kite);
+        if (old != null) old.discard();
+        var clown = NenSummons.spawn(lv, kite, NenSummons.CLOWN, kite, NenSummonEntity.Anchor.SHOW,
+                0.72f * Math.max(0.6f, kite.getBbHeight() / 1.8f), 1.5f, 0xFFFFFFFF, SPIN_TICKS + 30);
+        if (clown != null) clown.act("roll_" + (n + 1));
+    }
+
+    /** L'arme {@code n} se matérialise dans la main droite de Kite (modèle 3D animé). */
+    private static void showWeapon(LivingEntity kite, int n) {
+        if (!(kite.level() instanceof ServerLevel lv)) return;
+        releaseWeapon(kite, false);
+        NenSummons.spawn(lv, kite, NenSummons.KITE_WEAPONS[n], kite, NenSummonEntity.Anchor.HAND,
+                WEAPON_SCALE[n] * Math.max(0.6f, kite.getBbHeight() / 1.8f), 0f, 0xFFFFFFFF, 24000);
+    }
+
+    /** L'arme en main s'efface : tout de suite, ou après son geste d'attaque. */
+    private static void releaseWeapon(LivingEntity kite, boolean attack) {
+        if (!(kite.level() instanceof ServerLevel lv)) return;
+        for (String model : NenSummons.KITE_WEAPONS) {
+            var w = NenSummons.find(lv, model, kite);
+            if (w == null) continue;
+            if (attack) {
+                w.act("attack");
+                w.end(34);
+            } else w.discard();
+        }
     }
 
     private static void tickSpin(ServerPlayer sp) {
@@ -255,12 +289,15 @@ public final class KiteSlots {
     public static void afterCast(LivingEntity e, Technique t) {
         int n = weapon(e);
         if (n < 0 || WEAPONS.get(n).attack() != t) return;
-        clearWeapon(e);
+        releaseWeapon(e, true);   // le geste d'attaque se joue, puis l'arme s'efface en fondu
+        e.removeEffect(ModEffects.KITE_WEAPON);
+        com.evandouard.hxh.stats.HunterStats.get(e).setKitValue(KEY, 0f);
         NenFx.flare(e, 0.6f, 0xFFFF6FB5);
         Hatsu.select(e, Characters.KITE_CRAZY_SLOTS.id());
     }
 
     private static void clearWeapon(LivingEntity e) {
+        releaseWeapon(e, false);
         e.removeEffect(ModEffects.KITE_WEAPON);
         com.evandouard.hxh.stats.HunterStats.get(e).setKitValue(KEY, 0f);
     }
@@ -272,13 +309,16 @@ public final class KiteSlots {
         data.setSelected(0); // le menu ne contient plus que l'arme
         kite.addEffect(new MobEffectInstance(ModEffects.KITE_WEAPON, MobEffectInstance.INFINITE_DURATION, n, false, false, false));
         if (kite instanceof Player p) kite.getPersistentData().putInt(SLOT_TAG, p.getInventory().selected);
+        showWeapon(kite, n);
     }
 
     /** Se sert aussitôt de l'arme (mobs) en la consommant. @return false s'il n'y en a pas */
     public static boolean fire(LivingEntity kite) {
         int n = weapon(kite);
         if (n < 0) return false;
-        clearWeapon(kite);
+        releaseWeapon(kite, true);
+        kite.removeEffect(ModEffects.KITE_WEAPON);
+        com.evandouard.hxh.stats.HunterStats.get(kite).setKitValue(KEY, 0f);
         WEAPONS.get(n).attack().perform(kite, 1f);
         NenFx.flare(kite, 0.6f, 0xFFFF6FB5);
         return true;

@@ -256,7 +256,7 @@ class Model:
         with open(anim, 'w') as f:
             json.dump({'format_version': '1.8.0', 'animations': anims}, f, indent=1)
         self.texture.save(tex)
-        preview(self, os.path.join(PREVIEWS, self.id + '.png'))
+        preview(self, os.path.join(PREVIEWS, self.id + '.png'), px=getattr(self, 'px', 11), canvas=getattr(self, 'canvas', (300, 520)))
         n = sum(len(b.cubes) for b in self.bones.values())
         print(f'{self.id}: {len(self.bones)} os, {n} cubes, texture {self.texture.size}')
 
@@ -350,6 +350,8 @@ def render(model, yaw=0, pitch=0, px=11, canvas=(300, 520), pose=None):
 
     faces = []
     for bn in model.order:
+        if isinstance(pose.get(bn), dict) and pose[bn].get('hide'):
+            continue
         BM = view @ bone_m(bn)
         for c in model.bones[bn].cubes:
             CM = BM
@@ -374,7 +376,7 @@ def render(model, yaw=0, pitch=0, px=11, canvas=(300, 520), pose=None):
     faces.sort(key=lambda t: t[0])
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for _, P, (u, v, w, h), k in faces:
-        S = np.stack([W / 2 + P[:, 0] * px, H - 18 - P[:, 1] * px], axis=1)
+        S = np.stack([W / 2 + P[:, 0] * px, H - 18 - (P[:, 1] + getattr(model, 'yoff', 0)) * px], axis=1)
         e1, e2 = S[1] - S[0], S[3] - S[0]
         det = e1[0] * e2[1] - e1[1] * e2[0]
         if abs(det) < 0.05:
@@ -408,8 +410,12 @@ VIEWS = ((0, -4, 'face'), (-35, -14, 'trois-quarts'), (-90, -4, 'profil'), (145,
 
 def preview(model, path, px=11, canvas=(300, 520)):
     views = []
-    for a, p, label in VIEWS:
-        v = render(model, a, p, px=px, canvas=canvas)
+    for a, p, label in (getattr(model, 'views', None) or [(a, p, l, None) for a, p, l in VIEWS]) if False else [
+            (v[0], v[1], v[2]) for v in (getattr(model, 'views', None) or VIEWS)]:
+        pose = None
+        if getattr(model, 'views', None):
+            pose = [v for v in model.views if v[2] == label][0][3]
+        v = render(model, a, p, px=px, canvas=canvas, pose=pose)
         ImageDraw.Draw(v).text((6, 4), label, fill=(230, 230, 230, 255))
         views.append(v)
     W, H = views[0].size

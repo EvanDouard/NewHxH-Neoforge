@@ -508,3 +508,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ### Crazy Slot : l'arme est une technique du menu (remplace la règle « frapper pour tirer »)
 - Quand le tirage finit, le menu de techniques ne contient plus que l'arme (nom + description propres). Touche de technique = elle part, à tout moment, sans cible (carabine/arc/bazooka vers la visée, faux autour de toi). Elle est consommée même à vide, et Crazy Slots revient au menu.
 - Plus aucun coup de base, clic sur mob ou frappe chargée tant qu'elle est en main ; minage, pose et changement d'outil bloqués aussi.
+
+### Crazy Slots en modèles 3D GeckoLib (clown + 10 armes)
+- Générateur : `tools/models/summon_clown.py` (clown) et `tools/models/kite_weapons.py` (10 armes `summon_kw_*`) ; les aperçus sortent dans `build/model-previews/`. Les fichiers geo/animation/texture générés sont versionnés.
+- Tirage : le clown (jester rose et bleu, bouche articulée, langue, roulette à 10 secteurs numérotés) apparaît devant et à gauche de Kite, tourné vers lui ; la roulette tourne puis s'arrête sur le numéro tiré (animations `roll_1` à `roll_10`), il s'efface en fondu après le résultat.
+- Arme : un modèle 3D animé dans la main droite (`Anchor.HAND`), joue `appear` à la matérialisation, `idle` en attendant, `attack` quand la technique part, puis s'efface. Remplace le dessin procédural (`KiteWeapons3D` supprimé).
+- À vérifier en jeu : alignement de la roulette sur le bon numéro, placement/échelle de chaque arme en vue subjective et à la 3e personne (la main n'est pas animée : l'arme flotte à droite du corps), taille du clown par rapport à Kite, geste `attack` de chaque arme.

@@ -118,4 +118,54 @@ public final class SummonTests {
             helper.succeed();
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void kiteModelsHaveTheirAnimationsAndTextures(GameTestHelper helper) throws java.io.IOException {
+        var cl = SummonTests.class.getClassLoader();
+        for (String m : NenSummons.KITE_WEAPONS) {
+            String id = "summon_" + m;
+            for (String path : new String[]{"geo/entity/npc/" + id + ".geo.json", "animations/entity/npc/" + id + ".animation.json",
+                    "textures/entity/npc_geo/" + id + ".png"})
+                helper.assertTrue(cl.getResource("assets/hxh/" + path) != null, "Ressource manquante : " + path);
+            String anims = new String(cl.getResourceAsStream("assets/hxh/animations/entity/npc/" + id + ".animation.json").readAllBytes());
+            for (String a : new String[]{"appear", "idle", "attack"}) helper.assertTrue(anims.contains("\"animation.hxh." + id + "." + a + "\"")
+                    || anims.contains("\"" + a + "\""), m + " : animation " + a);
+        }
+        String clown = new String(cl.getResourceAsStream("assets/hxh/animations/entity/npc/summon_clown.animation.json").readAllBytes());
+        for (int n = 1; n <= 10; n++) helper.assertTrue(clown.contains("roll_" + n), "Clown : animation roll_" + n);
+        for (String a : new String[]{"appear", "idle"}) helper.assertTrue(clown.contains(a), "Clown : " + a);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void kiteWeaponAppearsInHandAndFadesAfterItsAttack(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7); // bouclier : inoffensif pour les tests voisins
+        NenSummonEntity w = NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player);
+        helper.assertTrue(w != null, "Le modèle 3D de l'arme apparaît");
+        helper.assertTrue(w.anchor() == NenSummonEntity.Anchor.HAND, "Tenu en main");
+        helper.assertTrue(w.position().distanceTo(player.position()) < 1.2, "Près de la main de Kite");
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 4);
+        helper.assertTrue(NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player) == null, "L'ancienne arme disparaît");
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7);
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.fire(player), "On se sert de l'arme");
+        NenSummonEntity still = NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player);
+        helper.assertTrue(still != null, "L'arme reste le temps de son geste d'attaque");
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player) == null, "Puis elle s'efface");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteClownAppearsDuringTheRoulette(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS.perform(player, 1f), "La roulette se lance");
+        NenSummonEntity clown = NenSummons.find(helper.getLevel(), NenSummons.CLOWN, player);
+        helper.assertTrue(clown != null, "Le clown apparaît");
+        helper.assertTrue(clown.anchor() == NenSummonEntity.Anchor.SHOW, "Placé devant Kite, face à lui");
+        helper.assertTrue(clown.life() >= com.evandouard.hxh.hatsu.KiteSlots.SPIN_TICKS, "Il reste pendant tout le tirage");
+        com.evandouard.hxh.hatsu.KiteSlots.reset(player);
+        helper.succeed();
+    }
 }

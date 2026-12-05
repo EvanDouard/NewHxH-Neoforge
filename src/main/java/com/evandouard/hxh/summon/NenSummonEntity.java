@@ -34,7 +34,11 @@ public class NenSummonEntity extends Entity implements GeoEntity {
      * fixe, en vol d'un point à un autre (dragon de Zeno, voir {@link #travel}), à sa droite (Cookie) ou devant elle à
      * hauteur de mains (Blinky).
      */
-    public enum Anchor { BEHIND, ABOVE, FIXED, TRAVEL, BESIDE, FRONT }
+    public enum Anchor { BEHIND, ABOVE, FIXED, TRAVEL, BESIDE, FRONT,
+        /** Dans la main droite de l'entité suivie, orientée comme elle (armes de Crazy Slots). */
+        HAND,
+        /** Devant et à gauche de l'entité suivie, tournée vers elle (le clown de Crazy Slots, bien visible à la première personne). */
+        SHOW }
 
     private static final EntityDataAccessor<String> MODEL = SynchedEntityData.defineId(NenSummonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> FOLLOW = SynchedEntityData.defineId(NenSummonEntity.class, EntityDataSerializers.INT);
@@ -46,7 +50,8 @@ public class NenSummonEntity extends Entity implements GeoEntity {
     private static final EntityDataAccessor<String> LABEL = SynchedEntityData.defineId(NenSummonEntity.class, EntityDataSerializers.STRING);
 
     /** Gestes déclenchables (tous les modèles ne les ont pas tous : chacun n'est joué que sur le sien). */
-    public static final String[] ACTIONS = {"strike", "zero", "collect", "pull"};
+    public static final String[] ACTIONS = {"strike", "zero", "collect", "pull", "attack",
+            "roll_1", "roll_2", "roll_3", "roll_4", "roll_5", "roll_6", "roll_7", "roll_8", "roll_9", "roll_10"};
     /** Durée du fondu d'entrée et de sortie (ticks). */
     public static final int FADE = 8;
 
@@ -90,6 +95,11 @@ public class NenSummonEntity extends Entity implements GeoEntity {
     /** Prolonge l'invocation (elle repart de zéro sans refaire son apparition). */
     public void extend(int life) {
         entityData.set(LIFE, Math.max(entityData.get(LIFE), age + life));
+    }
+
+    /** Met fin à l'invocation dans {@code ticks} ticks (elle s'efface en fondu) : arme consommée, clown qui s'en va. */
+    public void end(int ticks) {
+        entityData.set(LIFE, Math.min(entityData.get(LIFE), age + Math.max(FADE, ticks)));
     }
 
     public void setLabel(String label) {
@@ -194,8 +204,13 @@ public class NenSummonEntity extends Entity implements GeoEntity {
             case ABOVE -> f.position().add(0, f.getBbHeight() + off, 0);
             case BESIDE -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(off)).add(0, f.getBbHeight() * 0.2, 0);
             case FRONT -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off)).add(0, f.getBbHeight() * 0.25, 0);
+            case HAND -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(0.36 * Math.max(0.6, f.getBbHeight() / 1.8)))
+                    .add(Vec3.directionFromRotation(0, yaw).scale(0.28)).add(0, f.getBbHeight() * 0.42 + off, 0);
+            case SHOW -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off))
+                    .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.55)).add(0, f.getBbHeight() * 0.12, 0);
             case FIXED, TRAVEL -> position();
         };
+        if (anchor() == Anchor.SHOW) yaw += 180f - 28f;   // face au lanceur, légèrement de trois quarts
         setPos(p.x, p.y, p.z);
         setYRot(yaw);
         yRotO = yaw;
