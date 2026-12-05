@@ -311,6 +311,7 @@ cmd hunter nen level 60
 cmd hunter nen refill
 cmd hunter hatsu select kite_crazy_slots
 cmd tp @s ~ ~ ~ 0 5
+camera front
 cmd hunter hatsu cast
 wait 14
 clearchat
@@ -319,6 +320,7 @@ wait 30
 clearchat
 shot 99zzzs2_kite_clown_roulette_arret
 wait 30
+camera back
 clearchat
 shot 99zzzs3_kite_arme_en_main_troisieme_personne
 camera first
@@ -335,25 +337,25 @@ cmd kill @e[type=hxh:nen_summon]
 wait 5
 # galerie : le clown puis les dix armes, vues de face puis de trois quarts
 cmd tp @s ~ ~ ~ 0 8
-cmd summon hxh:nen_summon ~-3 ~ ~7 {Model:"clown",Scale:1.0f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~0 ~1 ~7 {Model:"kw_scythe",Scale:0.9f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~3 ~1 ~7 {Model:"kw_mace",Scale:0.9f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~-3 ~ ~4.5 {Model:"clown",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~0 ~1 ~4.5 {Model:"kw_scythe",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~3 ~1 ~4.5 {Model:"kw_mace",Scale:1.0f,Life:600,Rotation:[160f,0f]}
 wait 60
 clearchat
 shot 99zzzu_kite_galerie_clown_faux_massue
 cmd kill @e[type=hxh:nen_summon]
-cmd summon hxh:nen_summon ~-3 ~1 ~6 {Model:"kw_rifle",Scale:0.9f,Life:600,Rotation:[135f,0f]}
-cmd summon hxh:nen_summon ~0 ~1 ~6 {Model:"kw_bazooka",Scale:0.9f,Life:600,Rotation:[135f,0f]}
-cmd summon hxh:nen_summon ~3 ~1 ~6 {Model:"kw_bow",Scale:0.9f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~-3 ~1 ~4.5 {Model:"kw_rifle",Scale:1.0f,Life:600,Rotation:[135f,0f]}
+cmd summon hxh:nen_summon ~0 ~1 ~4.5 {Model:"kw_bazooka",Scale:1.0f,Life:600,Rotation:[135f,0f]}
+cmd summon hxh:nen_summon ~3 ~1 ~4.5 {Model:"kw_bow",Scale:1.0f,Life:600,Rotation:[160f,0f]}
 wait 60
 clearchat
 shot 99zzzv_kite_galerie_fusil_bazooka_arc
 cmd kill @e[type=hxh:nen_summon]
-cmd summon hxh:nen_summon ~-4.5 ~1 ~7 {Model:"kw_sword",Scale:0.9f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~-1.5 ~1 ~7 {Model:"kw_scepter",Scale:0.9f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~1.5 ~1 ~7 {Model:"kw_hammer",Scale:0.9f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~4.5 ~1.5 ~7 {Model:"kw_shield",Scale:0.9f,Life:600,Rotation:[160f,0f]}
-cmd summon hxh:nen_summon ~0 ~2 ~7 {Model:"kw_mystery",Scale:0.9f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~-4.5 ~1 ~4.5 {Model:"kw_sword",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~-1.5 ~1 ~4.5 {Model:"kw_scepter",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~1.5 ~1 ~4.5 {Model:"kw_hammer",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~4.5 ~1.5 ~4.5 {Model:"kw_shield",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd summon hxh:nen_summon ~0 ~2 ~4.5 {Model:"kw_mystery",Scale:1.0f,Life:600,Rotation:[160f,0f]}
 wait 60
 clearchat
 shot 99zzzw_kite_galerie_epee_sceptre_marteau_bouclier_mystere
