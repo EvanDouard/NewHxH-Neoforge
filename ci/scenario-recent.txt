@@ -263,12 +263,15 @@ shot 99zzzo_jajanken_regard_en_haut
 cmd hunter hatsu release
 # Nom de mob visible + étiquettes de Gyo : les lignes s'empilent au-dessus du nom au lieu de le recouvrir
 cmd kill @e[type=!minecraft:player]
-cmd summon minecraft:husk ~ ~ ~5 {NoAI:1b,CustomName:'"Training dummy"',CustomNameVisible:1b}
-cmd hunter nen unlock @e[type=minecraft:husk,limit=1]
 cmd hunter nen level 60
 cmd hunter nen mastery gyo 50
 camera first
 cmd tp @s ~ ~ ~ 0 0
+wait 5
+cmd execute at @s run summon minecraft:husk ^ ^ ^4 {NoAI:1b,Silent:1b,CustomName:'"Training dummy"',CustomNameVisible:1b}
+cmd hunter nen unlock @e[type=minecraft:husk,limit=1]
+cmd effect clear @s
+cmd effect give @s minecraft:slow_falling 5 0 true
 key key.hxh.gyo
 wait 40
 clearchat
