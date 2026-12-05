@@ -472,25 +472,6 @@ public final class NenFxClient {
         return c.cam.add(w.x(), w.y(), w.z());
     }
 
-    private static int DIAG_COUNT;
-
-    /** DIAGNOSTIC TEMPORAIRE : où le point tombe réellement à l'écran selon chaque matrice de projection. */
-    private static void diagnose(Ctx c, Vec3 at) {
-        try {
-            Matrix4f pe = new Matrix4f(c.eventProj), pr = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix());
-            Matrix4f mv = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix());
-            Vector3f v = new Vector3f((float) (at.x - c.cam.x), (float) (at.y - c.cam.y), (float) (at.z - c.cam.z));
-            Vector3f view = mv.transformPosition(new Vector3f(v));
-            Vector3f ne = pe.transformProject(new Vector3f(view)), nr = pr.transformProject(new Vector3f(view));
-            HxHMod.LOGGER.info("[HxH-DIAG] eventProj m00={} m11={} | renderSystem m00={} m11={} | optFov={} | view=({},{},{}) | ndcEvent=({},{}) ndcRender=({},{}) | win={}x{}",
-                    c.eventProj.m00(), c.eventProj.m11(), pr.m00(), pr.m11(), Minecraft.getInstance().options.fov().get(),
-                    view.x, view.y, view.z, ne.x, ne.y, nr.x, nr.y,
-                    Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
-        } catch (RuntimeException ex) {
-            HxHMod.LOGGER.info("[HxH-DIAG] échec {}", ex.toString());
-        }
-    }
-
     /** Facteur de taille qui garde un effet de la main de la même taille à l'écran quel que soit le champ de vision. */
     static float handScale(Ctx c) {
         return (float) Mth.clamp(REF_PROJ_Y / c.projY, 0.5, 2.5);
@@ -1250,7 +1231,6 @@ public final class NenFxClient {
         if (src == null) return;
         boolean self = firstPerson(src);
         Vec3 at = self ? handOnScreen(c, 0.55, -0.45) : hand(src, c.pt);
-        if (self && DIAG_COUNT++ % 15 == 0) diagnose(c, at);
         Vec3 look = src.getViewVector(c.pt);
         float fade = age > f.duration - 6 ? Math.max(0f, (f.duration - age) / 6f) : Math.min(1f, age / 3f);
         float scale = self ? 0.35f * handScale(c) : 1f;
