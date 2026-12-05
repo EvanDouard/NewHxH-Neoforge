@@ -29,6 +29,13 @@ public class SummonGeoRenderer extends GeoEntityRenderer<NenSummonEntity> {
         if (entity.alpha(partialTick) <= 0.01f) return;
         poseStack.pushPose();
         float s = entity.scale();
+        // Arme de Kite à la première personne : plus petite et plus basse pour qu'elle ne remplisse pas l'écran
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (entity.anchor() == NenSummonEntity.Anchor.HAND && mc.player != null && entity.followed() == mc.player
+                && mc.options.getCameraType().isFirstPerson()) {
+            poseStack.translate(0, -0.34, 0);
+            s *= 0.62f;
+        }
         // GeckoLib n'oriente que les LivingEntity : on applique ici le lacet de l'invocation (et l'inclinaison du dragon
         // qui pique) ; GeckoLib ajoute ensuite son demi-tour fixe
         float yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
