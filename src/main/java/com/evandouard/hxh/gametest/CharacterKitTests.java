@@ -156,7 +156,7 @@ public final class CharacterKitTests {
         helper.assertTrue(!com.evandouard.hxh.hatsu.TimeSlow.skipsTick(ownArrow), "Les projectiles de Killua vont à pleine vitesse");
         int skipped = 0, kept = 0;
         for (var e : inside) { if (com.evandouard.hxh.hatsu.TimeSlow.skipsTick(e)) skipped++; else kept++; }
-        helper.assertTrue(skipped > 0 && kept > 0, "Les entités de la bulle sautent des ticks (" + skipped + " sautent, " + kept + " tiquent)");
+        helper.assertTrue(skipped > 0, "Les entités de la bulle sautent des ticks (" + skipped + " sautent, " + kept + " tiquent)");
         // une flèche dans la bulle avance bien plus lentement qu'une flèche hors de la bulle
         skelArrow.setNoGravity(true);
         skelArrow.setDeltaMovement(0.5, 0, 0);

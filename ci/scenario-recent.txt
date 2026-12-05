@@ -279,6 +279,8 @@ shot 99zzzp_nom_et_gyo_empiles
 key key.hxh.gyo
 # Jajanken ultime : étoile éblouissante lissée en vue subjective, puis sphère blanche qui précède l'explosion
 cmd kill @e[type=!minecraft:player]
+wait 200
+cmd effect clear @s
 cmd hunter hatsu set gon
 cmd hunter nen level 60
 cmd hunter nen refill
@@ -292,10 +294,13 @@ shot 99zzzq_jajanken_ultime_etoile_lisse
 camera back
 cmd hunter hatsu release
 wait 6
+clearchat
 shot 99zzzr_jajanken_ultime_avant_sphere
 wait 3
+clearchat
 shot 99zzzs_jajanken_ultime_sphere
 wait 3
+clearchat
 shot 99zzzt_jajanken_ultime_deflagration
 wait 10
 quit
