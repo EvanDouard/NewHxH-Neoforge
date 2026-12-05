@@ -498,3 +498,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Tant que l'arme est en main : pas de relance de la roulette (message), plus de coup de base / coup de pied / frappe chargée, plus de minage, de pose de bloc, d'objet ni de changement de case de la barre ; l'arme est dessinée à la main (vue subjective et 3e personne).
 - Pour s'en servir : clic sur une cible, touche de frappe ou touche de technique ; elle est alors consommée et la roulette est de nouveau possible.
 - Un mob Kite tire et frappe d'un seul geste. À vérifier en jeu : lisibilité des 10 modèles, placement en main, effet du bazooka/arc, bouclier (absorption + résistance).
+
+### Crazy Slot : roulette animée, armes canon, numéro de survie
+- Le tirage dure 2,5 s : clown, numéros qui défilent en ralentissant (barre d'action + tics), le résultat est déjà choisi, puis l'arme apparaît dans la main avec une explosion de Nen et une réplique du clown. Verrouillé (pas de coup, minage, pose) pendant le tirage aussi.
+- N°2 faux = Silent Waltz : 15 blocs à 360°, gros dégâts, coupe troncs et feuilles (80 blocs max). N°3 massue : coup lourd + onde de choc. N°4 fusil : 3 tirs à 64 blocs.
+- Numéro mystère : plus dans le tirage normal ; sort seulement quand un coup fatal frappe Kite (il survit à 2 cœurs, 3 s de protection, arme mystère en main, une fois toutes les 5 min).
+- Pas encore fait : zoom/réticule du fusil, posture et grossissement de la faux, dispersion au mouvement.

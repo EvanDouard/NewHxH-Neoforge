@@ -838,23 +838,19 @@ public final class Characters {
 
         @Override
         public String entityRefusal(LivingEntity caster) {
-            return KiteSlots.armed(caster) ? "message.hxh.kite_has_weapon" : null;
+            return KiteSlots.armed(caster) ? "message.hxh.kite_has_weapon" : KiteSlots.spinning(caster) ? "message.hxh.kite_spinning" : null;
         }
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            if (KiteSlots.armed(caster)) return false;
+            if (KiteSlots.locked(caster)) return false;
             int n = KiteSlots.roll(caster);
-            var weapon = KiteSlots.WEAPONS.get(n);
-            if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.kite_slot", weapon.number(),
-                    Component.translatable("message.hxh.kite_slot." + n)).withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            NenFx.flare(caster, 0.8f, 0xFFFF6FB5);
-            if (caster.level() instanceof ServerLevel lv) NenFx.sprite(lv, NenFx.Sprite.CLOWN, caster, caster.position(), 1.3f, 0xFFFF6FB5, 30);
-            if (caster instanceof Player) {
-                KiteSlots.arm(caster, n); // en main : il faut s'en servir (touche de technique, de frappe, ou clic sur une cible)
+            if (caster instanceof Player p) { // le clown fait tourner la roulette ; l'arme arrive à la fin du tirage
+                KiteSlots.startSpin(p, n);
                 return true;
             }
-            return weapon.attack().perform(caster, power); // un mob tire et frappe d'un seul geste
+            NenFx.flare(caster, 0.8f, 0xFFFF6FB5);
+            return KiteSlots.WEAPONS.get(n).attack().perform(caster, power); // un mob tire et frappe d'un seul geste
         }
     });
 

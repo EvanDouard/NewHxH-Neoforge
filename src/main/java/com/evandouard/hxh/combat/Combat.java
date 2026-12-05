@@ -306,7 +306,7 @@ public final class Combat {
     }
 
     public static void startStrike(LivingEntity attacker) {
-        if (com.evandouard.hxh.hatsu.KiteSlots.armed(attacker)) { // arme de Crazy Slot : ni coup de pied ni frappe chargée, l'arme frappe
+        if (com.evandouard.hxh.hatsu.KiteSlots.locked(attacker)) { // arme de Crazy Slot : ni coup de pied ni frappe chargée, l'arme frappe
             com.evandouard.hxh.hatsu.KiteSlots.fire(attacker);
             return;
         }

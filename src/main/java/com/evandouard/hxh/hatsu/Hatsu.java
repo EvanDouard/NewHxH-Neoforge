@@ -203,6 +203,7 @@ public final class Hatsu {
         HunterData data = HunterStats.get(entity);
         if (technique == null) return "message.hxh.hatsu_none";
         // Arme de Crazy Slot en main : la touche de technique ne sert qu'à s'en servir
+        if (KiteSlots.spinning(entity)) return "message.hxh.kite_spinning";
         if (KiteSlots.armed(entity)) return KiteSlots.fire(entity) ? null : "message.hxh.hatsu_missed";
         // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
         if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";

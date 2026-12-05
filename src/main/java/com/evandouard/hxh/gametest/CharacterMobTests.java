@@ -841,7 +841,7 @@ public final class CharacterMobTests {
         var player = helper.makeMockServerPlayerInLevel();
         var slots = com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS;
         helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Pas d'arme au départ");
-        helper.assertTrue(slots.perform(player, 1f), "La roulette tourne");
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, com.evandouard.hxh.hatsu.KiteSlots.roll(player)); // fin du tirage animé
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Une arme est en main");
         int first = com.evandouard.hxh.hatsu.KiteSlots.weapon(player);
         helper.assertTrue(first >= 0 && first < 10, "Numéro d'arme valide (" + first + ")");
@@ -855,14 +855,36 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
-    public static void kiteMysteryNumberOnlyWhenDesperate(GameTestHelper helper) {
+    public static void kiteMysteryNumberNeverInTheNormalRoll(GameTestHelper helper) {
         var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
-        for (int i = 0; i < 200; i++) helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.WEAPONS.get(com.evandouard.hxh.hatsu.KiteSlots.roll(kite)).desperate(),
-                "Pleine santé : jamais le numéro mystère");
         kite.setHealth(1f);
-        boolean seen = false;
-        for (int i = 0; i < 400 && !seen; i++) seen = com.evandouard.hxh.hatsu.KiteSlots.WEAPONS.get(com.evandouard.hxh.hatsu.KiteSlots.roll(kite)).desperate();
-        helper.assertTrue(seen, "À l'agonie : le numéro mystère peut sortir");
+        for (int i = 0; i < 300; i++) helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.WEAPONS.get(com.evandouard.hxh.hatsu.KiteSlots.roll(kite)).desperate(),
+                "Même à l'agonie, le tirage normal ne donne jamais le numéro mystère");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteSurvivesAFatalBlowOnlyOnce(GameTestHelper helper) {
+        var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
+        kite.setHealth(1f);
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Coup fatal : Kite survit");
+        helper.assertTrue(kite.getHealth() > 0f, "Il lui reste un fil de vie");
+        helper.assertTrue(kite.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Courte protection");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Pas deux fois de suite (délai de 5 minutes)");
+        var zombie = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 1);
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(zombie), "Les autres ne survivent pas");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void kiteRouletteSpinsThenRevealsTheWeapon(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS.perform(player, 1f), "Le clown lance la roulette");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.spinning(player), "Tirage en cours");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "L'arme n'est pas encore là");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.locked(player), "Verrouillé pendant le tirage");
+        helper.assertTrue("message.hxh.kite_spinning".equals(com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS.entityRefusal(player)), "Pas de relance pendant le tirage");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.fire(player), "Un coup pendant le tirage n'invente pas d'arme");
         helper.succeed();
     }
 
