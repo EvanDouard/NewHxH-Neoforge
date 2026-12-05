@@ -122,7 +122,8 @@ public final class SummonTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void kiteModelsHaveTheirAnimationsAndTextures(GameTestHelper helper) throws java.io.IOException {
         var cl = SummonTests.class.getClassLoader();
-        for (String m : NenSummons.KITE_WEAPONS) {
+        for (String m : com.evandouard.hxh.item.KiteWeaponItem.NAMES) {
+            m = "kw_" + m;
             String id = "summon_" + m;
             for (String path : new String[]{"geo/entity/npc/" + id + ".geo.json", "animations/entity/npc/" + id + ".animation.json",
                     "textures/entity/npc_geo/" + id + ".png"})
@@ -137,24 +138,73 @@ public final class SummonTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
-    public static void kiteWeaponAppearsInHandAndFadesAfterItsAttack(GameTestHelper helper) {
+    private static net.minecraft.server.level.ServerPlayer nenPlayer(GameTestHelper helper) {
         var player = helper.makeMockServerPlayerInLevel();
+        var data = com.evandouard.hxh.stats.HunterStats.get(player);
+        data.setNenType(com.evandouard.hxh.data.NenType.CONJURER);
+        com.evandouard.hxh.nen.NenModes.unlock(player);
+        data.setNenRevealed(true);
+        data.setNenLevel(100);
+        data.setKit("kite");
+        data.setAura(data.auraMax());
+        return player;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void kiteWeaponIsAnItemInHandAndReplacesWhatWasThere(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var inv = player.getInventory();
+        int slot = inv.selected;
+        inv.setItem(slot, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
         com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7); // bouclier : inoffensif pour les tests voisins
-        NenSummonEntity w = NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player);
-        helper.assertTrue(w != null, "Le modèle 3D de l'arme apparaît");
-        helper.assertTrue(w.anchor() == NenSummonEntity.Anchor.HAND, "Tenu en main");
-        helper.assertTrue(w.position().distanceTo(player.position()) < 1.2, "Près de la main de Kite");
+        helper.assertTrue(inv.getItem(slot).getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem k && k.index() == 7, "L'arme est l'objet tenu en main");
         com.evandouard.hxh.hatsu.KiteSlots.arm(player, 4);
-        helper.assertTrue(NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player) == null, "L'ancienne arme disparaît");
+        helper.assertTrue(inv.getItem(slot).getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem k && k.index() == 4, "Une autre arme remplace la première");
+        int copies = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem) copies++;
+        helper.assertTrue(copies == 1, "Une seule arme dans l'inventaire (" + copies + ")");
+        com.evandouard.hxh.hatsu.KiteSlots.reset(player);
+        helper.assertTrue(inv.getItem(slot).is(net.minecraft.world.item.Items.DIAMOND), "Ce qu'on tenait revient quand l'arme s'en va");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void kiteWeaponStaysForItsAttackThenGivesBackTheOldItem(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var inv = player.getInventory();
+        int slot = inv.selected;
+        inv.setItem(slot, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
         com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7);
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.fire(player), "On se sert de l'arme");
-        NenSummonEntity still = NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player);
-        helper.assertTrue(still != null, "L'arme reste le temps de son geste d'attaque");
-        helper.runAfterDelay(60, () -> {
-            helper.assertTrue(NenSummons.find(helper.getLevel(), NenSummons.KITE_WEAPONS[7], player) == null, "Puis elle s'efface");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "L'arme est consommée");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.releasing(player), "Le geste d'attaque est en cours");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.locked(player), "Toujours verrouillé pendant le geste");
+        helper.assertTrue(inv.getItem(slot).getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem, "L'objet reste en main le temps du geste");
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(inv.getItem(slot).is(net.minecraft.world.item.Items.DIAMOND), "Puis l'objet d'avant revient");
+            helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.locked(player), "Kite est libre de nouveau");
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void kiteWeaponCanBeUsedWithTheUseAction(GameTestHelper helper) {
+        var player = nenPlayer(helper);
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7);
+        String refusal = com.evandouard.hxh.hatsu.KiteSlots.use(player); // clic droit ou coup sur un mob : même chemin que la touche de technique
+        helper.assertTrue(refusal == null || "message.hxh.hatsu_missed".equals(refusal), "L'usage lance la technique : " + refusal);
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.releasing(player), "Geste d'attaque en cours");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.use(player) != null, "Pas de deuxième usage pendant le geste");
+        com.evandouard.hxh.hatsu.KiteSlots.reset(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public static void kiteMeleeWeaponsAreTheCloseOnes(GameTestHelper helper) {
+        for (int n : new int[]{0, 1, 2, 4, 6, 7, 8}) helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.melee(n), "Arme " + (n + 1) + " : corps à corps");
+        for (int n : new int[]{3, 5, 9}) helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.melee(n), "Arme " + (n + 1) + " : à distance");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)

@@ -176,6 +176,26 @@ def Image_text(label, font, col):
     return tmp.crop(tmp.getbbox() or (0, 0, 1, 1))
 
 
+def digit_plate(n):
+    gold = n == 7
+
+    def paint(ctx):
+        bg = rgb('#2a1030')
+        if ctx.face != 'north':
+            mat(bg, 0.9)(ctx)
+            return
+        ctx.draw.rectangle([0, 0, ctx.w, ctx.h], fill=bg)
+        font = ImageFont.truetype(FONT, int(ctx.h * 0.92))
+        label = str(n)
+        col = rgb('#fff0a0') if gold else rgb('#ffd23a')
+        tmp = Image_text(label, font, col)
+        k = min(ctx.w * 0.86 / tmp.width, ctx.h * 0.86 / tmp.height)
+        tmp = tmp.resize((max(1, int(tmp.width * k)), max(1, int(tmp.height * k))), 3)
+        ctx.img.paste(tmp, (int((ctx.w - tmp.width) / 2), int((ctx.h - tmp.height) / 2)), tmp)
+        ctx.draw.rectangle([0, 0, ctx.w - 1, ctx.h - 1], outline=rgb('#6a2a40'), width=max(1, ctx.w // 40))
+    return paint
+
+
 def wheel_paint(ctx):
     if ctx.face in ('north', 'south'):
         wheel_face(ctx, True)
@@ -240,20 +260,25 @@ def build(show_wheel=True):
     pts = bezier((0, 30.4, 0), (0, 35, 0), (1.5, 37.5, 0), 5)
     chain(m, 'head', pts, (3.4, 1.0), mat(PINK, 1.0), thick=(3.4, 1.0))
     m.cube('head', [0.2, 36.8, -1.3], [2.6, 2.6, 2.6], mat(RED, 1.0))
-    # langue qui sort et roulette
-    m.bone('tongue', [0, 16.4, -4.4], 'jaw')
-    m.cube('tongue', [-2.4, 15.2, -17.0], [4.8, 1.2, 12.6], material(PINK, top=1.15, bottom=0.8, edge=0.8, noise=2), density=8)
-    m.cube('tongue', [-0.3, 15.9, -16.6], [0.6, 0.35, 11.6], mat(RED, 1.0))                  # sillon de la langue
-    m.cube('tongue', [-2.0, 15.2, -18.0], [4.0, 1.2, 1.4], mat(PINK, 1.1))                   # bout arrondi
-    m.bone('wheel', [0, 25.0, -17.4], 'jaw')
-    m.cube('wheel', [-8.0, 17.0, -17.9], [16, 16, 1.4], wheel_paint, density=12)
-    for k, ang in enumerate((0, 22.5, 45, 67.5)):
-        m.cube('wheel', [-8.4, 16.6, -17.4 + (k - 1.5) * 0.28], [16.8, 16.8, 0.5], rim_paint, density=6,
-               pivot=[0, 25.0, -17.4], rotation=[0, 0, ang])
-    m.cube('wheel', [-1.2, 23.8, -19.3], [2.4, 2.4, 2.0], mat(GOLD, 1.1))                    # moyeu
-    m.bone('pointer', [0, 33.4, -17.4], 'jaw')
-    m.cube('pointer', [-1.0, 32.2, -18.4], [2.0, 2.0, 2.0], mat(RED, 1.0), pivot=[0, 33.2, -17.4], rotation=[0, 0, 45])
-    m.cube('pointer', [-0.5, 33.4, -18.0], [1.0, 1.4, 1.2], mat(RED, 0.9))
+    # bouche grande ouverte (comme dans l'anime) : un tambour de chiffres jaunes défile dans la gueule, un seul numéro visible
+    LIP = rgb('#9b2a45')
+    m.bone('maw', [0, 18.4, -5.5], 'head')
+    m.cube('maw', [-5.2, 17.4, -7.0], [10.4, 1.6, 1.5], mat(LIP, 1.0))                        # lèvre du haut
+    m.cube('maw', [-4.3, 16.5, -6.9], [8.6, 1.0, 0.5], mat(WHITE, 1.05))                      # rangée de dents
+    for sx in (-1, 1):                                                                        # commissures
+        m.cube('maw', [sx * 4.6 - 0.9 if sx > 0 else -5.5, 11.0, -7.0], [1.8, 7.4, 1.5], mat(LIP, 0.95))
+        m.cube('maw', [sx * 4.2 - 0.7 if sx > 0 else -4.9, 11.4, -6.4], [1.4, 6.0, 9.6], mat(rgb('#4a1226'), 1.0))
+    m.cube('maw', [-5.2, 9.8, -7.0], [10.4, 1.8, 1.5], mat(LIP, 1.0))                         # lèvre du bas
+    m.cube('maw', [-5.0, 7.2, -6.4], [10.0, 2.8, 9.4], jaw_paint, density=9)                  # menton qui descend
+    m.cube('maw', [-3.6, 11.4, -4.9], [7.2, 6.0, 0.4], mat(rgb('#2a1030'), 1.0))               # fond de la gueule
+    R, YC, ZC = 6.4, 14.6, 0.1
+    m.bone('reel', [0, YC, ZC], 'maw')
+    m.cube('reel', [-2.6, YC - 4.6, ZC - 4.6], [5.2, 9.2, 9.2], mat(rgb('#2a1030'), 0.8))
+    m.cube('reel', [-2.6, YC - 4.6, ZC - 4.6], [5.2, 9.2, 9.2], mat(rgb('#2a1030'), 0.9), pivot=[0, YC, ZC], rotation=[45, 0, 0])
+    h = 2 * R * math.tan(math.radians(18)) + 0.5
+    for n in range(1, SECTORS + 1):
+        m.cube('reel', [-2.9, YC - h / 2, ZC - R - 0.2], [5.8, h, 0.8], digit_plate(n), density=18,
+               pivot=[0, YC, ZC], rotation=[(n - 1) * 36.0, 0, 0])
     # bras : manches bouffantes, gants blancs
     for sx, side in ((-1, 'r'), (1, 'l')):
         m.bone(f'arm_{side}', [sx * 5.0, 13, 0], 'torso', rotation=[0, 0, sx * 28])
@@ -263,11 +288,12 @@ def build(show_wheel=True):
         m.cube(f'arm_{side}', [sx * 5.0 - 0.5, 3.0, -2.6], [1.0, 1.0, 1.4], mat(WHITE, 1.05))   # pouce
     m.animations = animations()
     # aperçus : au repos (sans roulette), mâchoire ouverte avec roulette, et dos
-    rest = {'wheel': {'hide': True}, 'pointer': {'hide': True}, 'tongue': {'hide': True}}
-    open_ = {'jaw': {'rot': [26, 0, 0]}, 'head': {'rot': [-8, 0, 0]}}
+    rest = {'maw': {'hide': True}, 'reel': {'hide': True}}
+    def open_(n):
+        return {'jaw': {'hide': True}, 'head': {'rot': [-6, 0, 0]}, 'reel': {'rot': [-(n - 1) * 36.0, 0, 0]}}
     m.views = [(0, -4, 'face repos', rest), (-35, -14, 'trois-quarts repos', rest), (-90, -4, 'profil repos', rest),
-               (0, -4, 'roulette', open_), (-60, -8, 'roulette 3/4', open_), (-90, -4, 'roulette profil', open_),
-               (180, -4, 'dos', rest)]
+               (0, -2, 'gueule 1', open_(1)), (-30, -8, 'gueule 7 3/4', open_(7)), (0, -2, 'gueule 10', open_(10)),
+               (-90, -4, 'gueule profil', open_(3)), (180, -4, 'dos', rest)]
     return m
 
 
@@ -277,8 +303,7 @@ def kfs(d):
 
 def animations():
     A = {}
-    hide = {'wheel': {'scale': {'0.0': [0, 0, 0]}}, 'pointer': {'scale': {'0.0': [0, 0, 0]}},
-            'tongue': {'scale': {'0.0': [1, 1, 0.02]}}}
+    hide = {'maw': {'scale': {'0.0': [0, 0, 0]}}}
     A['appear'] = {'loop': False, 'animation_length': 0.6, 'bones': {
         **hide,
         'body': {'scale': kfs({0: [0.05, 0.05, 0.05], 0.2: [1.25, 0.8, 1.25], 0.35: [0.9, 1.15, 0.9], 0.5: [1, 1, 1]}),
@@ -307,19 +332,16 @@ def animations():
             t = 0.25 + (total - 0.55 - 0.25) * i / steps
             u = i / steps
             ease = 1 - (1 - u) ** 3
-            spin[t] = [0, 0, round(-4 * 360 * ease + end * ease, 2)]
+            spin[t] = [round(-4 * 360 * ease + end * ease, 2), 0, 0]
         spin[0.0] = [0, 0, 0]
-        spin[total] = spin[max(k for k in spin if k < total)] if False else spin[0.25 + (total - 0.55 - 0.25)]
+        spin[total] = spin[0.25 + (total - 0.55 - 0.25)]
         A[f'roll_{n}'] = {'loop': False, 'animation_length': total, 'bones': {
-            'jaw': {'rotation': kfs({0: [0, 0, 0], 0.2: [26, 0, 0], total - 0.45: [26, 0, 0], total: [0, 0, 0]})},
-            'tongue': {'scale': kfs({0: [1, 1, 0.02], 0.3: [1, 1, 1.1], 0.4: [1, 1, 1], total - 0.4: [1, 1, 1], total - 0.1: [1, 1, 0.02]})},
-            'wheel': {'scale': kfs({0: [0, 0, 0], 0.25: [0, 0, 0], 0.4: [1.25, 1.25, 1.25], 0.5: [1, 1, 1],
-                                    total - 0.3: [1, 1, 1], total: [0, 0, 0]}),
-                      'rotation': kfs(spin)},
-            'pointer': {'scale': kfs({0: [0, 0, 0], 0.3: [0, 0, 0], 0.45: [1, 1, 1], total - 0.3: [1, 1, 1], total: [0, 0, 0]}),
-                        'rotation': kfs({0: [0, 0, 0], 1.0: [0, 0, 0], 1.05: [0, 0, 6], 1.1: [0, 0, 0], 1.45: [0, 0, 0], 1.5: [0, 0, 7],
-                                         1.55: [0, 0, 0], 2.0: [0, 0, 6], 2.06: [0, 0, 0]})},
-            'head': {'rotation': kfs({0: [0, 0, 0], 0.3: [-8, 0, 0], total - 0.5: [-8, 0, 0], total: [0, 0, 0]})},
+            'jaw': {'scale': kfs({0: [1, 1, 1], 0.12: [1, 1, 1], 0.13: [0, 0, 0], total - 0.3: [0, 0, 0], total - 0.29: [1, 1, 1]}),
+                    'rotation': kfs({0: [0, 0, 0], 0.12: [22, 0, 0]})},
+            'maw': {'scale': kfs({0: [0, 0, 0], 0.12: [0.2, 0.05, 0.2], 0.3: [1.1, 1.15, 1.05], 0.42: [1, 1, 1],
+                                  total - 0.45: [1, 1, 1], total - 0.3: [0.2, 0.05, 0.2], total - 0.29: [0, 0, 0]})},
+            'reel': {'rotation': kfs(spin)},
+            'head': {'rotation': kfs({0: [0, 0, 0], 0.3: [-6, 0, 0], total - 0.5: [-6, 0, 0], total: [0, 0, 0]})},
             'arm_r': {'rotation': kfs({0: [0, 0, -28], 0.3: [-40, 0, -28], total - 0.5: [-40, 0, -28], total: [0, 0, -28]})},
             'arm_l': {'rotation': kfs({0: [0, 0, 48], 0.3: [-40, 0, 28], total - 0.5: [-40, 0, 28], total: [0, 0, 48]})},
             'body': {'position': kfs({0: [0, 0, 0], 0.3: [0, 2, 0], total - 0.5: [0, 2, 0], total: [0, 0, 0]})}}}

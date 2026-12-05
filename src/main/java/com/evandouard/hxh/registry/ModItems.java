@@ -9,6 +9,18 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(HxHMod.MODID);
 
+    /** Les dix armes de Crazy Slots de Kite (objets tenus en main, jamais en créatif), dans l'ordre de {@code KiteSlots.WEAPONS}. */
+    public static final java.util.List<DeferredItem<com.evandouard.hxh.item.KiteWeaponItem>> KITE_WEAPONS = kiteWeapons();
+
+    private static java.util.List<DeferredItem<com.evandouard.hxh.item.KiteWeaponItem>> kiteWeapons() {
+        java.util.List<DeferredItem<com.evandouard.hxh.item.KiteWeaponItem>> list = new java.util.ArrayList<>();
+        for (int i = 0; i < com.evandouard.hxh.item.KiteWeaponItem.NAMES.length; i++) {
+            final int n = i;
+            list.add(ITEMS.register("kite_" + com.evandouard.hxh.item.KiteWeaponItem.NAMES[i], () -> new com.evandouard.hxh.item.KiteWeaponItem(n)));
+        }
+        return java.util.List.copyOf(list);
+    }
+
     /** Carte Hunter : objet provisoire du squelette, sa logique viendra avec l'Examen Hunter. */
     /** Œuf d'apparition du renard-ours (créatif, tests). */
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> FOXBEAR_SPAWN_EGG =

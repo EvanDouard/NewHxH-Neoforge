@@ -35,8 +35,6 @@ public class NenSummonEntity extends Entity implements GeoEntity {
      * hauteur de mains (Blinky).
      */
     public enum Anchor { BEHIND, ABOVE, FIXED, TRAVEL, BESIDE, FRONT,
-        /** Dans la main droite de l'entité suivie, orientée comme elle (armes de Crazy Slots). */
-        HAND,
         /** Devant et à gauche de l'entité suivie, tournée vers elle (le clown de Crazy Slots, bien visible à la première personne). */
         SHOW }
 
@@ -213,8 +211,6 @@ public class NenSummonEntity extends Entity implements GeoEntity {
             case ABOVE -> f.position().add(0, f.getBbHeight() + off, 0);
             case BESIDE -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(off)).add(0, f.getBbHeight() * 0.2, 0);
             case FRONT -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off)).add(0, f.getBbHeight() * 0.25, 0);
-            case HAND -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(0.36 * Math.max(0.6, f.getBbHeight() / 1.8)))
-                    .add(Vec3.directionFromRotation(0, yaw).scale(0.28)).add(0, f.getBbHeight() * 0.42 + off, 0);
             case SHOW -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off))
                     .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.8)).add(0, f.getBbHeight() * 0.12, 0);
             case FIXED, TRAVEL -> position();

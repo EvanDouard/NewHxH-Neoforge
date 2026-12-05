@@ -64,6 +64,10 @@ public final class HunterCommand {
                 .then(targeted("midmax", e -> scaledMax(e, 0.50)).requires(s -> s.hasPermission(2)))
                 .then(nenCommand())
                 .then(hatsuCommand())
+                // Essai de Crazy Slots : /hunter crazyslot 1 lance toute la technique (clown, roulette, arme en main) avec le numéro 1 d'office
+                .then(Commands.literal("crazyslot").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("numero", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10))
+                                .executes(ctx -> crazySlot(ctx.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "numero")))))
                 // Ging : oublier une copie (liste noire) ou la reprendre de la liste noire — pour soi, sans droits
                 .then(Commands.literal("ging")
                         .then(Commands.literal("forget").then(Commands.argument("technique", StringArgumentType.greedyString())
@@ -789,6 +793,15 @@ public final class HunterCommand {
                     d.setNenSealedUntil(0L);
                     return 1;
                 }));
+    }
+
+    private static int crazySlot(CommandSourceStack src, int n) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var p = src.getPlayerOrException();
+        if (!"kite".equals(HunterStats.get(p).kit())) HunterStats.get(p).setKit("kite");
+        com.evandouard.hxh.hatsu.KiteSlots.reset(p); // repart de zéro : plus d'arme, plus de tirage en cours
+        com.evandouard.hxh.hatsu.KiteSlots.startSpin(p, n - 1);
+        src.sendSuccess(() -> Component.literal("Crazy Slots : tirage forcé sur le numéro " + n), false);
+        return 1;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> hatsuCommand() {

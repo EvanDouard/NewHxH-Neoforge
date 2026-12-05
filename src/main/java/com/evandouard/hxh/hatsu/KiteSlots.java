@@ -6,7 +6,15 @@ import com.evandouard.hxh.hatsu.Techniques.Effect;
 import com.evandouard.hxh.hatsu.Techniques.Look;
 import com.evandouard.hxh.hatsu.Techniques.Style;
 import com.evandouard.hxh.summon.NenSummonEntity;
+import com.evandouard.hxh.item.KiteWeaponItem;
+import com.evandouard.hxh.registry.ModItems;
 import com.evandouard.hxh.summon.NenSummons;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -44,6 +52,7 @@ public final class KiteSlots {
     public static final int SPIN_TICKS = 50;
     /** Délai (ticks) avant que la volonté de survivre puisse se déclencher de nouveau. */
     public static final int SURVIVE_COOLDOWN = 6000;
+    static final String PREV = "hxh_kite_prev", RELEASE_AT = "hxh_kite_release_at", RELEASE_IDX = "hxh_kite_release_idx";
     static final String SPIN_END = "hxh_kite_spin_end", SPIN_PICK = "hxh_kite_spin_pick", SURVIVE_AT = "hxh_kite_survive_at";
 
     /** Dans l'ordre des messages {@code message.hxh.kite_slot.N} et des modèles 3D du client. */
@@ -134,6 +143,7 @@ public final class KiteSlots {
     /** Remet à zéro tirage et arme en main (tests, ou changement de kit). */
     public static void reset(LivingEntity e) {
         clearWeapon(e);
+        e.getPersistentData().remove(RELEASE_AT);
         e.getPersistentData().remove(SPIN_PICK);
         e.getPersistentData().remove(SPIN_END);
     }
@@ -145,7 +155,22 @@ public final class KiteSlots {
 
     /** Arme en main ou tirage en cours : plus aucun geste ordinaire. */
     public static boolean locked(LivingEntity e) {
-        return armed(e) || spinning(e);
+        return armed(e) || spinning(e) || releasing(e);
+    }
+
+    /** L'arme vient d'être lancée : elle joue son geste d'attaque, puis l'objet d'avant revient dans la main. */
+    public static boolean releasing(LivingEntity e) {
+        var d = e.getPersistentData();
+        return d.contains(RELEASE_AT) && e.level().getGameTime() < d.getLong(RELEASE_AT);
+    }
+
+    /** Durée (ticks) du geste d'attaque de chaque arme : l'objet reste en main pendant ce temps. */
+    private static final int[] RELEASE_TICKS = {22, 32, 24, 26, 24, 24, 28, 20, 28, 30};
+    /** Armes qui partent aussi en frappant un mob avec (corps à corps) ; les autres, seulement par la technique ou le clic droit. */
+    private static final boolean[] MELEE = {true, true, true, false, true, false, true, true, true, false};
+
+    public static boolean melee(int n) {
+        return MELEE[n];
     }
 
     /** Lance le tirage d'un joueur (le numéro {@code n} est choisi d'avance, la roulette ralentit pour s'y arrêter). */
@@ -159,9 +184,6 @@ public final class KiteSlots {
         p.sendSystemMessage(Component.translatable("message.hxh.kite_clown.spin").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
     }
 
-    /** Échelle de chaque arme tenue (le modèle est en pixels : 16 = 1 bloc) pour une main de 1,8 bloc de haut. */
-    private static final float[] WEAPON_SCALE = {0.40f, 0.50f, 0.42f, 0.36f, 0.42f, 0.42f, 0.34f, 0.42f, 0.42f, 0.36f};
-
     /** Le clown apparaît devant et à gauche de Kite, tourné vers lui : la roulette tourne puis s'arrête sur le numéro. */
     private static void showClown(ServerLevel lv, LivingEntity kite, int n) {
         var old = NenSummons.find(lv, NenSummons.CLOWN, kite);
@@ -169,27 +191,6 @@ public final class KiteSlots {
         var clown = NenSummons.spawn(lv, kite, NenSummons.CLOWN, kite, NenSummonEntity.Anchor.SHOW,
                 0.72f * Math.max(0.6f, kite.getBbHeight() / 1.8f), 1.5f, 0xFFFFFFFF, SPIN_TICKS + 30);
         if (clown != null) clown.act("roll_" + (n + 1));
-    }
-
-    /** L'arme {@code n} se matérialise dans la main droite de Kite (modèle 3D animé). */
-    private static void showWeapon(LivingEntity kite, int n) {
-        if (!(kite.level() instanceof ServerLevel lv)) return;
-        releaseWeapon(kite, false);
-        NenSummons.spawn(lv, kite, NenSummons.KITE_WEAPONS[n], kite, NenSummonEntity.Anchor.HAND,
-                WEAPON_SCALE[n] * Math.max(0.6f, kite.getBbHeight() / 1.8f), 0f, 0xFFFFFFFF, 24000);
-    }
-
-    /** L'arme en main s'efface : tout de suite, ou après son geste d'attaque. */
-    private static void releaseWeapon(LivingEntity kite, boolean attack) {
-        if (!(kite.level() instanceof ServerLevel lv)) return;
-        for (String model : NenSummons.KITE_WEAPONS) {
-            var w = NenSummons.find(lv, model, kite);
-            if (w == null) continue;
-            if (attack) {
-                w.act("attack");
-                w.end(34);
-            } else w.discard();
-        }
     }
 
     private static void tickSpin(ServerPlayer sp) {
@@ -285,21 +286,152 @@ public final class KiteSlots {
         return v > 0 && v <= WEAPONS.size() ? WEAPONS.get(v - 1).attack().id() : null;
     }
 
-    /** Après le lancement de la technique-arme : elle est consommée, le menu retrouve Crazy Slots. */
+    /** Après le lancement de la technique-arme : le geste d'attaque se joue, l'arme est consommée, le menu retrouve Crazy Slots. */
     public static void afterCast(LivingEntity e, Technique t) {
         int n = weapon(e);
         if (n < 0 || WEAPONS.get(n).attack() != t) return;
-        releaseWeapon(e, true);   // le geste d'attaque se joue, puis l'arme s'efface en fondu
+        consume(e, n);
+    }
+
+    /** Geste d'attaque de l'arme (animation de l'objet + coup de bras), puis l'objet d'avant revient dans la main. */
+    private static void consume(LivingEntity e, int n) {
         e.removeEffect(ModEffects.KITE_WEAPON);
         com.evandouard.hxh.stats.HunterStats.get(e).setKitValue(KEY, 0f);
+        var d = e.getPersistentData();
+        long until = e.level().getGameTime() + RELEASE_TICKS[n];
+        d.putLong(RELEASE_AT, until);
+        d.putInt(RELEASE_IDX, n);
+        trigger(e, "attack", e instanceof Player ? 0 : 3);
+        e.swing(InteractionHand.MAIN_HAND, true);
         NenFx.flare(e, 0.6f, 0xFFFF6FB5);
         Hatsu.select(e, Characters.KITE_CRAZY_SLOTS.id());
+        NenTasks.later(RELEASE_TICKS[n], () -> {
+            if (!e.isRemoved() && d.contains(RELEASE_AT) && d.getLong(RELEASE_AT) == until) restoreHand(e);
+        });
+    }
+
+    /** Joue une animation de l'objet tenu (côté serveur, chez tous les clients qui voient Kite). */
+    private static void trigger(LivingEntity e, String anim, int delay) {
+        Runnable r = () -> {
+            if (!(e.level() instanceof ServerLevel lv) || e.isRemoved()) return;
+            ItemStack st = e.getMainHandItem();
+            if (st.getItem() instanceof KiteWeaponItem k) {
+                try {
+                    k.triggerAnim(e, software.bernie.geckolib.animatable.GeoItem.getOrAssignId(st, lv), KiteWeaponItem.CONTROLLER, anim);
+                } catch (UnsupportedOperationException ex) {
+                    // connexion factice (tests) : rien à envoyer
+                }
+            }
+        };
+        if (delay <= 0) r.run();
+        else NenTasks.later(delay, r);
     }
 
     private static void clearWeapon(LivingEntity e) {
-        releaseWeapon(e, false);
         e.removeEffect(ModEffects.KITE_WEAPON);
         com.evandouard.hxh.stats.HunterStats.get(e).setKitValue(KEY, 0f);
+        restoreHand(e);
+    }
+
+    // ---- l'objet en main : l'arme prend la place de ce que Kite tenait, qui revient après usage ------------------
+
+    private static ItemStack handStack(LivingEntity e) {
+        return e instanceof Player p ? p.getInventory().getItem(p.getInventory().selected) : e.getMainHandItem();
+    }
+
+    private static int slotOf(Player p) {
+        return p.getPersistentData().contains(SLOT_TAG) ? p.getPersistentData().getInt(SLOT_TAG) : p.getInventory().selected;
+    }
+
+    private static ItemStack newWeapon(LivingEntity e, int n) {
+        ItemStack st = new ItemStack(ModItems.KITE_WEAPONS.get(n).get());
+        if (e.level() instanceof ServerLevel lv) software.bernie.geckolib.animatable.GeoItem.getOrAssignId(st, lv);
+        return st;
+    }
+
+    private static boolean isWeapon(ItemStack st) {
+        return st.getItem() instanceof KiteWeaponItem;
+    }
+
+    /** Retire toutes les armes de Crazy Slots de l'inventaire (et du curseur) du joueur. */
+    private static boolean purge(Player p) {
+        boolean any = false;
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++)
+            if (isWeapon(inv.getItem(i))) {
+                inv.setItem(i, ItemStack.EMPTY);
+                any = true;
+            }
+        if (isWeapon(p.containerMenu.getCarried())) {
+            p.containerMenu.setCarried(ItemStack.EMPTY);
+            any = true;
+        }
+        return any;
+    }
+
+    /** Garde de côté l'objet tenu, puis place l'arme dans la main. */
+    private static void giveWeapon(LivingEntity e, int n) {
+        var d = e.getPersistentData();
+        if (!d.contains(PREV)) { // pas d'écrasement si une arme remplace une autre : on garde le premier objet
+            CompoundTag t = new CompoundTag();
+            ItemStack cur = handStack(e);
+            if (!cur.isEmpty() && !isWeapon(cur)) t.put("stack", cur.save(e.registryAccess()));
+            d.put(PREV, t);
+        }
+        ItemStack w = newWeapon(e, n);
+        if (e instanceof Player p) {
+            purge(p);
+            p.getInventory().setItem(slotOf(p), w);
+        } else {
+            e.setItemSlot(EquipmentSlot.MAINHAND, w);
+            if (e instanceof net.minecraft.world.entity.Mob m) m.setDropChance(EquipmentSlot.MAINHAND, 0f);
+        }
+    }
+
+    private static ItemStack takePrev(LivingEntity e) {
+        var d = e.getPersistentData();
+        if (!d.contains(PREV)) return ItemStack.EMPTY;
+        CompoundTag t = d.getCompound(PREV);
+        d.remove(PREV);
+        return t.contains("stack") ? ItemStack.parse(e.registryAccess(), t.get("stack")).orElse(ItemStack.EMPTY) : ItemStack.EMPTY;
+    }
+
+    /** L'arme s'en va, l'objet d'avant revient dans la main. */
+    private static void restoreHand(LivingEntity e) {
+        var d = e.getPersistentData();
+        d.remove(RELEASE_AT);
+        d.remove(RELEASE_IDX);
+        ItemStack prev = takePrev(e);
+        if (e instanceof Player p) {
+            int slot = slotOf(p);
+            purge(p);
+            var inv = p.getInventory();
+            if (!prev.isEmpty()) {
+                if (inv.getItem(slot).isEmpty()) inv.setItem(slot, prev);
+                else if (!inv.add(prev)) p.drop(prev, false);
+            }
+        } else if (isWeapon(e.getMainHandItem()) || e.getMainHandItem().isEmpty()) {
+            e.setItemSlot(EquipmentSlot.MAINHAND, prev);
+        } else if (!prev.isEmpty()) {
+            e.spawnAtLocation(prev);
+        }
+    }
+
+    /** Pendant que l'arme est tenue (ou joue son geste) : elle ne quitte pas la case choisie, rien d'autre n'y prend sa place. */
+    private static void enforce(ServerPlayer sp) {
+        int n = armed(sp) ? weapon(sp) : sp.getPersistentData().getInt(RELEASE_IDX);
+        var inv = sp.getInventory();
+        int slot = slotOf(sp);
+        ItemStack in = inv.getItem(slot);
+        boolean ok = in.getItem() instanceof KiteWeaponItem k && k.index() == n;
+        int copies = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) if (isWeapon(inv.getItem(i))) copies++;
+        if (ok && copies == 1 && !isWeapon(sp.containerMenu.getCarried())) return;
+        ItemStack displaced = ok ? ItemStack.EMPTY : in.copy();
+        ItemStack keep = ok ? in : newWeapon(sp, n);
+        purge(sp);
+        if (!displaced.isEmpty() && !isWeapon(displaced) && !inv.add(displaced)) sp.drop(displaced, false);
+        inv.setItem(slot, keep);
     }
 
     /** Met l'arme {@code n} en main : elle y reste jusqu'à ce qu'on s'en serve. */
@@ -309,19 +441,42 @@ public final class KiteSlots {
         data.setSelected(0); // le menu ne contient plus que l'arme
         kite.addEffect(new MobEffectInstance(ModEffects.KITE_WEAPON, MobEffectInstance.INFINITE_DURATION, n, false, false, false));
         if (kite instanceof Player p) kite.getPersistentData().putInt(SLOT_TAG, p.getInventory().selected);
-        showWeapon(kite, n);
+        kite.getPersistentData().remove(RELEASE_AT);
+        giveWeapon(kite, n);
+        trigger(kite, "appear", 3);
     }
 
     /** Se sert aussitôt de l'arme (mobs) en la consommant. @return false s'il n'y en a pas */
     public static boolean fire(LivingEntity kite) {
+        return weapon(kite) >= 0 && useNow(kite, 1f);
+    }
+
+    /** Lance la technique de l'arme en main sans passer par le menu (mobs). @return le résultat de la technique */
+    public static boolean useNow(LivingEntity kite, float power) {
         int n = weapon(kite);
         if (n < 0) return false;
-        releaseWeapon(kite, true);
-        kite.removeEffect(ModEffects.KITE_WEAPON);
-        com.evandouard.hxh.stats.HunterStats.get(kite).setKitValue(KEY, 0f);
-        WEAPONS.get(n).attack().perform(kite, 1f);
-        NenFx.flare(kite, 0.6f, 0xFFFF6FB5);
+        consume(kite, n);
+        WEAPONS.get(n).attack().perform(kite, power);
         return true;
+    }
+
+    /** Sert à un mob : l'arme tirée apparaît dans sa main et part aussitôt. */
+    public static boolean mobUse(LivingEntity kite, int n, float power) {
+        arm(kite, n);
+        int w = weapon(kite);
+        consume(kite, w);
+        return WEAPONS.get(w).attack().perform(kite, power);
+    }
+
+    /**
+     * Joueur : se sert de l'arme en main (clic droit, ou coup sur un mob pour le corps à corps), exactement comme avec la touche de
+     * technique. @return null si lancée, sinon la clé du refus
+     */
+    @org.jetbrains.annotations.Nullable
+    public static String use(Player p) {
+        int n = weapon(p);
+        if (n < 0 || releasing(p)) return "message.hxh.kite_weapon_locked";
+        return Hatsu.castTechnique(p, WEAPONS.get(n).attack());
     }
 
     /** Message court quand un geste est refusé à cause de l'arme (pas plus d'un par seconde). */
@@ -330,11 +485,23 @@ public final class KiteSlots {
             sp.displayClientMessage(Component.translatable("message.hxh.kite_weapon_locked").withStyle(ChatFormatting.LIGHT_PURPLE), true);
     }
 
+    private static void useOrWarn(Player p) {
+        if (p.level().isClientSide || !(p instanceof ServerPlayer sp)) return;
+        String refusal = use(sp);
+        if (refusal != null) sp.displayClientMessage(Component.translatable(refusal).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+    }
+
     public static void register(IEventBus bus) {
-        // Pas de minage, pas de pose, pas d'objet : l'arme tirée se joue contre ce qui est devant soi, tout de suite
+        // Pas de minage, pas de pose, pas d'objet : la seule chose à faire de l'arme est de s'en servir
         bus.addListener(PlayerInteractEvent.LeftClickBlock.class, e -> lock(e.getEntity(), e));
-        bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> lock(e.getEntity(), e));
-        bus.addListener(PlayerInteractEvent.RightClickItem.class, e -> lock(e.getEntity(), e));
+        bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> {
+            if (e.getHand() == InteractionHand.MAIN_HAND && armed(e.getEntity())) useOrWarn(e.getEntity());
+            lock(e.getEntity(), e);
+        });
+        bus.addListener(PlayerInteractEvent.RightClickItem.class, e -> {
+            if (e.getHand() == InteractionHand.MAIN_HAND && armed(e.getEntity())) useOrWarn(e.getEntity());
+            lock(e.getEntity(), e);
+        });
         bus.addListener(BlockEvent.BreakEvent.class, e -> {
             if (locked(e.getPlayer())) e.setCanceled(true);
         });
@@ -345,19 +512,34 @@ public final class KiteSlots {
         bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, e -> {
             if (!e.getEntity().level().isClientSide && surviveFatal(e.getEntity())) e.setCanceled(true);
         });
-        // Un coup donné à la main : c'est l'arme qui frappe, pas le poing
+        // Mort avec l'arme en main : l'arme ne tombe pas, ce qu'on tenait avant tombe à sa place
+        bus.addListener(LivingDropsEvent.class, e -> {
+            LivingEntity v = e.getEntity();
+            e.getDrops().removeIf(it -> isWeapon(it.getItem()));
+            if (v.getPersistentData().contains(PREV)) {
+                ItemStack prev = takePrev(v);
+                if (!prev.isEmpty()) e.getDrops().add(new ItemEntity(v.level(), v.getX(), v.getY(), v.getZ(), prev));
+                v.getPersistentData().remove(RELEASE_AT);
+                v.getPersistentData().remove(RELEASE_IDX);
+            }
+        });
+        // Un coup donné à la main : c'est l'arme qui frappe (corps à corps) ; sinon rien, pas de coup de poing
         bus.addListener(AttackEntityEvent.class, e -> {
             Player p = e.getEntity();
             if (!locked(p)) return;
             e.setCanceled(true);
-            warn(p); // pas de coup de poing : la technique-arme se lance à la touche de technique
+            if (armed(p) && !releasing(p) && MELEE[weapon(p)]) useOrWarn(p);
+            else warn(p);
         });
-        // Pas de changement d'outil : la case de la barre reste celle où l'arme est sortie
+        // La case de la barre reste celle où l'arme est sortie ; l'arme ne bouge pas de sa case
         bus.addListener(PlayerTickEvent.Post.class, e -> {
             if (!(e.getEntity() instanceof ServerPlayer sp)) return;
             if (spinning(sp)) tickSpin(sp);
             if (!armed(sp) && com.evandouard.hxh.stats.HunterStats.get(sp).kitValue(KEY) > 0) // mort ou effet perdu : plus d'arme au menu
                 com.evandouard.hxh.stats.HunterStats.get(sp).setKitValue(KEY, 0f);
+            if (armed(sp) || releasing(sp)) enforce(sp);
+            else if (sp.tickCount % 10 == 0 && (sp.getPersistentData().contains(PREV) || sp.getPersistentData().contains(RELEASE_AT))) restoreHand(sp);
+            else if (sp.tickCount % 20 == 0 && purge(sp)) sp.getPersistentData().remove(PREV); // arme égarée (mort sans perte d'inventaire…)
             if (!locked(sp)) {
                 if (sp.getPersistentData().contains(SLOT_TAG)) sp.getPersistentData().remove(SLOT_TAG);
                 return;
@@ -374,6 +556,6 @@ public final class KiteSlots {
     private static void lock(Player p, net.neoforged.bus.api.Event e) {
         if (!locked(p) || !(e instanceof net.neoforged.bus.api.ICancellableEvent c)) return;
         c.setCanceled(true);
-        warn(p);
+        if (!(e instanceof PlayerInteractEvent.RightClickBlock || e instanceof PlayerInteractEvent.RightClickItem)) warn(p);
     }
 }

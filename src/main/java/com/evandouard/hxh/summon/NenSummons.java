@@ -32,10 +32,6 @@ public final class NenSummons {
     /** Dragon d'aura de Zeno (≈ 4,5 blocs de long à l'échelle 1). */
     public static final String DRAGON = "dragon";
 
-    /** Armes de Crazy Slots (modèles {@code kw_<nom>}), dans l'ordre des armes de {@code KiteSlots.WEAPONS}. */
-    public static final String[] KITE_WEAPONS = {"kw_scepter", "kw_scythe", "kw_mace", "kw_rifle", "kw_sword", "kw_bow", "kw_mystery",
-            "kw_shield", "kw_hammer", "kw_bazooka"};
-
     private NenSummons() {}
 
     public static NenSummonEntity spawn(ServerLevel level, Entity owner, String model, Entity follow,

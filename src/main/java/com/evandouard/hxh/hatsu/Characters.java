@@ -838,7 +838,7 @@ public final class Characters {
 
         @Override
         public String entityRefusal(LivingEntity caster) {
-            return KiteSlots.armed(caster) ? "message.hxh.kite_has_weapon" : KiteSlots.spinning(caster) ? "message.hxh.kite_spinning" : null;
+            return KiteSlots.armed(caster) || KiteSlots.releasing(caster) ? "message.hxh.kite_has_weapon" : KiteSlots.spinning(caster) ? "message.hxh.kite_spinning" : null;
         }
 
         @Override
@@ -850,7 +850,7 @@ public final class Characters {
                 return true;
             }
             NenFx.flare(caster, 0.8f, 0xFFFF6FB5);
-            return KiteSlots.WEAPONS.get(n).attack().perform(caster, power); // un mob tire et frappe d'un seul geste
+            return KiteSlots.mobUse(caster, n, power); // un mob sort l'arme dans sa main et s'en sert d'un seul geste
         }
     });
 
