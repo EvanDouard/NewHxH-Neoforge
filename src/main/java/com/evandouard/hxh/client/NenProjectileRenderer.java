@@ -43,6 +43,26 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
             cardQuad(pose, buffers.getBuffer(RenderType.entityTranslucent(NenFxClient.CARD)));
             cardEdges(pose, buffers.getBuffer(RenderType.entityTranslucent(NenFxClient.WHITE)));
             pose.popPose();
+        } else if (e.kind() == NenProjectile.SHELL || e.kind() == NenProjectile.BULLET) {
+            // Obus de Nen (ogive sombre cernée d'aura, longue traînée) et balle (petit projectile sombre au reflet clair)
+            boolean shell = e.kind() == NenProjectile.SHELL;
+            net.minecraft.world.phys.Vec3 center = e.getPosition(pt).add(0, e.getBbHeight() / 2, 0);
+            net.minecraft.world.phys.Vec3 eye = entityRenderDispatcher.camera.getPosition().subtract(center);
+            Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
+            net.minecraft.world.phys.Vec3 dir = e.getDeltaMovement().lengthSqr() > 1e-6 ? e.getDeltaMovement().normalize()
+                    : net.minecraft.world.phys.Vec3.directionFromRotation(e.getXRot(), e.getYRot());
+            float len = shell ? 0.8f : 0.45f, rad = shell ? 0.17f : 0.035f;
+            java.util.List<net.minecraft.world.phys.Vec3> body = new java.util.ArrayList<>(), trail = new java.util.ArrayList<>();
+            for (int i = 0; i <= 8; i++) body.add(dir.scale(-len * 0.5 + len * i / 8.0));
+            double trailLen = shell ? 2.6 : 2.2;
+            for (int i = 0; i <= 8; i++) trail.add(dir.scale(-len * 0.5 - trailLen * (1.0 - i / 8.0)));
+            int rgb = color & 0xFFFFFF;
+            int hot = shell ? AuraOrb3D.mix(rgb, 0xFFFFFF, 0.35f) : 0xFFF1B0;
+            Mesh3D.tube(ctx, Mesh3D.glow(ctx), trail, t -> (shell ? 0.16f : 0.045f) * t, hot, shell ? 0.5f : 0.4f, 6, false);
+            Mesh3D.tube(ctx, Mesh3D.glow(ctx), body, t -> rad * 1.9f * (1f - 0.55f * t * t), rgb, 0.45f, 8, false);
+            Mesh3D.tube(ctx, Mesh3D.solid(ctx), body, t -> t < 0.78f ? rad : rad * Math.max(0.12f, (1f - t) / 0.22f), shell ? 0x2B2F3A : 0x1A1C22, 1f, 8, true);
+            // reflet : filet clair le long du dessus de l'ogive
+            Mesh3D.tube(ctx, Mesh3D.glow(ctx), body, t -> rad * 0.3f * (1f - t * 0.5f), 0xFFFFFF, 0.8f, 5, false);
         } else if (e.kind() == NenProjectile.SCALPEL) {
             // Bistouri de Nen : manche bleuté et lame d'argent effilée, pointe vers l'avant, qui tourne sur son axe
             net.minecraft.world.phys.Vec3 center = e.getPosition(pt).add(0, e.getBbHeight() / 2, 0);

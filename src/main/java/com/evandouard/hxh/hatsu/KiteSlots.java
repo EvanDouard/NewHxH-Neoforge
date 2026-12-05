@@ -55,60 +55,194 @@ public final class KiteSlots {
     static final String PREV = "hxh_kite_prev", RELEASE_AT = "hxh_kite_release_at", RELEASE_IDX = "hxh_kite_release_idx";
     static final String SPIN_END = "hxh_kite_spin_end", SPIN_PICK = "hxh_kite_spin_pick", SURVIVE_AT = "hxh_kite_survive_at";
 
+    /** Joue {@code r} dans {@code ticks} ticks si le lanceur est toujours là : le coup part quand le geste atteint son impact. */
+    static boolean late(LivingEntity caster, int ticks, Runnable r) {
+        NenTasks.later(ticks, () -> {
+            if (caster.isAlive() && !caster.isRemoved()) r.run();
+        });
+        return true;
+    }
+
+    /** Direction horizontale du regard (zéro si on regarde droit en haut ou en bas). */
+    private static Vec3 flatLook(LivingEntity e) {
+        Vec3 l = e.getLookAngle();
+        Vec3 f = new Vec3(l.x, 0, l.z);
+        return f.lengthSqr() < 1e-4 ? Vec3.ZERO : f.normalize();
+    }
+
+    /** Bouche d'une arme à feu : devant l'œil, un peu à droite et plus bas, visant le point que le curseur désigne à 30 blocs. */
+    private static Vec3[] muzzle(LivingEntity c, double forward, double side, double down) {
+        Vec3 look = c.getLookAngle().normalize();
+        Vec3 right = new Vec3(-look.z, 0, look.x);
+        right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+        Vec3 eye = c.getEyePosition();
+        Vec3 from = eye.add(look.scale(forward)).add(right.scale(side)).add(0, -down, 0);
+        Vec3 target = eye.add(look.scale(30));
+        return new Vec3[]{from, target.subtract(from).normalize()};
+    }
+
     /** Dans l'ordre des messages {@code message.hxh.kite_slot.N} et des modèles 3D du client. */
     public static final List<Weapon> WEAPONS = List.of(
+            // 1 le sceptre-clown : coup de bâton, pulsation rose au point d'impact du geste
             new Weapon(1, new Kinds.Pulse("kite_slot_clown", CONJURER, 0, 0, 5, 6f, 1f, List.of(new Effect(MobEffects.CONFUSION, 80, 0)),
-                    new Look(Style.IMPACT, 0xFFFF6FB5, 1f), SoundEvents.NOTE_BLOCK_BELL.value()), false),
-            // Silent Waltz : la faux grandit, Kite tourne sur lui-même, une coupe quasi invisible tranche tout autour (15 blocs)
+                    new Look(Style.IMPACT, 0xFFFF6FB5, 1f), SoundEvents.NOTE_BLOCK_BELL.value()) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    return late(caster, 6, () -> super.perform(caster, power));
+                }
+            }, false),
+            // Silent Waltz : Kite tourne sur lui-même avec la faux immense, une coupe quasi invisible tranche tout autour (15 blocs) ;
+            // l'onde part du tranchant de la faux (à hauteur de la taille), pas des pieds
             new Weapon(2, new Kinds.Pulse("kite_slot_scythe", CONJURER, 0, 0, 15, 28f, 0f, List.of(),
                     new Look(Style.SLASH, 0xFFDDE6F0, 0.8f), SoundEvents.PLAYER_ATTACK_SWEEP) {
                 @Override
                 public boolean perform(LivingEntity caster, float power) {
-                    boolean r = super.perform(caster, power);
-                    if (caster.level() instanceof ServerLevel lv) {
-                        cutTrees(lv, caster);
-                    }
-                    return r;
+                    return late(caster, 9, () -> {
+                        double r = this.radius * NenAffinity.sizeFactor(caster, this);
+                        for (LivingEntity t : Kinds.enemiesAround(caster, caster.position().add(0, 1, 0), r)) {
+                            if (damage > 0) Kinds.hurt(caster, t, damage * power);
+                            Techniques.showStrike(look, caster, t, t.getBoundingBox().getCenter(), 40);
+                        }
+                        if (caster.level() instanceof ServerLevel lv) {
+                            NenFx.shockwaveAt(lv, caster.position().add(0, 1.0, 0), (float) r, look.color());
+                            cutTrees(lv, caster);
+                        }
+                        Techniques.sound(caster, sound);
+                    });
                 }
             }, false),
-            // Massue (arme jamais montrée dans l'œuvre : adaptation) : un seul coup très lourd, avec onde de choc au point d'impact
+            // Massue (arme jamais montrée dans l'œuvre : adaptation) : un seul coup très lourd, latéral, avec onde de choc au point d'impact
             new Weapon(3, new Techniques.Strike("kite_slot_staff", CONJURER, 0, 0, 4, 0.8, 18f, 3f,
                     List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 2)), new Look(Style.IMPACT, 0xFFE0E0E0, 2.2f), SoundEvents.PLAYER_ATTACK_STRONG) {
                 @Override
                 public boolean perform(LivingEntity caster, float power) {
-                    boolean r = super.perform(caster, power);
-                    Vec3 dir = new Vec3(caster.getLookAngle().x, 0, caster.getLookAngle().z);
-                    Vec3 at = caster.position().add(dir.lengthSqr() < 1e-6 ? Vec3.ZERO : dir.normalize().scale(2.6));
-                    for (LivingEntity t : Kinds.enemiesAround(caster, at, 3.5)) {
-                        Kinds.hurt(caster, t, 8f * power);
-                        t.knockback(1.5, caster.getX() - t.getX(), caster.getZ() - t.getZ());
-                    }
-                    if (caster.level() instanceof ServerLevel lv) NenFx.shockwaveAt(lv, at, 3.5f, 0xFFE0E0E0);
-                    return r;
+                    return late(caster, 8, () -> {
+                        super.perform(caster, power);
+                        Vec3 dir = new Vec3(caster.getLookAngle().x, 0, caster.getLookAngle().z);
+                        Vec3 at = caster.position().add(dir.lengthSqr() < 1e-6 ? Vec3.ZERO : dir.normalize().scale(2.6));
+                        for (LivingEntity t : Kinds.enemiesAround(caster, at, 3.5)) {
+                            Kinds.hurt(caster, t, 8f * power);
+                            t.knockback(1.5, caster.getX() - t.getX(), caster.getZ() - t.getZ());
+                        }
+                        if (caster.level() instanceof ServerLevel lv) NenFx.shockwaveAt(lv, at, 3.5f, 0xFFE0E0E0);
+                    });
                 }
             }, false),
+            // Carabine : trois balles sombres, très rapides, qui partent de la bouche du canon dans la direction visée
             new Weapon(4, new Kinds.Burst("kite_slot_rifle", CONJURER, 0, 0, 64, 3, 6, 9f, List.of(), new Look(Style.ORB, 0xFFE0E0E0, 0.5f),
-                    SoundEvents.CROSSBOW_SHOOT), false),
+                    SoundEvents.CROSSBOW_SHOOT) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    for (int i = 0; i < shots; i++) {
+                        late(caster, 5 + i * 7, () -> {
+                            if (!(caster.level() instanceof ServerLevel lv)) return;
+                            Vec3[] m = muzzle(caster, 1.1, 0.28, 0.32);
+                            NenProjectile.shoot(caster, NenProjectile.BULLET, m[0], m[1], damagePer * power, 0xFFFFF1B0);
+                            NenFx.impactAt(lv, m[0].add(m[1].scale(0.4)), 0.55f, 0xFFFFF4C0); // éclair blanc-jaune à la bouche
+                            lv.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.CROSSBOW_SHOOT, net.minecraft.sounds.SoundSource.PLAYERS, 0.55f, 1.9f);
+                        });
+                    }
+                    return true;
+                }
+            }, false),
             // armes d'après les théories des fans (la série n'en montre que trois)
             new Weapon(5, new Techniques.Strike("kite_slot_sword", CONJURER, 0, 0, 3.4, 0.85, 14f, 1f, List.of(),
-                    new Look(Style.IMPACT, 0xFFD8E8FF, 1.3f), SoundEvents.PLAYER_ATTACK_STRONG), false),
+                    new Look(Style.IMPACT, 0xFFD8E8FF, 1.3f), SoundEvents.PLAYER_ATTACK_STRONG) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    return late(caster, 6, () -> {
+                        super.perform(caster, power);
+                        if (caster.level() instanceof ServerLevel lv)
+                            NenFx.slashAt(lv, caster.getEyePosition().add(caster.getLookAngle().scale(2.0)).add(0, -0.3, 0), 1.7f, 0xFFD8E8FF);
+                    });
+                }
+            }, false),
+            // Arc : la corde est bandée, puis la flèche part
             new Weapon(6, new Kinds.Burst("kite_slot_bow", CONJURER, 0, 0, 32, 1, 1, 16f, List.of(), new Look(Style.ORB, 0xFFD9C27A, 0.6f),
-                    SoundEvents.CROSSBOW_SHOOT), false),
+                    SoundEvents.CROSSBOW_SHOOT) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    return late(caster, 9, () -> super.perform(caster, power));
+                }
+            }, false),
             new Weapon(7, new Kinds.Pulse("kite_slot_mystery", CONJURER, 0, 0, 7, 30f, 2.5f, List.of(new Effect(MobEffects.WEAKNESS, 100, 1)),
-                    new Look(Style.IMPACT, 0xFFFFD84A, 2.5f), SoundEvents.GENERIC_EXPLODE.value()), true),
+                    new Look(Style.IMPACT, 0xFFFFD84A, 2.5f), SoundEvents.GENERIC_EXPLODE.value()) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    return late(caster, 7, () -> super.perform(caster, power));
+                }
+            }, true),
+            // Bouclier : ruée en avant, protégé, puis le choc repousse tout ce qui est sur le passage
             new Weapon(8, new Kinds.Pulse("kite_slot_shield", CONJURER, 0, 0, 3.2, 5f, 2.2f, List.of(),
                     new Look(Style.IMPACT, 0xFF9FC4FF, 1.4f), SoundEvents.SHIELD_BLOCK) {
                 @Override
                 public boolean perform(LivingEntity caster, float power) {
                     caster.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 3));
                     caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1));
-                    return super.perform(caster, power);
+                    Vec3 d = flatLook(caster);
+                    late(caster, 4, () -> {
+                        caster.setDeltaMovement(d.x * 1.5, 0.12, d.z * 1.5);
+                        caster.hurtMarked = true;
+                        caster.fallDistance = 0;
+                    });
+                    return late(caster, 10, () -> super.perform(caster, power));
                 }
             }, false),
+            // Marteau : bond de deux ou trois blocs, plongeon, le sol est fracassé à l'atterrissage
             new Weapon(9, new Kinds.Pulse("kite_slot_hammer", CONJURER, 0, 0, 3.6, 16f, 1.8f, List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 3)),
-                    new Look(Style.IMPACT, 0xFFB0B0B8, 1.8f), SoundEvents.ANVIL_LAND), false),
+                    new Look(Style.IMPACT, 0xFFB0B0B8, 1.8f), SoundEvents.ANVIL_LAND) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    Vec3 d = flatLook(caster);
+                    late(caster, 5, () -> {
+                        caster.setDeltaMovement(d.x * 0.3, 0.66, d.z * 0.3);
+                        caster.hurtMarked = true;
+                        caster.fallDistance = 0;
+                        slam(caster, power, d, 0);
+                    });
+                    return true;
+                }
+
+                /** Suit le bond : plongeon au sommet, impact dès que les pieds touchent le sol. */
+                private void slam(LivingEntity caster, float power, Vec3 d, int t) {
+                    NenTasks.later(1, () -> {
+                        if (!caster.isAlive() || caster.isRemoved()) return;
+                        caster.fallDistance = 0;
+                        if (t == 8) {
+                            caster.setDeltaMovement(d.x * 0.25, -1.3, d.z * 0.25);
+                            caster.hurtMarked = true;
+                        }
+                        if ((t > 3 && caster.onGround()) || t > 40) {
+                            super.perform(caster, power);
+                            if (caster.level() instanceof ServerLevel lv) {
+                                Vec3 at = caster.position().add(d.scale(1.6));
+                                NenFx.shockwaveAt(lv, at, 4.5f, 0xFFB0B0B8);
+                                NenFx.quake(lv, at, 4f);
+                                lv.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at.x, at.y + 0.2, at.z, 2, 0.6, 0.1, 0.6, 0);
+                                lv.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                                        lv.getBlockState(caster.blockPosition().below())), at.x, at.y + 0.1, at.z, 40, 1.2, 0.2, 1.2, 0.2);
+                            }
+                            return;
+                        }
+                        slam(caster, power, d, t + 1);
+                    });
+                }
+            }, false),
+            // Bazooka sur l'épaule : un obus de Nen file en ligne droite et explose au premier bloc ou être touché
             new Weapon(10, new Kinds.Burst("kite_slot_bazooka", CONJURER, 0, 0, 28, 1, 1, 18f, List.of(), new Look(Style.ORB, 0xFFFF8A2A, 1.4f),
-                    SoundEvents.GENERIC_EXPLODE.value()), false));
+                    SoundEvents.GENERIC_EXPLODE.value()) {
+                @Override
+                public boolean perform(LivingEntity caster, float power) {
+                    return late(caster, 7, () -> {
+                        if (!(caster.level() instanceof ServerLevel lv)) return;
+                        Vec3[] m = muzzle(caster, 1.5, 0.3, 0.12);
+                        NenProjectile.shoot(caster, NenProjectile.SHELL, m[0], m[1], damagePer * power, 0xFFFF8A2A);
+                        NenFx.impactAt(lv, m[0].add(m[1].scale(0.5)), 1.1f, 0xFFFFC070);
+                        lv.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, m[0].x, m[0].y, m[0].z, 10, 0.2, 0.2, 0.2, 0.03);
+                        lv.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.FIREWORK_ROCKET_LAUNCH, net.minecraft.sounds.SoundSource.PLAYERS, 1.2f, 0.6f);
+                    });
+                }
+            }, false));
 
     static {
         for (Weapon w : WEAPONS) Techniques.register(w.attack()); // chaque arme est une technique du menu tant qu'elle est en main
@@ -165,7 +299,14 @@ public final class KiteSlots {
     }
 
     /** Durée (ticks) du geste d'attaque de chaque arme : l'objet reste en main pendant ce temps. */
-    private static final int[] RELEASE_TICKS = {22, 32, 24, 26, 24, 24, 28, 20, 28, 30};
+    private static final int[] RELEASE_TICKS = {24, 34, 26, 30, 24, 28, 28, 24, 32, 30};
+    /** Geste du corps de chaque arme (voir {@code CombatAnimClient}). */
+    private static final com.evandouard.hxh.combat.CombatAnim[] ANIMS = {
+            com.evandouard.hxh.combat.CombatAnim.KITE_STAFF, com.evandouard.hxh.combat.CombatAnim.KITE_SCYTHE,
+            com.evandouard.hxh.combat.CombatAnim.KITE_MACE, com.evandouard.hxh.combat.CombatAnim.KITE_RIFLE,
+            com.evandouard.hxh.combat.CombatAnim.KITE_SWORD, com.evandouard.hxh.combat.CombatAnim.KITE_BOW,
+            com.evandouard.hxh.combat.CombatAnim.KITE_MYSTERY, com.evandouard.hxh.combat.CombatAnim.KITE_SHIELD,
+            com.evandouard.hxh.combat.CombatAnim.KITE_HAMMER, com.evandouard.hxh.combat.CombatAnim.KITE_BAZOOKA};
     /** Armes qui partent aussi en frappant un mob avec (corps à corps) ; les autres, seulement par la technique ou le clic droit. */
     private static final boolean[] MELEE = {true, true, true, false, true, false, true, true, true, false};
 
@@ -302,7 +443,7 @@ public final class KiteSlots {
         d.putLong(RELEASE_AT, until);
         d.putInt(RELEASE_IDX, n);
         trigger(e, "attack", e instanceof Player ? 0 : 3);
-        e.swing(InteractionHand.MAIN_HAND, true);
+        com.evandouard.hxh.combat.CombatAnimations.play(e, ANIMS[n]);
         NenFx.flare(e, 0.6f, 0xFFFF6FB5);
         Hatsu.select(e, Characters.KITE_CRAZY_SLOTS.id());
         NenTasks.later(RELEASE_TICKS[n], () -> {
@@ -508,6 +649,25 @@ public final class KiteSlots {
         bus.addListener(BlockEvent.EntityPlaceEvent.class, e -> {
             if (e.getEntity() instanceof Player p && locked(p)) e.setCanceled(true);
         });
+        // L'arme n'existe qu'en main : impossible de la jeter (aucune entité-objet), de la ranger dans un coffre ou de la poser dans un cadre
+        bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {
+            if (e.getEntity() instanceof ItemEntity ie && isWeapon(ie.getItem())) e.setCanceled(true);
+        });
+        bus.addListener(PlayerInteractEvent.EntityInteract.class, e -> {
+            if (locked(e.getEntity()) && isWeapon(e.getEntity().getItemInHand(e.getHand()))) {
+                e.setCancellationResult(net.minecraft.world.InteractionResult.PASS);
+                e.setCanceled(true);
+            }
+        });
+        // Bouclier en main : il arrête les projectiles (flèches, balles, boules de feu), comme un bouclier tenu
+        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, e -> {
+            LivingEntity v = e.getEntity();
+            if (v.level().isClientSide || !armed(v) || !WEAPONS.get(weapon(v)).attack().id().equals("kite_slot_shield")) return;
+            if (e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)) {
+                e.setCanceled(true);
+                v.level().playSound(null, v.getX(), v.getY(), v.getZ(), SoundEvents.SHIELD_BLOCK, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1f);
+            }
+        });
         // Coup fatal : la volonté de survivre de Kite
         bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, e -> {
             if (!e.getEntity().level().isClientSide && surviveFatal(e.getEntity())) e.setCanceled(true);
@@ -537,7 +697,11 @@ public final class KiteSlots {
             if (spinning(sp)) tickSpin(sp);
             if (!armed(sp) && com.evandouard.hxh.stats.HunterStats.get(sp).kitValue(KEY) > 0) // mort ou effet perdu : plus d'arme au menu
                 com.evandouard.hxh.stats.HunterStats.get(sp).setKitValue(KEY, 0f);
-            if (armed(sp) || releasing(sp)) enforce(sp);
+            if (armed(sp) || releasing(sp)) {
+                enforce(sp);
+                for (var slot : sp.containerMenu.slots) // ni coffre, ni grille de fabrication : l'arme ne quitte pas l'inventaire
+                    if (slot.container != sp.getInventory() && isWeapon(slot.getItem())) slot.set(ItemStack.EMPTY);
+            }
             else if (sp.tickCount % 10 == 0 && (sp.getPersistentData().contains(PREV) || sp.getPersistentData().contains(RELEASE_AT))) restoreHand(sp);
             else if (sp.tickCount % 20 == 0 && purge(sp)) sp.getPersistentData().remove(PREV); // arme égarée (mort sans perte d'inventaire…)
             if (!locked(sp)) {

@@ -28,10 +28,12 @@ public class SummonGeoRenderer extends GeoEntityRenderer<NenSummonEntity> {
                        MultiBufferSource bufferSource, int packedLight) {
         if (entity.alpha(partialTick) <= 0.01f) return;
         poseStack.pushPose();
+        net.minecraft.world.phys.Vec3 shift = entity.followShift(partialTick); // colle à la position interpolée de l'entité suivie
+        poseStack.translate(shift.x, shift.y, shift.z);
         float s = entity.scale();
         // GeckoLib n'oriente que les LivingEntity : on applique ici le lacet de l'invocation (et l'inclinaison du dragon
         // qui pique) ; GeckoLib ajoute ensuite son demi-tour fixe
-        float yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
+        float yaw = entity.followYaw(partialTick, net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot()));
         float pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
         poseStack.translate(0, 0.4 * s, 0);
         poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-yaw));

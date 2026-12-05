@@ -204,21 +204,60 @@ public class NenSummonEntity extends Entity implements GeoEntity {
         }
         Entity f = followed();
         if (f == null) return;
-        float yaw = f instanceof LivingEntity l ? l.yBodyRot : f.getYRot();
-        float off = entityData.get(OFFSET);
-        Vec3 p = switch (anchor()) {
-            case BEHIND -> f.position().subtract(Vec3.directionFromRotation(0, yaw).scale(off));
-            case ABOVE -> f.position().add(0, f.getBbHeight() + off, 0);
-            case BESIDE -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(off)).add(0, f.getBbHeight() * 0.2, 0);
-            case FRONT -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off)).add(0, f.getBbHeight() * 0.25, 0);
-            case SHOW -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off))
-                    .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.8)).add(0, f.getBbHeight() * 0.12, 0);
-            case FIXED, TRAVEL -> position();
-        };
+        float yaw = bodyYaw(f, 1f);
+        Vec3 p = targetPos(f, f.position(), yaw);
         if (anchor() == Anchor.SHOW) yaw += 180f - 28f;   // face au lanceur, légèrement de trois quarts
         setPos(p.x, p.y, p.z);
         setYRot(yaw);
         yRotO = yaw;
+    }
+
+    private static float bodyYaw(Entity f, float pt) {
+        return f instanceof LivingEntity l ? Mth.rotLerp(pt, l.yBodyRotO, l.yBodyRot) : Mth.rotLerp(pt, f.yRotO, f.getYRot());
+    }
+
+    /** Où l'invocation doit être pour une entité suivie à la position {@code fp}, tournée de {@code yaw}. */
+    private Vec3 targetPos(Entity f, Vec3 fp, float yaw) {
+        float off = entityData.get(OFFSET);
+        return switch (anchor()) {
+            case BEHIND -> fp.subtract(Vec3.directionFromRotation(0, yaw).scale(off));
+            case ABOVE -> fp.add(0, f.getBbHeight() + off, 0);
+            case BESIDE -> fp.add(Vec3.directionFromRotation(0, yaw + 90).scale(off)).add(0, f.getBbHeight() * 0.2, 0);
+            case FRONT -> fp.add(Vec3.directionFromRotation(0, yaw).scale(off)).add(0, f.getBbHeight() * 0.25, 0);
+            case SHOW -> fp.add(Vec3.directionFromRotation(0, yaw).scale(off))
+                    .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.8)).add(0, f.getBbHeight() * 0.12, 0);
+            case FIXED, TRAVEL -> position();
+        };
+    }
+
+    private boolean follows() {
+        Anchor a = anchor();
+        return a != Anchor.FIXED && a != Anchor.TRAVEL && followed() != null;
+    }
+
+    /**
+     * Client : décalage à ajouter au dessin pour que l'invocation colle à la position <i>interpolée</i> de l'entité suivie à
+     * cette image (et non à sa position du dernier tick) : plus de retard ni de saccades quand on court.
+     */
+    public Vec3 followShift(float pt) {
+        if (!level().isClientSide || !follows()) return Vec3.ZERO;
+        Entity f = followed();
+        Vec3 cur = new Vec3(Mth.lerp(pt, xo, getX()), Mth.lerp(pt, yo, getY()), Mth.lerp(pt, zo, getZ()));
+        return targetPos(f, f.getPosition(pt), bodyYaw(f, pt)).subtract(cur);
+    }
+
+    /** Client : lacet à l'image {@code pt}, calé sur le corps interpolé de l'entité suivie ({@code fallback} si rien n'est suivi). */
+    public float followYaw(float pt, float fallback) {
+        if (!level().isClientSide || !follows()) return fallback;
+        float yaw = bodyYaw(followed(), pt);
+        return anchor() == Anchor.SHOW ? yaw + 180f - 28f : yaw;
+    }
+
+    /** Le client place lui-même une invocation qui suit une entité : les positions du serveur (en retard) la feraient sauter. */
+    @Override
+    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+        if (level().isClientSide && follows()) return;
+        super.lerpTo(x, y, z, yRot, xRot, steps);
     }
 
     @Override

@@ -245,6 +245,177 @@ public final class CombatAnimClient {
             key(10f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
+
+    // ---------- Gestes des armes de Crazy Slot (Kite) ----------
+    // Rappel : bras / jambes x négatif = vers l'avant (-HP = horizontal) ; torsion positive = l'épaule droite avance ; l'arme tient à
+    // la main droite et pointe vers le haut ou vers l'avant selon l'angle du bras (voir KiteWeaponRenderer).
+
+    /** Pose de base tenue (identique à la pose tenue de l'arme) : sert de point de départ et d'arrivée des gestes. */
+    private static CombatPose kiteBase(int idx) {
+        return held(idx).weight(1f);
+    }
+
+    /** Sceptre : le bâton se lève derrière l'épaule, puis s'abat devant. */
+    private static final CombatPose.Key[] KITE_STAFF = {
+            key(0f, kiteBase(0), CombatPose.Ease.LINEAR),
+            key(5f, guard().body(-0.35f, -0.05f).rArm(-2.5f, -0.1f, 0.3f).lArm(-0.3f, 0.2f, -0.2f).rLeg(0.3f, 0f, 0.06f).lLeg(-0.3f, 0f, -0.06f)
+                    .move(0.04f, -0.03f), CombatPose.Ease.SMOOTH),
+            key(8f, guard().body(0.45f, 0.2f).rArm(-1.0f, -0.1f, 0.1f).lArm(0.3f, 0.2f, -0.3f).rLeg(0.5f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f)
+                    .move(0.1f, 0.12f), CombatPose.Ease.SNAP),
+            key(14f, guard().body(0.45f, 0.2f).rArm(-0.95f, -0.1f, 0.1f).lArm(0.3f, 0.2f, -0.3f).rLeg(0.5f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f)
+                    .move(0.1f, 0.12f), CombatPose.Ease.LINEAR),
+            key(24f, kiteBase(0), CombatPose.Ease.RECOVER),
+    };
+
+    /** Silent Waltz : bras tendu en arrière, tout le corps tourne de plus de 360° sur lui-même, la faux entraînée à bout de bras. */
+    private static final CombatPose.Key[] KITE_SCYTHE = {
+            key(0f, kiteBase(1), CombatPose.Ease.LINEAR),
+            key(5f, guard().body(-0.9f, 0.05f).rArm(0.7f, -0.2f, 0.9f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+                    .move(0.1f, 0f), CombatPose.Ease.SMOOTH),
+            key(10f, guard().body(1.6f, 0.08f).rArm(0.4f, -0.2f, 1.2f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+                    .move(0.06f, 0f), CombatPose.Ease.SNAP),
+            key(17f, guard().body(4.2f, 0.08f).rArm(0.2f, -0.2f, 1.35f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+                    .move(0.06f, 0f), CombatPose.Ease.LINEAR),
+            key(24f, guard().body(6.6f, 0.06f).rArm(0.3f, -0.2f, 1.2f).lArm(-0.2f, 0.3f, -1.0f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(34f, kiteBase(1), CombatPose.Ease.RECOVER),
+    };
+
+    /** Massue : grand coup latéral, de la droite vers la gauche, le buste tourne derrière le bras. */
+    private static final CombatPose.Key[] KITE_MACE = {
+            key(0f, kiteBase(2), CombatPose.Ease.LINEAR),
+            key(6f, guard().body(-1.0f, 0.1f).rArm(-0.5f, 0.8f, 0.9f).lArm(-0.4f, 0.4f, -0.3f).rLeg(0.4f, 0f, 0.14f).lLeg(-0.4f, 0f, -0.14f)
+                    .move(0.12f, -0.05f), CombatPose.Ease.SMOOTH),
+            key(9f, guard().body(1.1f, 0.14f).rArm(-0.9f, -0.9f, 0.2f).lArm(-0.4f, 0.4f, -0.5f).rLeg(0.6f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .move(0.1f, 0.2f), CombatPose.Ease.SNAP),
+            key(15f, guard().body(1.15f, 0.14f).rArm(-0.9f, -0.95f, 0.2f).lArm(-0.4f, 0.4f, -0.5f).rLeg(0.6f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .move(0.1f, 0.2f), CombatPose.Ease.LINEAR),
+            key(26f, kiteBase(2), CombatPose.Ease.RECOVER),
+    };
+
+    /** Carabine : à deux mains, trois petits reculs de l'épaule. */
+    private static final CombatPose.Key[] KITE_RIFLE = {
+            key(0f, kiteBase(3), CombatPose.Ease.LINEAR),
+            key(4f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(5f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, -0.04f), CombatPose.Ease.SNAP),
+            key(8f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(12f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, -0.04f), CombatPose.Ease.SNAP),
+            key(15f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(19f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, -0.04f), CombatPose.Ease.SNAP),
+            key(22f, kiteBase(3).body(0.1f, 0.03f).aim(0.6f, 0.6f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(30f, kiteBase(3), CombatPose.Ease.RECOVER),
+    };
+
+    /** Épée : l'épée recule à hauteur d'épaule, puis un coup net descend devant. */
+    private static final CombatPose.Key[] KITE_SWORD = {
+            key(0f, kiteBase(4), CombatPose.Ease.LINEAR),
+            key(4f, guard().body(-0.4f, -0.08f).rArm(-2.2f, -0.05f, 0.25f).lArm(-0.3f, 0.3f, -0.2f).rLeg(0.4f, 0f, 0.08f).lLeg(-0.4f, 0f, -0.08f)
+                    .move(0.06f, -0.03f), CombatPose.Ease.SMOOTH),
+            key(6.5f, guard().body(0.5f, 0.2f).rArm(-1.0f, -0.08f, 0.05f).lArm(0.4f, 0.3f, -0.3f).aim(0.5f, 0f).rLeg(0.6f, 0f, 0.08f).lLeg(-0.5f, 0f, -0.08f)
+                    .move(0.12f, 0.22f), CombatPose.Ease.SNAP),
+            key(12f, guard().body(0.5f, 0.2f).rArm(-0.95f, -0.08f, 0.05f).lArm(0.4f, 0.3f, -0.3f).aim(0.5f, 0f).rLeg(0.6f, 0f, 0.08f).lLeg(-0.5f, 0f, -0.08f)
+                    .move(0.12f, 0.22f), CombatPose.Ease.LINEAR),
+            key(24f, kiteBase(4), CombatPose.Ease.RECOVER),
+    };
+
+    /** Arc : l'archer garde l'arc tendu, le bras gauche tire la corde en arrière puis la lâche. */
+    private static final CombatPose.Key[] KITE_BOW = {
+            key(0f, kiteBase(5), CombatPose.Ease.LINEAR),
+            key(8f, kiteBase(5).body(0.15f, 0.02f).lArm(-1.45f, 0.95f, 0f).elbows(0f, -0.9f), CombatPose.Ease.SMOOTH),
+            key(9.5f, kiteBase(5).body(0.15f, 0.02f).lArm(-1.45f, 0.95f, 0f).elbows(0f, -0.9f), CombatPose.Ease.LINEAR),
+            key(11f, kiteBase(5).body(0.05f, 0f).lArm(-1.5f, 0.35f, 0.2f).move(0.02f, -0.03f), CombatPose.Ease.SNAP),
+            key(28f, kiteBase(5), CombatPose.Ease.RECOVER),
+    };
+
+    /** Numéro mystère : les deux bras montent, puis frappent le sol d'un coup. */
+    private static final CombatPose.Key[] KITE_MYSTERY = {
+            key(0f, kiteBase(6), CombatPose.Ease.LINEAR),
+            key(6f, guard().body(-0.2f, -0.2f).rArm(-3.0f, -0.1f, 0.3f).lArm(-3.0f, 0.1f, -0.3f).rLeg(0.3f, 0f, 0.1f).lLeg(-0.3f, 0f, -0.1f)
+                    .move(0.05f, 0f), CombatPose.Ease.SMOOTH),
+            key(9f, guard().body(0.1f, 0.5f).rArm(-1.2f, -0.2f, 0f).lArm(-1.2f, 0.2f, 0f).rLeg(0.6f, 0f, 0.1f).lLeg(-0.5f, 0f, -0.1f)
+                    .move(0.18f, 0.1f), CombatPose.Ease.SNAP),
+            key(16f, guard().body(0.1f, 0.5f).rArm(-1.2f, -0.2f, 0f).lArm(-1.2f, 0.2f, 0f).move(0.18f, 0.1f), CombatPose.Ease.LINEAR),
+            key(28f, kiteBase(6), CombatPose.Ease.RECOVER),
+    };
+
+    /** Bouclier : accroupi derrière le bouclier, puis le corps plonge vers l'avant. */
+    private static final CombatPose.Key[] KITE_SHIELD = {
+            key(0f, kiteBase(7), CombatPose.Ease.LINEAR),
+            key(4f, kiteBase(7).body(-0.1f, 0.1f).move(0.2f, -0.1f), CombatPose.Ease.SMOOTH),
+            key(7f, kiteBase(7).body(0.2f, 0.45f).rLeg(0.9f, 0f, 0.1f).lLeg(-0.9f, 0f, -0.1f).knees(0.1f, 0.5f).move(0.12f, 0.45f), CombatPose.Ease.SNAP),
+            key(14f, kiteBase(7).body(0.2f, 0.45f).rLeg(0.9f, 0f, 0.1f).lLeg(-0.9f, 0f, -0.1f).knees(0.1f, 0.5f).move(0.12f, 0.45f), CombatPose.Ease.LINEAR),
+            key(24f, kiteBase(7), CombatPose.Ease.RECOVER),
+    };
+
+    /** Marteau : accroupi, bond, marteau tenu à deux mains au-dessus de la tête, plongeon et frappe au sol. */
+    private static final CombatPose.Key[] KITE_HAMMER = {
+            key(0f, kiteBase(8), CombatPose.Ease.LINEAR),
+            key(4f, guard().body(-0.1f, 0.25f).rArm(-1.0f, 0.1f, 0.1f).lArm(-1.0f, 0.2f, -0.1f).rLeg(0.9f, 0f, 0.1f).lLeg(-0.9f, 0f, -0.1f)
+                    .knees(1.1f, 1.1f).move(0.3f, -0.05f), CombatPose.Ease.SMOOTH),
+            key(8f, guard().body(0f, -0.1f).rArm(-2.9f, 0.1f, 0.15f).lArm(-2.9f, 0.1f, -0.15f).rLeg(-0.4f, 0f, 0.1f).lLeg(-0.2f, 0f, -0.1f)
+                    .knees(0.6f, 0.6f), CombatPose.Ease.SMOOTH),
+            key(13f, guard().body(0f, -0.15f).rArm(-3.0f, 0.1f, 0.15f).lArm(-3.0f, 0.1f, -0.15f).rLeg(-0.3f, 0f, 0.1f).lLeg(-0.2f, 0f, -0.1f)
+                    .knees(0.5f, 0.5f), CombatPose.Ease.LINEAR),
+            key(16f, guard().body(0.2f, 0.65f).rArm(-1.1f, 0f, 0.1f).lArm(-1.1f, 0.1f, -0.1f).rLeg(0.5f, 0f, 0.1f).lLeg(-0.4f, 0f, -0.1f)
+                    .knees(0.4f, 0.8f).move(0.28f, 0.25f), CombatPose.Ease.SNAP),
+            key(24f, guard().body(0.2f, 0.65f).rArm(-1.1f, 0f, 0.1f).lArm(-1.1f, 0.1f, -0.1f).knees(0.4f, 0.8f).move(0.28f, 0.25f), CombatPose.Ease.LINEAR),
+            key(32f, kiteBase(8), CombatPose.Ease.RECOVER),
+    };
+
+    /** Bazooka : le tube sur l'épaule, tir, puis le buste recule sous le choc. */
+    private static final CombatPose.Key[] KITE_BAZOOKA = {
+            key(0f, kiteBase(9), CombatPose.Ease.LINEAR),
+            key(6f, kiteBase(9).body(0.12f, 0.02f).aim(0.5f, 0.5f), CombatPose.Ease.SMOOTH),
+            key(8f, kiteBase(9).body(-0.15f, -0.18f).aim(0.5f, 0.5f).move(0.03f, -0.1f), CombatPose.Ease.SNAP),
+            key(16f, kiteBase(9).body(-0.05f, -0.08f).aim(0.5f, 0.5f).move(0.03f, -0.05f), CombatPose.Ease.SMOOTH),
+            key(30f, kiteBase(9), CombatPose.Ease.RECOVER),
+    };
+
+    // ---------- Pose tenue des armes de Crazy Slot ----------
+
+    /**
+     * Pose tenue de l'arme {@code idx} (pour une main droite), à la manière de ce qu'on tient en vrai : bâton, masse, épée et
+     * marteau comme un outil de Minecraft (bras plié devant, arme penchée vers l'avant), arc bandé à bout de bras, carabine à deux
+     * mains, bouclier devant la poitrine, bazooka sur l'épaule, faux immense tenue à bout de bras tendu vers l'arrière.
+     * L'orientation de l'arme dépend de l'angle du bras (voir {@code KiteWeaponRenderer}) : les deux sont réglés ensemble.
+     */
+    private static CombatPose held(int idx) {
+        CombatPose p = new CombatPose().weight(1f);
+        // jambes et buste au repos (les poses tenues ne touchent que les bras ; les gestes, eux, remplacent tout)
+        p.rLeg(0f, 0f, 0.04f).lLeg(0f, 0f, -0.04f);
+        switch (idx) {
+            case 0, 4, 6 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(0.1f, 0.05f, -0.1f);                 // outil : bras plié devant
+            case 1 -> p.rArm(0.5f, -0.1f, 0.35f).lArm(0.08f, 0.05f, -0.12f).body(-0.2f, 0f);       // faux : bras tendu vers l'arrière
+            case 2, 8 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(-0.2f, 0.2f, -0.2f);                    // masse / marteau : un peu plus lourd
+            case 3 -> p.rArm(-1.05f, -0.3f, 0f).lArm(-1.45f, 0.75f, 0f).body(0.12f, 0f);            // carabine : deux mains
+            case 5 -> p.rArm(-HP, -0.1f, 0.05f).lArm(-HP + 0.05f, 0.5f, 0f).aim(1f, 1f).body(0.15f, 0f); // arc bandé
+            case 7 -> p.rArm(-1.0f, -0.55f, 0f).lArm(0.1f, 0.05f, -0.1f);                           // bouclier devant la poitrine
+            case 9 -> p.rArm(-0.45f, -0.2f, 0.15f).lArm(-1.5f, 0.5f, 0f).aim(0f, 0.5f).body(0.1f, 0f); // bazooka sur l'épaule
+            default -> p.rArm(-0.62f, -0.12f, 0.1f);
+        }
+        return p;
+    }
+
+    /** Index de l'arme de Crazy Slot tenue en main principale, ou -1. */
+    private static int heldWeapon(LivingEntity e) {
+        return e.getMainHandItem().getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem k ? k.index() : -1;
+    }
+
+    private static CombatPose.Key[] kiteKeys(CombatAnim a) {
+        return switch (a) {
+            case KITE_STAFF -> KITE_STAFF;
+            case KITE_SCYTHE -> KITE_SCYTHE;
+            case KITE_MACE -> KITE_MACE;
+            case KITE_RIFLE -> KITE_RIFLE;
+            case KITE_SWORD -> KITE_SWORD;
+            case KITE_BOW -> KITE_BOW;
+            case KITE_MYSTERY -> KITE_MYSTERY;
+            case KITE_SHIELD -> KITE_SHIELD;
+            case KITE_HAMMER -> KITE_HAMMER;
+            case KITE_BAZOOKA -> KITE_BAZOOKA;
+            default -> null;
+        };
+    }
+
     /** Pose du coup {@code p} à l'instant {@code t}, dans le bon sens pour l'entité (droitier / gaucher). */
     private static CombatPose evaluate(Playing p, LivingEntity entity, float t) {
         boolean rightMain = entity.getMainArm() == HumanoidArm.RIGHT;
@@ -260,6 +431,8 @@ public final class CombatAnimClient {
             case CLAWS -> CombatPose.sample(CLAWS, t);
             case DASH -> CombatPose.sample(DASH, t);
             case THUNDER_HOLD -> CombatPose.sample(THUNDER_HOLD, t);
+            case KITE_STAFF, KITE_SCYTHE, KITE_MACE, KITE_RIFLE, KITE_SWORD, KITE_BOW, KITE_MYSTERY, KITE_SHIELD, KITE_HAMMER,
+                 KITE_BAZOOKA -> CombatPose.sample(kiteKeys(p.anim()), t);
             default -> guard().weight(0f);
         };
         if (!rightMain) pose = pose.mirror();
@@ -276,16 +449,25 @@ public final class CombatAnimClient {
     /** Appelé à la fin de {@code HumanoidModel.setupAnim} pour toute entité humanoïde. */
     public static void applyToModel(HumanoidModel<?> model, LivingEntity entity, float ageInTicks, float headPitch) {
         Playing p = current(entity);
-        if (p == null) return;
-        float t = time(p, entity, ageInTicks);
-        CombatPose pose = evaluate(p, entity, t);
-        if (p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) {
-            // armé et tendu : le corps tremble sous l'aura contenue
-            pose = pose.copy();
-            pose.twist += Mth.sin(ageInTicks * 2.3f) * 0.02f;
-            float sh = Mth.sin(ageInTicks * 3.1f) * 0.035f;
-            pose.rArm[0] += sh;
-            pose.lArm[0] += sh;
+        CombatPose pose;
+        boolean armsOnly = false; // arme de Crazy Slot tenue : seuls les bras (et le buste) bougent, les jambes marchent normalement
+        if (p == null) {
+            int idx = heldWeapon(entity);
+            if (idx < 0) return;
+            pose = held(idx);
+            if (entity.getMainArm() != HumanoidArm.RIGHT) pose = pose.mirror();
+            armsOnly = true;
+        } else {
+            float t = time(p, entity, ageInTicks);
+            pose = evaluate(p, entity, t);
+            if (p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) {
+                // armé et tendu : le corps tremble sous l'aura contenue
+                pose = pose.copy();
+                pose.twist += Mth.sin(ageInTicks * 2.3f) * 0.02f;
+                float sh = Mth.sin(ageInTicks * 3.1f) * 0.035f;
+                pose.rArm[0] += sh;
+                pose.lArm[0] += sh;
+            }
         }
         float w = Mth.clamp(pose.weight, 0f, 1f);
         if (w <= 0.001f) return;
@@ -310,8 +492,10 @@ public final class CombatAnimClient {
 
         limb(model.rightArm, pose.rArm, w, pose.rAim, pitch, look);
         limb(model.leftArm, pose.lArm, w, pose.lAim, pitch, look);
-        limb(model.rightLeg, pose.rLeg, w, 0f, 0f, 0f);
-        limb(model.leftLeg, pose.lLeg, w, 0f, 0f, 0f);
+        if (!armsOnly) {
+            limb(model.rightLeg, pose.rLeg, w, 0f, 0f, 0f);
+            limb(model.leftLeg, pose.lLeg, w, 0f, 0f, 0f);
+        }
         shoulder(model, twist);
         // un bras qui vise garde sa direction : il compense la torsion du buste (le poing va droit sur la cible)
         model.rightArm.yRot -= pose.rAim * twist;
@@ -348,14 +532,23 @@ public final class CombatAnimClient {
     public static boolean applyToBones(software.bernie.geckolib.animation.AnimationProcessor<?> bones, LivingEntity entity,
                                        float partialTick, float headPitchDeg, float netHeadYawDeg) {
         Playing p = current(entity);
-        if (p == null) return false;
-        float t = entity.level().getGameTime() - p.start() + partialTick;
-        CombatPose pose = evaluate(p, entity, t);
-        if (p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) {
-            pose = pose.copy();
-            float age = entity.tickCount + partialTick;
-            pose.twist += Mth.sin(age * 2.3f) * 0.02f;
-            pose.rArm[0] += Mth.sin(age * 3.1f) * 0.035f;
+        CombatPose pose;
+        boolean armsOnly = false;
+        if (p == null) {
+            int idx = heldWeapon(entity);
+            if (idx < 0) return false;
+            pose = held(idx);
+            if (entity.getMainArm() != HumanoidArm.RIGHT) pose = pose.mirror();
+            armsOnly = true;
+        } else {
+            float t = entity.level().getGameTime() - p.start() + partialTick;
+            pose = evaluate(p, entity, t);
+            if (p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) {
+                pose = pose.copy();
+                float age = entity.tickCount + partialTick;
+                pose.twist += Mth.sin(age * 2.3f) * 0.02f;
+                pose.rArm[0] += Mth.sin(age * 3.1f) * 0.035f;
+            }
         }
         float w = Mth.clamp(pose.weight, 0f, 1f);
         if (w <= 0.001f) return false;
@@ -380,8 +573,10 @@ public final class CombatAnimClient {
         }
         geoArm(bones, "right", pose.rArm, pose.rElbow, pose.rAim, pitch, look - twist, w);
         geoArm(bones, "left", pose.lArm, pose.lElbow, pose.lAim, pitch, look - twist, w);
-        geoLeg(bones, "right", pose.rLeg, pose.rKnee, w);
-        geoLeg(bones, "left", pose.lLeg, pose.lKnee, w);
+        if (!armsOnly) {
+            geoLeg(bones, "right", pose.rLeg, pose.rKnee, w);
+            geoLeg(bones, "left", pose.lLeg, pose.lKnee, w);
+        }
         return true;
     }
 

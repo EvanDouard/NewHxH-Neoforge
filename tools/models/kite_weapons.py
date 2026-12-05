@@ -46,37 +46,63 @@ def std_anims(m, attack, appear_len=0.6, idle_amp=1.5, extra_bones=None):
 # ===============================================================================================================
 # 2 : la faux (Silent Waltz) — manche noir, lame argentée immense en croissant
 
+def clown_face(ctx):
+    """Tête de clown peinte sur la face avant (-Z) d'un cube : visage blanc, grand œil sombre, nez rouge, sourire."""
+    mat(WHITE, 1.0)(ctx)
+    if ctx.face == 'north':
+        g = G(ctx, 8, 8)
+        g.rect(0, 0, 8, 2.2, BLUE)
+        g.ell(0.8, 2.6, 7.2, 7.6, WHITE, INK, 1)
+        for sx in (-1, 1):
+            g.ell(4 + sx * 1.9 - 0.9, 3.2, 4 + sx * 1.9 + 0.9, 4.8, BLUE)
+            g.ell(4 + sx * 1.9 - 0.4, 3.6, 4 + sx * 1.9 + 0.4, 4.4, INK)
+        g.ell(3.1, 4.6, 4.9, 6.2, RED)
+        g.poly([(1.8, 6.0), (4, 7.4), (6.2, 6.0), (4, 6.7)], RED)
+    elif ctx.face == 'south':
+        mat(ORANGE, 1.0, noise=3)(ctx)
+
+
 def scythe():
-    m = new('scythe', px=7, yoff=14, canvas=(420, 640))
-    m.bone('blade', [0, 36, 0], 'weapon')
-    # manche : bois sombre, bagues de laiton, poignée gainée de cuir rose, talon ferré
-    m.cube('weapon', [-1.4, -12, -1.4], [2.8, 50, 2.8], wood('#241a1c', 0.7, seed=2), density=8)
-    m.cube('weapon', [-1.5, -3, -1.5], [3.0, 11, 3.0], leather('#7a2a4a', '#e8c8a0'))
-    for y in (-3.4, 7.4, 21):
-        m.cube('weapon', [-1.6, y, -1.6], [3.2, 1.0, 3.2], mat(BRASS, 1.0))
-    m.cube('weapon', [-1.3, -13.4, -1.3], [2.6, 2.0, 2.6], steel(DARK))
-    m.cube('weapon', [-0.5, -16.0, -0.5], [1.0, 2.6, 1.0], steel(STEEL))                 # pointe du talon
-    # douille et collerette à la jonction de la lame
-    m.cube('blade', [-2.0, 33.0, -2.0], [4.0, 3.0, 4.0], mat(BRASS, 1.05))
-    m.cube('blade', [-2.4, 35.8, -2.4], [4.8, 1.2, 4.8], mat(BRASS, 0.9))
-    m.cube('blade', [-1.3, 36.5, -3.2], [2.6, 3.0, 2.0], steel(DARK))
-    # lame : croissant long, solide (une chaîne le long de la ligne médiane, large près de la douille, effilée en pointe),
-    # dos épais en acier sombre, fil clair sur le bord concave
-    mid = bezier((0, 36.5, -3), (0, 50.0, -17), (0, 37.0, -45), 20)
-    chain(m, 'blade', mid, (2.0, 0.5), blade_edge('#e9eef4', '#ffffff', '#9aa4b0'), thick=(8.0, 0.8), plane='yz', overlap=0.8)
-    back = bezier((0, 39.5, -3), (0, 53.5, -17), (0, 37.6, -45.4), 20)
-    chain(m, 'blade', back, (2.8, 0.7), steel('#6c7684', seed=4), thick=(1.6, 0.6), plane='yz', overlap=0.8)
-    for i in range(4):                                                                      # rivets du dos
-        x, y, z = back[2 + i * 3]
-        y += 0.4
-        m.cube('blade', [-0.5, y + 0.6, z - 0.5], [1.0, 0.8, 1.0], mat(BRASS, 1.1))
-    
+    """Silent Waltz, d'après l'animé : un très long manche sombre qu'on tient en son milieu, un petit clown au bout avant, et une
+    lame immense, fine, en arc, accrochée au bout arrière et qui court tout le long du manche en s'en écartant (le manche est
+    sa corde). Repère : la prise est à l'origine, le clown au bout +Y, la lame bombe vers -Z (devant = vers le bas quand on la tient)."""
+    m = new('scythe', px=6, yoff=2, canvas=(520, 520))
+    m.bone('blade', [0, -35, 0], 'weapon')
+    SH = '#20232e'
+    # manche : noir bleuté, bagues, poignée gainée au milieu
+    m.cube('weapon', [-1.2, -37.0, -1.2], [2.4, 74.0, 2.4], wood(SH, 0.6, seed=2), density=8)
+    m.cube('weapon', [-1.6, -6.0, -1.6], [3.2, 12.0, 3.2], leather('#5a2040', '#e8c8a0'))
+    for y in (-6.8, 6.4, -24.0, 22.0):
+        m.cube('weapon', [-1.7, y, -1.7], [3.4, 0.9, 3.4], mat(BRASS, 1.0))
+    # talon arrière : douille de laiton et petit ergot (comme sur l'animé)
+    m.cube('blade', [-1.8, -39.0, -1.8], [3.6, 4.2, 3.6], mat(BRASS, 1.0))
+    m.cube('blade', [-0.7, -41.0, -0.7], [1.4, 2.4, 1.4], steel(DARK))
+    m.cube('weapon', [-0.8, -30.0, -4.4], [1.6, 1.4, 3.6], steel(DARK))                     # ergot
+    m.cube('weapon', [-0.8, -32.0, -4.4], [1.6, 3.4, 1.2], steel(DARK))
+    # bout avant : cône sarcelle et or qui porte le petit clown
+    m.cube('weapon', [-1.9, 36.0, -1.9], [3.8, 2.6, 3.8], mat(BRASS, 1.05))
+    m.cube('weapon', [-2.3, 38.4, -2.3], [4.6, 3.0, 4.6], mat('#2e8f86', 1.0))
+    m.cube('weapon', [-1.5, 41.2, -1.5], [3.0, 2.0, 3.0], mat('#2e8f86', 0.8))
+    # le clown (tête ronde, chapeau bleu, cheveux orange, grelot) regarde vers -Z
+    m.cube('weapon', [-3.6, 42.6, -3.6], [7.2, 6.4, 7.2], clown_face, density=10)
+    m.cube('weapon', [-4.0, 43.4, -3.2], [8.0, 4.6, 6.4], mat(WHITE, 0.98))
+    m.cube('weapon', [-3.8, 42.6, -0.6], [7.6, 6.0, 4.6], mat(ORANGE, 1.0, noise=3))         # cheveux derrière
+    m.cube('weapon', [-3.9, 48.6, -3.4], [7.8, 2.0, 7.0], mat(BLUE, 1.0))                    # chapeau
+    m.cube('weapon', [-2.4, 50.4, -2.4], [4.8, 1.8, 4.8], mat(BLUE, 0.9))
+    m.cube('weapon', [-0.9, 52.0, -0.9], [1.8, 1.8, 1.8], mat(YELLOW, 1.0))
+    # lame : arc dans le plan YZ qui part du talon (-35) et revient près du bout avant ; large près du talon, effilée en pointe
+    mid = bezier((0, -35.5, -1.0), (0, 3.0, -40.0), (0, 44.0, -3.0), 32)
+    chain(m, 'blade', mid, (1.5, 0.6), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'), thick=(7.0, 0.7), plane='yz', overlap=0.7)
+    back = bezier((0, -35.5, -3.2), (0, 3.0, -42.6), (0, 44.0, -3.4), 32)
+    chain(m, 'blade', back, (2.2, 0.9), steel('#3a4250', seed=4), thick=(1.5, 0.5), plane='yz', overlap=0.7)
+    for i in (3, 8, 13):                                                                    # rivets du dos
+        x, y, z = back[i]
+        m.cube('blade', [-0.6, y - 0.6, z - 1.4], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
+    # la lame est attachée au talon : elle grandit depuis lui (Silent Waltz)
     std_anims(m, {'loop': False, 'animation_length': 1.4, 'bones': {
-        'weapon': {'rotation': kfs({0: [0, 0, 0], 0.3: [-10, 60, 0], 0.9: [0, 900, 0], 1.3: [0, 1080, 0], 1.4: [0, 1080, 0]}),
-                   'position': kfs({0: [0, 0, 0], 0.3: [0, 2, 0], 1.3: [0, 0, 0]})},
-        'blade': {'scale': kfs({0: [1, 1, 1], 0.3: [1, 1, 1], 0.6: [2.0, 1.45, 2.0], 1.1: [2.0, 1.45, 2.0], 1.4: [1, 1, 1]})}}})
-    m.views = [(-35, -12, '3/4', None), (-90, -4, 'profil', None), (0, -4, 'face', None), (180, -4, 'dos', None),
-               (-60, -60, 'dessus', None)]
+        'weapon': {'position': kfs({0: [0, 0, 0], 0.3: [0, 1, 0], 1.3: [0, 0, 0]})},
+        'blade': {'scale': kfs({0: [1, 1, 1], 0.3: [1, 1, 1], 0.6: [1.35, 1.35, 1.35], 1.1: [1.35, 1.35, 1.35], 1.4: [1, 1, 1]})}}})
+    m.views = [(-90, -4, 'profil', None), (-35, -12, '3/4', None), (0, -4, 'face', None), (-90, -64, 'dessus', None)]
     return m
 
 
@@ -132,58 +158,97 @@ def mace():
 # ===============================================================================================================
 # 4 : la carabine (canon long et fin, silencieux, grosse crosse, lunette)
 
+def _plate4(ctx):
+    """Plaque rouge sombre portant le chiffre 4 en jaune, bien lisible sur les deux flancs et le dessus."""
+    from summon_clown import Image_text, FONT
+    from PIL import ImageFont
+    bg = rgb('#5a1424')
+    if ctx.face not in ('east', 'west', 'up'):
+        mat(bg, 0.9)(ctx)
+        return
+    ctx.draw.rectangle([0, 0, ctx.w, ctx.h], fill=bg)
+    font = ImageFont.truetype(FONT, int(ctx.h * 0.92))
+    tmp = Image_text('4', font, rgb('#ffd23a'))
+    k = min(ctx.w * 0.8 / tmp.width, ctx.h * 0.82 / tmp.height)
+    tmp = tmp.resize((max(1, int(tmp.width * k)), max(1, int(tmp.height * k))), 3)
+    ctx.img.paste(tmp, (int((ctx.w - tmp.width) / 2), int((ctx.h - tmp.height) / 2)), tmp)
+    ctx.draw.rectangle([0, 0, ctx.w - 1, ctx.h - 1], outline=rgb('#2a0a14'), width=max(1, ctx.w // 40))
+
+
+def _clown_side(ctx):
+    """Tête de clown vue de profil sur les flancs : fond blanc, très grand œil rond sombre, joue rose, bouche rouge ; cheveux orange dessus."""
+    mat(WHITE, 1.0)(ctx)
+    if ctx.face in ('east', 'west'):
+        g = G(ctx, 8, 8)
+        g.rect(0, 0, 8, 1.6, BLUE)
+        g.ell(1.0, 1.8, 5.6, 6.4, WHITE, INK, 1)
+        g.ell(1.8, 2.5, 4.8, 5.5, INK)                                   # grand œil circulaire sombre
+        g.ell(2.4, 3.0, 3.3, 3.9, WHITE)
+        g.ell(5.2, 4.6, 7.0, 6.2, PINK)                                  # joue
+        g.poly([(0.6, 6.5), (3.0, 7.6), (5.6, 6.8), (3.0, 7.0)], RED)    # sourire
+    elif ctx.face in ('up', 'south'):
+        mat(ORANGE, 1.0, noise=3)(ctx)
+
+
+def _hand(m, bone, x, y, z, side):
+    """Main gantée blanche en volume qui agrippe : paume, quatre doigts repliés vers l'avant, pouce, manchette."""
+    W = mat(WHITE, 1.02)
+    m.cube(bone, [x - 1.5, y - 1.5, z - 1.8], [3.0, 3.0, 3.6], W)
+    for k in range(3):
+        m.cube(bone, [x - 1.5 + side * 0.0, y - 1.5 + k * 1.05, z - 3.6], [3.0, 0.95, 1.9], mat(WHITE, 1.05))
+    m.cube(bone, [x - 0.5 + side * 1.2, y + 0.4, z - 1.2], [1.0, 1.2, 2.2], mat(WHITE, 1.08))        # pouce
+    m.cube(bone, [x - 1.8, y - 1.8, z + 1.6], [3.6, 3.6, 1.6], mat(RED, 0.95))                      # manchette
+
+
 def rifle():
-    m = new('rifle', px=9, yoff=14, canvas=(520, 460))
+    """Carabine n°4, d'après l'animé : longue, noire, un peu anguleuse, canon fin, crosse intégrée ; le clown de Crazy Slots est
+    posé à l'arrière du dessus (grand œil sombre, plaque rouge sombre marquée 4) et l'agrippe de ses deux mains blanches."""
+    m = new('rifle', px=9, yoff=14, canvas=(560, 460))
     m.bone('gun', [0, 0, 0], 'weapon')
-    D, ST, WD = '#2a2e36', '#5c6470', '#6b3f22'
-    # culasse (boîtier) et canon
-    m.cube('gun', [-1.7, -1.2, -6.0], [3.4, 4.6, 12.0], steel(ST, seed=1))
-    m.cube('gun', [-1.9, 3.0, -5.0], [3.8, 0.8, 9.0], steel(D, seed=2))                    # rail supérieur
-    m.cube('gun', [-1.0, 0.8, -26.0], [2.0, 2.0, 20.6], steel(D, seed=3))                  # canon long
-    m.cube('gun', [-1.9, -0.2, -34.5], [3.8, 3.8, 9.5], steel('#1b1e24', seed=5))          # silencieux
-    for k in range(5):
-        m.cube('gun', [-2.1, -0.4, -33.8 + k * 1.8], [4.2, 4.2, 0.5], steel('#3a404a', seed=6))
-    m.cube('gun', [-1.2, 0.6, -35.2], [2.4, 2.4, 0.8], mat(INK, 1.0))                      # sortie du silencieux
-    # garde-main en bois et bipied
-    m.cube('gun', [-2.0, -0.4, -22.0], [4.0, 4.4, 11.0], wood(WD, 0.7, seed=4))
-    m.cube('gun', [-2.3, -0.8, -23.0], [4.6, 1.0, 1.2], steel(ST))
-    m.cube('gun', [-2.3, -0.8, -12.4], [4.6, 1.0, 1.2], steel(ST))
-    for sx in (-1, 1):
-        m.cube('gun', [sx * 2.0 - 0.3, -4.2, -17.6], [0.6, 4.2, 0.6], steel(D), pivot=[sx * 2.0, -0.4, -17.6], rotation=[0, 0, sx * 20])
-    # lunette
-    m.cube('gun', [-1.2, 5.0, -4.0], [2.4, 1.0, 1.2], steel(D))
-    m.cube('gun', [-1.2, 5.0, 1.6], [2.4, 1.0, 1.2], steel(D))
-    m.cube('gun', [-1.5, 6.0, -8.0], [3.0, 3.0, 14.0], steel('#1d2026', seed=7))
-    m.cube('gun', [-2.2, 5.6, -9.4], [4.4, 3.8, 2.4], steel('#2a2e36', seed=8))
-    m.cube('gun', [-2.0, 5.8, 5.0], [4.0, 3.4, 2.2], steel('#2a2e36', seed=9))
-    m.cube('gun', [-1.4, 6.2, -9.6], [2.8, 2.6, 0.4], material('#6fc3ff', grad=0.3, noise=1))   # lentille bleutée
-    # chargeur courbe, pontet, poignée
-    mag = bezier((0, -0.8, -1.5), (0, -6.0, -2.0), (0, -9.0, -4.0), 5)
-    chain(m, 'gun', mag, (3.0, 3.0), steel(D, seed=11), thick=(3.2, 3.2), plane='yz', overlap=0.4)
-    m.cube('gun', [-1.4, -2.4, 4.0], [2.8, 2.0, 2.2], steel(ST))
-    m.cube('gun', [-0.6, -1.0, 1.4], [1.2, 0.5, 3.0], steel(D))                              # pontet
-    m.cube('gun', [-0.6, -1.0, 1.0], [1.2, 2.2, 0.5], steel(D))
-    m.cube('gun', [-0.6, -4.5, 4.0], [1.2, 3.6, 0.5], steel(D))
-    grip = bezier((0, -0.2, 3.0), (0, -4.0, 4.0), (0, -8.0, 6.0), 4)
-    chain(m, 'gun', grip, (3.0, 3.6), leather('#2a1c1c', '#e8c8a0'), thick=(3.0, 3.6), plane='yz')
-    # crosse : large, évidée (trou du pouce), joue rembourrée, talon rose
-    stock = bezier((0, 3.0, 5.0), (0, 1.5, 12.0), (0, -3.0, 20.0), 8)
-    chain(m, 'gun', stock, (3.4, 3.4), wood(WD, 0.7, seed=6), thick=(6.0, 9.0), plane='yz', overlap=0.5)
-    m.cube('gun', [-1.9, 3.6, 8.0], [3.8, 1.4, 8.0], leather('#1f1a22', '#c8b48a'))          # appuie-joue
-    m.cube('gun', [-2.2, -7.5, 19.0], [4.4, 9.0, 1.6], mat(PINK, 0.95))                      # plaque de crosse
-    m.cube('gun', [-2.2, -7.5, 19.0], [4.4, 1.6, 1.8], mat(RED, 1.0))
-    m.cube('gun', [-1.0, 1.5, 6.6], [2.0, 0.8, 2.0], steel(BRASS))                           # pièce dorée / numéro 4
-    # levier d'armement
-    m.cube('gun', [2.0, 0.4, 0.5], [2.4, 0.9, 0.9], steel(ST))
-    m.cube('gun', [4.2, -0.2, 0.0], [1.8, 1.8, 1.8], mat(RED, 1.0))
-    # bandoulière : deux anneaux
-    m.cube('gun', [-0.6, -3.0, -8.8], [1.2, 1.2, 1.2], steel(BRASS))
-    m.cube('gun', [-0.6, -1.0, 14.4], [1.2, 1.2, 1.2], steel(BRASS))
+    K, K2, K3 = '#14161c', '#1f222b', '#2b2f3a'
+    # corps : bloc anguleux, capot incliné, garde-main plus épais, pontet
+    m.cube('gun', [-2.0, -2.4, -10.0], [4.0, 6.4, 26.0], steel(K, seed=1), density=8)
+    m.cube('gun', [-2.4, 0.2, -3.0], [4.8, 3.4, 12.0], steel(K2, seed=2))
+    m.cube('gun', [-1.5, 3.6, -14.0], [3.0, 1.0, 16.0], steel(K3, seed=3), pivot=[0, 4, -14], rotation=[-2.5, 0, 0])      # capot
+    m.cube('gun', [-2.3, -2.8, -22.0], [4.6, 6.6, 12.5], steel(K2, seed=4))                                              # garde-main
+    m.cube('gun', [-2.6, -1.0, -21.4], [5.2, 1.0, 10.0], steel(K3, seed=5))
+    for k in range(3):
+        m.cube('gun', [-2.7, 0.6 + k * 1.1, -20.0], [5.4, 0.45, 8.0], steel(K, seed=6))                                  # fentes de ventilation
+    # canon fin et très long, bouche en frein
+    m.cube('gun', [-0.9, 0.2, -38.0], [1.8, 1.8, 16.5], steel(K3, seed=7))
+    m.cube('gun', [-1.7, -0.5, -40.0], [3.4, 3.2, 4.4], steel(K, seed=8))
+    m.cube('gun', [-1.0, 0.1, -40.3], [2.0, 2.0, 0.6], mat(INK, 1.0))
+    m.cube('gun', [-1.1, 2.4, -30.0], [2.2, 1.0, 1.0], steel(K3))                                                         # guidon
+    # pontet et poignée
+    m.cube('gun', [-0.6, -2.4, -3.4], [1.2, 0.6, 5.0], steel(K3))
+    m.cube('gun', [-0.6, -3.4, -3.4], [1.2, 1.2, 0.6], steel(K3))
+    grip = bezier((0, -2.2, 3.6), (0, -6.0, 4.4), (0, -9.0, 6.6), 4)
+    chain(m, 'gun', grip, (3.0, 3.6), leather('#17171d', '#8a7a60'), thick=(3.2, 3.8), plane='yz')
+    # chargeur
+    m.cube('gun', [-1.5, -8.2, -7.0], [3.0, 6.0, 4.4], steel(K2, seed=11))
+    # crosse intégrée : prolonge le corps vers l'arrière, descend en pente, talon rouge sombre
+    stock = bezier((0, 1.2, 14.0), (0, 1.0, 22.0), (0, -3.5, 30.0), 8)
+    chain(m, 'gun', stock, (3.4, 3.6), steel(K, seed=12), thick=(5.4, 8.6), plane='yz', overlap=0.6)
+    m.cube('gun', [-1.9, -7.4, 27.6], [3.8, 8.2, 1.4], mat('#5a1424', 0.9))
+    # le clown : tête à l'arrière du dessus, plaque 4 devant lui
+    m.cube('gun', [-3.8, 4.4, 4.0], [7.6, 7.4, 7.6], _clown_side, density=10)
+    m.cube('gun', [-4.1, 6.0, 4.6], [8.2, 4.4, 6.6], mat(WHITE, 0.98))
+    m.cube('gun', [-3.9, 10.4, 4.2], [7.8, 2.6, 7.2], mat(BLUE, 1.0))                  # bonnet bleu
+    m.cube('gun', [-1.0, 12.8, 6.8], [2.0, 2.0, 2.0], mat(YELLOW, 1.0))
+    m.cube('gun', [-3.0, 4.0, 11.0], [6.0, 5.4, 2.6], mat(ORANGE, 1.0, noise=3))       # touffe de cheveux
+    m.cube('gun', [-2.8, 3.8, -8.4], [5.6, 2.2, 12.0], _plate4)                        # plaque rouge sombre « 4 »
+    m.cube('gun', [-3.1, 3.8, -8.8], [6.2, 0.7, 12.8], mat(BRASS, 0.95))               # liseré
+    # deux mains blanches agrippant les flancs du clown et de l'arme
+    _hand(m, 'gun', 4.9, 6.6, 8.0, 1)
+    _hand(m, 'gun', -4.9, 6.6, 8.0, -1)
+    # anneaux de bandoulière
+    m.cube('gun', [-0.6, -3.2, -9.0], [1.2, 1.2, 1.2], steel(BRASS))
+    m.cube('gun', [-0.6, -3.4, 24.6], [1.2, 1.2, 1.2], steel(BRASS))
     std_anims(m, {'loop': False, 'animation_length': 1.1, 'bones': {
-        'gun': {'rotation': kfs({0: [0, 0, 0], 0.05: [-7, 0, 0], 0.2: [0, 0, 0], 0.3: [-7, 0, 0], 0.45: [0, 0, 0], 0.6: [-8, 0, 0], 0.85: [0, 0, 0]}),
-                'position': kfs({0: [0, 0, 0], 0.05: [0, 0, 3], 0.2: [0, 0, 0], 0.3: [0, 0, 3], 0.45: [0, 0, 0], 0.6: [0, 0, 3.4], 0.85: [0, 0, 0]})}}}, idle_amp=0.8)
+        'gun': {'rotation': kfs({0: [0, 0, 0], 0.2: [0, 0, 0], 0.25: [-7, 0, 0], 0.35: [0, 0, 0], 0.55: [0, 0, 0], 0.6: [-7, 0, 0], 0.7: [0, 0, 0], 0.9: [0, 0, 0], 0.95: [-8, 0, 0], 1.1: [0, 0, 0]}),
+                'position': kfs({0: [0, 0, 0], 0.2: [0, 0, 0], 0.25: [0, 0, 3], 0.35: [0, 0, 0], 0.55: [0, 0, 0], 0.6: [0, 0, 3], 0.7: [0, 0, 0], 0.9: [0, 0, 0], 0.95: [0, 0, 3.4], 1.1: [0, 0, 0]})}}}, idle_amp=0.8)
     m.views = [(-55, -14, '3/4', None), (-90, -4, 'profil', None), (-20, -50, 'dessus', None), (180, -4, 'arrière', None),
-               (0, -4, 'face', None)]
+               (35, -14, '3/4 gauche', None)]
     return m
 
 
@@ -257,7 +322,8 @@ def sword():
 # 6 : arc
 def bow():
     m = new('bow', px=8, yoff=30, canvas=(360, 560))
-    m.bone('string', [0, 0, 0], 'weapon')
+    m.bone('string_a', [0, 27.0, -5.4], 'weapon')     # moitié haute de la corde (pivot : bout du bras supérieur)
+    m.bone('string_b', [0, -27.6, -5.4], 'weapon')    # moitié basse
     m.bone('arrow', [0, 0, 0], 'weapon')
     W = wood('#6b3f22', 0.7, seed=8)
     for sy in (1, -1):
@@ -269,30 +335,34 @@ def bow():
     m.cube('weapon', [-1.6, -4.5, -1.8], [3.2, 9, 3.6], leather('#2a1c3a', '#e8c8a0'))
     m.cube('weapon', [-1.8, 4.6, -1.0], [3.6, 1.0, 2.4], mat(BRASS, 1.0))
     m.cube('weapon', [-1.8, -5.6, -1.0], [3.6, 1.0, 2.4], mat(BRASS, 1.0))
-    # corde (z = recul)
-    m.cube('string', [-0.25, 27.0, -5.4], [0.5, 1.6, 0.5], mat('#f2e8d0', 1.0))
-    for k in range(3):
-        m.cube('string', [-0.25, -27.6 + 0.0, -5.4], [0.5, 0.0001 if False else 1.6, 0.5], mat('#f2e8d0', 1.0)) if k == 0 else None
-    m.cube('string', [-0.25, -27.6, -5.4], [0.5, 55.2, 0.5], mat('#f2e8d0', 1.0))
-    # flèche encochée
+    # corde : deux moitiés qui se rejoignent au milieu, et forment un V quand on la bande
+    m.cube('string_a', [-0.25, -0.2, -5.65], [0.5, 27.4, 0.5], mat('#f2e8d0', 1.0))
+    m.cube('string_b', [-0.25, -27.6, -5.65], [0.5, 27.4, 0.5], mat('#f2e8d0', 1.0))
+    # flèche : absente au repos, elle apparaît encochée quand on bande l'arc, recule avec la corde puis part
     m.cube('arrow', [-0.5, -0.5, -22.0], [1.0, 1.0, 26.0], wood('#d9c08a', 0.8, seed=1))
     m.cube('arrow', [-1.2, -1.2, -25.0], [2.4, 2.4, 3.2], steel('#e8edf2'))
     m.cube('arrow', [-0.7, -0.7, -27.0], [1.4, 1.4, 2.2], steel('#ffffff'))
     for sx in (-1, 1):
         m.cube('arrow', [sx * 1.2 - 0.2, -0.3, 2.0], [0.4, 0.6, 6.0], mat(RED, 1.0))
         m.cube('arrow', [-0.3, sx * 1.2 - 0.2, 2.0], [0.6, 0.4, 6.0], mat(PINK, 1.0))
+    HIDE = {'arrow': {'scale': {'0.0': [0, 0, 0]}}}
+    th = 27.0   # la corde bandée : 14 px de recul au milieu, soit atan(14/27.6) ≈ 27°
     m.animations = {
-        'appear': {'loop': False, 'animation_length': 0.6, 'bones': {'weapon': {
+        'appear': {'loop': False, 'animation_length': 0.6, 'bones': {**HIDE, 'weapon': {
             'scale': kfs({0: [0.05, 0.05, 0.05], 0.3: [1.25, 1.25, 1.25], 0.45: [0.94, 0.94, 0.94], 0.6: [1, 1, 1]})}}},
-        'idle': {'loop': True, 'animation_length': 2.4, 'bones': {'weapon': {
+        'idle': {'loop': True, 'animation_length': 2.4, 'bones': {**HIDE, 'weapon': {
             'rotation': kfs({0: [0, 0, 0], 0.6: [0, 0, 1.2], 1.8: [0, 0, -1.2], 2.4: [0, 0, 0]})}}},
+        # 0,0 à 0,1 s : rien ; la flèche s'encoche (0,1 à 0,18 s), la corde se bande jusqu'à 0,42 s, lâchée à 0,46 s, la flèche file
         'attack': {'loop': False, 'animation_length': 1.0, 'bones': {
-            'string': {'position': kfs({0: [0, 0, 0], 0.4: [0, 0, 14], 0.5: [0, 0, 14], 0.55: [0, 0, 0], 1.0: [0, 0, 0]})},
-            'arrow': {'position': kfs({0: [0, 0, 0], 0.4: [0, 0, 14], 0.5: [0, 0, 14], 0.58: [0, 0, -90], 1.0: [0, 0, -90]}),
-                      'scale': kfs({0: [1, 1, 1], 0.58: [1, 1, 1], 0.6: [0, 0, 0]})},
-            'weapon': {'rotation': kfs({0: [0, 0, 0], 0.5: [0, 0, 0], 0.55: [4, 0, 0], 0.8: [0, 0, 0]})}}},
+            'string_a': {'rotation': kfs({0: [0, 0, 0], 0.18: [0, 0, 0], 0.42: [-th, 0, 0], 0.46: [-th, 0, 0], 0.5: [4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
+            'string_b': {'rotation': kfs({0: [0, 0, 0], 0.18: [0, 0, 0], 0.42: [th, 0, 0], 0.46: [th, 0, 0], 0.5: [-4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
+            'arrow': {'position': kfs({0: [0, 0, 2], 0.18: [0, 0, 2], 0.42: [0, 0, 16], 0.46: [0, 0, 16], 0.58: [0, 0, -110], 1.0: [0, 0, -110]}),
+                      'scale': kfs({0: [0, 0, 0], 0.1: [0, 0, 0], 0.18: [1, 1, 1], 0.58: [1, 1, 1], 0.6: [0, 0, 0]})},
+            'weapon': {'rotation': kfs({0: [0, 0, 0], 0.46: [0, 0, 0], 0.5: [3, 0, 0], 0.8: [0, 0, 0]})}}},
     }
-    m.views = [(-35, -12, '3/4', None), (-90, -4, 'profil', None), (0, -4, 'face', None), (180, -4, 'dos', None), (-60, -60, 'dessus', None)]
+    pull = {'string_a': {'rot': [-th, 0, 0]}, 'string_b': {'rot': [th, 0, 0]}, 'arrow': {'pos': [0, 0, 16]}}
+    m.views = [(-35, -12, '3/4', None), (-90, -4, 'profil', {'arrow': {'hide': True}}), (-90, -4, 'bandé', pull),
+               (0, -4, 'face', {'arrow': {'hide': True}}), (-60, -60, 'dessus', pull)]
     return m
 
 

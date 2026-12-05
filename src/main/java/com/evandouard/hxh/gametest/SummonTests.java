@@ -218,4 +218,33 @@ public final class SummonTests {
         com.evandouard.hxh.hatsu.KiteSlots.reset(player);
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 30)
+    public static void kiteWeaponCannotBeDropped(GameTestHelper helper) {
+        var player = nenPlayer(helper);
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 1);
+        net.minecraft.world.item.ItemStack w = player.getInventory().getItem(player.getInventory().selected).copy();
+        helper.assertTrue(w.getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem, "L'arme est en main");
+        player.drop(w, false);
+        var items = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player.getBoundingBox().inflate(8),
+                e -> e.getItem().getItem() instanceof com.evandouard.hxh.item.KiteWeaponItem);
+        helper.assertTrue(items.isEmpty(), "Aucune arme jetée dans le monde : " + items.size());
+        com.evandouard.hxh.hatsu.KiteSlots.reset(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 30)
+    public static void kiteShellAndBulletAreRealProjectiles(GameTestHelper helper) {
+        var player = nenPlayer(helper);
+        var from = player.getEyePosition().add(0, 5, 0);
+        var shell = com.evandouard.hxh.hatsu.NenProjectile.shoot(player, com.evandouard.hxh.hatsu.NenProjectile.SHELL, from,
+                new net.minecraft.world.phys.Vec3(0, 1, 0), 18f, 0xFFFF8A2A);
+        var bullet = com.evandouard.hxh.hatsu.NenProjectile.shoot(player, com.evandouard.hxh.hatsu.NenProjectile.BULLET, from,
+                new net.minecraft.world.phys.Vec3(0, 1, 0), 9f, 0xFFFFF1B0);
+        helper.assertTrue(shell.kind() == com.evandouard.hxh.hatsu.NenProjectile.SHELL && !shell.isRemoved(), "L'obus est lancé");
+        helper.assertTrue(bullet.kind() == com.evandouard.hxh.hatsu.NenProjectile.BULLET && !bullet.isRemoved(), "La balle est lancée");
+        shell.discard();
+        bullet.discard();
+        helper.succeed();
+    }
 }

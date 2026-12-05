@@ -14,10 +14,19 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
  */
 public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
     /** Taille tenue (en blocs) de chaque arme, et sa longueur dans le modèle (pixels). */
-    private static final float[] HELD = {1.0f, 1.8f, 1.1f, 1.0f, 1.1f, 1.1f, 0.5f, 0.9f, 1.2f, 1.1f};
-    private static final float[] LENGTH = {50, 58, 54, 46, 58, 56, 24, 40, 60, 48};
-    /** Armes à feu : le canon est tenu à l'horizontale, pas debout. */
-    private static final boolean[] GUN = {false, false, false, true, false, false, false, false, false, true};
+    private static final float[] HELD = {1.1f, 4.2f, 1.2f, 1.5f, 1.15f, 1.25f, 0.5f, 0.95f, 1.35f, 1.4f};
+    private static final float[] LENGTH = {50, 80, 54, 58, 58, 56, 24, 40, 60, 48};
+    /** Armes à feu et arc : tenus à l'horizontale (première personne). */
+    private static final boolean[] GUN = {false, false, false, true, false, true, false, false, false, true};
+    /**
+     * Troisième personne : angle d'inclinaison de l'arme dans le repère de la main, réglé avec la pose du bras
+     * ({@code CombatAnimClient.held}) : inclinaison dans le monde = cet angle + l'élévation du bras vers l'avant.
+     * 0 : l'arme pointe vers l'avant ; 90 : debout, le devant du modèle vers l'avant.
+     */
+    private static final float[] TILT = {19.5f, 58.6f, 30f, 22f, 14.5f, 0f, 19.5f, 33f, 34.5f, 64f};
+    /** Décalage dans le repère de la main (blocs) : x vers l'extérieur, y vers l'avant, z vers l'épaule. */
+    private static final float[][] SHIFT = {
+            {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0.02f, 0.05f}, {0, 0, 0}, {0, 0.05f, 0}, {0, 0, 0}, {0, 0.1f, 0.05f}, {0, 0, 0}, {0.10f, 0.04f, 0.80f}};
 
     public KiteWeaponRenderer() {
         super(new KiteWeaponModel());
@@ -36,15 +45,15 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
         switch (ctx) {
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
                 // repère de la main : +Y de l'objet va vers l'avant ; X de 90° le met debout, l'avant du modèle vers l'avant
-                ps.translate(0, 0, 0);
-                ps.mulPose(Axis.XP.rotationDegrees(GUN[i] ? 95f : 62f));
+                ps.translate(SHIFT[i][0], SHIFT[i][1], SHIFT[i][2]);
+                ps.mulPose(Axis.XP.rotationDegrees(TILT[i]));
                 ps.scale(s, s, s);
             }
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
                 ps.translate(0.0, GUN[i] ? 0.02 : 0.12, 0.0);
                 ps.mulPose(Axis.XP.rotationDegrees(GUN[i] ? 0f : -24f));
                 ps.mulPose(Axis.YP.rotationDegrees(GUN[i] ? 8f : 0f));
-                s *= 0.6f;
+                s *= i == 1 ? 0.22f : 0.6f; // la faux est immense : en vue subjective on n'en voit que le manche et un bout de lame
                 ps.scale(s, s, s);
             }
             case GUI -> {

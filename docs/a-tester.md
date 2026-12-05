@@ -521,3 +521,16 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Usage, au choix : touche de technique, clic droit, et — corps à corps (n°1, 2, 3, 5, 7, 8, 9) — frapper un mob avec. Armes à distance (n°4 carabine, 6 arc, 10 bazooka) : touche ou clic droit. Dans tous les cas l'arme est perdue (même si ça rate), son geste d'attaque se joue (≈ 1 s) puis l'objet d'avant revient.
 - Clown : la bouche s'ouvre en grand, un tambour de chiffres jaunes défile et s'arrête sur le numéro tiré (une animation `roll_N` par numéro).
 - À vérifier en jeu : position/inclinaison de chaque arme à la 3e personne et à la 1re, geste d'attaque de chaque arme (et que le bras du joueur ne donne qu'un coup de bras générique), lisibilité du numéro dans la bouche, qu'aucun objet ne se perd (mort, déconnexion pendant le tirage, inventaire plein).
+
+## Crazy Slots : tenues en main, gestes du corps et armes à projectile (retours du 5 déc.)
+- `/hunter crazyslot N` puis regarder le joueur en vue F5 : chaque arme se tient comme son équivalent classique (bâton/épée/massue/marteau
+  comme un outil, arc bandé à bout de bras, carabine à deux mains, bouclier devant la poitrine, bazooka sur l'épaule, faux immense
+  bras tendu vers l'arrière).
+- Lancer chaque arme : le corps entier suit (faux : tour complet, massue : coup latéral, épée : coup vertical + entaille, arc : corde bandée
+  puis flèche qui part, bouclier : ruée, marteau : bond de 2-3 blocs puis slam, mystère : bras levés). La flèche n'est plus dans l'arc au repos.
+- Faux : l'onde en cercle part de la hauteur de la lame (pas des pieds). Carabine : 3 balles sombres avec éclair blanc-jaune à la bouche,
+  impacts adaptés (bloc / ennemi). Bazooka : obus de Nen visible, explosion au premier bloc ou ennemi, cratère de 3-4 blocs si `hxhNenDestruction`.
+- L'arme ne peut plus être jetée (Q, clic hors inventaire), rangée dans un coffre / une grille de fabrication ou posée dans un cadre.
+- Bouclier en main : arrête les flèches et projectiles.
+- Le clown suit le joueur sans saccades quand on court (position interpolée côté client).
+- Icône de l'effet « Arme de Crazy Slot » (plus de texture manquante) ; la fiche Hatsu de Kite décrit les dix armes.

@@ -25,6 +25,27 @@ public enum CombatAnim {
     DASH(14),
     /** Thunderbolt maintenu : le bras reste tendu vers l'avant, éclairs au bout, tant que la touche est tenue. */
     THUNDER_HOLD(120),
+    // ---- gestes des armes de Crazy Slot de Kite (le corps entier suit l'arme) ----
+    /** Sceptre-clown : coup de bâton de haut en bas devant soi. */
+    KITE_STAFF(24),
+    /** Silent Waltz : le bras tendu vers l'arrière, tout le corps tourne sur lui-même avec la faux. */
+    KITE_SCYTHE(34),
+    /** Massue : grand coup latéral de l'arrière vers l'avant, le buste suit. */
+    KITE_MACE(26),
+    /** Carabine : mise en joue à deux mains et trois reculs. */
+    KITE_RIFLE(30),
+    /** Épée : estoc net, puis coup vertical qui descend devant soi. */
+    KITE_SWORD(24),
+    /** Arc : la corde est bandée, puis lâchée. */
+    KITE_BOW(28),
+    /** Numéro mystère : les deux bras montent au ciel puis frappent. */
+    KITE_MYSTERY(28),
+    /** Bouclier : le corps plonge en avant, bouclier devant. */
+    KITE_SHIELD(24),
+    /** Marteau : bond, marteau levé au sommet, plongeon et frappe au sol. */
+    KITE_HAMMER(32),
+    /** Bazooka : visée sur l'épaule, tir, puis recul du buste. */
+    KITE_BAZOOKA(30),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

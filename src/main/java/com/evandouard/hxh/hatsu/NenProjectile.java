@@ -33,6 +33,9 @@ import java.util.UUID;
  */
 public class NenProjectile extends Entity {
     public static final int ORB = 0, BLADE = 1, CARD = 2, SCALPEL = 3;
+    /** Obus de Nen du bazooka de Kite (explose au premier bloc ou être touché) et balle de sa carabine (très rapide, précise). */
+    public static final int SHELL = 4, BULLET = 5;
+    static final double SHELL_SPEED = 1.5, SHELL_RANGE = 70, BULLET_SPEED = 4.0, BULLET_RANGE = 64;
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> POWER = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.FLOAT);
@@ -175,6 +178,11 @@ public class NenProjectile extends Entity {
         ServerLevel level = (ServerLevel) level();
         LivingEntity caster = owner == null ? null : level.getEntity(owner) instanceof LivingEntity l ? l : null;
 
+        if (kind() == SHELL || kind() == BULLET) {
+            tickShot(level, caster);
+            return;
+        }
+
         if (carried != null) {
             // La cible est emportée par la boule, puis tout explose
             carryTicks++;
@@ -227,6 +235,135 @@ public class NenProjectile extends Entity {
             if (kind() == ORB) explode(level, caster);
             else discard(); // la lame s'épuise
         }
+    }
+
+
+    // ---------- Obus et balle de Kite ------------------------------------------------------------------------------
+
+    /** Tire un obus ou une balle depuis {@code from}, dans la direction {@code dir}, au compte de {@code caster}. */
+    public static NenProjectile shoot(LivingEntity caster, int kind, Vec3 from, Vec3 dir, float damage, int color) {
+        NenProjectile p = new NenProjectile(ModEntities.NEN_PROJECTILE.get(), caster.level());
+        p.owner = caster.getUUID();
+        p.dir = dir.normalize();
+        p.damage = damage;
+        p.launchFeetY = caster.getY();
+        p.entityData.set(KIND, kind);
+        p.entityData.set(POWER, 1f);
+        p.entityData.set(COLOR, color);
+        float yaw = (float) (net.minecraft.util.Mth.atan2(-p.dir.x, p.dir.z) * net.minecraft.util.Mth.RAD_TO_DEG);
+        float pitch = (float) (-Math.asin(net.minecraft.util.Mth.clamp(p.dir.y, -1, 1)) * net.minecraft.util.Mth.RAD_TO_DEG);
+        p.moveTo(from.x, from.y, from.z, yaw, pitch);
+        p.setDeltaMovement(p.dir.scale(kind == SHELL ? SHELL_SPEED : BULLET_SPEED));
+        caster.level().addFreshEntity(p);
+        return p;
+    }
+
+    /** Avance par pas d'un bloc au plus (pas de mur ni de cible sautés) ; le premier obstacle déclenche l'impact. */
+    private void tickShot(ServerLevel level, @Nullable LivingEntity caster) {
+        double speed = kind() == SHELL ? SHELL_SPEED : BULLET_SPEED;
+        double range = kind() == SHELL ? SHELL_RANGE : BULLET_RANGE;
+        int steps = (int) Math.ceil(speed);
+        Vec3 step = dir.scale(speed / steps);
+        double reach = kind() == SHELL ? 0.5 : 0.3;
+        for (int i = 0; i < steps; i++) {
+            Vec3 next = position().add(step);
+            BlockPos bp = BlockPos.containing(next);
+            if (!level.getBlockState(bp).getCollisionShape(level, bp).isEmpty()) {
+                shotImpact(level, caster, position().add(step.scale(0.5)), null, bp);
+                return;
+            }
+            AABB box = new AABB(next, next).inflate(reach);
+            for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && e != caster
+                    && !(e instanceof com.evandouard.hxh.npc.NpcEntity))) {
+                shotImpact(level, caster, next, t, null);
+                return;
+            }
+            setPos(next);
+            traveled += step.length();
+        }
+        if (traveled >= range) {
+            if (kind() == SHELL) shotImpact(level, caster, position(), null, null);
+            else discard();
+        }
+    }
+
+    private void shotImpact(ServerLevel level, @Nullable LivingEntity caster, Vec3 at, @Nullable LivingEntity target, @Nullable BlockPos block) {
+        int col = color();
+        if (kind() == SHELL) {
+            explodeShell(level, caster, at);
+            return;
+        }
+        // balle : un petit impact, des éclats du bloc touché ou des gouttes de l'ennemi, un claquement sec
+        if (target != null) {
+            target.invulnerableTime = 0;
+            Kinds.hurt(caster != null ? caster : target, target, damage);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, at.x, at.y, at.z, 12, 0.15, 0.15, 0.15, 0.25);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR, at.x, at.y, at.z, 3, 0.1, 0.1, 0.1, 0.1);
+        } else if (block != null) {
+            BlockState st = level.getBlockState(block);
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, st),
+                    at.x, at.y, at.z, 14, 0.12, 0.12, 0.12, 0.12);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, at.x, at.y, at.z, 3, 0.05, 0.05, 0.05, 0.01);
+        }
+        NenFx.impactAt(level, at, 0.7f, col);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.ARROW_HIT, SoundSource.PLAYERS, 0.7f, 1.6f);
+        discard();
+    }
+
+    /** Rayon de l'explosion de l'obus (blocs) : un cratère de 3 à 4 blocs, bords irréguliers. */
+    public static final float SHELL_BLAST = 3.4f;
+
+    private void explodeShell(ServerLevel level, @Nullable LivingEntity caster, Vec3 c) {
+        float blast = SHELL_BLAST;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(blast + 0.5),
+                e -> e.isAlive() && e != caster && !(e instanceof com.evandouard.hxh.npc.NpcEntity))) {
+            double d = e.getBoundingBox().getCenter().distanceTo(c);
+            if (d > blast + 0.8) continue;
+            float falloff = (float) Math.max(0.4, 1 - d / (blast + 1.5));
+            e.invulnerableTime = 0;
+            Kinds.hurt(caster != null ? caster : e, e, damage * falloff);
+            Vec3 push = e.position().subtract(c);
+            push = push.lengthSqr() < 1e-4 ? new Vec3(0, 0, 0) : push.normalize();
+            e.knockback(1.2, -push.x, -push.z);
+            e.setDeltaMovement(e.getDeltaMovement().add(0, 0.45, 0));
+            e.hurtMarked = true;
+        }
+        boolean grief = HxHGameRules.canDestroy(level)
+                && (caster instanceof net.minecraft.world.entity.player.Player || level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING));
+        int debris = 0;
+        if (grief) {
+            int ir = (int) Math.ceil(blast);
+            BlockPos b = BlockPos.containing(c);
+            java.util.List<BlockPos> doomed = new java.util.ArrayList<>();
+            for (BlockPos p : BlockPos.betweenClosed(b.offset(-ir, -ir, -ir), b.offset(ir, ir, ir))) {
+                double d = Math.sqrt(p.distToCenterSqr(c));
+                if (d > blast) continue;
+                if (d > blast - 1 && level.random.nextFloat() < 0.45f) continue;
+                BlockState s = level.getBlockState(p);
+                if (!s.isAir() && breakable(level, p, s)) doomed.add(p.immutable());
+            }
+            doomed.sort(java.util.Comparator.comparingDouble(p -> p.distToCenterSqr(c)));
+            for (BlockPos p : doomed) {
+                if (debris++ % 3 == 0 && debris < 130)
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, level.getBlockState(p)),
+                            p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.12);
+            }
+            clearBlocks(level, doomed, 0);
+        } else {
+            NenFx.quake(level, c, blast);
+        }
+        int col = color();
+        NenFx.blastSphereAt(level, c, blast * 0.8f);
+        NenTasks.later(3, () -> {
+            NenFx.impactAt(level, c, 4.2f, col);
+            NenFx.shockwaveAt(level, c.add(0, -0.4, 0), blast * 1.7f, col);
+        });
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 1, 0, 0, 0, 0);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, c.x, c.y, c.z, 40, 1.2, 0.8, 1.2, 0.12);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, c.x, c.y + 0.4, c.z, 25, 1.0, 0.8, 1.0, 0.04);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, c.x, c.y, c.z, 16, 0.9, 0.4, 0.9, 0.1);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6f, 0.9f);
+        discard();
     }
 
     /** Jajanken ultime : lui seul creuse sa trace et laisse un vrai cratère (la Pierre classique s'arrête au mur). */
