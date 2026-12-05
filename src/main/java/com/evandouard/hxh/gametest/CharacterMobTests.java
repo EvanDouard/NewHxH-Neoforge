@@ -828,6 +828,65 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteHasTenCrazySlotWeapons(GameTestHelper helper) {
+        var w = com.evandouard.hxh.hatsu.KiteSlots.WEAPONS;
+        helper.assertTrue(w.size() == 10, "10 armes (" + w.size() + ")");
+        for (int i = 0; i < w.size(); i++) helper.assertTrue(w.get(i).number() == i + 1, "Numéros 1 à 10 dans l'ordre");
+        helper.assertTrue(w.stream().filter(x -> x.desperate()).count() == 1, "Un seul numéro mystère");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteCrazySlotArmsAndLocksUntilUsed(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var slots = com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS;
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Pas d'arme au départ");
+        helper.assertTrue(slots.perform(player, 1f), "La roulette tourne");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Une arme est en main");
+        int first = com.evandouard.hxh.hatsu.KiteSlots.weapon(player);
+        helper.assertTrue(first >= 0 && first < 10, "Numéro d'arme valide (" + first + ")");
+        helper.assertTrue(!slots.perform(player, 1f), "On ne relance pas la roulette avec une arme");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.weapon(player) == first, "L'arme n'a pas changé");
+        helper.assertTrue("message.hxh.kite_has_weapon".equals(slots.entityRefusal(player)), "Refus explicite");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.fire(player), "On se sert de l'arme");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "L'arme est consommée");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.fire(player), "Rien à tirer sans arme");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteMysteryNumberOnlyWhenDesperate(GameTestHelper helper) {
+        var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
+        for (int i = 0; i < 200; i++) helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.WEAPONS.get(com.evandouard.hxh.hatsu.KiteSlots.roll(kite)).desperate(),
+                "Pleine santé : jamais le numéro mystère");
+        kite.setHealth(1f);
+        boolean seen = false;
+        for (int i = 0; i < 400 && !seen; i++) seen = com.evandouard.hxh.hatsu.KiteSlots.WEAPONS.get(com.evandouard.hxh.hatsu.KiteSlots.roll(kite)).desperate();
+        helper.assertTrue(seen, "À l'agonie : le numéro mystère peut sortir");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteWeaponReplacesBasicAttackAndTechniqueKey(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 1);
+        com.evandouard.hxh.combat.Combat.startStrike(player);
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Le coup de base tire l'arme au lieu de frapper");
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 3);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.castTechnique(player, com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS) == null, "La touche de technique tire l'arme");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée par la touche de technique");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void kiteMobFiresTheWeaponAtOnce(GameTestHelper helper) {
+        var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS.perform(kite, 1f), "Le mob tire et frappe");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(kite), "Un mob ne garde pas d'arme en main");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void kallutoIsInTheGameWithHisKit(GameTestHelper helper) {
         CharacterEntity c = helper.spawn(ModEntities.KALLUTO.get(), 1, 1, 1);
         helper.runAfterDelay(5, () -> helper.succeedWhen(() -> {

@@ -826,34 +826,35 @@ public final class Characters {
         }
     };
 
-    /** Crazy Slot : la roulette tire une arme au hasard parmi quatre. */
+    /**
+     * Crazy Slot : la roulette tire une arme au hasard parmi dix ({@link KiteSlots}). Pour un joueur, elle reste en main
+     * jusqu'à ce qu'il s'en serve (et verrouille minage, pose, outils et coups de base) ; un mob s'en sert aussitôt.
+     */
     public static final Technique KITE_CRAZY_SLOTS = register(new Technique("kite_crazy_slots", CONJURER, 35, 240) {
-        private final Technique[] slots = {
-                new Kinds.Sweep("kite_slot_scythe", CONJURER, 0, 0, 6, 80, 12f, 0.8f, 0xFFE0E0E0, SoundEvents.PLAYER_ATTACK_SWEEP),
-                new Kinds.Burst("kite_slot_rifle", CONJURER, 0, 0, 20, 4, 4, 4f, List.of(), new Look(Style.ORB, 0xFFE0E0E0, 0.5f), SoundEvents.CROSSBOW_SHOOT),
-                new Techniques.Strike("kite_slot_staff", CONJURER, 0, 0, 4, 0.8, 8f, 1.5f,
-                        List.of(new Effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 2)), new Look(Style.IMPACT, 0xFFE0E0E0, 1.4f), SoundEvents.PLAYER_ATTACK_STRONG),
-                new Kinds.Pulse("kite_slot_clown", CONJURER, 0, 0, 5, 6f, 1f, List.of(new Effect(MobEffects.CONFUSION, 80, 0)),
-                        new Look(Style.IMPACT, 0xFFFF6FB5, 1f), SoundEvents.NOTE_BLOCK_BELL.value())};
-
         @Override
         public double aiRange() {
             return 6;
         }
 
         @Override
+        public String entityRefusal(LivingEntity caster) {
+            return KiteSlots.armed(caster) ? "message.hxh.kite_has_weapon" : null;
+        }
+
+        @Override
         public boolean perform(LivingEntity caster, float power) {
-            int n = caster.getRandom().nextInt(slots.length);
-            if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.kite_slot", n + 1,
+            if (KiteSlots.armed(caster)) return false;
+            int n = KiteSlots.roll(caster);
+            var weapon = KiteSlots.WEAPONS.get(n);
+            if (caster instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.kite_slot", weapon.number(),
                     Component.translatable("message.hxh.kite_slot." + n)).withStyle(ChatFormatting.LIGHT_PURPLE), true);
             NenFx.flare(caster, 0.8f, 0xFFFF6FB5);
-            if (caster.level() instanceof ServerLevel lv) {
-                NenFx.sprite(lv, NenFx.Sprite.CLOWN, caster, caster.position(), 1.3f, 0xFFFF6FB5, 30);
-                // l'arme tirée apparaît dans la main de Kite (le clown, lui, n'a pas d'arme)
-                NenFx.Sprite weapon = n == 0 ? NenFx.Sprite.SCYTHE : n == 1 ? NenFx.Sprite.RIFLE : n == 2 ? NenFx.Sprite.STAFF : null;
-                if (weapon != null) NenFx.sprite(lv, weapon, caster, caster.position(), n == 1 ? 1.5f : 2.2f, 0xFFE0E0E0, 24);
+            if (caster.level() instanceof ServerLevel lv) NenFx.sprite(lv, NenFx.Sprite.CLOWN, caster, caster.position(), 1.3f, 0xFFFF6FB5, 30);
+            if (caster instanceof Player) {
+                KiteSlots.arm(caster, n); // en main : il faut s'en servir (touche de technique, de frappe, ou clic sur une cible)
+                return true;
             }
-            return slots[n].perform(caster, power);
+            return weapon.attack().perform(caster, power); // un mob tire et frappe d'un seul geste
         }
     });
 

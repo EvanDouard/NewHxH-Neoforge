@@ -306,6 +306,10 @@ public final class Combat {
     }
 
     public static void startStrike(LivingEntity attacker) {
+        if (com.evandouard.hxh.hatsu.KiteSlots.armed(attacker)) { // arme de Crazy Slot : ni coup de pied ni frappe chargée, l'arme frappe
+            com.evandouard.hxh.hatsu.KiteSlots.fire(attacker);
+            return;
+        }
         CHARGE_START.put(attacker, attacker.level().getGameTime());
         CombatAnimations.play(attacker, CombatAnim.CHARGE); // le bras ne recule qu'après un appui « long »
     }

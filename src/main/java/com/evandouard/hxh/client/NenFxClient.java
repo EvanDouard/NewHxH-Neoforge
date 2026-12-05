@@ -148,7 +148,7 @@ public final class NenFxClient {
     // =====================================================================
 
     private static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || ACTIVE.isEmpty()) return;
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -157,6 +157,11 @@ public final class NenFxClient {
         c.projX = event.getProjectionMatrix().m00();
         c.projY = event.getProjectionMatrix().m11();
         c.eventProj = new Matrix4f(event.getProjectionMatrix());
+        try {
+            KiteWeapons3D.renderAll(c); // arme de Crazy Slot en main (indépendante des effets en cours)
+        } catch (RuntimeException ex) {
+            HxHMod.LOGGER.warn("[HxH] Arme de Kite ignorée", ex);
+        }
         Iterator<Fx> it = ACTIVE.iterator();
         while (it.hasNext()) {
             Fx f = it.next();

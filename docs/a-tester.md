@@ -492,3 +492,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Encart de technique : le nom s'affiche en entier (bandeau élargi).
 - Chain Jail : la chaîne n'expire plus (seule la résistance, ou Kurapika, la brise) ; elle disparaît sur-le-champ au lancer / à l'évasion / au relâchement, et reste visible pendant tout le port.
 - Chaîne voleuse : condition = Yeux écarlates ; aspire la moitié de l'aura + vole une technique ; message du montant volé.
+
+## Kite : Crazy Slot et ses 10 armes
+- Roulette : `/hunter hatsu set kite`, sélectionner Crazy Slot, touche de technique. Une arme tombe (clown, faux, bâton, fusil, épée, arc, bouclier, marteau, bazooka ; le numéro mystère n'apparaît que sous 35 % de vie).
+- Tant que l'arme est en main : pas de relance de la roulette (message), plus de coup de base / coup de pied / frappe chargée, plus de minage, de pose de bloc, d'objet ni de changement de case de la barre ; l'arme est dessinée à la main (vue subjective et 3e personne).
+- Pour s'en servir : clic sur une cible, touche de frappe ou touche de technique ; elle est alors consommée et la roulette est de nouveau possible.
+- Un mob Kite tire et frappe d'un seul geste. À vérifier en jeu : lisibilité des 10 modèles, placement en main, effet du bazooka/arc, bouclier (absorption + résistance).

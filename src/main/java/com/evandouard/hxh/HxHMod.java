@@ -110,6 +110,7 @@ public final class HxHMod {
             com.evandouard.hxh.control.ChainGrip.reset();
         });
         com.evandouard.hxh.hatsu.CharacterEvents.register(NeoForge.EVENT_BUS);
+        com.evandouard.hxh.hatsu.KiteSlots.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.arena.ArenaManager.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.training.TrainingEvents.register(NeoForge.EVENT_BUS);
         modEventBus.addListener(HxHNetwork::register);

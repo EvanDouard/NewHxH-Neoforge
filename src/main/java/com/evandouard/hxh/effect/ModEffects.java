@@ -47,6 +47,12 @@ public final class ModEffects {
             .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, HxHMod.id("time_slowed_speed"),
                     -0.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /**
+     * Arme de Crazy Slot en main (invisible dans l'inventaire) : le niveau de l'effet est le numéro de l'arme tirée.
+     * Synchronisé au client, qui dessine l'arme dans la main et bloque minage, pose et changement d'outil.
+     */
+    public static final DeferredHolder<MobEffect, MobEffect> KITE_WEAPON = EFFECTS.register("kite_weapon", () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xE6E6FA) {});
+
     private ModEffects() {}
 
     public static final class CurseEffect extends MobEffect {

@@ -302,5 +302,27 @@ shot 99zzzs_jajanken_ultime_sphere
 wait 3
 clearchat
 shot 99zzzt_jajanken_ultime_deflagration
+# Kite : Crazy Slot, l'arme tirée reste en main (vue subjective puis troisième personne), puis épée forcée pour un rendu fixe
+camera back
+cmd effect clear @s
+cmd hunter hatsu set kite
+cmd hunter nen level 60
+cmd hunter nen refill
+cmd hunter hatsu select kite_crazy_slots
+camera first
+cmd tp @s ~ ~ ~ 0 10
+cmd hunter hatsu cast
+wait 20
+clearchat
+shot 99zzzs_kite_arme_en_main_subjective
+cmd effect give @s hxh:kite_weapon infinite 4 true
+wait 10
+clearchat
+shot 99zzzt2_kite_epee_subjective
+camera back
+wait 10
+clearchat
+shot 99zzzu_kite_epee_troisieme_personne
+cmd effect clear @s
 wait 10
 quit
