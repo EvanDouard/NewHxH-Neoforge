@@ -216,7 +216,7 @@ public class NenSummonEntity extends Entity implements GeoEntity {
             case HAND -> f.position().add(Vec3.directionFromRotation(0, yaw + 90).scale(0.36 * Math.max(0.6, f.getBbHeight() / 1.8)))
                     .add(Vec3.directionFromRotation(0, yaw).scale(0.28)).add(0, f.getBbHeight() * 0.42 + off, 0);
             case SHOW -> f.position().add(Vec3.directionFromRotation(0, yaw).scale(off))
-                    .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.55)).add(0, f.getBbHeight() * 0.12, 0);
+                    .add(Vec3.directionFromRotation(0, yaw - 90).scale(off * 0.8)).add(0, f.getBbHeight() * 0.12, 0);
             case FIXED, TRAVEL -> position();
         };
         if (anchor() == Anchor.SHOW) yaw += 180f - 28f;   // face au lanceur, légèrement de trois quarts

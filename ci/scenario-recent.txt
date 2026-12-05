@@ -311,7 +311,6 @@ cmd hunter nen level 60
 cmd hunter nen refill
 cmd hunter hatsu select kite_crazy_slots
 cmd tp @s ~ ~ ~ 0 5
-camera front
 cmd hunter hatsu cast
 wait 14
 clearchat
