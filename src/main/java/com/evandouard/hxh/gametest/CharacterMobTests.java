@@ -907,7 +907,7 @@ public final class CharacterMobTests {
         com.evandouard.hxh.combat.Combat.startStrike(player);
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Un coup de base ne tire pas l'arme");
         String refusal = com.evandouard.hxh.hatsu.Hatsu.cast(player); // aucune cible devant : ça doit partir quand même
-        helper.assertTrue(refusal == null, "La touche de technique la lance sans cible : " + refusal);
+        helper.assertTrue(refusal == null || "message.hxh.hatsu_missed".equals(refusal), "La touche de technique la lance sans cible : " + refusal); // « raté » = tir dans le vide, silencieux
         helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée");
         helper.assertTrue(data.kitValue(com.evandouard.hxh.hatsu.KiteSlots.KEY) == 0f, "Plus d'arme au menu");
         helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(data).contains("kite_crazy_slots"), "Crazy Slots est de retour");
