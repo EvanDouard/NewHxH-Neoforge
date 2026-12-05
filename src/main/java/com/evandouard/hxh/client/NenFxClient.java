@@ -469,6 +469,8 @@ public final class NenFxClient {
                 look.z() * SCREEN_DEPTH - left.z() * x + up.z() * y);
     }
 
+    private static int DIAG_COUNT;
+
     /** DIAGNOSTIC TEMPORAIRE : où le point tombe réellement à l'écran selon chaque matrice de projection. */
     private static void diagnose(Ctx c, Vec3 at) {
         try {
@@ -1245,7 +1247,7 @@ public final class NenFxClient {
         if (src == null) return;
         boolean self = firstPerson(src);
         Vec3 at = self ? handOnScreen(c, 0.50, -0.40) : hand(src, c.pt);
-        if (self && (int) age % 10 == 0 && f.seed != -12345) diagnose(c, at);
+        if (self && DIAG_COUNT++ % 15 == 0) diagnose(c, at);
         Vec3 look = src.getViewVector(c.pt);
         float fade = age > f.duration - 6 ? Math.max(0f, (f.duration - age) / 6f) : Math.min(1f, age / 3f);
         float scale = self ? 0.35f * handScale(c) : 1f;
