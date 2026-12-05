@@ -62,12 +62,15 @@ def clown_face(ctx):
         mat(ORANGE, 1.0, noise=3)(ctx)
 
 
+BLADE_ROLL = 90.0      # roulis de la lame autour de l'axe du manche (0 = bombe vers l'avant-haut, 90 = balayage latéral devant Kite)
+
+
 def scythe():
     """Silent Waltz, d'après l'animé : un très long manche sombre qu'on tient en son milieu, un petit clown au bout avant, et une
     lame immense, fine, en arc, accrochée au bout arrière et qui court tout le long du manche en s'en écartant (le manche est
     sa corde). Repère : la prise est à l'origine, le clown au bout +Y, la lame bombe vers -Z (devant = vers le bas quand on la tient)."""
     m = new('scythe', px=6, yoff=2, canvas=(520, 520))
-    m.bone('blade', [0, -35, 0], 'weapon')
+    m.bone('blade', [0, -35, 0], 'weapon', rotation=[0, BLADE_ROLL, 0])      # la lame a sa propre orientation autour du manche
     SH = '#20232e'
     # manche : noir bleuté, bagues, poignée gainée au milieu
     m.cube('weapon', [-1.2, -37.0, -1.2], [2.4, 74.0, 2.4], wood(SH, 0.6, seed=2), density=8)
