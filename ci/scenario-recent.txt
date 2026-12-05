@@ -261,5 +261,18 @@ wait 30
 clearchat
 shot 99zzzo_jajanken_regard_en_haut
 cmd hunter hatsu release
+# Nom de mob visible + étiquettes de Gyo : les lignes s'empilent au-dessus du nom au lieu de le recouvrir
+cmd kill @e[type=!minecraft:player]
+cmd summon minecraft:husk ~ ~ ~5 {NoAI:1b,CustomName:'"Training dummy"',CustomNameVisible:1b}
+cmd hunter nen unlock @e[type=minecraft:husk,limit=1]
+cmd hunter nen level 60
+cmd hunter nen mastery gyo 50
+camera first
+cmd tp @s ~ ~ ~ 0 0
+key key.hxh.gyo
+wait 40
+clearchat
+shot 99zzzp_nom_et_gyo_empiles
+key key.hxh.gyo
 wait 10
 quit

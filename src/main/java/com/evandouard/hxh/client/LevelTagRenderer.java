@@ -94,8 +94,9 @@ public final class LevelTagRenderer {
 
         PoseStack pose = poseStack;
         pose.pushPose();
-        // Au-dessus de la tête, et encore au-dessus si un nom est déjà affiché
-        double y = entity.getBbHeight() + 0.5 + (entity.shouldShowName() && !en ? 0.3 : 0);
+        // Au-dessus de la tête et du nom déjà affiché : les lignes se dessinent vers le bas, donc on monte d'autant que de lignes
+        int lines = (noLevel ? 0 : 1) + (health != null ? 1 : 0) + (durations != null ? 1 : 0) + (aura != null ? 1 : 0);
+        double y = entity.getBbHeight() + 0.5 + (entity.shouldShowName() && !en ? 0.3 : 0) + Math.max(0, lines - 1) * 0.25;
         pose.translate(0, y, 0);
         pose.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
         pose.scale(0.025f, -0.025f, 0.025f);

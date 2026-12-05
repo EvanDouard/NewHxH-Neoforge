@@ -27,3 +27,5 @@
 69500 82300 56 66
 # Ville de Padokea, à l ouest de la Tour Céleste (ébauche)
 53100 28940 68 70
+# Village de l ile de la Baleine (sol plat : le village ne s enfonce plus dans le relief)
+87005 82698 56 66

@@ -51,6 +51,17 @@ public final class WorldMapTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void whaleVillageStandsOnFlatGround(GameTestHelper helper) {
+        // Le sol sous le village est aplani (flats.txt) : plus de village enfoncé dans le relief
+        HxHWorldMap map = HxHWorldMap.get();
+        for (int[] d : new int[][]{{-30, -3}, {40, -3}, {-30, 36}, {40, 36}, {5, 16}}) {
+            double h = map.height(87000 + d[0], 82680 + d[1]);
+            helper.assertTrue(Math.abs(h - 66) < 1.5, "Sol plat sous le village en (" + d[0] + ", " + d[1] + ") : " + h);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 400)
     public static void dimensionGeneratesLandAndSea(GameTestHelper helper) {
         // Le serveur de GameTests n'a pas la dimension : on monte son générateur à la main avec les réglages lus dans les données

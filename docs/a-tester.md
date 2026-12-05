@@ -483,3 +483,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - [ ] Pitou : le bond a des dégâts liés à la hauteur de chute (×1 pour 7 blocs, jusqu'à ×3) ; pas de second bond en l'air (message « il faut avoir les pieds au sol ») ; accroupi + Bond = ruée de ~10 blocs en ligne droite qui défonce le mur devant, avec animation.
 - [ ] Peur : plus de goutte, le corps frissonne (traits bleutés qui vibrent) et de la sueur tombe de la tête. Illumi déguisé en n’importe quelle créature : aucun mob ne l’attaque (sauf s’il les frappe).
 - [ ] Illumi : les gestes de combat (coups, coup de pied, frappe chargée, lancer d'aiguille) se jouent maintenant sur le modèle emprunté. **Non vérifié en jeu** (pas de capture CI).
+
+- Village de l'île de la Baleine : le sol sous le village est aplani (flats.txt), il ne doit plus être enfoncé de 3 blocs sous le terrain.
+- Étiquettes Gyo/En : sur un mob dont le nom est affiché, les lignes (niveau, PV, durées, aura) s'empilent au-dessus du nom sans le chevaucher.
