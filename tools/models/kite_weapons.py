@@ -83,21 +83,50 @@ def scythe():
     m.cube('weapon', [-1.9, 36.0, -1.9], [3.8, 2.6, 3.8], mat(BRASS, 1.05))
     m.cube('weapon', [-2.3, 38.4, -2.3], [4.6, 3.0, 4.6], mat('#2e8f86', 1.0))
     m.cube('weapon', [-1.5, 41.2, -1.5], [3.0, 2.0, 3.0], mat('#2e8f86', 0.8))
-    # le clown (tête ronde, chapeau bleu, cheveux orange, grelot) regarde vers -Z
-    m.cube('weapon', [-3.6, 42.6, -3.6], [7.2, 6.4, 7.2], clown_face, density=10)
-    m.cube('weapon', [-4.0, 43.4, -3.2], [8.0, 4.6, 6.4], mat(WHITE, 0.98))
-    m.cube('weapon', [-3.8, 42.6, -0.6], [7.6, 6.0, 4.6], mat(ORANGE, 1.0, noise=3))         # cheveux derrière
-    m.cube('weapon', [-3.9, 48.6, -3.4], [7.8, 2.0, 7.0], mat(BLUE, 1.0))                    # chapeau
-    m.cube('weapon', [-2.4, 50.4, -2.4], [4.8, 1.8, 4.8], mat(BLUE, 0.9))
-    m.cube('weapon', [-0.9, 52.0, -0.9], [1.8, 1.8, 1.8], mat(YELLOW, 1.0))
-    # lame : arc dans le plan YZ qui part du talon (-35) et revient près du bout avant ; large près du talon, effilée en pointe
-    mid = bezier((0, -35.5, -1.0), (0, 3.0, -40.0), (0, 44.0, -3.0), 32)
-    chain(m, 'blade', mid, (1.5, 0.6), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'), thick=(7.0, 0.7), plane='yz', overlap=0.7)
-    back = bezier((0, -35.5, -3.2), (0, 3.0, -42.6), (0, 44.0, -3.4), 32)
-    chain(m, 'blade', back, (2.2, 0.9), steel('#3a4250', seed=4), thick=(1.5, 0.5), plane='yz', overlap=0.7)
+    # le clown (tête ronde, chapeau bleu, cheveux orange, grelot) regarde vers -Z ; groupe indépendant pour le déplacer
+    m.bone('clown_group', [0, 42, 0], 'weapon')
+    C = 'clown_group'
+    m.cube(C, [-4.3, 40.4, -4.3], [8.6, 2.0, 8.6], mat(WHITE, 0.96))                          # petite collerette
+    m.cube('weapon', [-3.2, 37.0, -3.6], [6.4, 4.8, 1.2], _plate('2'))                         # plaque « 2 » sur le cône
+    m.cube(C, [-3.6, 42.6, -3.6], [7.2, 6.4, 7.2], clown_face, density=10)
+    m.cube(C, [-4.0, 43.4, -3.2], [8.0, 4.6, 6.4], mat(WHITE, 0.98))
+    m.cube(C, [-3.8, 42.6, -0.6], [7.6, 6.0, 4.6], mat(ORANGE, 1.0, noise=3))                 # cheveux derrière
+    m.cube(C, [-3.9, 48.6, -3.4], [7.8, 2.0, 7.0], mat(BLUE, 1.0))                            # chapeau
+    m.cube(C, [-2.4, 50.4, -2.4], [4.8, 1.8, 4.8], mat(BLUE, 0.9))
+    m.cube(C, [-0.9, 52.0, -0.9], [1.8, 1.8, 1.8], mat(YELLOW, 1.0))
+    # lame : grand croissant dans le plan YZ, du talon (-35) jusqu'près du bout avant ; large au tiers, pointe très fine.
+    # Le dos (épine) suit la courbe extérieure ; le corps de lame est décalé vers l'intérieur de la moitié de sa largeur.
+    N = 40
+    back = bezier((0, -35.5, -2.0), (0, 1.0, -46.0), (0, 38.0, -7.0), N)
+
+    def wid(t):
+        return 0.35 + 9.2 * (1 - t) ** 0.85 * min(1.0, 0.25 + 3.2 * t)
+
+    def inward(i):
+        # normale intérieure (vers +Z / côté du manche) de la courbe en i
+        j0, j1 = max(0, i - 1), min(N, i + 1)
+        dy, dz = back[j1][1] - back[j0][1], back[j1][2] - back[j0][2]
+        L = math.hypot(dy, dz) or 1.0
+        return (dz / L, -dy / L)          # (ny, nz) tourné de 90° ; signe vérifié ci-dessous
+    sgn = 1.0 if inward(N // 2)[1] > 0 else -1.0
+    body, edge = [], []
+    for i, (x, y, z) in enumerate(back):
+        t = i / N
+        ny, nz = inward(i)
+        w = wid(t)
+        body.append((0, y + sgn * ny * w / 2, z + sgn * nz * w / 2))
+        edge.append((0, y + sgn * ny * (w - 0.3), z + sgn * nz * (w - 0.3)))
+    for i in range(N):
+        t0, t1 = i / N, (i + 1) / N
+        chain(m, 'blade', body[i:i + 2], (1.3 - 0.8 * t0, 1.3 - 0.8 * t1), steel('#59616f', seed=4),
+              thick=(wid(t0), wid(t1)), plane='yz', overlap=0.6)
+        chain(m, 'blade', edge[i:i + 2], (0.5, 0.4), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'),
+              thick=(0.7 * (1 - t0) + 0.2, 0.7 * (1 - t1) + 0.2), plane='yz', overlap=0.5)
+        chain(m, 'blade', back[i:i + 2], (1.9 - 1.2 * t0, 1.9 - 1.2 * t1), steel('#2c323d', seed=6),
+              thick=(1.1 * (1 - t0) + 0.3, 1.1 * (1 - t1) + 0.3), plane='yz', overlap=0.6)
     for i in (3, 8, 13):                                                                    # rivets du dos
         x, y, z = back[i]
-        m.cube('blade', [-0.6, y - 0.6, z - 1.4], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
+        m.cube('blade', [-0.6, y - 0.6, z - 1.0], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
     # la lame est attachée au talon : elle grandit depuis lui (Silent Waltz)
     std_anims(m, {'loop': False, 'animation_length': 1.4, 'bones': {
         'weapon': {'position': kfs({0: [0, 0, 0], 0.3: [0, 1, 0], 1.3: [0, 0, 0]})},
@@ -173,6 +202,25 @@ def _plate4(ctx):
     tmp = tmp.resize((max(1, int(tmp.width * k)), max(1, int(tmp.height * k))), 3)
     ctx.img.paste(tmp, (int((ctx.w - tmp.width) / 2), int((ctx.h - tmp.height) / 2)), tmp)
     ctx.draw.rectangle([0, 0, ctx.w - 1, ctx.h - 1], outline=rgb('#2a0a14'), width=max(1, ctx.w // 40))
+
+
+def _plate(digit):
+    """Plaque rouge sombre portant un chiffre jaune sur sa face avant (-Z)."""
+    def paint(ctx):
+        from summon_clown import Image_text, FONT
+        from PIL import ImageFont
+        bg = rgb('#5a1424')
+        if ctx.face != 'north':
+            mat(bg, 0.9)(ctx)
+            return
+        ctx.draw.rectangle([0, 0, ctx.w, ctx.h], fill=bg)
+        font = ImageFont.truetype(FONT, int(ctx.h * 0.92))
+        tmp = Image_text(digit, font, rgb('#ffd23a'))
+        k = min(ctx.w * 0.7 / tmp.width, ctx.h * 0.85 / tmp.height)
+        tmp = tmp.resize((max(1, int(tmp.width * k)), max(1, int(tmp.height * k))), 3)
+        ctx.img.paste(tmp, (int((ctx.w - tmp.width) / 2), int((ctx.h - tmp.height) / 2)), tmp)
+        ctx.draw.rectangle([0, 0, ctx.w - 1, ctx.h - 1], outline=rgb('#e8c060'), width=max(1, ctx.w // 20))
+    return paint
 
 
 def _clown_side(ctx):

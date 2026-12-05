@@ -534,3 +534,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Bouclier en main : arrête les flèches et projectiles.
 - Le clown suit le joueur sans saccades quand on court (position interpolée côté client).
 - Icône de l'effet « Arme de Crazy Slot » (plus de texture manquante) ; la fiche Hatsu de Kite décrit les dix armes.
+
+## Faux n°2 (Silent Waltz) : modèle retravaillé
+- Lame en croissant plus large (large au tiers, pointe très fine), tranchant clair, dos sombre, pointe libre qui ne traverse plus le clown.
+- Clown dans son propre groupe (`clown_group`) avec collerette et plaque « 2 » sur le cône ; bones `weapon` et `blade` inchangés (animations intactes).
+- À vérifier en jeu : silhouette en vue de face, de profil, de trois-quarts et de dos ; lame jamais coupée selon l'angle ; manche qui traverse le corps ou non pendant le geste.
