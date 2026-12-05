@@ -74,6 +74,10 @@ public final class SummonTests {
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void zenoDragonFliesToTheTarget(GameTestHelper helper) {
+        // la structure « empty » a des murs barrière : le dragon, qui se pose 8 blocs plus loin, y serait repoussé
+        for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(new net.minecraft.core.BlockPos(-1, 1, -1), new net.minecraft.core.BlockPos(14, 7, 5)))
+            if (helper.getBlockState(q).is(net.minecraft.world.level.block.Blocks.BARRIER))
+                helper.getLevel().setBlock(helper.absolutePos(q), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
         Zombie zeno = CharacterKitTests.husk(helper, 0);
         net.minecraft.world.phys.Vec3 end = zeno.position().add(8, 1, 0);
         NenFx.sprite(helper.getLevel(), NenFx.Sprite.DRAGON, zeno, end, 2.6f, NenFx.GOLD, 16);
