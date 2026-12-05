@@ -48,6 +48,11 @@ final class KiteWeapons3D {
         Mesh3D.Ctx m = NenFxClient.mesh(c);
         Vec3 right = fwd.cross(new Vec3(0, 1, 0));
         right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+        if (!self) { // à la troisième personne : tenue de côté et pointée vers l'extérieur, pour ne pas disparaître derrière le corps
+            at = at.add(right.scale(0.22 * s / 0.55f)).add(0, 0.12, 0);
+            fwd = fwd.add(right.scale(0.7)).normalize();
+            right = fwd.cross(new Vec3(0, 1, 0)).normalize();
+        }
         Vec3 up = right.cross(fwd).normalize();
         Frame f = new Frame(at, right, up, fwd, s);
         switch (weapon) {

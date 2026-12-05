@@ -315,6 +315,7 @@ cmd hunter hatsu cast
 wait 20
 clearchat
 shot 99zzzs_kite_arme_en_main_subjective
+cmd effect clear @s
 cmd effect give @s hxh:kite_weapon infinite 4 true
 wait 10
 clearchat
