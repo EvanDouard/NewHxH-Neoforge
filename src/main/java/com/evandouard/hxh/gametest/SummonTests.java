@@ -78,7 +78,8 @@ public final class SummonTests {
         net.minecraft.world.phys.Vec3 end = zeno.position().add(8, 1, 0);
         NenFx.sprite(helper.getLevel(), NenFx.Sprite.DRAGON, zeno, end, 2.6f, NenFx.GOLD, 16);
         NenSummonEntity d = helper.getLevel().getEntitiesOfClass(NenSummonEntity.class, zeno.getBoundingBox().inflate(12),
-                s -> s.model().equals(NenSummons.DRAGON)).stream().findFirst().orElse(null);
+                s -> s.model().equals(NenSummons.DRAGON)).stream()
+                .min(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(zeno))).orElse(null); // le sien, pas celui d'un test voisin
         helper.assertTrue(d != null, "Le dragon apparaît");
         helper.runAfterDelay(9, () -> {
             helper.assertTrue(d.position().distanceTo(end) < 1.0, "Il est arrivé sur la cible : " + d.position().distanceTo(end));
