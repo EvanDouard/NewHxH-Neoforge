@@ -86,8 +86,6 @@ public final class SummonTests {
                 .min(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(zeno))).orElse(null); // le sien, pas celui d'un test voisin
         helper.assertTrue(d != null, "Le dragon apparaît");
         helper.runAfterDelay(12, () -> {
-            com.evandouard.hxh.HxHMod.LOGGER.info("DIAGDRAGON pos={} end={} zeno={} age={} removed={} anchor={} noGrav={} onGround={}", d.position(), end, zeno.position(),
-                    d.age(), d.isRemoved(), d.anchor(), d.isNoGravity(), d.onGround());
             helper.assertTrue(d.position().distanceTo(end) < 1.0, "Il est arrivé sur la cible : " + d.position().distanceTo(end));
             helper.succeed();
         });

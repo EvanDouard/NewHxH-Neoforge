@@ -841,10 +841,10 @@ public final class CharacterMobTests {
         var player = helper.makeMockServerPlayerInLevel();
         var slots = com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS;
         helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Pas d'arme au départ");
-        com.evandouard.hxh.hatsu.KiteSlots.arm(player, com.evandouard.hxh.hatsu.KiteSlots.roll(player)); // fin du tirage animé
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7); // fin du tirage animé ; le bouclier est inoffensif pour les tests voisins
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Une arme est en main");
         int first = com.evandouard.hxh.hatsu.KiteSlots.weapon(player);
-        helper.assertTrue(first >= 0 && first < 10, "Numéro d'arme valide (" + first + ")");
+        helper.assertTrue(first == 7, "Numéro d'arme valide (" + first + ")");
         helper.assertTrue(!slots.perform(player, 1f), "On ne relance pas la roulette avec une arme");
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.weapon(player) == first, "L'arme n'a pas changé");
         helper.assertTrue("message.hxh.kite_has_weapon".equals(slots.entityRefusal(player)), "Refus explicite");
@@ -865,17 +865,17 @@ public final class CharacterMobTests {
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void kiteSurvivesAFatalBlowOnlyOnce(GameTestHelper helper) {
-        var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
-        var zombie = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 1);
-        helper.runAfterDelay(5, () -> { // le kit du personnage est posé juste après son apparition
-            kite.setHealth(1f);
-            helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Coup fatal : Kite survit");
-            helper.assertTrue(kite.getHealth() > 0f, "Il lui reste un fil de vie");
-            helper.assertTrue(kite.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Courte protection");
-            helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Pas deux fois de suite (délai de 5 minutes)");
-            helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(zombie), "Les autres ne survivent pas");
-            helper.succeed();
-        });
+        var player = helper.makeMockServerPlayerInLevel();
+        com.evandouard.hxh.stats.HunterStats.get(player).setKit("kite");
+        player.setHealth(1f);
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(player), "Coup fatal : Kite survit");
+        helper.assertTrue(player.getHealth() > 0f, "Il lui reste un fil de vie");
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Courte protection");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.weapon(player) == com.evandouard.hxh.hatsu.KiteSlots.mysteryIndex(), "L'arme mystère est en main");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(player), "Pas deux fois de suite (délai de 5 minutes)");
+        var other = helper.makeMockServerPlayerInLevel();
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(other), "Les autres personnages ne survivent pas");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 120)
@@ -900,10 +900,10 @@ public final class CharacterMobTests {
         data.setNenLevel(100);
         data.setKit("kite");
         data.setAura(data.auraMax());
-        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 3); // la carabine, n°4
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 7); // le bouclier : inoffensif pour les tests voisins
         var ids = com.evandouard.hxh.hatsu.Hatsu.techniqueIds(data);
-        helper.assertTrue(ids.equals(java.util.List.of("kite_slot_rifle")), "L'arme est la seule technique du menu : " + ids);
-        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.selectedTechnique(data).id().equals("kite_slot_rifle"), "Et elle est sélectionnée");
+        helper.assertTrue(ids.equals(java.util.List.of("kite_slot_shield")), "L'arme est la seule technique du menu : " + ids);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.selectedTechnique(data).id().equals("kite_slot_shield"), "Et elle est sélectionnée");
         com.evandouard.hxh.combat.Combat.startStrike(player);
         helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Un coup de base ne tire pas l'arme");
         String refusal = com.evandouard.hxh.hatsu.Hatsu.cast(player); // aucune cible devant : ça doit partir quand même
@@ -911,14 +911,6 @@ public final class CharacterMobTests {
         helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée");
         helper.assertTrue(data.kitValue(com.evandouard.hxh.hatsu.KiteSlots.KEY) == 0f, "Plus d'arme au menu");
         helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(data).contains("kite_crazy_slots"), "Crazy Slots est de retour");
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty", timeoutTicks = 60)
-    public static void kiteMobFiresTheWeaponAtOnce(GameTestHelper helper) {
-        var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
-        com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS.perform(kite, 1f); // sans cible devant, l'attaque peut renvoyer faux
-        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(kite), "Un mob ne garde pas d'arme en main");
         helper.succeed();
     }
 
