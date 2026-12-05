@@ -31,6 +31,8 @@ public final class Hatsu {
 
     /** Menu des pouvoirs : techniques du personnage, puis les coups de base (toujours là, même sans Nen). */
     public static java.util.List<String> techniqueIds(HunterData data) {
+        String held = KiteSlots.heldId(data); // arme de Crazy Slot en main : c'est la seule technique, jusqu'à ce qu'on la lance
+        if (held != null) return java.util.List.of(held);
         HatsuKit kit = kitOf(data);
         java.util.List<String> ids = new java.util.ArrayList<>();
         if (kit != null) ids.addAll(kit.techniques());
@@ -202,9 +204,7 @@ public final class Hatsu {
     public static String castTechnique(LivingEntity entity, @Nullable Technique technique) {
         HunterData data = HunterStats.get(entity);
         if (technique == null) return "message.hxh.hatsu_none";
-        // Arme de Crazy Slot en main : la touche de technique ne sert qu'à s'en servir
         if (KiteSlots.spinning(entity)) return "message.hxh.kite_spinning";
-        if (KiteSlots.armed(entity)) return KiteSlots.fire(entity) ? null : "message.hxh.hatsu_missed";
         // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
         if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";
         // corps de Pitou animé par Terpsichora : plus aucun Hatsu
@@ -248,6 +248,7 @@ public final class Hatsu {
         // Raté ou pas, l'aura et la recharge partent : lancer dans le vide a un prix
         boolean hit = technique.perform(entity, powerFor(entity, data, technique));
         TechniqueAccents.play(technique, entity, hit); // la touche visuelle propre à la technique
+        KiteSlots.afterCast(entity, technique); // technique-arme de Crazy Slot : lancée, donc consommée (touchée ou non)
         if (technique.isBase() && entity instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.evandouard.hxh.quest.QuestManager.onBaseStrike(sp);
         }

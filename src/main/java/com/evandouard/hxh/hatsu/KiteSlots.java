@@ -100,6 +100,12 @@ public final class KiteSlots {
             new Weapon(10, new Kinds.Burst("kite_slot_bazooka", CONJURER, 0, 0, 28, 1, 1, 18f, List.of(), new Look(Style.ORB, 0xFFFF8A2A, 1.4f),
                     SoundEvents.GENERIC_EXPLODE.value()), false));
 
+    static {
+        for (Weapon w : WEAPONS) Techniques.register(w.attack()); // chaque arme est une technique du menu tant qu'elle est en main
+    }
+
+    /** Valeur de ressource du personnage (synchronisée au client) : numéro d'arme en main + 1, 0 sans arme. */
+    public static final String KEY = "kite_weapon";
     static final String SLOT_TAG = "hxh_kite_slot";
 
     public static boolean armed(LivingEntity e) {
@@ -126,7 +132,7 @@ public final class KiteSlots {
 
     /** Remet à zéro tirage et arme en main (tests, ou changement de kit). */
     public static void reset(LivingEntity e) {
-        e.removeEffect(ModEffects.KITE_WEAPON);
+        clearWeapon(e);
         e.getPersistentData().remove(SPIN_PICK);
         e.getPersistentData().remove(SPIN_END);
     }
@@ -203,7 +209,7 @@ public final class KiteSlots {
         d.putLong(SURVIVE_AT, now);
         e.setHealth(4f);
         e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false, false));
-        e.removeEffect(ModEffects.KITE_WEAPON);
+        clearWeapon(e);
         d.remove(SPIN_PICK);
         d.remove(SPIN_END);
         NenFx.flare(e, 2f, 0xFFFFD84A);
@@ -238,17 +244,41 @@ public final class KiteSlots {
                 }
     }
 
+    /** Identifiant de la technique-arme en main d'après les données (client comme serveur), ou null. */
+    @org.jetbrains.annotations.Nullable
+    public static String heldId(com.evandouard.hxh.data.HunterData data) {
+        int v = (int) data.kitValue(KEY);
+        return v > 0 && v <= WEAPONS.size() ? WEAPONS.get(v - 1).attack().id() : null;
+    }
+
+    /** Après le lancement de la technique-arme : elle est consommée, le menu retrouve Crazy Slots. */
+    public static void afterCast(LivingEntity e, Technique t) {
+        int n = weapon(e);
+        if (n < 0 || WEAPONS.get(n).attack() != t) return;
+        clearWeapon(e);
+        NenFx.flare(e, 0.6f, 0xFFFF6FB5);
+        Hatsu.select(e, Characters.KITE_CRAZY_SLOTS.id());
+    }
+
+    private static void clearWeapon(LivingEntity e) {
+        e.removeEffect(ModEffects.KITE_WEAPON);
+        com.evandouard.hxh.stats.HunterStats.get(e).setKitValue(KEY, 0f);
+    }
+
     /** Met l'arme {@code n} en main : elle y reste jusqu'à ce qu'on s'en serve. */
     public static void arm(LivingEntity kite, int n) {
+        var data = com.evandouard.hxh.stats.HunterStats.get(kite);
+        data.setKitValue(KEY, n + 1);
+        data.setSelected(0); // le menu ne contient plus que l'arme
         kite.addEffect(new MobEffectInstance(ModEffects.KITE_WEAPON, MobEffectInstance.INFINITE_DURATION, n, false, false, false));
         if (kite instanceof Player p) kite.getPersistentData().putInt(SLOT_TAG, p.getInventory().selected);
     }
 
-    /** Se sert de l'arme (et la consomme). @return false s'il n'y en a pas */
+    /** Se sert aussitôt de l'arme (mobs) en la consommant. @return false s'il n'y en a pas */
     public static boolean fire(LivingEntity kite) {
         int n = weapon(kite);
-        if (n < 0) return false; // pas d'arme (ou tirage en cours : le geste est avalé)
-        kite.removeEffect(ModEffects.KITE_WEAPON);
+        if (n < 0) return false;
+        clearWeapon(kite);
         WEAPONS.get(n).attack().perform(kite, 1f);
         NenFx.flare(kite, 0.6f, 0xFFFF6FB5);
         return true;
@@ -280,12 +310,14 @@ public final class KiteSlots {
             Player p = e.getEntity();
             if (!locked(p)) return;
             e.setCanceled(true);
-            if (!p.level().isClientSide) fire(p);
+            warn(p); // pas de coup de poing : la technique-arme se lance à la touche de technique
         });
         // Pas de changement d'outil : la case de la barre reste celle où l'arme est sortie
         bus.addListener(PlayerTickEvent.Post.class, e -> {
             if (!(e.getEntity() instanceof ServerPlayer sp)) return;
             if (spinning(sp)) tickSpin(sp);
+            if (!armed(sp) && com.evandouard.hxh.stats.HunterStats.get(sp).kitValue(KEY) > 0) // mort ou effet perdu : plus d'arme au menu
+                com.evandouard.hxh.stats.HunterStats.get(sp).setKitValue(KEY, 0f);
             if (!locked(sp)) {
                 if (sp.getPersistentData().contains(SLOT_TAG)) sp.getPersistentData().remove(SLOT_TAG);
                 return;

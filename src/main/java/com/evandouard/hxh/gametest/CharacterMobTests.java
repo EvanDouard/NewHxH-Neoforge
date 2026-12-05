@@ -891,14 +891,26 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
-    public static void kiteWeaponReplacesBasicAttackAndTechniqueKey(GameTestHelper helper) {
+    public static void kiteWeaponIsTheOnlyTechniqueAndCastsWithoutTarget(GameTestHelper helper) {
         var player = helper.makeMockServerPlayerInLevel();
-        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 1);
+        var data = com.evandouard.hxh.stats.HunterStats.get(player);
+        data.setNenType(com.evandouard.hxh.data.NenType.CONJURER);
+        com.evandouard.hxh.nen.NenModes.unlock(player);
+        data.setNenRevealed(true);
+        data.setNenLevel(100);
+        data.setKit("kite");
+        data.setAura(data.auraMax());
+        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 3); // la carabine, n°4
+        var ids = com.evandouard.hxh.hatsu.Hatsu.techniqueIds(data);
+        helper.assertTrue(ids.equals(java.util.List.of("kite_slot_rifle")), "L'arme est la seule technique du menu : " + ids);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.selectedTechnique(data).id().equals("kite_slot_rifle"), "Et elle est sélectionnée");
         com.evandouard.hxh.combat.Combat.startStrike(player);
-        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Le coup de base tire l'arme au lieu de frapper");
-        com.evandouard.hxh.hatsu.KiteSlots.arm(player, 3);
-        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.castTechnique(player, com.evandouard.hxh.hatsu.Characters.KITE_CRAZY_SLOTS) == null, "La touche de technique tire l'arme");
-        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée par la touche de technique");
+        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Un coup de base ne tire pas l'arme");
+        String refusal = com.evandouard.hxh.hatsu.Hatsu.cast(player); // aucune cible devant : ça doit partir quand même
+        helper.assertTrue(refusal == null, "La touche de technique la lance sans cible : " + refusal);
+        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.armed(player), "Arme consommée");
+        helper.assertTrue(data.kitValue(com.evandouard.hxh.hatsu.KiteSlots.KEY) == 0f, "Plus d'arme au menu");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.techniqueIds(data).contains("kite_crazy_slots"), "Crazy Slots est de retour");
         helper.succeed();
     }
 

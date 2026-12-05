@@ -504,3 +504,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - N°2 faux = Silent Waltz : 15 blocs à 360°, gros dégâts, coupe troncs et feuilles (80 blocs max). N°3 massue : coup lourd + onde de choc. N°4 fusil : 3 tirs à 64 blocs.
 - Numéro mystère : plus dans le tirage normal ; sort seulement quand un coup fatal frappe Kite (il survit à 2 cœurs, 3 s de protection, arme mystère en main, une fois toutes les 5 min).
 - Pas encore fait : zoom/réticule du fusil, posture et grossissement de la faux, dispersion au mouvement.
+
+### Crazy Slot : l'arme est une technique du menu (remplace la règle « frapper pour tirer »)
+- Quand le tirage finit, le menu de techniques ne contient plus que l'arme (nom + description propres). Touche de technique = elle part, à tout moment, sans cible (carabine/arc/bazooka vers la visée, faux autour de toi). Elle est consommée même à vide, et Crazy Slots revient au menu.
+- Plus aucun coup de base, clic sur mob ou frappe chargée tant qu'elle est en main ; minage, pose et changement d'outil bloqués aussi.
