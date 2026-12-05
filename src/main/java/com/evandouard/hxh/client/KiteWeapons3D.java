@@ -37,8 +37,8 @@ final class KiteWeapons3D {
         Vec3 at;
         float s;
         if (self) {
-            at = NenFxClient.handOnScreen(c, 0.5, -0.38);
-            s = 0.55f * NenFxClient.handScale(c);
+            at = NenFxClient.handOnScreen(c, 0.42, -0.5);
+            s = 0.4f * NenFxClient.handScale(c);
         } else {
             at = NenFxClient.hand(e, c.pt).add(0, 0.1, 0);
             s = 0.55f * Math.max(0.6f, e.getBbHeight() / 1.8f);
