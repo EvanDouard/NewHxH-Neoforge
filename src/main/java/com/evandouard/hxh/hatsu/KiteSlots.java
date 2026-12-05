@@ -124,6 +124,13 @@ public final class KiteSlots {
         return 0;
     }
 
+    /** Remet à zéro tirage et arme en main (tests, ou changement de kit). */
+    public static void reset(LivingEntity e) {
+        e.removeEffect(ModEffects.KITE_WEAPON);
+        e.getPersistentData().remove(SPIN_PICK);
+        e.getPersistentData().remove(SPIN_END);
+    }
+
     /** Le clown fait tourner la roulette : le résultat est déjà choisi, l'arme n'arrive qu'à la fin du tirage. */
     public static boolean spinning(LivingEntity e) {
         return e.getPersistentData().contains(SPIN_PICK);

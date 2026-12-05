@@ -77,6 +77,7 @@ public final class PlayerCastAuditTests {
                     String refusal = Hatsu.cast(player);
                     Hatsu.releaseCast(player);
                     NenTasks.flushForTests();
+                    com.evandouard.hxh.hatsu.KiteSlots.reset(player); // Crazy Slot laisse un tirage en cours : on le vide pour la technique suivante
                     result = refusal == null ? "lancée" : refusal;
                     if (refusal != null && ALLOWED.stream().noneMatch(refusal::startsWith))
                         failures.add(kit.id() + "/" + id + " : refus inattendu " + refusal);

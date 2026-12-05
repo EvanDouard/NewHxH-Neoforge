@@ -866,14 +866,16 @@ public final class CharacterMobTests {
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void kiteSurvivesAFatalBlowOnlyOnce(GameTestHelper helper) {
         var kite = helper.spawn(ModEntities.KITE.get(), 1, 1, 1);
-        kite.setHealth(1f);
-        helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Coup fatal : Kite survit");
-        helper.assertTrue(kite.getHealth() > 0f, "Il lui reste un fil de vie");
-        helper.assertTrue(kite.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Courte protection");
-        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Pas deux fois de suite (délai de 5 minutes)");
         var zombie = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 1, 1);
-        helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(zombie), "Les autres ne survivent pas");
-        helper.succeed();
+        helper.runAfterDelay(5, () -> { // le kit du personnage est posé juste après son apparition
+            kite.setHealth(1f);
+            helper.assertTrue(com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Coup fatal : Kite survit");
+            helper.assertTrue(kite.getHealth() > 0f, "Il lui reste un fil de vie");
+            helper.assertTrue(kite.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Courte protection");
+            helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(kite), "Pas deux fois de suite (délai de 5 minutes)");
+            helper.assertTrue(!com.evandouard.hxh.hatsu.KiteSlots.surviveFatal(zombie), "Les autres ne survivent pas");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 120)
