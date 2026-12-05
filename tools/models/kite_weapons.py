@@ -109,24 +109,29 @@ def scythe():
         L = math.hypot(dy, dz) or 1.0
         return (dz / L, -dy / L)          # (ny, nz) tourné de 90° ; signe vérifié ci-dessous
     sgn = 1.0 if inward(N // 2)[1] > 0 else -1.0
-    body, edge = [], []
+    body, edge, rib, spine = [], [], [], []
     for i, (x, y, z) in enumerate(back):
         t = i / N
         ny, nz = inward(i)
         w = wid(t)
-        body.append((0, y + sgn * ny * w / 2, z + sgn * nz * w / 2))
-        edge.append((0, y + sgn * ny * (w - 0.3), z + sgn * nz * (w - 0.3)))
+        xo = 7.0 * math.sin(math.pi * t) ** 1.2          # la lame sort aussi du plan : elle se déploie en profondeur
+        body.append((xo, y + sgn * ny * w / 2, z + sgn * nz * w / 2))
+        edge.append((xo, y + sgn * ny * (w - 0.3), z + sgn * nz * (w - 0.3)))
+        rib.append((xo, y + sgn * ny * w * 0.55, z + sgn * nz * w * 0.55))
+        spine.append((xo, y, z))
     for i in range(N):
         t0, t1 = i / N, (i + 1) / N
         chain(m, 'blade', body[i:i + 2], (1.3 - 0.8 * t0, 1.3 - 0.8 * t1), steel('#59616f', seed=4),
               thick=(wid(t0), wid(t1)), plane='yz', overlap=0.6)
         chain(m, 'blade', edge[i:i + 2], (0.5, 0.4), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'),
               thick=(0.7 * (1 - t0) + 0.2, 0.7 * (1 - t1) + 0.2), plane='yz', overlap=0.5)
-        chain(m, 'blade', back[i:i + 2], (1.9 - 1.2 * t0, 1.9 - 1.2 * t1), steel('#2c323d', seed=6),
+        chain(m, 'blade', rib[i:i + 2], (2.3 - 1.6 * t0, 2.3 - 1.6 * t1), steel('#7a8494', seed=8),
+              thick=(1.0 * (1 - t0) + 0.2, 1.0 * (1 - t1) + 0.2), plane='yz', overlap=0.6)
+        chain(m, 'blade', spine[i:i + 2], (1.9 - 1.2 * t0, 1.9 - 1.2 * t1), steel('#2c323d', seed=6),
               thick=(1.1 * (1 - t0) + 0.3, 1.1 * (1 - t1) + 0.3), plane='yz', overlap=0.6)
     for i in (3, 8, 13):                                                                    # rivets du dos
-        x, y, z = back[i]
-        m.cube('blade', [-0.6, y - 0.6, z - 1.0], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
+        x, y, z = spine[i]
+        m.cube('blade', [x - 0.6, y - 0.6, z - 1.0], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
     # la lame est attachée au talon : elle grandit depuis lui (Silent Waltz)
     std_anims(m, {'loop': False, 'animation_length': 1.4, 'bones': {
         'weapon': {'position': kfs({0: [0, 0, 0], 0.3: [0, 1, 0], 1.3: [0, 0, 0]})},

@@ -338,6 +338,14 @@ cmd hunter crazyslot 2
 wait 70
 clearchat
 shot 99zzzt02_kite_arme_2_faux_troisieme_personne
+camera front
+wait 6
+clearchat
+shot 99zzzt02e_kite_arme_2_faux_face_profondeur
+camera back
+wait 6
+clearchat
+shot 99zzzt02f_kite_arme_2_faux_dos_profondeur
 camera first
 wait 6
 clearchat

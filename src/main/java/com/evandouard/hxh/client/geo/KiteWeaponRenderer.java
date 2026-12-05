@@ -23,7 +23,11 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
      * ({@code CombatAnimClient.held}) : inclinaison dans le monde = cet angle + l'élévation du bras vers l'avant.
      * 0 : l'arme pointe vers l'avant ; 90 : debout, le devant du modèle vers l'avant.
      */
-    private static final float[] TILT = {19.5f, 58.6f, 30f, 22f, 14.5f, 0f, 19.5f, 33f, 34.5f, 64f};
+    private static final float[] TILT = {19.5f, 138f, 30f, 22f, 14.5f, 0f, 19.5f, 33f, 34.5f, 64f};
+    /** Lacet (degrés) autour de l'axe vertical de la main : négatif = le bout de l'arme part vers l'intérieur. */
+    private static final float[] YAW = {0, -38f, 0, 0, 0, 0, 0, 0, 0, 0};
+    /** Décalage de l'arme le long de son axe (px du modèle) : la faux est tenue au tiers de son manche, côté lame. */
+    private static final float[] SLIDE = {0, 14f, 0, 0, 0, 0, 0, 0, 0, 0};
     /** Décalage dans le repère de la main (blocs) : x vers l'extérieur, y vers l'avant, z vers l'épaule. */
     private static final float[][] SHIFT = {
             {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0.02f, 0.05f}, {0, 0, 0}, {0, 0.05f, 0}, {0, 0, 0}, {0, 0.1f, 0.05f}, {0, 0, 0}, {0.10f, 0.04f, 0.80f}};
@@ -46,8 +50,10 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
                 // repère de la main : +Y de l'objet va vers l'avant ; X de 90° le met debout, l'avant du modèle vers l'avant
                 ps.translate(SHIFT[i][0], SHIFT[i][1], SHIFT[i][2]);
+                ps.mulPose(Axis.ZP.rotationDegrees(YAW[i]));
                 ps.mulPose(Axis.XP.rotationDegrees(TILT[i]));
                 ps.scale(s, s, s);
+                ps.translate(0.0, SLIDE[i] / 16f, 0.0);
             }
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
                 ps.translate(0.0, GUN[i] ? 0.02 : 0.12, 0.0);
