@@ -109,7 +109,16 @@ public class NenSummonEntity extends Entity implements GeoEntity {
     /** Joue un geste ({@link #ACTIONS}) chez tous les clients qui la voient. */
     public void act(String action) {
         if (age < 3) actLater(action, 3 - age);
-        else triggerAnim("action", action);
+        else trigger(action);
+    }
+
+    /** Envoie le geste aux clients ; un joueur factice (tests) ou une connexion sans réseau le refuse : on l'ignore. */
+    private void trigger(String action) {
+        try {
+            triggerAnim("action", action);
+        } catch (UnsupportedOperationException ex) {
+            // pas de client à qui l'envoyer
+        }
     }
 
     /** Joue un geste dans {@code delay} ticks. */
@@ -177,7 +186,7 @@ public class NenSummonEntity extends Entity implements GeoEntity {
             boolean lost = entityData.get(FOLLOW) >= 0 && (f == null || !f.isAlive());
             if (model().equals("bomb")) setLabel(String.valueOf(Math.max(0, (life() - age + 19) / 20)));
             if (pending != null && age >= pendingAt) {
-                triggerAnim("action", pending);
+                trigger(pending);
                 pending = null;
             }
             if (age >= life() || lost) discard();
