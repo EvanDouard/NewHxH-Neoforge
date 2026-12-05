@@ -283,7 +283,7 @@ public final class CharacterMobTests {
 
     @GameTest(template = "empty", timeoutTicks = 40, batch = "isolated_leorio_charged")
     public static void leorioChargedPunchChargesThenStrikesOnRelease(GameTestHelper helper) {
-        var leorio = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var leorio = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 1, 1, 1);
         leorio.setNoAi(true);
         leorio.setYRot(0f); leorio.setXRot(0f); leorio.setYHeadRot(0f);
         var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 5);
