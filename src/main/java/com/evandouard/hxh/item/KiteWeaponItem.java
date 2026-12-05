@@ -23,10 +23,10 @@ import java.util.function.Consumer;
 public class KiteWeaponItem extends Item implements GeoItem {
     /** Noms des dix armes, dans l'ordre de {@code KiteSlots.WEAPONS} (modèles {@code summon_kw_<nom>}). */
     public static final String[] NAMES = {"scepter", "scythe", "mace", "rifle", "sword", "bow", "mystery", "shield", "hammer", "bazooka"};
-    public static final String CONTROLLER = "main";
+    public static final String CONTROLLER = "action";
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private static final RawAnimation APPEAR = RawAnimation.begin().thenPlay("appear").thenLoop("idle");
-    private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack").thenLoop("idle");
+    private static final RawAnimation APPEAR = RawAnimation.begin().thenPlay("appear");
+    private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final int index;
@@ -61,7 +61,9 @@ public class KiteWeaponItem extends Item implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<KiteWeaponItem>(this, CONTROLLER, 2, state -> state.setAndContinue(IDLE))
+        // « base » : l'arme flotte doucement ; « action » : gestes déclenchés par le serveur (la prédicat s'arrête pour les laisser jouer)
+        controllers.add(new AnimationController<KiteWeaponItem>(this, "base", 0, state -> state.setAndContinue(IDLE)));
+        controllers.add(new AnimationController<KiteWeaponItem>(this, CONTROLLER, 2, state -> software.bernie.geckolib.animation.PlayState.STOP)
                 .triggerableAnim("appear", APPEAR).triggerableAnim("attack", ATTACK));
     }
 

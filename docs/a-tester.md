@@ -514,3 +514,10 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Tirage : le clown (jester rose et bleu, bouche articulée, langue, roulette à 10 secteurs numérotés) apparaît devant et à gauche de Kite, tourné vers lui ; la roulette tourne puis s'arrête sur le numéro tiré (animations `roll_1` à `roll_10`), il s'efface en fondu après le résultat.
 - Arme : un modèle 3D animé dans la main droite (`Anchor.HAND`), joue `appear` à la matérialisation, `idle` en attendant, `attack` quand la technique part, puis s'efface. Remplace le dessin procédural (`KiteWeapons3D` supprimé).
 - À vérifier en jeu : alignement de la roulette sur le bon numéro, placement/échelle de chaque arme en vue subjective et à la 3e personne (la main n'est pas animée : l'arme flotte à droite du corps), taille du clown par rapport à Kite, geste `attack` de chaque arme.
+
+### Crazy Slots : armes en vrais objets tenus en main (remplace les armes « invoquées » devant le joueur)
+- `/hunter crazyslot N` (N de 1 à 10, op) : lance toute la technique (clown, roulette, arme en main) avec le numéro N tiré d'office ; repart de zéro à chaque appel.
+- L'arme est un objet GeckoLib (`kite_<nom>`) qui prend la place de l'objet tenu ; l'objet d'avant revient dans la même case après l'usage (ou tombe à la mort). Elle ne se jette pas, ne se déplace pas, ne se range pas.
+- Usage, au choix : touche de technique, clic droit, et — corps à corps (n°1, 2, 3, 5, 7, 8, 9) — frapper un mob avec. Armes à distance (n°4 carabine, 6 arc, 10 bazooka) : touche ou clic droit. Dans tous les cas l'arme est perdue (même si ça rate), son geste d'attaque se joue (≈ 1 s) puis l'objet d'avant revient.
+- Clown : la bouche s'ouvre en grand, un tambour de chiffres jaunes défile et s'arrête sur le numéro tiré (une animation `roll_N` par numéro).
+- À vérifier en jeu : position/inclinaison de chaque arme à la 3e personne et à la 1re, geste d'attaque de chaque arme (et que le bras du joueur ne donne qu'un coup de bras générique), lisibilité du numéro dans la bouche, qu'aucun objet ne se perd (mort, déconnexion pendant le tirage, inventaire plein).

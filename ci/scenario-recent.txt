@@ -327,7 +327,7 @@ wait 70
 clearchat
 shot 99zzzt01_kite_arme_1_sceptre_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt01c_kite_arme_1_sceptre_attaque
 wait 60
@@ -341,7 +341,7 @@ clearchat
 shot 99zzzt02b_kite_arme_2_faux_subjective
 camera front
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt02c_kite_arme_2_faux_attaque
 wait 60
@@ -350,7 +350,7 @@ wait 70
 clearchat
 shot 99zzzt03_kite_arme_3_massue_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt03c_kite_arme_3_massue_attaque
 wait 60
@@ -364,7 +364,7 @@ clearchat
 shot 99zzzt04b_kite_arme_4_carabine_subjective
 camera front
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt04c_kite_arme_4_carabine_attaque
 wait 60
@@ -373,7 +373,7 @@ wait 70
 clearchat
 shot 99zzzt05_kite_arme_5_epee_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt05c_kite_arme_5_epee_attaque
 wait 60
@@ -382,7 +382,7 @@ wait 70
 clearchat
 shot 99zzzt06_kite_arme_6_arc_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt06c_kite_arme_6_arc_attaque
 wait 60
@@ -391,7 +391,7 @@ wait 70
 clearchat
 shot 99zzzt07_kite_arme_7_mystere_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt07c_kite_arme_7_mystere_attaque
 wait 60
@@ -400,7 +400,7 @@ wait 70
 clearchat
 shot 99zzzt08_kite_arme_8_bouclier_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt08c_kite_arme_8_bouclier_attaque
 wait 60
@@ -409,7 +409,7 @@ wait 70
 clearchat
 shot 99zzzt09_kite_arme_9_marteau_troisieme_personne
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt09c_kite_arme_9_marteau_attaque
 wait 60
@@ -423,7 +423,7 @@ clearchat
 shot 99zzzt10b_kite_arme_10_bazooka_subjective
 camera front
 cmd hunter hatsu cast
-wait 7
+wait 4
 clearchat
 shot 99zzzt10c_kite_arme_10_bazooka_attaque
 wait 60
