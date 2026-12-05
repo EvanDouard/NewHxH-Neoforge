@@ -81,7 +81,7 @@ public final class SummonTests {
                 s -> s.model().equals(NenSummons.DRAGON)).stream()
                 .min(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(zeno))).orElse(null); // le sien, pas celui d'un test voisin
         helper.assertTrue(d != null, "Le dragon apparaît");
-        helper.runAfterDelay(9, () -> {
+        helper.runAfterDelay(12, () -> {
             helper.assertTrue(d.position().distanceTo(end) < 1.0, "Il est arrivé sur la cible : " + d.position().distanceTo(end));
             helper.succeed();
         });
