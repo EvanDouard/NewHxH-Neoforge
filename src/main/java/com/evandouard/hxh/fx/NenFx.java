@@ -89,7 +89,9 @@ public final class NenFx {
         /** Bulle de Killua (Faster ! Faster !) : sphère bleue fixe au point où elle a été ouverte. */
         TIME_SPHERE,
         /** Poing électrique de Killua : une boule de foudre crépitante dans la main (façon Chidori), arcs jaillissant vers l'avant. */
-        SHIDORI
+        SHIDORI,
+        /** Jajanken ultime : sphère blanche éblouissante qui s'étend très vite jusqu'au rayon de l'explosion puis disparaît. Taille = rayon. */
+        BLAST_SPHERE
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -278,6 +280,11 @@ public final class NenFx {
         send(level, Kind.SLASH, null, null, at, size, color, 7);
     }
 
+    /** Sphère blanche éblouissante qui précède la déflagration du Jajanken ultime (8 ticks). */
+    public static void blastSphereAt(ServerLevel level, Vec3 at, float radius) {
+        send(level, Kind.BLAST_SPHERE, null, null, at, radius, 0xFFFFFFFF, 8);
+    }
+
     public static void shockwaveAt(ServerLevel level, Vec3 at, float radius, int color) {
         send(level, Kind.SHOCKWAVE, null, null, at, radius, color, 14);
     }
@@ -304,6 +311,11 @@ public final class NenFx {
     /** Efface seulement les effets visuels en cours du lanceur (sans renvoyer ses invocations). */
     public static void clearFx(LivingEntity entity) {
         if (entity.level() instanceof ServerLevel s) send(s, Kind.CLEAR, entity, null, entity.position(), 1f, 0, 1);
+    }
+
+    /** Retire sur-le-champ les chaînes de ce lanceur (Chain Jail lancée, évadée ou relâchée). */
+    public static void clearChains(Entity owner) {
+        if (owner.level() instanceof ServerLevel s) send(s, Kind.CLEAR, owner, null, owner.position(), 3f, 0, 1);
     }
 
     public static void clear(LivingEntity caster) {

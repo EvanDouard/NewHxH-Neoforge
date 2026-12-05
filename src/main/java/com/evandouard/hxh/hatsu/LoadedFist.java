@@ -24,7 +24,7 @@ public final class LoadedFist {
     public static final int TICKS = 200;
     /** Paralysie de la cible touchée (2 s) et dégâts de la décharge. */
     public static final int PARALYSIS_TICKS = 40;
-    public static final float DISCHARGE_DAMAGE = 6f;
+    public static final float DISCHARGE_DAMAGE = 24f;
 
     /** Charge la main de {@code entity} : elle se voit (orbe néon dans la main) jusqu'au coup. */
     public static void load(LivingEntity entity, int color) {

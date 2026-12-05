@@ -14,6 +14,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
@@ -278,7 +279,12 @@ public final class NenClient {
         if (technique == null) return;
         java.util.List<String> ids = Hatsu.techniqueIds(data);
 
-        int w = 150;
+        // Le bandeau s'élargit pour afficher le nom en entier (jusqu'à 280 px), au lieu de le tronquer
+        java.util.List<String> idsForWidth = ids;
+        String fullName = Component.translatable(technique.translationKey()).getString();
+        int fullNameW = mc.font.width(Component.literal(fullName).withStyle(net.minecraft.ChatFormatting.BOLD));
+        int counterW0 = mc.font.width((Math.floorMod(data.selected(), idsForWidth.size()) + 1) + "/" + idsForWidth.size());
+        int w = Mth.clamp(fullNameW + counterW0 + NenBadge.width(technique) + 34, 150, 280);
         int h = 34;
         int x = graphics.guiWidth() - w - 6;
         int y = graphics.guiHeight() - h - 6;

@@ -38,7 +38,7 @@ public final class NenFxClient {
     static final ResourceLocation CARD = tex("card");
     static final ResourceLocation IMPACT = tex("impact"), SLASH = tex("slash"), RING = tex("ring"), ORB = tex("orb"),
             GLOW = tex("glow"), CHAIN = tex("chain_link"), CROSS = tex("cross"), CLAW = tex("claw"),
-            NEEDLE = tex("needle"), WHITE = tex("white");
+            NEEDLE = tex("needle"), WHITE = tex("white"), GLOW_HQ = tex("glow_hq"), STAR_HQ = tex("star_hq");
     private static final int LIGHT = 0xF000F0;
     private static final int INK = 0xFF111111;
 
@@ -94,6 +94,11 @@ public final class NenFxClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (p.kindEnum() == NenFx.Kind.CLEAR) {
+            if (p.size() > 2.5f) { // taille 3 : seulement les chaînes du lanceur
+                ACTIVE.removeIf(f -> f.kind == NenFx.Kind.CHAIN && f.source == p.source());
+                PENDING.removeIf(f -> f.kind == NenFx.Kind.CHAIN && f.source == p.source());
+                return;
+            }
             // taille 2 : tout ce qui est accroché au lanceur (changement de kit)
             boolean all = p.size() > 1.5f;
             Vec3 where = new Vec3(p.x(), p.y(), p.z());
@@ -130,6 +135,10 @@ public final class NenFxClient {
         }
         long now = mc.level.getGameTime();
         ACTIVE.removeIf(f -> now - f.start > f.duration);
+        // Godspeed fini (effet retiré, bu au lait, mort…) : l'électricité, les traînées et les images rémanentes disparaissent pour de bon,
+        // même si on regardait en vue subjective à ce moment-là
+        ACTIVE.removeIf(f -> f.kind == NenFx.Kind.CRACKLE && f.duration == com.evandouard.hxh.hatsu.Techniques.GODSPEED_TICKS
+                && entity(f.source) instanceof LivingEntity le && !com.evandouard.hxh.hatsu.Techniques.inGodspeed(le));
         ACTIVE.addAll(PENDING);
         PENDING.clear();
     }
@@ -145,6 +154,9 @@ public final class NenFxClient {
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         Camera camera = event.getCamera();
         Ctx c = new Ctx(event.getPoseStack(), mc.renderBuffers().bufferSource(), camera, pt, mc.level.getGameTime());
+        c.projX = event.getProjectionMatrix().m00();
+        c.projY = event.getProjectionMatrix().m11();
+        c.eventProj = new Matrix4f(event.getProjectionMatrix());
         Iterator<Fx> it = ACTIVE.iterator();
         while (it.hasNext()) {
             Fx f = it.next();
@@ -168,6 +180,9 @@ public final class NenFxClient {
         final Vec3 cam;
         final float pt;
         final long now;
+        /** Projection du monde (m00, m11) : dépend du champ de vision (Godspeed l'élargit). */
+        float projX = 1f, projY = 1f;
+        Matrix4f eventProj = new Matrix4f();
 
         Ctx(PoseStack pose, MultiBufferSource.BufferSource buffers, Camera camera, float pt, long now) {
             this.pose = pose;
@@ -214,6 +229,7 @@ public final class NenFxClient {
             case TIME_SLOW -> timeSlow(c, f, age);
             case TIME_SPHERE -> timeSphere(c, f, age);
             case SHIDORI -> shidori(c, f, age);
+            case BLAST_SPHERE -> blastSphere(c, f, age);
             case CLEAR, IMPACT_FRAME -> {}
         }
     }
@@ -438,6 +454,43 @@ public final class NenFxClient {
         return e.getPosition(pt).add(0, e.getBbHeight() * 0.55, 0).add(right.scale(0.35 * w / 0.6)).add(forward.scale(0.3));
     }
 
+    /** Distance de référence (blocs) et projection de référence (champ de vision 70°) du point d'écran de la main. */
+    private static final double SCREEN_DEPTH = 0.9, REF_PROJ_Y = 1.428;
+
+    /**
+     * Point de la main en vue subjective, défini par sa place à l'ÉCRAN (coordonnées -1..1, x vers la droite, y vers le haut) :
+     * il reste au même endroit quel que soit le champ de vision (le Godspeed l'élargit et ramenait l'effet vers le centre).
+     */
+    static Vec3 handOnScreen(Ctx c, double nx, double ny) {
+        Vector3f look = c.camera.getLookVector(), left = c.camera.getLeftVector(), up = c.camera.getUpVector();
+        double x = nx * SCREEN_DEPTH / c.projX, y = ny * SCREEN_DEPTH / c.projY;
+        return c.cam.add(look.x() * SCREEN_DEPTH - left.x() * x + up.x() * y,
+                look.y() * SCREEN_DEPTH - left.y() * x + up.y() * y,
+                look.z() * SCREEN_DEPTH - left.z() * x + up.z() * y);
+    }
+
+    /** DIAGNOSTIC TEMPORAIRE : où le point tombe réellement à l'écran selon chaque matrice de projection. */
+    private static void diagnose(Ctx c, Vec3 at) {
+        try {
+            Matrix4f pe = new Matrix4f(c.eventProj), pr = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix());
+            Matrix4f mv = new Matrix4f(c.pose.last().pose());
+            Vector3f v = new Vector3f((float) (at.x - c.cam.x), (float) (at.y - c.cam.y), (float) (at.z - c.cam.z));
+            Vector3f view = mv.transformPosition(new Vector3f(v));
+            Vector3f ne = pe.transformProject(new Vector3f(view)), nr = pr.transformProject(new Vector3f(view));
+            HxHMod.LOGGER.info("[HxH-DIAG] eventProj m00={} m11={} | renderSystem m00={} m11={} | optFov={} | view=({},{},{}) | ndcEvent=({},{}) ndcRender=({},{}) | win={}x{}",
+                    c.eventProj.m00(), c.eventProj.m11(), pr.m00(), pr.m11(), Minecraft.getInstance().options.fov().get(),
+                    view.x, view.y, view.z, ne.x, ne.y, nr.x, nr.y,
+                    Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
+        } catch (RuntimeException ex) {
+            HxHMod.LOGGER.info("[HxH-DIAG] échec {}", ex.toString());
+        }
+    }
+
+    /** Facteur de taille qui garde un effet de la main de la même taille à l'écran quel que soit le champ de vision. */
+    static float handScale(Ctx c) {
+        return (float) Mth.clamp(REF_PROJ_Y / c.projY, 0.5, 2.5);
+    }
+
     /** Contexte des formes 3D ({@link Mesh3D}) pour ce dessin. */
     static Mesh3D.Ctx mesh(Ctx c) {
         return new Mesh3D.Ctx(c.pose, c.buffers, c.cam);
@@ -600,6 +653,22 @@ public final class NenFxClient {
                 radius, radius * 1.04f, rgb, alpha * 0.4f, 40, false);
     }
 
+    /**
+     * Jajanken ultime : une sphère blanche éblouissante jaillit du centre et atteint le rayon de l'explosion en 3 ticks,
+     * puis s'évanouit en deux ticks pour laisser voir la déflagration.
+     */
+    private static void blastSphere(Ctx c, Fx f, float age) {
+        float grow = 3f;
+        float radius = Math.max(0.3f, f.size * ease(Math.min(1f, age / grow)));
+        float fade = age < grow ? 1f : Math.max(0f, 1f - (age - grow) / (f.duration - grow));
+        if (fade <= 0.01f) return;
+        Mesh3D.Ctx m = mesh(c);
+        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius, 0xFFFFFF, fade, 14, 24, null, false, false);
+        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius * 1.1f, 0xFFF4D0, fade * 0.45f, 12, 20, null, false, true);
+        billboard(c, RenderType.eyes(GLOW_HQ), f.at, radius * 1.6f, 0, 0xFFFFFFFF, fade * 0.6f);
+        if (c.cam.distanceToSqr(f.at) < (double) radius * radius) ImpactFrameClient.glare(Math.min(0.95f, fade)); // dedans : l'écran blanchit
+    }
+
     /** Boule d'aura avec traînée ; à l'arrivée, impact. */
     private static void orb(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
@@ -701,14 +770,23 @@ public final class NenFxClient {
 
     private static void crackle(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
-        if (src == null || firstPerson(src)) return; // autour de soi : il passerait devant la caméra
+        if (src == null) return;
+        boolean godspeedFx = f.duration == com.evandouard.hxh.hatsu.Techniques.GODSPEED_TICKS;
+        if (godspeedFx && src instanceof LivingEntity le0 && !com.evandouard.hxh.hatsu.Techniques.inGodspeed(le0)) {
+            f.ghosts = null;
+            f.trail = null;
+            return;
+        }
+        if (firstPerson(src)) return; // autour de soi : il passerait devant la caméra
         Vec3 base = src.getPosition(c.pt);
         int frame = (int) (age / 2);
         float w = Math.max(0.6f, src.getBbWidth()), h = src.getBbHeight();
-        boolean longCharge = f.duration > 60; // Godspeed : corps entièrement électrique
+        boolean longCharge = f.duration > 60; // corps entièrement électrique
+        boolean ghostsOn = godspeedFx; // traînées et images rémanentes : Godspeed seulement
+        // Le Godspeed s'est arrêté (effet retiré, mort, etc.) avant la fin de l'effet visuel : plus de traînées ni d'images rémanentes
         // Traînées de vitesse façon Sandevistan (Godspeed) : elles suivent le chemin réellement parcouru (virages
         // compris), courtes, et s'effacent vers l'arrière
-        if (longCharge) {
+        if (ghostsOn) {
             float now = c.now + c.pt;
             if (f.trail == null) f.trail = new java.util.ArrayDeque<>();
             double[] last = f.trail.peekLast();
@@ -736,7 +814,7 @@ public final class NenFxClient {
                 }
             }
         }
-        if (longCharge) afterimages(c, f, src, base);
+        if (ghostsOn) afterimages(c, f, src, base);
         for (int k = 0; k < (longCharge ? 6 : 3); k++) {
             int s = f.seed + frame * 13 + k * 101;
             Vec3 a = base.add((hash(s, 1) - 0.5) * w * 1.4, hash(s, 2) * h, (hash(s, 3) - 0.5) * w * 1.4);
@@ -1166,10 +1244,11 @@ public final class NenFxClient {
         Entity src = entity(f.source);
         if (src == null) return;
         boolean self = firstPerson(src);
-        Vec3 at = hand(src, c.pt);
+        Vec3 at = self ? handOnScreen(c, 0.50, -0.40) : hand(src, c.pt);
+        if (self && (int) age % 10 == 0 && f.seed != -12345) diagnose(c, at);
         Vec3 look = src.getViewVector(c.pt);
         float fade = age > f.duration - 6 ? Math.max(0f, (f.duration - age) / 6f) : Math.min(1f, age / 3f);
-        float scale = self ? 0.35f : 1f;
+        float scale = self ? 0.35f * handScale(c) : 1f;
         float pulse = 0.85f + 0.15f * Mth.sin(age * 3.1f);
         int frame = f.seed + (int) (age * 1.5f);
         Mesh3D.Ctx m = mesh(c);
@@ -1329,19 +1408,25 @@ public final class NenFxClient {
         if (self) {
             // Dans la main, là où on la voit à l'écran (même repère que les chaînes) : toujours devant le bras, même en
             // regardant le sol (avant, point fixe à 6 blocs dans le regard : il passait sous le terrain et disparaissait)
-            at = hand(src, c.pt);
-            half *= epic ? 0.14f : 0.26f;
+            at = handOnScreen(c, 0.54, -0.30);
+            half *= (epic ? 0.14f : 0.26f) * handScale(c);
         } else {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         AuraOrb3D.render(mesh(c), at, half, color, age, epic && blinding);
-        if (flash > 0) billboard(c, RenderType.eyes(GLOW), at, (self ? 0.35f : 1f) * (epic ? 4f : 1.6f), 0, 0xFFFFFFFF, flash);
+        if (flash > 0) billboard(c, RenderType.eyes(GLOW_HQ), at, (self ? 0.35f * handScale(c) : 1f) * (epic ? 4f : 1.6f), 0, 0xFFFFFFFF, flash);
         if (blinding) {
-            // Petite étoile incandescente : grand halo blanc qui palpite, rayons tournants
+            // Petite étoile incandescente : cœur blanc lisse (sphères 3D), grand halo doux et rayons tournants en haute définition
             float pulse = 0.85f + 0.15f * Mth.sin(age * 1.7f);
-            billboard(c, RenderType.eyes(GLOW), at, (self ? 0.7f : 5f) * pulse, 0, 0xFFFFFFFF, 1f);
-            billboard(c, RenderType.eyes(IMPACT), at, (self ? 0.5f : 3.2f) * pulse, age * 0.12f, 0xFFFFF4C8, 0.9f);
+            float hs = self ? 0.7f * handScale(c) : 5f;
+            Mesh3D.Ctx mm = mesh(c);
+            float coreR = (self ? 0.05f * handScale(c) : 0.35f) * pulse;
+            Mesh3D.sphere(mm, Mesh3D.glow(mm), at, coreR, 0xFFFFFF, 1f, 10, 16, null, false, false);
+            Mesh3D.sphere(mm, Mesh3D.glow(mm), at, coreR * 1.7f, 0xFFF4C8, 0.45f, 10, 16, null, false, true);
+            billboard(c, RenderType.eyes(GLOW_HQ), at, hs * pulse, 0, 0xFFFFFFFF, 0.95f);
+            billboard(c, RenderType.eyes(STAR_HQ), at, hs * 0.75f * pulse, age * 0.06f, 0xFFFFF4C8, 0.95f);
+            billboard(c, RenderType.eyes(STAR_HQ), at, hs * 0.5f * pulse, -age * 0.09f + 0.4f, 0xFFFFFFFF, 0.8f);
             if (!self) {
                 // Ceux qui la regardent sont éblouis
                 Vec3 to = at.subtract(c.cam);

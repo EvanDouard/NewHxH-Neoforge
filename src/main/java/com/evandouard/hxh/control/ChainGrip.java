@@ -28,7 +28,7 @@ import java.util.UUID;
 /**
  * Prise de la chaîne de Kurapika (Chain Jail / Grab Chain) : la chaîne retient une cible (lenteur VII, faiblesse),
  * la tire vers Kurapika si elle s'éloigne de plus de {@link #MAX_DISTANCE} blocs, et dure jusqu'à ce que Kurapika la
- * relâche (relancer la technique : la recharge démarre alors), qu'elle expire, ou que la cible s'en libère.
+ * relâche (relancer la technique : la recharge démarre alors) ou que la cible s'en libère (aucune limite de durée).
  * <ul>
  *     <li>un joueur se libère en martelant la touche de saut : {@code 8 + (Volonté de Kurapika − Force de la cible)/2}
  *     pressions (entre 5 et 40), la progression retombe d'elle-même ;</li>
@@ -118,7 +118,7 @@ public final class ChainGrip {
         boolean lowHp = target.getMaxHealth() > 0 && target.getHealth() / target.getMaxHealth() < ZETSU_HP_BELOW;
         boolean jail = !td.nenUnlocked() || lowHp || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
         long now = level.getGameTime();
-        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, jail ? FOREVER : now + Math.round(200 * Math.max(0.5f, power)),
+        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, FOREVER,
                 pressesNeeded(owner, target));
         BY_OWNER.put(owner.getUUID(), g);
         if (jail && td.nenUnlocked()) td.setMode(NenMode.ZETSU);
@@ -213,6 +213,7 @@ public final class ChainGrip {
         if (BY_OWNER.remove(g.owner, g) && level instanceof ServerLevel sl) {
             var owner = sl.getEntity(g.owner);
             var target = sl.getEntity(g.target);
+            if (owner != null) NenFx.clearChains(owner); // la chaîne disparaît sur-le-champ (lancer, évasion, relâchement)
             if (owner instanceof ServerPlayer op) sync(op, 0, 0);
             if (owner instanceof LivingEntity o) {
                 HunterData od = HunterStats.get(o);
@@ -293,6 +294,7 @@ public final class ChainGrip {
             if (owner instanceof ServerPlayer) {
                 if (owner.isShiftKeyDown()) {
                     carryStep(owner, target, g);
+                    if (now % 40 == 0) showChain(owner, target, g.jail); // la chaîne reste visible pendant tout le port
                     continue;
                 } else if (g.carrying) {
                     if (g.carriedTicks >= CARRY_MIN_TICKS) throwHeld(owner, target, g);

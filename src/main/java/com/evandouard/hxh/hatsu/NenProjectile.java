@@ -325,8 +325,19 @@ public class NenProjectile extends Entity {
         }
         // Pierre classique : les blocs autour sautent mais restent en place
         if (!destructive(level)) NenFx.quake(level, c, blast);
-        NenFx.impactAt(level, c, Math.min(24f, 2.5f + power / 25f), color());
-        NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, color());
+        float impactSize = Math.min(24f, 2.5f + power / 25f);
+        int col = color();
+        if (epic) {
+            // sphère éblouissante d'abord, la déflagration apparaît quand elle s'efface
+            NenFx.blastSphereAt(level, c, blast);
+            NenTasks.later(4, () -> {
+                NenFx.impactAt(level, c, impactSize, col);
+                NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, col);
+            });
+        } else {
+            NenFx.impactAt(level, c, impactSize, col);
+            NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, col);
+        }
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.4f, 0.8f);
         discard();
     }

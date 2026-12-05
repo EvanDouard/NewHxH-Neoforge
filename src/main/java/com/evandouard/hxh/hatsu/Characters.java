@@ -1204,8 +1204,8 @@ public final class Characters {
     /** Techniques volées par Kurapika : {@code stolen_<code>} = fin du vol (en secondes de jeu) chez le voleur. */
     public static final String STOLEN = "stolen_", STOLEN_LOCK = "stolen_lock_";
     public static final int STEAL_SECONDS = 120;
-    /** Part d'aura aspirée sans Temps de l'Empereur (avec : la moitié, et une technique en plus). */
-    public static final float STEAL_SMALL_AURA = 0.15f;
+    /** Part de l'aura de la cible aspirée par la Chaîne voleuse (Yeux écarlates requis). */
+    public static final float STEAL_AURA = 0.5f;
 
     /** Techniques actuellement empruntées par ce hunter (Chaîne voleuse), dans l'ordre. */
     public static List<Technique> stolenTechniques(com.evandouard.hxh.data.HunterData d) {
@@ -1259,7 +1259,7 @@ public final class Characters {
         return pick;
     }
 
-    /** Chaîne voleuse de Kurapika : aspire un peu d'aura (la moitié + une technique pendant 2 min sous Temps de l'Empereur) ; cible affaiblie 5 s. */
+    /** Chaîne voleuse de Kurapika (Yeux écarlates) : aspire la moitié de l'aura de la cible et lui vole sa technique pendant 2 min ; cible affaiblie 5 s. */
     public static final Technique KURAPIKA_STEAL_CHAIN = register(new Techniques.Strike("kurapika_steal_chain", CONJURER, 40, 600,
             8.0, 0.95, 3f, 0f, List.of(new Effect(MobEffects.WEAKNESS, 100, 1)),
             new Look(Style.STEAL_CHAIN, NenFx.CONJURER, 1.2f), SoundEvents.CHAIN_PLACE) {
@@ -1275,19 +1275,19 @@ public final class Characters {
             boolean hit = super.perform(caster, power);
             if (hit && t != null) {
                 var td = data(t);
-                boolean emperor = Vows.active(data(caster)) == Vows.Vow.LIFE_PRICE;
-                float taken = td.aura() * (emperor ? 0.5f : STEAL_SMALL_AURA);
+                // Yeux écarlates (requis pour lancer) : la moitié de l'aura de la cible + sa technique sélectionnée
+                float taken = td.aura() * STEAL_AURA;
                 td.setAura(td.aura() - taken);
                 var cd = data(caster);
                 cd.setAura(Math.min(cd.auraMax(), cd.aura() + taken));
-                if (emperor) {
-                    Technique stolen = stealTechnique(caster, t, caster.level().getGameTime());
-                    if (stolen != null && caster instanceof Player p)
-                        p.displayClientMessage(Component.translatable("message.hxh.stole_technique",
-                                Component.translatable(stolen.translationKey()), STEAL_SECONDS), true);
-                } else if (caster instanceof Player p) {
-                    p.displayClientMessage(Component.translatable("message.hxh.steal_needs_emperor"), true);
+                if (caster instanceof Player p) {
+                    p.displayClientMessage(Component.translatable(taken > 0.5f ? "message.hxh.stole_aura" : "message.hxh.stole_no_aura",
+                            (int) taken), true);
                 }
+                Technique stolen = stealTechnique(caster, t, caster.level().getGameTime());
+                if (stolen != null && caster instanceof Player p)
+                    p.displayClientMessage(Component.translatable("message.hxh.stole_technique",
+                            Component.translatable(stolen.translationKey()), STEAL_SECONDS), true);
             }
             return hit;
         }

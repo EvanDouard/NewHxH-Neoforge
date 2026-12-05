@@ -486,3 +486,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 - Village de l'île de la Baleine : le sol sous le village est aplani (flats.txt), il ne doit plus être enfoncé de 3 blocs sous le terrain.
 - Étiquettes Gyo/En : sur un mob dont le nom est affiché, les lignes (niveau, PV, durées, aura) s'empilent au-dessus du nom sans le chevaucher.
+- Godspeed fini : plus d'images rémanentes ni de traînées (même si on a changé de vue entre-temps).
+- Poing électrique : dégâts de décharge doublés (24) ; boule de foudre au bon endroit en vue subjective, aussi en Godspeed.
+- Jajanken ultime : sphère blanche éblouissante qui gonfle jusqu'au rayon de l'explosion puis disparaît, la déflagration apparaît ensuite ; halo/étoile sans pixels (textures lissées).
+- Encart de technique : le nom s'affiche en entier (bandeau élargi).
+- Chain Jail : la chaîne n'expire plus (seule la résistance, ou Kurapika, la brise) ; elle disparaît sur-le-champ au lancer / à l'évasion / au relâchement, et reste visible pendant tout le port.
+- Chaîne voleuse : condition = Yeux écarlates ; aspire la moitié de l'aura + vole une technique ; message du montant volé.

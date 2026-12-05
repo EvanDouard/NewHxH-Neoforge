@@ -265,6 +265,7 @@ public final class CharacterKitTests {
         helper.assertTrue(close.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN) || close.isDeadOrDying(),
                 "Le poing électrique paralyse à l'impact");
         helper.assertFalse(com.evandouard.hxh.hatsu.LoadedFist.isLoaded(killua), "la charge est consommée par le coup");
+        helper.assertTrue(close.isDeadOrDying(), "la décharge a des dégâts doublés : 20 PV ne suffisent plus (" + close.getHealth() + ")");
         helper.succeed();
     }
 
@@ -394,13 +395,8 @@ public final class CharacterKitTests {
         float mid = kd.aura();
         boolean ok = com.evandouard.hxh.hatsu.Characters.KURAPIKA_STEAL_CHAIN.perform(kura, 1f);
         helper.assertTrue(ok, "La chaîne voleuse touche la cible");
-        helper.assertTrue(vd.aura() < 80f && vd.aura() > 60f, "Sans Temps de l'Empereur : petite part d'aura (" + vd.aura() + ")");
+        helper.assertTrue(vd.aura() <= 41f, "Yeux écarlates : la moitié de l'aura est aspirée (" + vd.aura() + ")");
         helper.assertTrue(kd.aura() > mid, "Kurapika en gagne (" + mid + " → " + kd.aura() + ")");
-        // Sous Temps de l'Empereur : la moitié de l'aura (et la technique volée 2 min)
-        kd.setVow(com.evandouard.hxh.hatsu.Vows.Vow.LIFE_PRICE.id(), "", 0L);
-        vd.setAura(80f);
-        com.evandouard.hxh.hatsu.Characters.KURAPIKA_STEAL_CHAIN.perform(kura, 1f);
-        helper.assertTrue(vd.aura() <= 41f, "Sous Temps de l'Empereur : moitié de l'aura (" + vd.aura() + ")");
         Zombie pouf = husk(helper, 8);
         hunter(pouf, NenType.MANIPULATOR, "shaiapouf");
         Zombie prey = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(10, 1, 1));
