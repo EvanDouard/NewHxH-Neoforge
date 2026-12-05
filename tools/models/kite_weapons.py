@@ -100,7 +100,7 @@ def scythe():
     # lame : grand croissant dans le plan YZ, du talon (-35) jusqu'près du bout avant ; large au tiers, pointe très fine.
     # Le dos (épine) suit la courbe extérieure ; le corps de lame est décalé vers l'intérieur de la moitié de sa largeur.
     N = 40
-    back = bezier((0, -35.5, -2.0), (0, 1.0, -46.0), (0, 38.0, -7.0), N)
+    back = bezier((0, -35.5, -2.0), (0, 0.0, -60.0), (0, 24.0, -12.0), N)      # corde plus courte, ventre plus large : la pointe s'éloigne du manche
 
     def wid(t):
         return 0.35 + 9.2 * (1 - t) ** 0.85 * min(1.0, 0.25 + 3.2 * t)
