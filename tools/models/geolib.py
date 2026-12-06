@@ -257,6 +257,8 @@ class Model:
             json.dump({'format_version': '1.8.0', 'animations': anims}, f, indent=1)
         self.texture.save(tex)
         preview(self, os.path.join(PREVIEWS, self.id + '.png'), px=getattr(self, 'px', 11), canvas=getattr(self, 'canvas', (300, 520)))
+        if os.environ.get('HXH_REVUE'):
+            revue_views(self, os.environ['HXH_REVUE'])
         n = sum(len(b.cubes) for b in self.bones.values())
         print(f'{self.id}: {len(self.bones)} os, {n} cubes, texture {self.texture.size}')
 
@@ -431,6 +433,39 @@ def preview(model, path, px=11, canvas=(300, 520)):
     labels = [(v[2]) for v in (getattr(model, 'views', None) or VIEWS)]
     with open(path[:-4] + '.json', 'w') as _f:
         _j.dump({'tile': [W, H], 'labels': labels}, _f)
+
+
+def revue_views(model, outdir, target=1500):
+    """Vues pour la revue en PDF : chaque vue cadrée sur le modèle entier (fond transparent), à une grande taille.
+    Une première passe en petit mesure l'étendue, la seconde rend à l'échelle voulue. Écrit <id>__<n>_<vue>.png."""
+    os.makedirs(outdir, exist_ok=True)
+    spec = getattr(model, 'views', None) or [(a, p, l, None) for a, p, l in VIEWS]
+    saved = []
+    old = getattr(model, 'yoff', 0)
+    try:
+        for i, (a, p, label, pose) in enumerate(spec):
+            px0, C = 3.0, 3200
+            model.yoff = (C / 2 - 18) / px0           # origine au centre de la grande toile
+            im = render(model, a, p, px=px0, canvas=(C, C), pose=pose)
+            bb = im.getbbox()
+            if not bb:
+                continue
+            ext = max(abs(bb[0] - C / 2), abs(bb[2] - C / 2), abs(bb[1] - C / 2), abs(bb[3] - C / 2)) / px0   # unités du modèle
+            size = max(bb[2] - bb[0], bb[3] - bb[1]) / px0
+            px = target / max(size, 1e-3)
+            side = int(2 * ext * px + 60)
+            model.yoff = (side / 2 - 18) / px
+            im = render(model, a, p, px=px, canvas=(side, side), pose=pose)
+            bb = im.getbbox()
+            if not bb:
+                continue
+            im = im.crop((max(0, bb[0] - 12), max(0, bb[1] - 12), min(side, bb[2] + 12), min(side, bb[3] + 12)))
+            f = os.path.join(outdir, '%s__%d_%s.png' % (model.id, i, label.replace('/', '-').replace(' ', '_')))
+            im.save(f)
+            saved.append(f)
+    finally:
+        model.yoff = old
+    return saved
 
 
 # ---------------------------------------------------------------------------------------------------------------

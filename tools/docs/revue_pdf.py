@@ -22,43 +22,18 @@ def pretty(n):
     return n.replace('summon_kw_', '').replace('summon_', '').replace('beast_', '').replace('_', ' ').strip().capitalize()
 
 
-def tiles(name):
-    """Découpe la planche d'un modèle en vues recadrées sur le personnage, toutes à la même échelle."""
-    img = Image.open(os.path.join(PREV, name + '.png')).convert('RGB')
-    meta = json.load(open(os.path.join(PREV, name + '.json')))
-    W, H = meta['tile']
-    out = []
-    for i, label in enumerate(meta['labels']):
-        t = img.crop((i * W, 0, (i + 1) * W, H))
-        px = t.load()
-        # traits noirs de repère du moteur de rendu : effacés (ils étendraient le cadrage)
-        for x in range(W):
-            if sum(px[x, y] == (0, 0, 0) for y in range(18, H)) > 0.5 * (H - 18):
-                for y in range(18, H): px[x, y] = BG
-        for y in range(18, H):
-            if sum(px[x, y] == (0, 0, 0) for x in range(W)) > 0.5 * W:
-                for x in range(W): px[x, y] = BG
-        xs, ys = [], []
-        for y in range(18, H):  # ignore la ligne de légende
-            for x in range(W):
-                p = px[x, y]
-                if abs(p[0] - BG[0]) + abs(p[1] - BG[1]) + abs(p[2] - BG[2]) > 24:
-                    xs.append(x); ys.append(y)
-        box = (min(xs), min(ys), max(xs) + 1, max(ys) + 1) if xs else (0, 0, W, H)
-        out.append((label, t, box))
-    # même hauteur utile pour toutes les vues (échelle commune)
-    y0 = min(b[1] for _, _, b in out); y1 = max(b[3] for _, _, b in out)
-    res = []
-    for l, t, b in out:
-        box = (b[0] - 6, y0 - 6, b[2] + 6, y1 + 6)
-        pad = Image.new('RGB', (box[2] - box[0], box[3] - box[1]), BG)  # fond uni (un recadrage hors image donnerait du noir)
-        pad.paste(t, (-box[0], -box[1]))
-        res.append((l, pad))
-    return res
+RV = os.environ.get('HXH_REVUE', '/tmp/rv')   # vues en grand rendues par geolib.revue_views (HXH_REVUE=<dossier> python3 <modele>.py)
+LIGHT = (244, 246, 249)
+
+
+def views_of(name):
+    """Vues en grand d'un modèle : [(label, image RGBA)] dans l'ordre de rendu."""
+    fs = sorted((f for f in os.listdir(RV) if f.startswith(name + '__')), key=lambda f: int(f.split('__')[1].split('_')[0]))
+    return [(re.sub(r'^\d+_', '', f.split('__')[1][:-4]).replace('_', ' '), Image.open(os.path.join(RV, f))) for f in fs]
 
 
 def groups():
-    names = sorted(f[:-5] for f in os.listdir(PREV) if f.endswith('.json'))
+    names = sorted({f.split('__')[0] for f in os.listdir(RV)})
     g = {'Armes de Kite (Crazy Slots)': [], 'Invocations et créations de Nen': [], 'Bêtes': [], 'Personnages': []}
     for n in names:
         if n.startswith('summon_kw_'): g['Armes de Kite (Crazy Slots)'].append(n)
@@ -72,27 +47,47 @@ def dark(c):
     c.setFillColorRGB(*(v / 255 for v in BG)); c.rect(0, 0, PW, PH, fill=1, stroke=0)
 
 
-def model_page(c, name, title):
-    dark(c)
-    c.setFillColorRGB(1, 1, 1); c.setFont('Helvetica-Bold', 18); c.drawString(M, PH - M - 6, pretty(name))
-    c.setFont('Helvetica', 9); c.setFillColorRGB(.75, .78, .85); c.drawString(M, PH - M - 20, title + '  ·  ' + name)
-    c.bookmarkPage(name); c.addOutlineEntry(pretty(name), name, level=1)
-    vs = tiles(name)
-    n = len(vs); cols = 3 if n > 4 else n; rows = (n + cols - 1) // cols
+def light(c):
+    c.setFillColorRGB(*(v / 255 for v in LIGHT)); c.rect(0, 0, PW, PH, fill=1, stroke=0)
+
+
+def to_jpeg(im, maxside=1100):
+    """RGBA transparent -> JPEG sur fond clair (léger dans le PDF)."""
+    bg = Image.new('RGB', im.size, LIGHT); bg.paste(im, (0, 0), im)
+    bg.thumbnail((maxside, maxside))
+    buf = __import__('io').BytesIO(); bg.save(buf, 'JPEG', quality=80, optimize=True); buf.seek(0)
+    return buf, bg.size
+
+
+def model_pages(c, name, title):
+    """Un modèle : 2 ou 3 vues par page, chacune aussi grande que possible (fond clair). Plusieurs pages si besoin."""
+    vs = views_of(name)
+    if not vs:
+        return
+    aspect = sum(im.width / im.height for _, im in vs) / len(vs)
+    per = 2 if aspect > 0.75 else 3                     # modèles larges ou longs : moins de vues par page, donc plus grandes
     ex = os.path.join(PREV, name + '_expressions.png')
-    top = PH - M - (96 if os.path.exists(ex) else 30)
-    cw = (PW - 2 * M) / cols; ch = (top - M - 14) / rows
-    for i, (label, t) in enumerate(vs):
-        r, k = divmod(i, cols)
-        s = min((cw - 10) / t.width, (ch - 16) / t.height)
-        w, h = t.width * s, t.height * s
-        x = M + k * cw + (cw - w) / 2; y = top - (r + 1) * ch + 14 + (ch - 16 - h) / 2
-        c.drawImage(ImageReader(t), x, y, w, h)
-        c.setFillColorRGB(.9, .9, .9); c.setFont('Helvetica', 9); c.drawCentredString(M + k * cw + cw / 2, top - (r + 1) * ch + 3, label)
-    if os.path.exists(ex):  # planche d'expressions du visage, en haut à droite
-        e = Image.open(ex).convert('RGB'); s = min(230 / e.width, 92 / e.height)
-        c.drawImage(ImageReader(e), PW - M - e.width * s, PH - M - e.height * s, e.width * s, e.height * s)
-    c.showPage()
+    pages = [vs[i:i + per] for i in range(0, len(vs), per)]
+    for pi, chunk in enumerate(pages):
+        light(c)
+        c.setFillColorRGB(.1, .12, .16); c.setFont('Helvetica-Bold', 18); c.drawString(M, PH - M - 6, pretty(name))
+        c.setFont('Helvetica', 9); c.setFillColorRGB(.4, .43, .5)
+        c.drawString(M, PH - M - 20, '%s  ·  %s  ·  page %d/%d' % (title, name, pi + 1, len(pages)))
+        if pi == 0:
+            c.bookmarkPage(name); c.addOutlineEntry(pretty(name), name, level=1)
+        top = PH - M - 30
+        cw = (PW - 2 * M) / len(chunk); ch = top - M - 14
+        for k, (label, im) in enumerate(chunk):
+            buf, (iw, ih) = to_jpeg(im)
+            s = min((cw - 14) / iw, ch / ih)
+            w, h = iw * s, ih * s
+            x = M + k * cw + (cw - w) / 2; y = M + 14 + (ch - h) / 2
+            c.drawImage(ImageReader(buf), x, y, w, h)
+            c.setFillColorRGB(.25, .28, .35); c.setFont('Helvetica-Bold', 10); c.drawCentredString(M + k * cw + cw / 2, M + 2, label)
+        if pi == len(pages) - 1 and os.path.exists(ex):  # expressions du visage, en haut à droite de la dernière page
+            e = Image.open(ex).convert('RGB'); s = min(210 / e.width, 80 / e.height)
+            c.drawImage(ImageReader(e), PW - M - e.width * s, PH - M - e.height * s, e.width * s, e.height * s)
+        c.showPage()
 
 
 def section(c, title, sub=''):
@@ -180,7 +175,7 @@ def main():
     for title, names in groups().items():
         section(c, title, f'{len(names)} modèles')
         for n in names:
-            model_page(c, n, title)
+            model_pages(c, n, title)
     if gallery:
         section(c, 'Galerie des techniques', 'Chaque technique de chaque personnage, lancée par le personnage sur un husk, vue de côté : deux captures (départ puis après relâchement)')
         shots_pages(c, gallery, gal_label, gal_caption, crop=(0.22, 0.28, 0.78, 0.92))
