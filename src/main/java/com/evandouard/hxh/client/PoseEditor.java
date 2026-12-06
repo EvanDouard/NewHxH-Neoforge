@@ -141,19 +141,52 @@ public final class PoseEditor {
         return p != null && p.getMainHandItem().getItem() instanceof KiteWeaponItem w ? w.index() : -1;
     }
 
-    /** Appelé à la fin de {@code HumanoidModel.setupAnim} : décale les parties du corps du joueur local. */
+    /** Pour chaque partie : réglage appliqué à l'image précédente et valeurs obtenues après, pour pouvoir le retirer proprement. */
+    private static final float[][] PREV_DELTA = new float[6][6];
+    private static final float[][] PREV_AFTER = new float[6][6];
+
+    private static float get(ModelPart p, int k) {
+        return switch (k) {
+            case 0 -> p.xRot;
+            case 1 -> p.yRot;
+            case 2 -> p.zRot;
+            case 3 -> p.x;
+            case 4 -> p.y;
+            default -> p.z;
+        };
+    }
+
+    private static void set(ModelPart p, int k, float v) {
+        switch (k) {
+            case 0 -> p.xRot = v;
+            case 1 -> p.yRot = v;
+            case 2 -> p.zRot = v;
+            case 3 -> p.x = v;
+            case 4 -> p.y = v;
+            default -> p.z = v;
+        }
+    }
+
+    /**
+     * Appelé à la fin de {@code HumanoidModel.setupAnim} : décale les parties du corps du joueur local. Minecraft ne remet pas
+     * toutes les valeurs à zéro à chaque image (position X/Z de la tête, roulis…) : on retire d'abord notre réglage de l'image
+     * précédente si la valeur n'a pas été réécrite, sinon il s'ajouterait en boucle.
+     */
     public static void applyToModel(HumanoidModel<?> m, LivingEntity entity) {
         if (entity != Minecraft.getInstance().player) return;
         ModelPart[] parts = {m.head, m.body, m.rightArm, m.leftArm, m.rightLeg, m.leftLeg};
         for (int i = 0; i < parts.length; i++) {
             float[] v = V[i];
             ModelPart p = parts[i];
-            p.xRot += v[0] * Mth.DEG_TO_RAD;
-            p.yRot += v[1] * Mth.DEG_TO_RAD;
-            p.zRot += v[2] * Mth.DEG_TO_RAD;
-            p.x += v[3];
-            p.y += v[4];
-            p.z += v[5];
+            for (int k = 0; k < 6; k++) {
+                float cur = get(p, k);
+                float base = cur == PREV_AFTER[i][k] ? cur - PREV_DELTA[i][k] : cur;
+                float delta = k < 3 ? v[k] * Mth.DEG_TO_RAD : v[k];
+                float after = base + delta;
+                set(p, k, after);
+                PREV_DELTA[i][k] = delta;
+                PREV_AFTER[i][k] = after;
+            }
             LAST[i][0] = p.xRot * Mth.RAD_TO_DEG;
             LAST[i][1] = p.yRot * Mth.RAD_TO_DEG;
             LAST[i][2] = p.zRot * Mth.RAD_TO_DEG;

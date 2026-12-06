@@ -32,7 +32,6 @@ public class PoseEditorScreen extends Screen {
     @Override
     protected void init() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.getCameraType() == CameraType.FIRST_PERSON) mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
         // onglets : 4 par ligne, puis FX en pleine largeur
         for (int i = 0; i < PoseEditor.TABS.length; i++) {
             final int t = i;

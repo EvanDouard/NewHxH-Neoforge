@@ -541,7 +541,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - À vérifier en jeu : silhouette en vue de face, de profil, de trois-quarts et de dos ; lame jamais coupée selon l'angle ; manche qui traverse le corps ou non pendant le geste.
 
 ## Outil de réglage des poses (touche ])
-- En jeu, `]` ouvre un panneau à gauche (caméra passée en 3e personne de face si besoin) : onglets Tête, Buste, Bras D/G, Jambe D/G, Arme 3e, Arme 1re ; pour chacun, rotation X/Y/Z et position X/Y/Z par pas de 1 (ou 10 avec « / »).
+- En jeu, `]` ouvre un panneau à gauche : onglets Tête, Buste, Bras D/G, Jambe D/G, Arme 3e, Arme 1re ; pour chacun, rotation X/Y/Z et position X/Y/Z par pas de 1 (ou 10 avec « / »).
 - Les valeurs s'AJOUTENT à la pose du code et s'appliquent en direct sur ton personnage (les réglages restent après fermeture du menu ; « Tout remettre » les efface). Pour l'arme : prendre un Crazy Slot avec `/hunter crazyslot <1..10>` avant d'ouvrir le menu.
 - Bouton « Copier » : copie les réglages dans le presse-papiers et écrit `hxh_pose_export.txt` dans le dossier du jeu ; colle-les dans le chat pour que je les intègre au code.
 - Limites : les bras en vue subjective ne sont pas réglables (seulement l'arme, onglet « Arme 1re »).
