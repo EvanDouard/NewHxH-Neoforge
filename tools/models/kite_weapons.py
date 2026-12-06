@@ -260,47 +260,50 @@ def _hand(m, bone, x, y, z, side):
 def rifle():
     """Carabine n°4, d'après l'animé : longue, noire, un peu anguleuse, canon fin, crosse intégrée ; le clown de Crazy Slots est
     posé à l'arrière du dessus (grand œil sombre, plaque rouge sombre marquée 4) et l'agrippe de ses deux mains blanches."""
-    m = new('rifle', px=9, yoff=14, canvas=(560, 460))
+    m = new('rifle', px=6, yoff=10, canvas=(640, 520))
     m.bone('gun', [0, 0, 0], 'weapon')
     K, K2, K3 = '#14161c', '#1f222b', '#2b2f3a'
-    # corps : bloc anguleux, capot incliné, garde-main plus épais, pontet
-    m.cube('gun', [-2.0, -2.4, -10.0], [4.0, 6.4, 26.0], steel(K, seed=1), density=8)
-    m.cube('gun', [-2.4, 0.2, -3.0], [4.8, 3.4, 12.0], steel(K2, seed=2))
-    m.cube('gun', [-1.5, 3.6, -14.0], [3.0, 1.0, 16.0], steel(K3, seed=3), pivot=[0, 4, -14], rotation=[-2.5, 0, 0])      # capot
-    m.cube('gun', [-2.3, -2.8, -22.0], [4.6, 6.6, 12.5], steel(K2, seed=4))                                              # garde-main
-    m.cube('gun', [-2.6, -1.0, -21.4], [5.2, 1.0, 10.0], steel(K3, seed=5))
-    for k in range(3):
-        m.cube('gun', [-2.7, 0.6 + k * 1.1, -20.0], [5.4, 0.45, 8.0], steel(K, seed=6))                                  # fentes de ventilation
-    # canon fin et très long, bouche en frein
-    m.cube('gun', [-0.9, 0.2, -38.0], [1.8, 1.8, 16.5], steel(K3, seed=7))
-    m.cube('gun', [-1.7, -0.5, -40.0], [3.4, 3.2, 4.4], steel(K, seed=8))
-    m.cube('gun', [-1.0, 0.1, -40.3], [2.0, 2.0, 0.6], mat(INK, 1.0))
-    m.cube('gun', [-1.1, 2.4, -30.0], [2.2, 1.0, 1.0], steel(K3))                                                         # guidon
-    # pontet et poignée
-    m.cube('gun', [-0.6, -2.4, -3.4], [1.2, 0.6, 5.0], steel(K3))
-    m.cube('gun', [-0.6, -3.4, -3.4], [1.2, 1.2, 0.6], steel(K3))
-    grip = bezier((0, -2.2, 3.6), (0, -6.0, 4.4), (0, -9.0, 6.6), 4)
-    chain(m, 'gun', grip, (3.0, 3.6), leather('#17171d', '#8a7a60'), thick=(3.2, 3.8), plane='yz')
-    # chargeur
-    m.cube('gun', [-1.5, -8.2, -7.0], [3.0, 6.0, 4.4], steel(K2, seed=11))
-    # crosse intégrée : prolonge le corps vers l'arrière, descend en pente, talon rouge sombre
-    stock = bezier((0, 1.2, 14.0), (0, 1.0, 22.0), (0, -3.5, 30.0), 8)
-    chain(m, 'gun', stock, (3.4, 3.6), steel(K, seed=12), thick=(5.4, 8.6), plane='yz', overlap=0.6)
-    m.cube('gun', [-1.9, -7.4, 27.6], [3.8, 8.2, 1.4], mat('#5a1424', 0.9))
-    # le clown : tête à l'arrière du dessus, plaque 4 devant lui
-    m.cube('gun', [-3.8, 4.4, 4.0], [7.6, 7.4, 7.6], _clown_side, density=10)
-    m.cube('gun', [-4.1, 6.0, 4.6], [8.2, 4.4, 6.6], mat(WHITE, 0.98))
-    m.cube('gun', [-3.9, 10.4, 4.2], [7.8, 2.6, 7.2], mat(BLUE, 1.0))                  # bonnet bleu
-    m.cube('gun', [-1.0, 12.8, 6.8], [2.0, 2.0, 2.0], mat(YELLOW, 1.0))
-    m.cube('gun', [-3.0, 4.0, 11.0], [6.0, 5.4, 2.6], mat(ORANGE, 1.0, noise=3))       # touffe de cheveux
-    m.cube('gun', [-2.8, 3.8, -8.4], [5.6, 2.2, 12.0], _plate4)                        # plaque rouge sombre « 4 »
-    m.cube('gun', [-3.1, 3.8, -8.8], [6.2, 0.7, 12.8], mat(BRASS, 0.95))               # liseré
+    # corps : long, fin, anguleux ; capot incliné et garde-main plus fin (pas de gros cubes)
+    m.cube('gun', [-1.7, -2.0, -12.0], [3.4, 5.0, 31.0], steel(K, seed=1), density=8)
+    m.cube('gun', [-2.0, 0.0, -4.0], [4.0, 2.8, 12.0], steel(K2, seed=2))                                               # boîtier de culasse
+    m.cube('gun', [-1.2, 3.0, -16.0], [2.4, 0.9, 24.0], steel(K3, seed=3), pivot=[0, 3.4, -16], rotation=[-1.5, 0, 0])   # capot / rail
+    m.cube('gun', [-1.9, -2.2, -30.0], [3.8, 4.6, 19.0], steel(K2, seed=4))                                             # garde-main
+    m.cube('gun', [-2.1, -0.6, -29.0], [4.2, 0.8, 15.0], steel(K3, seed=5))
+    for k in range(2):
+        m.cube('gun', [-2.2, 0.6 + k * 1.2, -27.0], [4.4, 0.4, 10.0], steel(K, seed=6))                                  # fentes de ventilation
+    # canon : long, fin, parfaitement droit, bouche propre (frein à deux fentes)
+    m.cube('gun', [-0.7, 0.4, -62.0], [1.4, 1.4, 33.0], steel(K3, seed=7))
+    m.cube('gun', [-1.4, -0.2, -64.0], [2.8, 2.6, 5.0], steel(K, seed=8))
+    m.cube('gun', [-1.5, 0.8, -62.6], [3.0, 0.5, 1.0], mat(INK, 1.0))
+    m.cube('gun', [-1.5, 0.8, -60.6], [3.0, 0.5, 1.0], mat(INK, 1.0))
+    m.cube('gun', [-0.8, 0.3, -64.3], [1.6, 1.6, 0.5], mat(INK, 1.0))                                                    # bouche
+    m.cube('gun', [-0.5, 2.7, -48.0], [1.0, 1.0, 1.0], steel(K3))                                                         # guidon
+    # pontet et poignée (c'est là que la main tient, près de la détente)
+    m.cube('gun', [-0.5, -2.2, -3.4], [1.0, 0.5, 5.0], steel(K3))
+    m.cube('gun', [-0.5, -3.1, -3.4], [1.0, 1.0, 0.5], steel(K3))
+    grip = bezier((0, -2.0, 3.6), (0, -5.2, 4.4), (0, -8.0, 6.4), 4)
+    chain(m, 'gun', grip, (2.8, 3.3), leather('#17171d', '#8a7a60'), thick=(3.0, 3.5), plane='yz')
+    # chargeur fin
+    m.cube('gun', [-1.3, -7.4, -8.0], [2.6, 5.4, 3.6], steel(K2, seed=11))
+    # crosse intégrée : prolonge le corps vers l'arrière en pente douce, talon rouge sombre
+    stock = bezier((0, 1.0, 17.0), (0, 0.8, 26.0), (0, -3.0, 35.0), 8)
+    chain(m, 'gun', stock, (3.0, 3.2), steel(K, seed=12), thick=(4.4, 7.0), plane='yz', overlap=0.6)
+    m.cube('gun', [-1.7, -6.8, 33.0], [3.4, 7.4, 1.3], mat('#5a1424', 0.9))
+    # le clown : à l'arrière du dessus, tourné pour qu'on voie son visage de chaque côté ; plaque 4 devant lui
+    m.cube('gun', [-4.1, 3.6, 5.0], [8.2, 8.0, 8.2], _clown_side, density=10)
+    m.cube('gun', [-4.4, 5.4, 5.6], [8.8, 4.6, 7.0], mat(WHITE, 0.98))
+    m.cube('gun', [-4.2, 10.0, 5.2], [8.4, 2.6, 7.8], mat(BLUE, 1.0))                  # bonnet bleu
+    m.cube('gun', [-2.4, 12.4, 6.6], [4.8, 1.6, 4.8], mat(BLUE, 0.9))
+    m.cube('gun', [-1.0, 13.8, 8.0], [2.0, 2.0, 2.0], mat(YELLOW, 1.0))
+    m.cube('gun', [-3.2, 3.4, 12.4], [6.4, 5.6, 2.8], mat(ORANGE, 1.0, noise=3))       # touffe de cheveux
+    m.cube('gun', [-2.6, 3.0, -8.8], [5.2, 2.6, 13.0], _plate4)                        # plaque rouge sombre « 4 » (bien lisible sur les flancs)
+    m.cube('gun', [-2.9, 3.0, -9.2], [5.8, 0.7, 13.8], mat(BRASS, 0.95))               # liseré
     # deux mains blanches agrippant les flancs du clown et de l'arme
-    _hand(m, 'gun', 4.9, 6.6, 8.0, 1)
-    _hand(m, 'gun', -4.9, 6.6, 8.0, -1)
+    _hand(m, 'gun', 5.2, 7.0, 9.0, 1)
+    _hand(m, 'gun', -5.2, 7.0, 9.0, -1)
     # anneaux de bandoulière
-    m.cube('gun', [-0.6, -3.2, -9.0], [1.2, 1.2, 1.2], steel(BRASS))
-    m.cube('gun', [-0.6, -3.4, 24.6], [1.2, 1.2, 1.2], steel(BRASS))
+    m.cube('gun', [-0.6, -3.2, -10.0], [1.2, 1.2, 1.2], steel(BRASS))
+    m.cube('gun', [-0.6, -3.4, 28.6], [1.2, 1.2, 1.2], steel(BRASS))
     std_anims(m, {'loop': False, 'animation_length': 1.1, 'bones': {
         'gun': {'rotation': kfs({0: [0, 0, 0], 0.2: [0, 0, 0], 0.25: [-7, 0, 0], 0.35: [0, 0, 0], 0.55: [0, 0, 0], 0.6: [-7, 0, 0], 0.7: [0, 0, 0], 0.9: [0, 0, 0], 0.95: [-8, 0, 0], 1.1: [0, 0, 0]}),
                 'position': kfs({0: [0, 0, 0], 0.2: [0, 0, 0], 0.25: [0, 0, 3], 0.35: [0, 0, 0], 0.55: [0, 0, 0], 0.6: [0, 0, 3], 0.7: [0, 0, 0], 0.9: [0, 0, 0], 0.95: [0, 0, 3.4], 1.1: [0, 0, 0]})}}}, idle_amp=0.8)

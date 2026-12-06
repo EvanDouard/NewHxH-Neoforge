@@ -398,6 +398,14 @@ cmd hunter crazyslot 4
 wait 70
 clearchat
 shot 99zzzt04_kite_arme_4_carabine_troisieme_personne
+camera front
+wait 6
+clearchat
+shot 99zzzt04e_kite_arme_4_fusil_face_diagonale
+camera back
+wait 6
+clearchat
+shot 99zzzt04f_kite_arme_4_fusil_dos_clown
 camera first
 wait 6
 clearchat

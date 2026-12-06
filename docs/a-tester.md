@@ -552,3 +552,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Manche inchangé (droit). Lame : arc large et peu profond dans son propre plan, pointe longue et effilée, plus aucune ondulation en profondeur, plus fine et plus lisse (64 segments).
 - Pose tenue réglée avec l'outil de pose : bras droit levé, tête légèrement baissée, arme tournée/décalée en 3e personne. À vérifier : la lame passe devant Kite, le manche derrière, le raccord manche/lame est naturel.
 - Faux n°2 en vue subjective : tenue de repos réglée avec l'outil de pose (rotation -60°/40°, décalage 0,30 / 0,40). À vérifier : on voit le manche et un bout de lame sans que l'arme masque l'écran.
+
+## Fusil Crazy Slots n°4 (6 déc.) — refonte
+- Modèle : corps long et fin, canon droit allongé (bouche à frein), clown 3D plus gros au-dessus/arrière avec plaque « 4 », deux petites mains blanches.
+- Pose : une seule main sur la poignée, bras devant en diagonale, canon vers le bas, clown vers l'épaule droite. Vérifier visage non masqué, vues face/dos (`99zzzt04e/f`).
+- Réglage fin possible avec l'éditeur de pose (`]`, onglets Arme 3P/1P).

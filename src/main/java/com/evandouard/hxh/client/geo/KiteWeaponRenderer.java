@@ -15,8 +15,8 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
  */
 public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
     /** Taille tenue (en blocs) de chaque arme, et sa longueur dans le modèle (pixels). */
-    private static final float[] HELD = {1.1f, 4.2f, 1.2f, 1.5f, 1.15f, 1.25f, 0.5f, 0.95f, 1.35f, 1.4f};
-    private static final float[] LENGTH = {50, 80, 54, 58, 58, 56, 24, 40, 60, 48};
+    private static final float[] HELD = {1.1f, 4.2f, 1.2f, 2.2f, 1.15f, 1.25f, 0.5f, 0.95f, 1.35f, 1.4f};
+    private static final float[] LENGTH = {50, 80, 54, 99, 58, 56, 24, 40, 60, 48};
     /** Armes à feu et arc : tenus à l'horizontale (première personne). */
     private static final boolean[] GUN = {false, false, false, true, false, true, false, false, false, true};
     /**
@@ -24,9 +24,9 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
      * ({@code CombatAnimClient.held}) : inclinaison dans le monde = cet angle + l'élévation du bras vers l'avant.
      * 0 : l'arme pointe vers l'avant ; 90 : debout, le devant du modèle vers l'avant.
      */
-    private static final float[] TILT = {19.5f, 138f, 30f, 22f, 14.5f, 0f, 19.5f, 33f, 34.5f, 64f};
+    private static final float[] TILT = {19.5f, 138f, 30f, 8f, 14.5f, 0f, 19.5f, 33f, 34.5f, 64f};
     /** Lacet (degrés) autour de l'axe vertical de la main : négatif = le bout de l'arme part vers l'intérieur. */
-    private static final float[] YAW = {0, -38f, 0, 0, 0, 0, 0, 0, 0, 0};
+    private static final float[] YAW = {0, -38f, 0, -12f, 0, 0, 0, 0, 0, 0};
     /** Décalage de l'arme le long de son axe (px du modèle) : la faux est tenue au tiers de son manche, côté lame. */
     private static final float[] SLIDE = {0, 14f, 0, 0, 0, 0, 0, 0, 0, 0};
     /** Décalage dans le repère de la main (blocs) : x vers l'extérieur, y vers l'avant, z vers l'épaule. */
