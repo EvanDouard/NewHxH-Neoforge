@@ -401,7 +401,7 @@ public final class CombatAnimClient {
             case 0, 4, 6 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(0.1f, 0.05f, -0.1f);                 // outil : bras plié devant
             case 1 -> p.rArm(1.51f, 0f, 0.1f).lArm(0.08f, 0.05f, -0.12f).body(-0.2f, 0f).nod(0.19f); // faux : bras levé, réglé avec l'outil de pose (]) le 6 déc.
             case 2, 8 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(-0.2f, 0.2f, -0.2f);                    // masse / marteau : un peu plus lourd
-            case 3 -> p.rArm(-0.75f, -0.15f, 0.15f).lArm(0.1f, 0.05f, -0.1f).body(0.05f, 0f);       // fusil : une main, en diagonale devant le buste, canon vers le bas
+            case 3 -> p.rArm(-0.95f, -0.2f, 0.15f).lArm(0.1f, 0.05f, -0.1f).body(0.05f, 0f);       // fusil : une main, en diagonale devant le buste, canon vers le bas
             case 5 -> p.rArm(-HP, -0.1f, 0.05f).lArm(-HP + 0.05f, 0.5f, 0f).aim(1f, 1f).body(0.15f, 0f); // arc bandé
             case 7 -> p.rArm(-1.0f, -0.55f, 0f).lArm(0.1f, 0.05f, -0.1f);                           // bouclier devant la poitrine
             case 9 -> p.rArm(-0.45f, -0.2f, 0.15f).lArm(-1.5f, 0.5f, 0f).aim(0f, 0.5f).body(0.1f, 0f); // bazooka sur l'épaule
