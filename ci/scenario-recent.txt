@@ -354,6 +354,17 @@ wait 4
 clearchat
 shot 99zzzt02g_outil_pose_menu_arme_decalee
 click «
+click FX
+click ▶ FX
+wait 14
+click »
+click ›
+wait 4
+clearchat
+shot 99zzzt02h_outil_pose_fx_decale
+click ✕ FX
+click «
+click ‹
 closescreen
 camera first
 wait 6

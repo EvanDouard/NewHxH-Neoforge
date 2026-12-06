@@ -122,6 +122,17 @@ public final class NenFxClient {
         ACTIVE.add(new Fx(p, mc.level.getGameTime()));
     }
 
+    /** Outil de réglage : lance un effet côté client seulement. */
+    public static void preview(NenFx.Payload p) {
+        add(p);
+    }
+
+    /** Outil de réglage : efface les effets rattachés à cette entité. */
+    public static void clearFrom(int sourceId) {
+        ACTIVE.removeIf(f -> f.source == sourceId);
+        PENDING.removeIf(f -> f.source == sourceId);
+    }
+
     /** Nombre d'effets en cours (client scripté de la CI). */
     public static int activeCount() {
         return ACTIVE.size();
@@ -162,11 +173,18 @@ public final class NenFxClient {
             Fx f = it.next();
             float age = c.now - f.start + pt;
             if (age > f.duration) continue;
+            boolean edit = PoseEditor.fxApplies(f.source); // outil de réglage (onglet FX)
+            if (edit) {
+                c.pose.pushPose();
+                PoseEditor.applyFx(c.pose, c.cam, pt);
+            }
             try {
                 draw(c, f, age);
             } catch (RuntimeException ex) {
                 HxHMod.LOGGER.warn("[HxH] Effet {} ignoré", f.kind, ex);
                 it.remove();
+            } finally {
+                if (edit) c.pose.popPose();
             }
         }
         c.buffers.endBatch();

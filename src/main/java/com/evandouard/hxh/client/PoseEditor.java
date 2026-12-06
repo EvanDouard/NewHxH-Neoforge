@@ -14,6 +14,14 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
+import com.evandouard.hxh.fx.NenFx;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -25,12 +33,82 @@ import java.util.Locale;
 public final class PoseEditor {
     public static final KeyMapping KEY = new KeyMapping("key.hxh.pose_editor", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_BRACKET, "key.categories.hxh");
 
-    /** Onglets : 0-5 = parties du corps (têtes, buste, bras D/G, jambes D/G), 6 = arme 3e personne, 7 = arme 1re personne. */
-    public static final String[] TABS = {"head", "body", "rarm", "larm", "rleg", "lleg", "item3", "item1"};
+    /** Onglets : 0-5 = parties du corps (tête, buste, bras D/G, jambes D/G), 6 = arme 3e personne, 7 = arme 1re personne, 8 = effets (FX). */
+    public static final String[] TABS = {"head", "body", "rarm", "larm", "rleg", "lleg", "item3", "item1", "fx"};
     /** Par onglet : rotation X, Y, Z (degrés) puis position X, Y, Z (pixels du modèle ; blocs pour l'arme). */
     public static final float[][] V = new float[TABS.length][6];
     /** Dernière rotation ABSOLUE (degrés) de chaque partie du corps après application, pour l'export. */
     private static final float[][] LAST = new float[6][3];
+
+    // ---------- Effets (onglet FX) ----------
+
+    /** Un effet lançable : sorte (ordinal de {@link NenFx.Kind}), numéro d'image pour les SPRITE (sinon -1) et nom affiché. */
+    public record FxEntry(int kind, int target, String name) {}
+
+    private static List<FxEntry> fxEntries;
+    public static int fxIndex = 0;
+    public static float fxSize = 2f;
+
+    public static List<FxEntry> fxEntries() {
+        if (fxEntries == null) {
+            fxEntries = new ArrayList<>();
+            for (NenFx.Kind k : NenFx.Kind.values()) {
+                if (k == NenFx.Kind.CLEAR || k == NenFx.Kind.IMPACT_FRAME) continue;
+                if (k == NenFx.Kind.SPRITE) {
+                    for (NenFx.Sprite sp : NenFx.Sprite.values()) fxEntries.add(new FxEntry(k.ordinal(), sp.ordinal(), "SPRITE:" + sp.name()));
+                } else {
+                    fxEntries.add(new FxEntry(k.ordinal(), -1, k.name()));
+                }
+            }
+        }
+        return fxEntries;
+    }
+
+    public static FxEntry fxCurrent() {
+        List<FxEntry> l = fxEntries();
+        fxIndex = Math.floorMod(fxIndex, l.size());
+        return l.get(fxIndex);
+    }
+
+    /** Lance l'effet choisi (côté client seulement) à 3,5 blocs devant le joueur, rattaché à lui. */
+    public static void spawnFx() {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return;
+        FxEntry e = fxCurrent();
+        Vec3 at = p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(3.5)).add(0, 1.0, 0);
+        NenFxClient.preview(new NenFx.Payload(e.kind(), p.getId(), e.target(), at.x, at.y, at.z, fxSize, NenFx.ENHANCER, 120));
+    }
+
+    public static void clearFx() {
+        var p = Minecraft.getInstance().player;
+        if (p != null) NenFxClient.clearFrom(p.getId());
+    }
+
+    /** Vrai si cet effet (par son entité source) subit le réglage de l'onglet FX. */
+    public static boolean fxApplies(int sourceId) {
+        var p = Minecraft.getInstance().player;
+        if (p == null || p.getId() != sourceId) return false;
+        for (float f : V[8]) if (f != 0f) return true;
+        return false;
+    }
+
+    /**
+     * Déplace puis fait pivoter tout ce qui se dessine ensuite : décalage dans le repère du joueur (x droite, y haut, z avant),
+     * rotation autour du centre de son corps (X = tangage, Y = lacet, Z = roulis, dans ce même repère).
+     */
+    public static void applyFx(PoseStack pose, Vec3 cam, float pt) {
+        var p = Minecraft.getInstance().player;
+        float[] v = V[8];
+        Quaternionf pq = new Quaternionf().rotateY(-Mth.rotLerp(pt, p.yRotO, p.getYRot()) * Mth.DEG_TO_RAD);
+        Vector3f d = pq.transform(new Vector3f(-v[3], v[4], v[5]));
+        Vec3 c = p.getPosition(pt).add(0, 0.9, 0).subtract(cam);
+        pose.translate(d.x, d.y, d.z);
+        pose.translate(c.x, c.y, c.z);
+        pose.mulPose(pq);
+        pose.mulPose(new Quaternionf().rotateX(v[0] * Mth.DEG_TO_RAD).rotateY(v[1] * Mth.DEG_TO_RAD).rotateZ(v[2] * Mth.DEG_TO_RAD));
+        pose.mulPose(new Quaternionf(pq).conjugate());
+        pose.translate(-c.x, -c.y, -c.z);
+    }
 
     private PoseEditor() {}
 
@@ -93,7 +171,7 @@ public final class PoseEditor {
         int idx = heldIndex();
         s.append("arme tenue : ").append(idx < 0 ? "aucune" : "n°" + (idx + 1)).append("\n");
         s.append("# DELTAS à ajouter à la pose actuelle du code ; « absolu » = rotation finale de la partie (convention Minecraft, comme rArm(x,y,z) en radians)\n");
-        String[] names = {"tête", "buste", "bras droit", "bras gauche", "jambe droite", "jambe gauche", "arme 3e personne (repère main : x extérieur, y avant, z épaule)", "arme 1re personne"};
+        String[] names = {"tête", "buste", "bras droit", "bras gauche", "jambe droite", "jambe gauche", "arme 3e personne (repère main : x extérieur, y avant, z épaule)", "arme 1re personne", "effets FX (repère joueur : x droite, y haut, z avant ; rotation autour du centre du corps ; effets lancés par toi seulement)"};
         for (int i = 0; i < TABS.length; i++) {
             float[] v = V[i];
             boolean zero = true;
@@ -104,6 +182,8 @@ public final class PoseEditor {
             if (i < 6) s.append("  absolu(").append(f(LAST[i][0])).append(", ").append(f(LAST[i][1])).append(", ").append(f(LAST[i][2])).append(")");
             s.append("\n");
         }
+        FxEntry fx = fxCurrent();
+        s.append("effet FX sélectionné : ").append(fx.name()).append(" (taille ").append(f(fxSize)).append(")\n");
         if (!active()) s.append("(aucun réglage)\n");
         return s.toString();
     }
