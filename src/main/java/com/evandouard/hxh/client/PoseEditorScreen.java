@@ -33,7 +33,7 @@ public class PoseEditorScreen extends Screen {
             Button b = Button.builder(Component.translatable("screen.hxh.pose.tab." + PoseEditor.TABS[i]), x -> {
                 tab = t;
                 rebuildWidgets();
-            }).bounds(6 + (i % 4) * 47, 22 + (i / 4) * 20, 46, 18).build();
+            }).bounds(6 + (i % 4) * 47, 18 + (i / 4) * 17, 46, 16).build();
             b.active = i != tab;
             addRenderableWidget(b);
         }
@@ -43,22 +43,26 @@ public class PoseEditorScreen extends Screen {
             final int row = r;
             float fine = r < 3 ? 1f : item ? 0.01f : 0.5f;
             float coarse = fine * 10f;
-            int y = 70 + r * 22 + (r >= 3 ? 6 : 0);
-            addRenderableWidget(Button.builder(Component.literal("«"), b -> add(row, -coarse)).bounds(48, y, 22, 20).build());
-            addRenderableWidget(Button.builder(Component.literal("‹"), b -> add(row, -fine)).bounds(72, y, 18, 20).build());
-            addRenderableWidget(Button.builder(Component.literal("›"), b -> add(row, fine)).bounds(144, y, 18, 20).build());
-            addRenderableWidget(Button.builder(Component.literal("»"), b -> add(row, coarse)).bounds(164, y, 22, 20).build());
+            int y = rowY(r);
+            addRenderableWidget(Button.builder(Component.literal("«"), b -> add(row, -coarse)).bounds(60, y, 22, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("‹"), b -> add(row, -fine)).bounds(84, y, 18, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("›"), b -> add(row, fine)).bounds(146, y, 18, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("»"), b -> add(row, coarse)).bounds(166, y, 22, 16).build());
         }
-        int y = 70 + 6 * 22 + 12;
-        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.reset_tab"), b -> PoseEditor.reset(tab)).bounds(6, y, 92, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.reset_all"), b -> PoseEditor.resetAll()).bounds(100, y, 90, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.copy"), b -> copy()).bounds(6, y + 22, 92, 20).build());
+        int y = 182;
+        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.reset_tab"), b -> PoseEditor.reset(tab)).bounds(6, y, 92, 16).build());
+        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.reset_all"), b -> PoseEditor.resetAll()).bounds(100, y, 90, 16).build());
+        addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.copy"), b -> copy()).bounds(6, y + 17, 92, 16).build());
         addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.camera"), b -> {
             CameraType c = mc.options.getCameraType();
             mc.options.setCameraType(c == CameraType.THIRD_PERSON_FRONT ? CameraType.THIRD_PERSON_BACK
                     : c == CameraType.THIRD_PERSON_BACK ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_FRONT);
-        }).bounds(100, y + 22, 90, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(6, y + 44, 184, 20).build());
+        }).bounds(100, y + 17, 90, 16).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(6, y + 34, 184, 16).build());
+    }
+
+    private static int rowY(int r) {
+        return 54 + r * 18 + (r >= 3 ? 4 : 0);
     }
 
     private void add(int row, float delta) {
@@ -96,14 +100,13 @@ public class PoseEditorScreen extends Screen {
         int idx = PoseEditor.heldIndex();
         String[] axes = {"X", "Y", "Z"};
         for (int r = 0; r < 6; r++) {
-            int y = 70 + r * 22 + (r >= 3 ? 6 : 0);
-            g.drawString(font, Component.translatable(r < 3 ? "screen.hxh.pose.rot" : "screen.hxh.pose.pos", axes[r % 3]), 6, y + 6, 0xE0E0E0, false);
+            int y = rowY(r);
+            g.drawString(font, Component.translatable(r < 3 ? "screen.hxh.pose.rot" : item ? "screen.hxh.pose.pos_item" : "screen.hxh.pose.pos", axes[r % 3]), 6, y + 4, 0xE0E0E0, false);
             float v = PoseEditor.V[tab][r];
             String s = r < 3 ? String.format(Locale.ROOT, "%.0f°", v) : String.format(Locale.ROOT, "%.2f", v);
-            g.drawCenteredString(font, s, 117, y + 6, v == 0f ? 0xA0A0A0 : 0xFFE060);
+            g.drawCenteredString(font, s, 124, y + 4, v == 0f ? 0xA0A0A0 : 0xFFE060);
         }
-        g.drawString(font, Component.translatable(item ? "screen.hxh.pose.unit_item" : "screen.hxh.pose.unit_part"), 6, 70 + 6 * 22 + 4 + 6, 0x909090, false);
-        g.drawString(font, idx < 0 ? Component.translatable("screen.hxh.pose.no_weapon") : Component.translatable("screen.hxh.pose.weapon", idx + 1), 6, height - 12, 0x80FF80, false);
+        g.drawString(font, idx < 0 ? Component.translatable("screen.hxh.pose.no_weapon") : Component.translatable("screen.hxh.pose.weapon", idx + 1), 6, 170, 0x80FF80, false);
         super.render(g, mouseX, mouseY, partial);
     }
 }
