@@ -270,15 +270,30 @@ public final class CombatAnimClient {
     /** Silent Waltz : bras tendu en arrière, tout le corps tourne de plus de 360° sur lui-même, la faux entraînée à bout de bras. */
     private static final CombatPose.Key[] KITE_SCYTHE = {
             key(0f, kiteBase(1), CombatPose.Ease.LINEAR),
-            key(5f, guard().body(-0.9f, 0.05f).rArm(0.7f, -0.2f, 0.9f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            // le bras monte vers la pose finale (rotation de -240° autour de la verticale, réglée avec l'outil de pose) pendant l'armement
+            key(6f, guard().body(-0.9f, 0.05f).rArm(1.51f, -2.1f, 0.1f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.1f, 0f), CombatPose.Ease.SMOOTH),
-            key(10f, guard().body(1.6f, 0.08f).rArm(0.4f, -0.2f, 1.2f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(11f, guard().body(1.6f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.SNAP),
-            key(17f, guard().body(4.2f, 0.08f).rArm(0.2f, -0.2f, 1.35f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(18f, guard().body(4.2f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.LINEAR),
-            key(24f, guard().body(6.6f, 0.06f).rArm(0.3f, -0.2f, 1.2f).lArm(-0.2f, 0.3f, -1.0f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
-            key(34f, kiteBase(1), CombatPose.Ease.RECOVER),
+            key(25f, guard().body(6.2832f, 0.06f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            // fin : un tour complet est fait, on revient doucement à la pose de repos (même position visuelle, sans contre-rotation)
+            key(34f, spun(kiteBase(1)), CombatPose.Ease.RECOVER),
     };
+
+    /** Rotation finale du bras de la faux autour de la verticale (-240°). */
+    private static final float SCYTHE_FINAL_YAW = -4.1888f;
+
+    /** Pose donnée avec la torsion du buste à un tour complet (équivalente à 0 à l'écran). */
+    private static CombatPose spun(CombatPose p) {
+        CombatPose q = p.copy();
+        q.twist = 6.2832f;
+        return q;
+    }
+
+    /** Dosage 0 (repos) à 1 (pose finale) de la tenue de l'arme de Crazy Slot, lu par son rendu juste après la pose du corps. */
+    public static float itemBlend = 0f;
 
     /** Massue : grand coup latéral, de la droite vers la gauche, le buste tourne derrière le bras. */
     private static final CombatPose.Key[] KITE_MACE = {
@@ -448,6 +463,7 @@ public final class CombatAnimClient {
 
     /** Appelé à la fin de {@code HumanoidModel.setupAnim} pour toute entité humanoïde. */
     public static void applyToModel(HumanoidModel<?> model, LivingEntity entity, float ageInTicks, float headPitch) {
+        itemBlend = 0f;
         Playing p = current(entity);
         CombatPose pose;
         boolean armsOnly = false; // arme de Crazy Slot tenue : seuls les bras (et le buste) bougent, les jambes marchent normalement
@@ -469,6 +485,7 @@ public final class CombatAnimClient {
                 pose.lArm[0] += sh;
             }
         }
+        itemBlend = heldWeapon(entity) == 1 ? Mth.clamp(Math.abs(pose.rArm[1]) / -SCYTHE_FINAL_YAW, 0f, 1f) : 0f;
         float w = Mth.clamp(pose.weight, 0f, 1f);
         if (w <= 0.001f) return;
         float pitch = headPitch * Mth.DEG_TO_RAD;

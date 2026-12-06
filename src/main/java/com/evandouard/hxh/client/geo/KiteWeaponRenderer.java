@@ -1,5 +1,6 @@
 package com.evandouard.hxh.client.geo;
 
+import com.evandouard.hxh.client.CombatAnimClient;
 import com.evandouard.hxh.item.KiteWeaponItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -55,6 +56,14 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             ps.mulPose(Axis.ZP.rotationDegrees(a[2]));
             ps.mulPose(Axis.YP.rotationDegrees(a[1]));
             ps.mulPose(Axis.XP.rotationDegrees(a[0]));
+            if (weapon == 1) {
+                // faux : tenue de repos -> pose finale du geste, dosée par la rotation du bras (voir CombatAnimClient.itemBlend)
+                float b = CombatAnimClient.itemBlend;
+                ps.translate(0.6f * b, 1.1f * b, -0.1f * b);
+                ps.mulPose(Axis.ZP.rotationDegrees(20f * (1f - b)));
+                ps.mulPose(Axis.YP.rotationDegrees(-20f));
+                ps.mulPose(Axis.XP.rotationDegrees(27f * b));
+            }
         }
         float[] v = com.evandouard.hxh.client.PoseEditor.V[tab];
         ps.translate(v[3], v[4], v[5]);
