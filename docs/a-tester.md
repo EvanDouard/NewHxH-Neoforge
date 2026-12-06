@@ -557,3 +557,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Modèle : corps long et fin, canon droit allongé (bouche à frein), clown 3D plus gros au-dessus/arrière avec plaque « 4 », deux petites mains blanches.
 - Pose : une seule main sur la poignée, bras devant en diagonale, canon vers le bas, clown vers l'épaule droite. Vérifier visage non masqué, vues face/dos (`99zzzt04e/f`).
 - Réglage fin possible avec l'éditeur de pose (`]`, onglets Arme 3P/1P).
+
+## Sceptre n°1 idle + faux n°2 en 3 temps (6 déc.)
+- Sceptre : tenue idle réglée (rot -20,0,0 pos 0,-0.2,0.1).
+- Faux : repos -> chargement vers l'extérieur (tick 6, rot 0,-20,-40 pos 0.52,-0.02,-0.14) -> coup final sec (tick 9, SNAP). Vérifier la fluidité du geste.

@@ -276,7 +276,7 @@ public final class CombatAnimClient {
             // le bras monte vers la pose finale (rotation de -240° autour de la verticale, réglée avec l'outil de pose) pendant l'armement
             key(6f, guard().body(-0.9f, 0.05f).rArm(1.51f, -2.1f, 0.1f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.1f, 0f), CombatPose.Ease.SMOOTH),
-            key(11f, guard().body(1.6f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(9f, guard().body(1.6f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.SNAP),
             key(18f, guard().body(4.2f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.LINEAR),

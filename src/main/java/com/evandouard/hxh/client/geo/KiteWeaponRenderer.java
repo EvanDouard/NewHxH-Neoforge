@@ -39,7 +39,7 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
 
     /** Réglage fixe par arme (3e personne), issu de l'outil de pose : rotation X, Y, Z (degrés) puis décalage x, y, z (blocs, repère main), avant la pose du code. */
     private static final float[][] ADJ3 = {
-            {0, 0, 0, 0, 0, 0}, {104f, 60f, 0f, 0.30f, 0f, -0.10f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
+            {-20f, 0f, 0f, 0f, -0.20f, 0.10f}, {104f, 60f, 0f, 0.30f, 0f, -0.10f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
 
     /** Réglage fixe par arme (1re personne), même format que {@link #ADJ3}. */
@@ -71,6 +71,11 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             if (weapon == 1) {
                 // faux : tenue de repos -> pose finale du geste, dosée par la rotation du bras (voir CombatAnimClient.itemBlend)
                 float b = CombatAnimClient.itemBlend;
+                // chargement (b = 0,5) : réglage de l'éditeur ajouté en plus ; dosé en triangle 0 -> 1 -> 0 entre repos, chargement et coup final
+                float c = 1f - Math.abs(b - 0.5f) * 2f;
+                ps.translate(0.52f * c, -0.02f * c, -0.14f * c);
+                ps.mulPose(Axis.ZP.rotationDegrees(-40f * c));
+                ps.mulPose(Axis.YP.rotationDegrees(-20f * c));
                 ps.translate(0.6f * b, 1.1f * b, -0.1f * b);
                 ps.mulPose(Axis.ZP.rotationDegrees(20f * (1f - b)));
                 ps.mulPose(Axis.YP.rotationDegrees(-20f));
