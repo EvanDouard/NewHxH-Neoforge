@@ -346,6 +346,15 @@ camera back
 wait 6
 clearchat
 shot 99zzzt02f_kite_arme_2_faux_dos_profondeur
+key key.hxh.pose_editor
+wait 6
+click 3
+click »
+wait 4
+clearchat
+shot 99zzzt02g_outil_pose_menu_arme_decalee
+click «
+closescreen
 camera first
 wait 6
 clearchat

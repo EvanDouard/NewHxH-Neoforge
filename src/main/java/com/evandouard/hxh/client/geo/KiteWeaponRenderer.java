@@ -36,6 +36,21 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
         super(new KiteWeaponModel());
     }
 
+    /** Réglage en direct (outil de pose, touche ]) : décalage puis rotation de l'arme dans le repère de la main, avant la pose du code. */
+    private static void applyEditor(PoseStack ps, ItemDisplayContext ctx) {
+        int tab = switch (ctx) {
+            case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> 6;
+            case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> 7;
+            default -> -1;
+        };
+        if (tab < 0) return;
+        float[] v = com.evandouard.hxh.client.PoseEditor.V[tab];
+        ps.translate(v[3], v[4], v[5]);
+        ps.mulPose(Axis.ZP.rotationDegrees(v[2]));
+        ps.mulPose(Axis.YP.rotationDegrees(v[1]));
+        ps.mulPose(Axis.XP.rotationDegrees(v[0]));
+    }
+
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
         if (!(stack.getItem() instanceof KiteWeaponItem w)) {
@@ -46,6 +61,7 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
         float s = HELD[i] / (LENGTH[i] / 16f); // échelle qui donne la taille tenue voulue
         ps.pushPose();
         ps.translate(0.5, 0.5, 0.5);
+        applyEditor(ps, ctx);
         switch (ctx) {
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
                 // repère de la main : +Y de l'objet va vers l'avant ; X de 90° le met debout, l'avant du modèle vers l'avant

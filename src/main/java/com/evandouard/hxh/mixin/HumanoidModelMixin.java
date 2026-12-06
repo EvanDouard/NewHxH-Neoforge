@@ -19,5 +19,6 @@ public abstract class HumanoidModelMixin {
                                 float netHeadYaw, float headPitch, CallbackInfo ci) {
         CombatAnimClient.applyToModel((HumanoidModel<?>) (Object) this, entity, ageInTicks, headPitch);
         com.evandouard.hxh.client.PoseAnimClient.applyToModel((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+        com.evandouard.hxh.client.PoseEditor.applyToModel((HumanoidModel<?>) (Object) this, entity);
     }
 }

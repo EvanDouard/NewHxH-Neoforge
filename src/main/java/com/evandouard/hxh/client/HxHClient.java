@@ -16,6 +16,7 @@ public final class HxHClient {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, HxHClientConfig.SPEC);
         NenClient.register(modEventBus);
         MinimapClient.register(modEventBus);
+        PoseEditor.register(modEventBus);
         LevelTagRenderer.register();
         DisguiseClient.register();
         DamageNumberRenderer.register();
