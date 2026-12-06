@@ -355,13 +355,16 @@ clearchat
 shot 99zzzt02g_outil_pose_menu_arme_decalee
 click «
 click FX
+camera front
 click ▶ FX
-wait 14
-click »
-click ›
-wait 4
+wait 10
 clearchat
-shot 99zzzt02h_outil_pose_fx_decale
+shot 99zzzt02h_outil_pose_fx_avant_reglage
+click »
+click »
+wait 3
+clearchat
+shot 99zzzt02i_outil_pose_fx_decale
 click ✕ FX
 click «
 click ‹

@@ -2022,7 +2022,7 @@
   "screen.hxh.pose.tab.lleg": "Jambe G",
   "screen.hxh.pose.tab.item3": "Arme 3P",
   "screen.hxh.pose.tab.fx": "FX",
-  "screen.hxh.pose.fx": "Effets (lancés ici, déplaçables)",
+  "screen.hxh.pose.fx": "Effets",
   "screen.hxh.pose.fx_size": "Taille %s",
   "screen.hxh.pose.tab.item1": "Arme 1P",
   "screen.hxh.pose.rot": "Rot. %s°",

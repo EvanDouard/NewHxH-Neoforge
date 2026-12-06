@@ -2022,7 +2022,7 @@
   "screen.hxh.pose.tab.lleg": "L leg",
   "screen.hxh.pose.tab.item3": "Item 3P",
   "screen.hxh.pose.tab.fx": "FX",
-  "screen.hxh.pose.fx": "Effects (spawned here, movable)",
+  "screen.hxh.pose.fx": "Effects",
   "screen.hxh.pose.fx_size": "Size %s",
   "screen.hxh.pose.tab.item1": "Item 1P",
   "screen.hxh.pose.rot": "Rot. %s°",
