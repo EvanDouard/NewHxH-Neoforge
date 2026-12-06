@@ -578,3 +578,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Chain Jail : maillons rectangulaires (6 déc.)
 - Les chaînes du Chain Jail (anneaux autour du corps et barreaux) sont faites de maillons plats rectangulaires alternés de face / de chant, au lieu d'anneaux ronds. Vérifier en vue subjective et en 3e personne (couleur inchangée).
+
+## Aiguilles : point de départ (6 déc.)
+- Les aiguilles partent maintenant de la main décalée de (0,15 droite, 0,30 haut, 1,50 derrière) dans le repère du lanceur. Remettre le décalage FX de l'éditeur à zéro avant de revérifier, sinon il s'ajoute.

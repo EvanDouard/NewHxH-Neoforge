@@ -1368,12 +1368,19 @@ public final class NenFxClient {
     }
 
     /** Aiguille qui file puis reste plantée dans la cible. */
+    /** Point de départ des aiguilles : la main, décalée dans le repère du lanceur (x droite, y haut, z avant), réglé avec l'outil de pose le 6 déc. */
+    private static Vec3 needleStart(Entity src, float pt) {
+        float yaw = Mth.rotLerp(pt, src.yRotO, src.getYRot()) * Mth.DEG_TO_RAD;
+        Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        return hand(src, pt).add(right.scale(0.15)).add(0, 0.30, 0).add(fwd.scale(-1.50));
+    }
+
     private static void needle(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
         Entity tgt = entity(f.target);
         float flight = 2.5f;
         if (f.dir == null) {
-            Vec3 from = src != null ? hand(src, c.pt) : f.at;
+            Vec3 from = src != null ? needleStart(src, c.pt) : f.at;
             Vec3 aim = tgt != null ? center(tgt, c.pt) : f.at;
             f.dir = aim.subtract(from).normalize();
             f.offset = tgt == null ? Vec3.ZERO : new Vec3((hash(f.seed, 1) - 0.5) * tgt.getBbWidth() * 0.6,
@@ -1382,7 +1389,7 @@ public final class NenFxClient {
         Vec3 hit = tgt != null ? center(tgt, c.pt).add(f.offset) : f.at;
         Vec3 pos;
         if (age < flight) {
-            Vec3 from = src != null ? hand(src, c.pt) : hit.subtract(f.dir.scale(4));
+            Vec3 from = src != null ? needleStart(src, c.pt) : hit.subtract(f.dir.scale(4));
             pos = from.lerp(hit, age / flight);
         } else {
             if (tgt == null && age > flight + 6) return; // dans le vide : elle tombe
