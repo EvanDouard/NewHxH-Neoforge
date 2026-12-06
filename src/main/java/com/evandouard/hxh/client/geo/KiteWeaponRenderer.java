@@ -42,7 +42,7 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             {-20f, 0f, 0f, 0f, -0.20f, 0.10f},
             {104f, 60f, 0f, 0.30f, 0f, -0.10f},
             {-30f, 0f, -10f, 0f, 0f, 0.10f},
-            {0, 0, 0, 0, 0, 0},
+            {-50f, 0f, 0f, 0f, -0.01f, 0f},
             {0f, 90f, 20f, 0f, 0.04f, 0.10f},
             {0f, 180f, 20f, 0f, 0.04f, 0.10f},
             {0, 0, 0, 0, 0, 0},

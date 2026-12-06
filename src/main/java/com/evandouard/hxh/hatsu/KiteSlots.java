@@ -97,7 +97,7 @@ public final class KiteSlots {
                     new Look(Style.SLASH, 0xFFDDE6F0, 0.8f), SoundEvents.PLAYER_ATTACK_SWEEP) {
                 @Override
                 public boolean perform(LivingEntity caster, float power) {
-                    return late(caster, 9, () -> {
+                    return late(caster, 6, () -> {
                         double r = this.radius * NenAffinity.sizeFactor(caster, this);
                         for (LivingEntity t : Kinds.enemiesAround(caster, caster.position().add(0, 1, 0), r)) {
                             if (damage > 0) Kinds.hurt(caster, t, damage * power);

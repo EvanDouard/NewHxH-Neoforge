@@ -567,3 +567,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Tenues 1re personne armes 4/5/6 + arc bandé (6 déc.)
 - ADJ1 intégrés (fusil, épée, arc). Arc : flèche encochée et corde tendue en permanence (visible en 1re personne), relâchée à l'attaque.
+
+## Faux plus rapide, fusil n°4, bazooka bras gauche (6 déc.)
+- Faux : charge au tick 4, coup final au tick 6, tour fini au tick 18, retour au tick 26 ; la coupe part au tick 6 (avant 9) pour rester synchrone.
+- Fusil n°4 : bras droit absolu (-86,48 / 4,34 / 8,59), arme rot(-50,0,0), regard droit devant.
+- Bazooka n°10 : bras gauche absolu (-98,74 / 74,89 / 0) et épaule reculée de 2 px.

@@ -29,7 +29,7 @@ public enum CombatAnim {
     /** Sceptre-clown : coup de bâton de haut en bas devant soi. */
     KITE_STAFF(24),
     /** Silent Waltz : le bras tendu vers l'arrière, tout le corps tourne sur lui-même avec la faux. */
-    KITE_SCYTHE(34),
+    KITE_SCYTHE(26),
     /** Massue : grand coup latéral de l'arrière vers l'avant, le buste suit. */
     KITE_MACE(26),
     /** Carabine : mise en joue à deux mains et trois reculs. */

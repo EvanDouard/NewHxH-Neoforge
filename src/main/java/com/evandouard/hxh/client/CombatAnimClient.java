@@ -274,15 +274,15 @@ public final class CombatAnimClient {
     private static final CombatPose.Key[] KITE_SCYTHE = {
             key(0f, kiteBase(1), CombatPose.Ease.LINEAR),
             // le bras monte vers la pose finale (rotation de -240° autour de la verticale, réglée avec l'outil de pose) pendant l'armement
-            key(6f, guard().body(-0.9f, 0.05f).rArm(1.51f, -2.1f, 0.1f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(4f, guard().body(-0.9f, 0.05f).rArm(1.51f, -2.1f, 0.1f).lArm(-0.2f, 0.3f, -0.8f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.1f, 0f), CombatPose.Ease.SMOOTH),
-            key(9f, guard().body(1.6f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(6f, guard().body(1.6f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.SNAP),
-            key(18f, guard().body(4.2f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
+            key(12f, guard().body(4.2f, 0.08f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.1f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.3f, 0f, -0.12f)
                     .move(0.06f, 0f), CombatPose.Ease.LINEAR),
-            key(25f, guard().body(6.2832f, 0.06f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
+            key(18f, guard().body(6.2832f, 0.06f).rArm(1.51f, SCYTHE_FINAL_YAW, 0.1f).lArm(-0.2f, 0.3f, -1.0f).move(0.06f, 0f), CombatPose.Ease.SMOOTH),
             // fin : un tour complet est fait, on revient doucement à la pose de repos (même position visuelle, sans contre-rotation)
-            key(34f, spun(kiteBase(1)), CombatPose.Ease.RECOVER),
+            key(26f, spun(kiteBase(1)), CombatPose.Ease.RECOVER),
     };
 
     /** Pose donnée avec la torsion du buste à un tour complet (équivalente à 0 à l'écran). */
@@ -401,10 +401,10 @@ public final class CombatAnimClient {
             case 0, 4, 6 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(0.1f, 0.05f, -0.1f);                 // outil : bras plié devant
             case 1 -> p.rArm(1.51f, 0f, 0.1f).lArm(0.08f, 0.05f, -0.12f).body(-0.2f, 0f).nod(0.19f); // faux : bras levé, réglé avec l'outil de pose (]) le 6 déc.
             case 2, 8 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(-0.2f, 0.2f, -0.2f);                    // masse / marteau : un peu plus lourd
-            case 3 -> p.rArm(-0.95f, -0.2f, 0.15f).lArm(0.1f, 0.05f, -0.1f).aim(1f, 0f).body(0.05f, 0f);       // fusil : une main, en diagonale devant le buste, canon vers le bas
+            case 3 -> p.rArm(-1.5095f, 0.0757f, 0.15f).lArm(0.1f, 0.05f, -0.1f).aim(1f, 0f).body(0.05f, 0f);       // fusil : une main, en diagonale devant le buste, canon vers le bas
             case 5 -> p.rArm(-HP, -0.1f, 0.05f).lArm(-HP + 0.05f, 0.5f, 0f).aim(1f, 1f).body(0.15f, 0f); // arc bandé
             case 7 -> p.rArm(-1.0f, -0.55f, 0f).lArm(0.1f, 0.05f, -0.1f);                           // bouclier devant la poitrine
-            case 9 -> p.rArm(-2.544f, 0.424f, -0.025f).lArm(-1.5f, 0.5f, 0f).aim(1f, 1f).body(0.1f, 0f); // bazooka sur l'épaule
+            case 9 -> p.rArm(-2.544f, 0.424f, -0.025f).lArm(-1.7233f, 1.307f, 0f).aim(1f, 1f).body(0.1f, 0f); // bazooka sur l'épaule
             default -> p.rArm(-0.62f, -0.12f, 0.1f);
         }
         return p;
@@ -517,6 +517,7 @@ public final class CombatAnimClient {
         // un bras qui vise garde sa direction : il compense la torsion du buste (le poing va droit sur la cible)
         model.rightArm.yRot -= pose.rAim * twist;
         model.leftArm.yRot -= pose.lAim * twist;
+        if (armsOnly && heldWeapon(entity) == 9) model.leftArm.z -= 2f * w; // bazooka : l'épaule gauche reculée de 2 px (réglage de l'éditeur)
     }
 
     private static void limb(ModelPart part, float[] r, float w, float aim, float pitch, float look) {
