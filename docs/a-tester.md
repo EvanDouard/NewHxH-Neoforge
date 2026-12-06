@@ -575,3 +575,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Menu de pose : pause et ralenti des effets (6 déc.)
 - Onglet FX : bouton « Pause / reprise » et flèches de vitesse (×0,05 à ×1). Lancer un effet, le mettre en pause pour le placer, le ralentir pour caler le geste.
+
+## Chain Jail : maillons rectangulaires (6 déc.)
+- Les chaînes du Chain Jail (anneaux autour du corps et barreaux) sont faites de maillons plats rectangulaires alternés de face / de chant, au lieu d'anneaux ronds. Vérifier en vue subjective et en 3e personne (couleur inchangée).

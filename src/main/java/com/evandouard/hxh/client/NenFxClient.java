@@ -611,6 +611,24 @@ public final class NenFxClient {
         Mesh3D.torus(m, Mesh3D.solid(m), at.subtract(off), axis, major, minor, rgb, alpha, 12, 5, true);
     }
 
+    /**
+     * Maillon rectangulaire plat (Chain Jail) : un cadre de quatre barres épaisses dans le plan (dir, n) ; deux maillons voisins
+     * sont tournés de 90° (l'un de face, l'autre de chant), comme une vraie chaîne à maillons carrés.
+     */
+    private static void squareLink(Ctx c, Vec3 at, Vec3 dir, Vec3 n, float length, float width, int color, float alpha) {
+        Vec3 axis = dir.cross(n);
+        if (axis.lengthSqr() < 1e-6) return;
+        Vec3 d = dir.normalize(), nn = n.subtract(d.scale(n.dot(d))).normalize(), ax = axis.normalize();
+        Mesh3D.Ctx m = mesh(c);
+        float t = Math.max(0.025f, width * 0.24f);
+        int rgb = color & 0xFFFFFF;
+        var vc = Mesh3D.solid(m);
+        for (int sgn = -1; sgn <= 1; sgn += 2) {
+            Mesh3D.box(m, vc, at.add(nn.scale(sgn * (width / 2 - t / 2))), d.scale(length / 2), nn.scale(t / 2), ax.scale(t / 2), rgb, alpha, true);
+            Mesh3D.box(m, vc, at.add(d.scale(sgn * (length / 2 - t / 2))), d.scale(t / 2), nn.scale(width / 2), ax.scale(t / 2), rgb, alpha, true);
+        }
+    }
+
     /** Deux vecteurs perpendiculaires à {@code dir}. */
     private static Vec3[] normals(Vec3 dir) {
         Vec3 up = Math.abs(dir.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
@@ -1059,7 +1077,7 @@ public final class NenFxClient {
                 Vec3 radial = new Vec3(Math.cos(a0), 0, Math.sin(a0));
                 Vec3 tangent = new Vec3(-Math.sin(a0), 0.12 * (ring - 1), Math.cos(a0)).normalize();
                 Vec3 p = base.add(radial.scale(radius)).add(0, y, 0);
-                link(c, p, tangent, i % 2 == 0 ? new Vec3(0, 1, 0) : radial, 0.26f, 0.13f, f.color, fade);
+                squareLink(c, p, tangent, i % 2 == 0 ? new Vec3(0, 1, 0) : radial, 0.24f, 0.18f, f.color, fade);
             }
         }
         if (cage) { // barreaux verticaux de chaîne + lueur violette : la prison
@@ -1067,7 +1085,7 @@ public final class NenFxClient {
                 double a0 = bar * Mth.TWO_PI / 6 + 0.3;
                 Vec3 col = base.add(Math.cos(a0) * radius, 0, Math.sin(a0) * radius);
                 for (int i = 0; i < (int) (tgt.getBbHeight() / 0.19 * wrap); i++)
-                    link(c, col.add(0, 0.1 + i * 0.19, 0), new Vec3(0, 1, 0), i % 2 == 0 ? new Vec3(Math.cos(a0), 0, Math.sin(a0)) : new Vec3(-Math.sin(a0), 0, Math.cos(a0)), 0.26f, 0.12f, f.color, fade);
+                    squareLink(c, col.add(0, 0.1 + i * 0.19, 0), new Vec3(0, 1, 0), i % 2 == 0 ? new Vec3(Math.cos(a0), 0, Math.sin(a0)) : new Vec3(-Math.sin(a0), 0, Math.cos(a0)), 0.24f, 0.17f, f.color, fade);
             }
             if (!firstPerson(tgt))
                 billboard(c, RenderType.eyes(GLOW), center(tgt, c.pt), tgt.getBbHeight() * 0.8f, 0, f.color, fade * (0.22f + 0.1f * Mth.sin(age * 0.3f)));
