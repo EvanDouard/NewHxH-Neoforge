@@ -581,3 +581,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Aiguilles : point de départ (6 déc.)
 - Les aiguilles partent maintenant de la main décalée de (0,15 droite, 0,30 haut, 1,50 derrière) dans le repère du lanceur. Remettre le décalage FX de l'éditeur à zéro avant de revérifier, sinon il s'ajoute.
+
+## Boule chargée devant la main (6 déc.)
+- En vue subjective, la boule du Jajanken (et autres boules tenues) est redessinée après la main, profondeur vidée : elle passe devant la main. Vérifier `99zzzf`/`99zzzg` (regard bas) et que rien d'autre dans l'interface n'est perturbé.

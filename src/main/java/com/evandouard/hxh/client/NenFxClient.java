@@ -16,7 +16,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -80,6 +82,7 @@ public final class NenFxClient {
     public static void register() {
         NenFx.clientHandler = NenFxClient::add;
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, NenFxClient::onRender);
+        NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, NenFxClient::onHandPass);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ACTIVE.clear());
         ImpactFrameClient.register();
@@ -178,8 +181,51 @@ public final class NenFxClient {
     // Rendu
     // =====================================================================
 
+    /** Effets tenus en main à dessiner après la main (boule chargée en vue subjective) : {Fx, âge}. */
+    private static final List<Object[]> HAND_PASS = new ArrayList<>();
+    private static Matrix4f handProj, handView;
+    private static Camera handCam;
+    private static float handPt;
+    private static long handNow;
+    private static float handProjX = 1f, handProjY = 1f;
+
+    /**
+     * Après la main : minecraft dessine la main par-dessus tout le monde, la boule tenue passait donc dessous.
+     * On la redessine ici (premier calque de l'interface), avec la même caméra et la même perspective que le monde,
+     * après avoir vidé la profondeur : elle est entièrement devant la main.
+     */
+    private static void onHandPass(RenderGuiLayerEvent.Pre event) {
+        if (!event.getName().equals(VanillaGuiLayers.CAMERA_OVERLAYS) || HAND_PASS.isEmpty() || handCam == null || handProj == null) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        var oldProj = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix());
+        var oldSort = com.mojang.blaze3d.systems.RenderSystem.getVertexSorting();
+        com.mojang.blaze3d.systems.RenderSystem.clear(256, Minecraft.ON_OSX);
+        com.mojang.blaze3d.systems.RenderSystem.setProjectionMatrix(handProj, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        var mv = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack();
+        mv.pushMatrix();
+        mv.set(handView);
+        com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+        try {
+            Ctx c = new Ctx(new PoseStack(), mc.renderBuffers().bufferSource(), handCam, handPt, handNow);
+            c.projX = handProjX;
+            c.projY = handProjY;
+            c.eventProj = new Matrix4f(handProj);
+            for (Object[] e : HAND_PASS) chargeOrb(c, (Fx) e[0], (Float) e[1]);
+            c.buffers.endBatch();
+        } catch (RuntimeException ex) {
+            HxHMod.LOGGER.warn("[HxH] Boule en main ignorée", ex);
+        } finally {
+            mv.popMatrix();
+            com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+            com.mojang.blaze3d.systems.RenderSystem.setProjectionMatrix(oldProj, oldSort);
+            HAND_PASS.clear();
+        }
+    }
+
     private static void onRender(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        HAND_PASS.clear();
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -197,6 +243,14 @@ public final class NenFxClient {
         c.projX = event.getProjectionMatrix().m00();
         c.projY = event.getProjectionMatrix().m11();
         c.eventProj = new Matrix4f(event.getProjectionMatrix());
+        c.deferHand = true;
+        handProj = new Matrix4f(event.getProjectionMatrix());
+        handView = new Matrix4f(event.getModelViewMatrix());
+        handCam = camera;
+        handPt = pt;
+        handNow = vNow;
+        handProjX = c.projX;
+        handProjY = c.projY;
         Iterator<Fx> it = ACTIVE.iterator();
         while (it.hasNext()) {
             Fx f = it.next();
@@ -230,6 +284,8 @@ public final class NenFxClient {
         /** Projection du monde (m00, m11) : dépend du champ de vision (Godspeed l'élargit). */
         float projX = 1f, projY = 1f;
         Matrix4f eventProj = new Matrix4f();
+        /** Passe du monde : la boule tenue en vue subjective est dessinée plus tard, par-dessus la main. */
+        boolean deferHand;
 
         Ctx(PoseStack pose, MultiBufferSource.BufferSource buffers, Camera camera, float pt, long now) {
             this.pose = pose;
@@ -259,7 +315,10 @@ public final class NenFxClient {
             case HOLY_CHAIN -> holyChain(c, f, age);
             case NEEDLE -> needle(c, f, age);
             case FLARE -> flare(c, f, t);
-            case CHARGE_ORB -> chargeOrb(c, f, age);
+            case CHARGE_ORB -> {
+                if (c.deferHand && firstPerson(entity(f.source))) HAND_PASS.add(new Object[]{f, age});
+                else chargeOrb(c, f, age);
+            }
             case QUAKE -> quake(c, f, age);
             case PALM_WAVE -> palmWave(c, f, t);
             case WARP_FIST -> warpFist(c, f, age);
