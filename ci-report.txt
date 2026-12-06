@@ -1,0 +1,2076 @@
+Scénario chargé : 2852 lignes
+Création du monde plat
+Monde chargé, joueur Dev
+cmd /gamerule doDaylightCycle false
+cmd /gamerule hxhNenLearning false
+cmd /gamerule doMobSpawning false
+cmd /gamerule sendCommandFeedback false
+cmd /difficulty easy
+cmd /hunter family set none
+cmd /time set 6000
+cmd /gamemode creative
+cmd /tp @s ~400 ~ ~ 0 0
+cmd /summon minecraft:marker ~ ~ ~ {Tags:["hxh_gal"]}
+cmd /tp @s ~6 ~1.5 ~1.5 90 12
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set gon @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_gon_gon_rock_a : Capture d'écran enregistrée sous le nom de zg_gon_gon_rock_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_gon_gon_rock_b : Capture d'écran enregistrée sous le nom de zg_gon_gon_rock_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set gon @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_scissors
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_gon_gon_scissors_a : Capture d'écran enregistrée sous le nom de zg_gon_gon_scissors_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_gon_gon_scissors_b : Capture d'écran enregistrée sous le nom de zg_gon_gon_scissors_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set gon @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_paper
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_gon_gon_paper_a : Capture d'écran enregistrée sous le nom de zg_gon_gon_paper_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_gon_gon_paper_b : Capture d'écran enregistrée sous le nom de zg_gon_gon_paper_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:gon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set gon @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock_epic
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_gon_gon_rock_epic_a : Capture d'écran enregistrée sous le nom de zg_gon_gon_rock_epic_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_gon_gon_rock_epic_b : Capture d'écran enregistrée sous le nom de zg_gon_gon_rock_epic_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set killua @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_thunderbolt
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_killua_killua_thunderbolt_a : Capture d'écran enregistrée sous le nom de zg_killua_killua_thunderbolt_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_killua_killua_thunderbolt_b : Capture d'écran enregistrée sous le nom de zg_killua_killua_thunderbolt_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set killua @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_godspeed
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_killua_killua_godspeed_a : Capture d'écran enregistrée sous le nom de zg_killua_killua_godspeed_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_killua_killua_godspeed_b : Capture d'écran enregistrée sous le nom de zg_killua_killua_godspeed_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set killua @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_yoyo
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_killua_killua_yoyo_a : Capture d'écran enregistrée sous le nom de zg_killua_killua_yoyo_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_killua_killua_yoyo_b : Capture d'écran enregistrée sous le nom de zg_killua_killua_yoyo_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set killua @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /effect give @e[tag=hxh_gal_c] minecraft:speed 10 2
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_electric_fist
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_killua_killua_electric_fist_a : Capture d'écran enregistrée sous le nom de zg_killua_killua_electric_fist_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_killua_killua_electric_fist_b : Capture d'écran enregistrée sous le nom de zg_killua_killua_electric_fist_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:killua ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set killua @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select killua_taser
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_killua_killua_taser_a : Capture d'écran enregistrée sous le nom de zg_killua_killua_taser_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_killua_killua_taser_b : Capture d'écran enregistrée sous le nom de zg_killua_killua_taser_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kurapika @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_jail
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_chain_jail_a : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_chain_jail_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_chain_jail_b : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_chain_jail_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kurapika @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_holy_chain
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_holy_chain_a : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_holy_chain_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_holy_chain_b : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_holy_chain_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kurapika @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_chain_throw
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_chain_throw_a : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_chain_throw_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_chain_throw_b : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_chain_throw_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kurapika @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_steal_chain
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_steal_chain_a : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_steal_chain_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_steal_chain_b : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_steal_chain_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kurapika ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kurapika @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /data merge entity @e[type=minecraft:husk,tag=hxh_gal_t,limit=1] {Health:3f}
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kurapika_judgment_chain
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_judgment_chain_a : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_judgment_chain_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kurapika_kurapika_judgment_chain_b : Capture d'écran enregistrée sous le nom de zg_kurapika_kurapika_judgment_chain_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neferpitou @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_terpsichora
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_terpsichora_a : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_terpsichora_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_terpsichora_b : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_terpsichora_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neferpitou @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_doctor_blythe
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_doctor_blythe_a : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_doctor_blythe_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_doctor_blythe_b : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_doctor_blythe_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neferpitou @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_claws
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_claws_a : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_claws_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_claws_b : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_claws_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neferpitou @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_pounce
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_pounce_a : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_pounce_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_pounce_b : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_pounce_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neferpitou ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neferpitou @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pitou_puppeteering
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_puppeteering_a : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_puppeteering_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neferpitou_pitou_puppeteering_b : Capture d'écran enregistrée sous le nom de zg_neferpitou_pitou_puppeteering_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set illumi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_needle_a : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_needle_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_needle_b : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_needle_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set illumi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_transform
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_transform_a : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_transform_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_transform_b : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_transform_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:illumi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set illumi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select illumi_needle_barrage
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_needle_barrage_a : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_needle_barrage_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_illumi_illumi_needle_barrage_b : Capture d'écran enregistrée sous le nom de zg_illumi_illumi_needle_barrage_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set leorio @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_remote_punch
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_remote_punch_a : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_remote_punch_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_remote_punch_b : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_remote_punch_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set leorio @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_shockwave
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_shockwave_a : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_shockwave_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_shockwave_b : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_shockwave_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set leorio @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_inner_blow
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_inner_blow_a : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_inner_blow_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_inner_blow_b : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_inner_blow_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:leorio ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set leorio @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select leorio_ultrasound
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_ultrasound_a : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_ultrasound_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_leorio_leorio_ultrasound_b : Capture d'écran enregistrée sous le nom de zg_leorio_leorio_ultrasound_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_kannon
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_kannon_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_kannon_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_kannon_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_kannon_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_first_hand
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_first_hand_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_first_hand_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_first_hand_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_first_hand_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_99th_hand
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_99th_hand_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_99th_hand_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_99th_hand_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_99th_hand_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_third_hand
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_third_hand_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_third_hand_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_third_hand_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_third_hand_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_quick_prayer
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_quick_prayer_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_quick_prayer_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_quick_prayer_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_quick_prayer_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_pray_strike
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_pray_strike_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_pray_strike_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_pray_strike_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_pray_strike_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:netero ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set netero @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select netero_zero_hand
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_netero_netero_zero_hand_a : Capture d'écran enregistrée sous le nom de zg_netero_netero_zero_hand_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_netero_netero_zero_hand_b : Capture d'écran enregistrée sous le nom de zg_netero_netero_zero_hand_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_bungee_gum
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_bungee_gum_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_bungee_gum_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_bungee_gum_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_bungee_gum_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_cards
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_cards_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_cards_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_cards_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_cards_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_texture_surprise
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_texture_surprise_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_texture_surprise_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_texture_surprise_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_texture_surprise_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_fist
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_elastic_fist_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_elastic_fist_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_elastic_fist_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_elastic_fist_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_elastic_trap
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_elastic_trap_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_elastic_trap_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_elastic_trap_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_elastic_trap_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:hisoka ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set hisoka @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select hisoka_projectile_return
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_projectile_return_a : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_projectile_return_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_hisoka_hisoka_projectile_return_b : Capture d'écran enregistrée sous le nom de zg_hisoka_hisoka_projectile_return_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:pariston ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set pariston @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pariston_love_debt
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_pariston_pariston_love_debt_a : Capture d'écran enregistrée sous le nom de zg_pariston_pariston_love_debt_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_pariston_pariston_love_debt_b : Capture d'écran enregistrée sous le nom de zg_pariston_pariston_love_debt_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:ging ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set ging @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select ging_copy
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_ging_ging_copy_a : Capture d'écran enregistrée sous le nom de zg_ging_ging_copy_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_ging_ging_copy_b : Capture d'écran enregistrée sous le nom de zg_ging_ging_copy_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set cheadle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_quarantine
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_quarantine_a : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_quarantine_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_quarantine_b : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_quarantine_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set cheadle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_enhanced_care
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_enhanced_care_a : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_enhanced_care_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_enhanced_care_b : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_enhanced_care_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:cheadle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set cheadle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select cheadle_surgical_tools
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_surgical_tools_a : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_surgical_tools_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_cheadle_cheadle_surgical_tools_b : Capture d'écran enregistrée sous le nom de zg_cheadle_cheadle_surgical_tools_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:botobai ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set botobai @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select botobai_pressure
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_botobai_botobai_pressure_a : Capture d'écran enregistrée sous le nom de zg_botobai_botobai_pressure_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_botobai_botobai_pressure_b : Capture d'écran enregistrée sous le nom de zg_botobai_botobai_pressure_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:menchi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set menchi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select menchi_gourmet_meal
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_menchi_menchi_gourmet_meal_a : Capture d'écran enregistrée sous le nom de zg_menchi_menchi_gourmet_meal_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_menchi_menchi_gourmet_meal_b : Capture d'écran enregistrée sous le nom de zg_menchi_menchi_gourmet_meal_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:bushidora ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set bushidora @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select bushidora_aura_blade
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_bushidora_bushidora_aura_blade_a : Capture d'écran enregistrée sous le nom de zg_bushidora_bushidora_aura_blade_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_bushidora_bushidora_aura_blade_b : Capture d'écran enregistrée sous le nom de zg_bushidora_bushidora_aura_blade_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:tsezguerra ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_charged_strike
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_tsezguerra_tsezguerra_charged_strike_a : Capture d'écran enregistrée sous le nom de zg_tsezguerra_tsezguerra_charged_strike_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_tsezguerra_tsezguerra_charged_strike_b : Capture d'écran enregistrée sous le nom de zg_tsezguerra_tsezguerra_charged_strike_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:tsezguerra ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set tsezguerra @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select tsezguerra_instant_guard
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_tsezguerra_tsezguerra_instant_guard_a : Capture d'écran enregistrée sous le nom de zg_tsezguerra_tsezguerra_instant_guard_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_tsezguerra_tsezguerra_instant_guard_b : Capture d'écran enregistrée sous le nom de zg_tsezguerra_tsezguerra_instant_guard_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set silva @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_great_orb
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_silva_silva_great_orb_a : Capture d'écran enregistrée sous le nom de zg_silva_silva_great_orb_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_silva_silva_great_orb_b : Capture d'écran enregistrée sous le nom de zg_silva_silva_great_orb_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set silva @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_explosive_orbs
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_silva_silva_explosive_orbs_a : Capture d'écran enregistrée sous le nom de zg_silva_silva_explosive_orbs_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_silva_silva_explosive_orbs_b : Capture d'écran enregistrée sous le nom de zg_silva_silva_explosive_orbs_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:silva ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set silva @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select silva_patriarch_strike
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_silva_silva_patriarch_strike_a : Capture d'écran enregistrée sous le nom de zg_silva_silva_patriarch_strike_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_silva_silva_patriarch_strike_b : Capture d'écran enregistrée sous le nom de zg_silva_silva_patriarch_strike_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zeno @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_head
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_head_a : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_head_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_head_b : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_head_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zeno @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_dive
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_dive_a : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_dive_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_dive_b : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_dive_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zeno @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_aura_blast
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_aura_blast_a : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_aura_blast_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_aura_blast_b : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_aura_blast_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zeno @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_lance
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_lance_a : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_lance_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_lance_b : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_lance_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zeno ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zeno @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zeno_dragon_rider
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_rider_a : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_rider_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zeno_zeno_dragon_rider_b : Capture d'écran enregistrée sous le nom de zg_zeno_zeno_dragon_rider_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kalluto ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kalluto @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_paper_dance
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kalluto_kalluto_paper_dance_a : Capture d'écran enregistrée sous le nom de zg_kalluto_kalluto_paper_dance_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kalluto_kalluto_paper_dance_b : Capture d'écran enregistrée sous le nom de zg_kalluto_kalluto_paper_dance_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kalluto ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kalluto @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kalluto_razor_fan
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kalluto_kalluto_razor_fan_a : Capture d'écran enregistrée sous le nom de zg_kalluto_kalluto_razor_fan_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kalluto_kalluto_razor_fan_b : Capture d'écran enregistrée sous le nom de zg_kalluto_kalluto_razor_fan_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set nobunaga @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_iai
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_iai_a : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_iai_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_iai_b : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_iai_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set nobunaga @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_quick_cut
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_quick_cut_a : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_quick_cut_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_quick_cut_b : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_quick_cut_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set nobunaga @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_stance
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_stance_a : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_stance_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_stance_b : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_stance_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:nobunaga ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set nobunaga @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select nobunaga_sword_step
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_sword_step_a : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_sword_step_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_nobunaga_nobunaga_sword_step_b : Capture d'écran enregistrée sous le nom de zg_nobunaga_nobunaga_sword_step_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:uvogin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set uvogin @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_big_bang_impact
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_uvogin_uvogin_big_bang_impact_a : Capture d'écran enregistrée sous le nom de zg_uvogin_uvogin_big_bang_impact_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_uvogin_uvogin_big_bang_impact_b : Capture d'écran enregistrée sous le nom de zg_uvogin_uvogin_big_bang_impact_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:uvogin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set uvogin @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select uvogin_charge
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_uvogin_uvogin_charge_a : Capture d'écran enregistrée sous le nom de zg_uvogin_uvogin_charge_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_uvogin_uvogin_charge_b : Capture d'écran enregistrée sous le nom de zg_uvogin_uvogin_charge_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set franklin @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_double_machine_gun
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_double_machine_gun_a : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_double_machine_gun_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_double_machine_gun_b : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_double_machine_gun_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set franklin @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_focused_shot
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_focused_shot_a : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_focused_shot_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_focused_shot_b : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_focused_shot_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:franklin ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set franklin @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select franklin_piercing_shot
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_piercing_shot_a : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_piercing_shot_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_franklin_franklin_piercing_shot_b : Capture d'écran enregistrée sous le nom de zg_franklin_franklin_piercing_shot_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set machi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_nen_threads
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_machi_machi_nen_threads_a : Capture d'écran enregistrée sous le nom de zg_machi_machi_nen_threads_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_machi_machi_nen_threads_b : Capture d'écran enregistrée sous le nom de zg_machi_machi_nen_threads_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set machi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_strangle
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_machi_machi_strangle_a : Capture d'écran enregistrée sous le nom de zg_machi_machi_strangle_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_machi_machi_strangle_b : Capture d'écran enregistrée sous le nom de zg_machi_machi_strangle_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:machi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set machi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select machi_invisible_web
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_machi_machi_invisible_web_a : Capture d'écran enregistrée sous le nom de zg_machi_machi_invisible_web_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_machi_machi_invisible_web_b : Capture d'écran enregistrée sous le nom de zg_machi_machi_invisible_web_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shizuku ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shizuku @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select shizuku_blinky
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shizuku_shizuku_blinky_a : Capture d'écran enregistrée sous le nom de zg_shizuku_shizuku_blinky_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shizuku_shizuku_blinky_b : Capture d'écran enregistrée sous le nom de zg_shizuku_shizuku_blinky_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:pakunoda ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set pakunoda @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pakunoda_memory_bomb
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_pakunoda_pakunoda_memory_bomb_a : Capture d'écran enregistrée sous le nom de zg_pakunoda_pakunoda_memory_bomb_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_pakunoda_pakunoda_memory_bomb_b : Capture d'écran enregistrée sous le nom de zg_pakunoda_pakunoda_memory_bomb_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:neon ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set neon @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select neon_lovely_ghostwriter
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_neon_neon_lovely_ghostwriter_a : Capture d'écran enregistrée sous le nom de zg_neon_neon_lovely_ghostwriter_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_neon_neon_lovely_ghostwriter_b : Capture d'écran enregistrée sous le nom de zg_neon_neon_lovely_ghostwriter_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set razor @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_aura_ball
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_razor_razor_aura_ball_a : Capture d'écran enregistrée sous le nom de zg_razor_razor_aura_ball_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_razor_razor_aura_ball_b : Capture d'écran enregistrée sous le nom de zg_razor_razor_aura_ball_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set razor @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_fourteen_devils
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_razor_razor_fourteen_devils_a : Capture d'écran enregistrée sous le nom de zg_razor_razor_fourteen_devils_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_razor_razor_fourteen_devils_b : Capture d'écran enregistrée sous le nom de zg_razor_razor_fourteen_devils_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:razor ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set razor @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select razor_smash
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_razor_razor_smash_a : Capture d'écran enregistrée sous le nom de zg_razor_razor_smash_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_razor_razor_smash_b : Capture d'écran enregistrée sous le nom de zg_razor_razor_smash_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:genthru ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set genthru @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_little_flower
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_genthru_genthru_little_flower_a : Capture d'écran enregistrée sous le nom de zg_genthru_genthru_little_flower_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_genthru_genthru_little_flower_b : Capture d'écran enregistrée sous le nom de zg_genthru_genthru_little_flower_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:genthru ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set genthru @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select genthru_countdown
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_genthru_genthru_countdown_a : Capture d'écran enregistrée sous le nom de zg_genthru_genthru_countdown_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_genthru_genthru_countdown_b : Capture d'écran enregistrée sous le nom de zg_genthru_genthru_countdown_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:kite ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set kite @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select kite_crazy_slots
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_kite_kite_crazy_slots_a : Capture d'écran enregistrée sous le nom de zg_kite_kite_crazy_slots_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_kite_kite_crazy_slots_b : Capture d'écran enregistrée sous le nom de zg_kite_kite_crazy_slots_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set morel @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_deep_purple
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_morel_morel_deep_purple_a : Capture d'écran enregistrée sous le nom de zg_morel_morel_deep_purple_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_morel_morel_deep_purple_b : Capture d'écran enregistrée sous le nom de zg_morel_morel_deep_purple_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set morel @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_blinding_cloud
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_morel_morel_blinding_cloud_a : Capture d'écran enregistrée sous le nom de zg_morel_morel_blinding_cloud_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_morel_morel_blinding_cloud_b : Capture d'écran enregistrée sous le nom de zg_morel_morel_blinding_cloud_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:morel ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set morel @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select morel_smoky_jail
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_morel_morel_smoky_jail_a : Capture d'écran enregistrée sous le nom de zg_morel_morel_smoky_jail_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_morel_morel_smoky_jail_b : Capture d'écran enregistrée sous le nom de zg_morel_morel_smoky_jail_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:palm ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set palm @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select palm_black_widow
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_palm_palm_black_widow_a : Capture d'écran enregistrée sous le nom de zg_palm_palm_black_widow_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_palm_palm_black_widow_b : Capture d'écran enregistrée sous le nom de zg_palm_palm_black_widow_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_rage_blast
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_rage_blast_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_rage_blast_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_rage_blast_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_rage_blast_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_photon
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_photon_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_photon_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_photon_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_photon_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_strike
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_king_strike_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_king_strike_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_king_strike_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_king_strike_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_tail
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_tail_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_tail_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_tail_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_tail_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_royal_speed
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_royal_speed_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_royal_speed_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_royal_speed_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_royal_speed_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_pressure
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_pressure_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_pressure_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_pressure_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_pressure_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_metamorphosis
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_metamorphosis_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_metamorphosis_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_metamorphosis_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_metamorphosis_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:meruem ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set meruem @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select meruem_king_en
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_king_en_a : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_king_en_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_meruem_meruem_king_en_b : Capture d'écran enregistrée sous le nom de zg_meruem_meruem_king_en_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_metamorphosis
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_metamorphosis_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_metamorphosis_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_metamorphosis_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_metamorphosis_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_blast
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_rage_blast_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_rage_blast_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_rage_blast_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_rage_blast_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_giant_fist
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_giant_fist_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_giant_fist_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_giant_fist_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_giant_fist_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_blades
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_blades_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_blades_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_blades_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_blades_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_wings
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_wings_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_wings_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_wings_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_wings_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_tentacles
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_tentacles_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_tentacles_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_tentacles_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_tentacles_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_dorsal_spikes
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_dorsal_spikes_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_dorsal_spikes_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_dorsal_spikes_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_dorsal_spikes_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_rage_incarnate_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_rage_incarnate_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_rage_incarnate_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_rage_incarnate_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_king_scythe
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_king_scythe_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_king_scythe_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_king_scythe_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_king_scythe_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:youpi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set youpi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_rage_incarnate
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select youpi_focused_blast
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_focused_blast_a : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_focused_blast_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_youpi_youpi_focused_blast_b : Capture d'écran enregistrée sous le nom de zg_youpi_youpi_focused_blast_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:zushi ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set zushi @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select zushi_ren_punch
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_zushi_zushi_ren_punch_a : Capture d'écran enregistrée sous le nom de zg_zushi_zushi_ren_punch_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_zushi_zushi_ren_punch_b : Capture d'écran enregistrée sous le nom de zg_zushi_zushi_ren_punch_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:senritsu ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set senritsu @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select senritsu_melody
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_senritsu_senritsu_melody_a : Capture d'écran enregistrée sous le nom de zg_senritsu_senritsu_melody_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_senritsu_senritsu_melody_b : Capture d'écran enregistrée sous le nom de zg_senritsu_senritsu_melody_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set biscuit @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_switch_form
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_switch_form_a : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_switch_form_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_switch_form_b : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_switch_form_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set biscuit @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_esthetician
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_esthetician_a : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_esthetician_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_esthetician_b : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_esthetician_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:biscuit ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set biscuit @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select biscuit_big_punch
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_big_punch_a : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_big_punch_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_biscuit_biscuit_big_punch_b : Capture d'écran enregistrée sous le nom de zg_biscuit_biscuit_big_punch_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:chrollo ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set chrollo @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select chrollo_skill_hunter
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_chrollo_chrollo_skill_hunter_a : Capture d'écran enregistrée sous le nom de zg_chrollo_chrollo_skill_hunter_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_chrollo_chrollo_skill_hunter_b : Capture d'écran enregistrée sous le nom de zg_chrollo_chrollo_skill_hunter_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set feitan @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_rising_sun
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_rising_sun_a : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_rising_sun_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_rising_sun_b : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_rising_sun_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set feitan @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_heat_wave
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_heat_wave_a : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_heat_wave_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_heat_wave_b : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_heat_wave_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set feitan @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_solar_burst
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_solar_burst_a : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_solar_burst_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_solar_burst_b : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_solar_burst_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:feitan ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set feitan @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select feitan_phantom_step
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_phantom_step_a : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_phantom_step_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_feitan_feitan_phantom_step_b : Capture d'écran enregistrée sous le nom de zg_feitan_feitan_phantom_step_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:phinks ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set phinks @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ripper_cyclotron
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_phinks_phinks_ripper_cyclotron_a : Capture d'écran enregistrée sous le nom de zg_phinks_phinks_ripper_cyclotron_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_phinks_phinks_ripper_cyclotron_b : Capture d'écran enregistrée sous le nom de zg_phinks_phinks_ripper_cyclotron_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:phinks ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set phinks @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select phinks_ram
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_phinks_phinks_ram_a : Capture d'écran enregistrée sous le nom de zg_phinks_phinks_ram_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_phinks_phinks_ram_b : Capture d'écran enregistrée sous le nom de zg_phinks_phinks_ram_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shalnark ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shalnark @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_black_voice
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shalnark_shalnark_black_voice_a : Capture d'écran enregistrée sous le nom de zg_shalnark_shalnark_black_voice_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shalnark_shalnark_black_voice_b : Capture d'écran enregistrée sous le nom de zg_shalnark_shalnark_black_voice_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shalnark ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shalnark @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select shalnark_autopilot
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shalnark_shalnark_autopilot_a : Capture d'écran enregistrée sous le nom de zg_shalnark_shalnark_autopilot_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shalnark_shalnark_autopilot_b : Capture d'écran enregistrée sous le nom de zg_shalnark_shalnark_autopilot_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knov ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set knov @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run setblock ~ ~ ~1 minecraft:oak_door[facing=south,half=lower]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run setblock ~ ~1 ~1 minecraft:oak_door[facing=south,half=upper]
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select knov_mark_door
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_knov_knov_mark_door_a : Capture d'écran enregistrée sous le nom de zg_knov_knov_mark_door_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_knov_knov_mark_door_b : Capture d'écran enregistrée sous le nom de zg_knov_knov_mark_door_b.png
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run fill ~ ~ ~1 ~ ~1 ~1 minecraft:air
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set knuckle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_pot_clean
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_pot_clean_a : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_pot_clean_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_pot_clean_b : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_pot_clean_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set knuckle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_cancel
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_cancel_a : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_cancel_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_cancel_b : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_cancel_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:knuckle ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set knuckle @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select knuckle_toritaten
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_toritaten_a : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_toritaten_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_knuckle_knuckle_toritaten_b : Capture d'écran enregistrée sous le nom de zg_knuckle_knuckle_toritaten_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spiritual_message
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_spiritual_message_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_spiritual_message_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_spiritual_message_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_spiritual_message_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_beelzebub
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_beelzebub_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_beelzebub_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_beelzebub_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_beelzebub_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_cocoon
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_cocoon_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_cocoon_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_cocoon_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_cocoon_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_scale_hypnosis
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_scale_hypnosis_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_scale_hypnosis_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_scale_hypnosis_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_scale_hypnosis_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_reconstruction
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_reconstruction_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_reconstruction_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_reconstruction_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_reconstruction_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_spy_swarm
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_spy_swarm_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_spy_swarm_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_spy_swarm_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_spy_swarm_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:shaiapouf ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set shaiapouf @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select pouf_butterfly_en
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_butterfly_en_a : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_butterfly_en_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_shaiapouf_pouf_butterfly_en_b : Capture d'écran enregistrée sous le nom de zg_shaiapouf_pouf_butterfly_en_b.png
+cmd /tp @e[tag=hxh_gal_c] ~ ~-200 ~
+cmd /tp @e[tag=hxh_gal_t] ~ ~-200 ~
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon hxh:wing ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_c"],Rotation:[0f,0f]}
+cmd /execute at @e[type=minecraft:marker,tag=hxh_gal,limit=1] run summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["hxh_gal_t"],Rotation:[180f,0f]}
+cmd /hunter nen unlock @e[tag=hxh_gal_c]
+cmd /hunter nen level 100 @e[tag=hxh_gal_c]
+cmd /hunter hatsu set wing @e[tag=hxh_gal_c]
+cmd /hunter nen refill @e[tag=hxh_gal_c]
+cmd /execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
+cmd /execute as @e[tag=hxh_gal_c] run hunter hatsu select wing_shingen_ryu
+cmd /hunter hatsu cast @e[tag=hxh_gal_c]
+capture zg_wing_wing_shingen_ryu_a : Capture d'écran enregistrée sous le nom de zg_wing_wing_shingen_ryu_a.png
+cmd /hunter hatsu release @e[tag=hxh_gal_c]
+capture zg_wing_wing_shingen_ryu_b : Capture d'écran enregistrée sous le nom de zg_wing_wing_shingen_ryu_b.png
+cmd /kill @e[tag=hxh_gal_c]
+cmd /kill @e[tag=hxh_gal_t]
+Fin du scénario (quit)
