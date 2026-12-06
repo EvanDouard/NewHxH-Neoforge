@@ -2024,6 +2024,8 @@
   "screen.hxh.pose.tab.fx": "FX",
   "screen.hxh.pose.fx": "Effets",
   "screen.hxh.pose.fx_size": "Taille %s",
+  "screen.hxh.pose.fx_pause": "Pause / reprise",
+  "screen.hxh.pose.fx_speed": "Vitesse ×%s",
   "screen.hxh.pose.tab.item1": "Arme 1P",
   "screen.hxh.pose.rot": "Rot. %s°",
   "screen.hxh.pose.pos": "Pos. %s px",

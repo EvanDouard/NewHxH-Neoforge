@@ -75,7 +75,19 @@ public class PoseEditorScreen extends Screen {
             addRenderableWidget(Button.builder(Component.literal("▶ FX"), b -> PoseEditor.spawnFx()).bounds(x, 66, 136, 16).build());
             addRenderableWidget(Button.builder(Component.literal("▶ Hatsu"), b -> cast()).bounds(x, 84, 136, 16).build());
             addRenderableWidget(Button.builder(Component.literal("✕ FX"), b -> PoseEditor.clearFx()).bounds(x, 102, 136, 16).build());
+            addRenderableWidget(Button.builder(Component.translatable("screen.hxh.pose.fx_pause"), b -> NenFxClient.paused = !NenFxClient.paused).bounds(x, 124, 136, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("◄"), b -> NenFxClient.timeScale = speed(-1)).bounds(x, 144, 20, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("►"), b -> NenFxClient.timeScale = speed(1)).bounds(x + 116, 144, 20, 16).build());
         }
+    }
+
+    private static final float[] SPEEDS = {0.05f, 0.1f, 0.25f, 0.5f, 1f};
+
+    /** Vitesse suivante ou précédente de la liste (ralenti des effets). */
+    private static float speed(int dir) {
+        int i = 0;
+        for (int k = 0; k < SPEEDS.length; k++) if (Math.abs(SPEEDS[k] - NenFxClient.timeScale) < 1e-4f) i = k;
+        return SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, i + dir))];
     }
 
     private void add(int row, float delta) {
@@ -112,6 +124,12 @@ public class PoseEditorScreen extends Screen {
     }
 
     @Override
+    public void removed() {
+        NenFxClient.resetClock(); // les effets reprennent leur vitesse normale en quittant le menu
+        super.removed();
+    }
+
+    @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         g.fill(0, 0, PANEL_W, height, 0xB0000000);
         g.drawString(font, title, 8, 6, 0xFFFFFF, true);
@@ -128,10 +146,11 @@ public class PoseEditorScreen extends Screen {
         g.drawString(font, idx < 0 ? Component.translatable("screen.hxh.pose.no_weapon") : Component.translatable("screen.hxh.pose.weapon", idx + 1), 6, 169, 0x80FF80, false);
         if (tab == FX_TAB) {
             int x = width - 142;
-            g.fill(x - 4, 4, width - 2, 122, 0xB0000000);
+            g.fill(x - 4, 4, width - 2, 164, 0xB0000000);
             g.drawString(font, Component.translatable("screen.hxh.pose.fx"), x, 10, 0xFFFFFF, true);
             g.drawCenteredString(font, PoseEditor.fxCurrent().name(), x + 68, 28, 0xFFE060);
             g.drawCenteredString(font, Component.translatable("screen.hxh.pose.fx_size", String.format(Locale.ROOT, "%.1f", PoseEditor.fxSize)), x + 68, 48, 0xE0E0E0);
+            g.drawCenteredString(font, Component.translatable("screen.hxh.pose.fx_speed", String.format(Locale.ROOT, "%.2f", NenFxClient.timeScale)), x + 68, 148, NenFxClient.paused ? 0xFF8080 : 0xE0E0E0);
         }
         super.render(g, mouseX, mouseY, partial);
     }

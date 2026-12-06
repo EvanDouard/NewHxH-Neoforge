@@ -572,3 +572,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Faux : charge au tick 4, coup final au tick 6, tour fini au tick 18, retour au tick 26 ; la coupe part au tick 6 (avant 9) pour rester synchrone.
 - Fusil n°4 : bras droit absolu (-86,48 / 4,34 / 8,59), arme rot(-50,0,0), regard droit devant.
 - Bazooka n°10 : bras gauche absolu (-98,74 / 74,89 / 0) et épaule reculée de 2 px.
+
+## Menu de pose : pause et ralenti des effets (6 déc.)
+- Onglet FX : bouton « Pause / reprise » et flèches de vitesse (×0,05 à ×1). Lancer un effet, le mettre en pause pour le placer, le ralentir pour caler le geste.

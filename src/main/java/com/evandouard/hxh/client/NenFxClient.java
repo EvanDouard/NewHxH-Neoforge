@@ -119,7 +119,23 @@ public final class NenFxClient {
             ACTIVE.removeIf(f -> f.kind == NenFx.Kind.MARK && f.target == p.target());
             PENDING.removeIf(f -> f.kind == NenFx.Kind.MARK && f.target == p.target());
         }
-        ACTIVE.add(new Fx(p, mc.level.getGameTime()));
+        ACTIVE.add(new Fx(p, fxNow(mc)));
+    }
+
+    /** Outil de réglage : vitesse des effets (1 = normal, 0,1 = dix fois plus lent) et pause. */
+    public static float timeScale = 1f;
+    public static boolean paused;
+    private static double clockOffset, lastReal = -1;
+
+    /** Temps (ticks) des effets : le temps du monde moins le retard accumulé par la pause et le ralenti. */
+    private static long fxNow(Minecraft mc) {
+        return (long) Math.floor(mc.level.getGameTime() - clockOffset);
+    }
+
+    /** Outil de réglage : remet les effets à vitesse normale. */
+    public static void resetClock() {
+        timeScale = 1f;
+        paused = false;
     }
 
     /** Outil de réglage : lance un effet côté client seulement. */
@@ -144,8 +160,12 @@ public final class NenFxClient {
             ACTIVE.clear();
             return;
         }
-        long now = mc.level.getGameTime();
+        long now = fxNow(mc);
         ACTIVE.removeIf(f -> now - f.start > f.duration);
+        if (ACTIVE.isEmpty() && PENDING.isEmpty() && timeScale == 1f && !paused) {
+            clockOffset = 0;
+            lastReal = -1;
+        }
         // Godspeed fini (effet retiré, bu au lait, mort…) : l'électricité, les traînées et les images rémanentes disparaissent pour de bon,
         // même si on regardait en vue subjective à ce moment-là
         ACTIVE.removeIf(f -> f.kind == NenFx.Kind.CRACKLE && f.duration == com.evandouard.hxh.hatsu.Techniques.GODSPEED_TICKS
@@ -164,7 +184,16 @@ public final class NenFxClient {
         if (mc.level == null) return;
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         Camera camera = event.getCamera();
-        Ctx c = new Ctx(event.getPoseStack(), mc.renderBuffers().bufferSource(), camera, pt, mc.level.getGameTime());
+        // horloge des effets : le retard grandit pendant la pause ou le ralenti (outil de réglage)
+        double real = mc.level.getGameTime() + pt;
+        double dt = lastReal < 0 ? 0 : real - lastReal;
+        lastReal = real;
+        if (dt < 0 || dt > 10) dt = 0;
+        clockOffset += paused ? dt : dt * (1.0 - timeScale);
+        double vt = real - clockOffset;
+        long vNow = (long) Math.floor(vt);
+        pt = (float) (vt - vNow);
+        Ctx c = new Ctx(event.getPoseStack(), mc.renderBuffers().bufferSource(), camera, pt, vNow);
         c.projX = event.getProjectionMatrix().m00();
         c.projY = event.getProjectionMatrix().m11();
         c.eventProj = new Matrix4f(event.getProjectionMatrix());
@@ -716,7 +745,7 @@ public final class NenFxClient {
     private static Fx localFx(NenFx.Kind kind, Vec3 at, float size, int color, int duration) {
         Minecraft mc = Minecraft.getInstance();
         return new Fx(new NenFx.Payload(kind.ordinal(), -1, -1, at.x, at.y, at.z, size, color, duration),
-                mc.level.getGameTime());
+                fxNow(mc));
     }
 
     /** Éclair dentelé : la forme change toutes les deux images, cœur blanc et halo coloré. */
