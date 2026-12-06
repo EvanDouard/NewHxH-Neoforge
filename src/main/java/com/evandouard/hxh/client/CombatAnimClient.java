@@ -268,6 +268,9 @@ public final class CombatAnimClient {
     };
 
     /** Silent Waltz : bras tendu en arrière, tout le corps tourne de plus de 360° sur lui-même, la faux entraînée à bout de bras. */
+    /** Rotation finale du bras de la faux autour de la verticale (-240°). */
+    private static final float SCYTHE_FINAL_YAW = -4.1888f;
+
     private static final CombatPose.Key[] KITE_SCYTHE = {
             key(0f, kiteBase(1), CombatPose.Ease.LINEAR),
             // le bras monte vers la pose finale (rotation de -240° autour de la verticale, réglée avec l'outil de pose) pendant l'armement
@@ -281,9 +284,6 @@ public final class CombatAnimClient {
             // fin : un tour complet est fait, on revient doucement à la pose de repos (même position visuelle, sans contre-rotation)
             key(34f, spun(kiteBase(1)), CombatPose.Ease.RECOVER),
     };
-
-    /** Rotation finale du bras de la faux autour de la verticale (-240°). */
-    private static final float SCYTHE_FINAL_YAW = -4.1888f;
 
     /** Pose donnée avec la torsion du buste à un tour complet (équivalente à 0 à l'écran). */
     private static CombatPose spun(CombatPose p) {
