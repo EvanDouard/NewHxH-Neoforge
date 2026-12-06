@@ -52,8 +52,16 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
 
     /** Réglage fixe par arme (1re personne), même format que {@link #ADJ3}. */
     private static final float[][] ADJ1 = {
-            {0, 0, 0, 0, 0, 0}, {-60f, 40f, 0f, 0f, 0.30f, 0.40f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
+            {0, 0, 0, 0, 0, 0},
+            {-60f, 40f, 0f, 0f, 0.30f, 0.40f},
+            {0, 0, 0, 0, 0, 0},
+            {0f, -20f, 0f, 0f, 0.20f, 0f},
+            {30f, 100f, 0f, 0f, 0.10f, 0.10f},
+            {-10f, 180f, 0f, 0f, 0.30f, 0.10f},
+            {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0}};
 
     /** Réglage en direct (outil de pose, touche ]) : décalage puis rotation de l'arme dans le repère de la main, avant la pose du code. */
     private static void applyEditor(PoseStack ps, ItemDisplayContext ctx, int weapon) {

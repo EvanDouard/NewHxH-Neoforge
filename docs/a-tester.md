@@ -564,3 +564,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Tenues idle armes 3, 5, 6, 9, 10 + visée au curseur (6 déc.)
 - Réglages éditeur intégrés (ADJ3 : masse, épée, arc, marteau, bazooka). Fusil n°4 et bazooka n°10 : bras et arme suivent le curseur (aim) comme l'arc.
+
+## Tenues 1re personne armes 4/5/6 + arc bandé (6 déc.)
+- ADJ1 intégrés (fusil, épée, arc). Arc : flèche encochée et corde tendue en permanence (visible en 1re personne), relâchée à l'attaque.

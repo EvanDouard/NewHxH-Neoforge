@@ -405,8 +405,9 @@ def bow():
     for sx in (-1, 1):
         m.cube('arrow', [sx * 1.2 - 0.2, -0.3, 2.0], [0.4, 0.6, 6.0], mat(RED, 1.0))
         m.cube('arrow', [-0.3, sx * 1.2 - 0.2, 2.0], [0.6, 0.4, 6.0], mat(PINK, 1.0))
-    HIDE = {'arrow': {'scale': {'0.0': [0, 0, 0]}}}
     th = 27.0   # la corde bandée : 14 px de recul au milieu, soit atan(14/27.6) ≈ 27°
+    # arc toujours bandé, flèche encochée : visible aussi en vue subjective
+    HIDE = {'string_a': {'rotation': {'0.0': [-th, 0, 0]}}, 'string_b': {'rotation': {'0.0': [th, 0, 0]}}, 'arrow': {'position': {'0.0': [0, 0, 16]}}}
     m.animations = {
         'appear': {'loop': False, 'animation_length': 0.6, 'bones': {**HIDE, 'weapon': {
             'scale': kfs({0: [0.05, 0.05, 0.05], 0.3: [1.25, 1.25, 1.25], 0.45: [0.94, 0.94, 0.94], 0.6: [1, 1, 1]})}}},
@@ -414,10 +415,10 @@ def bow():
             'rotation': kfs({0: [0, 0, 0], 0.6: [0, 0, 1.2], 1.8: [0, 0, -1.2], 2.4: [0, 0, 0]})}}},
         # 0,0 à 0,1 s : rien ; la flèche s'encoche (0,1 à 0,18 s), la corde se bande jusqu'à 0,42 s, lâchée à 0,46 s, la flèche file
         'attack': {'loop': False, 'animation_length': 1.0, 'bones': {
-            'string_a': {'rotation': kfs({0: [0, 0, 0], 0.18: [0, 0, 0], 0.42: [-th, 0, 0], 0.46: [-th, 0, 0], 0.5: [4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
-            'string_b': {'rotation': kfs({0: [0, 0, 0], 0.18: [0, 0, 0], 0.42: [th, 0, 0], 0.46: [th, 0, 0], 0.5: [-4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
-            'arrow': {'position': kfs({0: [0, 0, 2], 0.18: [0, 0, 2], 0.42: [0, 0, 16], 0.46: [0, 0, 16], 0.58: [0, 0, -110], 1.0: [0, 0, -110]}),
-                      'scale': kfs({0: [0, 0, 0], 0.1: [0, 0, 0], 0.18: [1, 1, 1], 0.58: [1, 1, 1], 0.6: [0, 0, 0]})},
+            'string_a': {'rotation': kfs({0: [-th, 0, 0], 0.18: [-th, 0, 0], 0.42: [-th, 0, 0], 0.46: [-th, 0, 0], 0.5: [4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
+            'string_b': {'rotation': kfs({0: [th, 0, 0], 0.18: [th, 0, 0], 0.42: [th, 0, 0], 0.46: [th, 0, 0], 0.5: [-4, 0, 0], 0.56: [0, 0, 0], 1.0: [0, 0, 0]})},
+            'arrow': {'position': kfs({0: [0, 0, 16], 0.18: [0, 0, 16], 0.42: [0, 0, 16], 0.46: [0, 0, 16], 0.58: [0, 0, -110], 1.0: [0, 0, -110]}),
+                      'scale': kfs({0: [1, 1, 1], 0.58: [1, 1, 1], 0.6: [0, 0, 0], 1.0: [0, 0, 0]})},
             'weapon': {'rotation': kfs({0: [0, 0, 0], 0.46: [0, 0, 0], 0.5: [3, 0, 0], 0.8: [0, 0, 0]})}}},
     }
     pull = {'string_a': {'rot': [-th, 0, 0]}, 'string_b': {'rot': [th, 0, 0]}, 'arrow': {'pos': [0, 0, 16]}}
