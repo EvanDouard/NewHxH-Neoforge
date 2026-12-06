@@ -42,6 +42,11 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             {0, 0, 0, 0, 0, 0}, {104f, 60f, 0f, 0.30f, 0f, -0.10f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
 
+    /** Réglage fixe par arme (1re personne), même format que {@link #ADJ3}. */
+    private static final float[][] ADJ1 = {
+            {0, 0, 0, 0, 0, 0}, {-60f, 40f, 0f, 0f, 0.30f, 0.40f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
+
     /** Réglage en direct (outil de pose, touche ]) : décalage puis rotation de l'arme dans le repère de la main, avant la pose du code. */
     private static void applyEditor(PoseStack ps, ItemDisplayContext ctx, int weapon) {
         int tab = switch (ctx) {
@@ -50,6 +55,13 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
             default -> -1;
         };
         if (tab < 0) return;
+        if (tab == 7) {
+            float[] a = ADJ1[weapon];
+            ps.translate(a[3], a[4], a[5]);
+            ps.mulPose(Axis.ZP.rotationDegrees(a[2]));
+            ps.mulPose(Axis.YP.rotationDegrees(a[1]));
+            ps.mulPose(Axis.XP.rotationDegrees(a[0]));
+        }
         if (tab == 6) {
             float[] a = ADJ3[weapon];
             ps.translate(a[3], a[4], a[5]);

@@ -551,3 +551,4 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Faux n°2 : finition de la lame et pose réglée (6 déc.)
 - Manche inchangé (droit). Lame : arc large et peu profond dans son propre plan, pointe longue et effilée, plus aucune ondulation en profondeur, plus fine et plus lisse (64 segments).
 - Pose tenue réglée avec l'outil de pose : bras droit levé, tête légèrement baissée, arme tournée/décalée en 3e personne. À vérifier : la lame passe devant Kite, le manche derrière, le raccord manche/lame est naturel.
+- Faux n°2 en vue subjective : tenue de repos réglée avec l'outil de pose (rotation -60°/40°, décalage 0,30 / 0,40). À vérifier : on voit le manche et un bout de lame sans que l'arme masque l'écran.
