@@ -39,8 +39,16 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
 
     /** Réglage fixe par arme (3e personne), issu de l'outil de pose : rotation X, Y, Z (degrés) puis décalage x, y, z (blocs, repère main), avant la pose du code. */
     private static final float[][] ADJ3 = {
-            {-20f, 0f, 0f, 0f, -0.20f, 0.10f}, {104f, 60f, 0f, 0.30f, 0f, -0.10f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
+            {-20f, 0f, 0f, 0f, -0.20f, 0.10f},
+            {104f, 60f, 0f, 0.30f, 0f, -0.10f},
+            {-30f, 0f, -10f, 0f, 0f, 0.10f},
+            {0, 0, 0, 0, 0, 0},
+            {0f, 90f, 20f, 0f, 0.04f, 0.10f},
+            {0f, 180f, 20f, 0f, 0.04f, 0.10f},
+            {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0},
+            {-30f, 0f, 0f, 0f, 0f, 0.10f},
+            {58f, 170f, 150f, -0.60f, -0.90f, 0.60f}};
 
     /** Réglage fixe par arme (1re personne), même format que {@link #ADJ3}. */
     private static final float[][] ADJ1 = {

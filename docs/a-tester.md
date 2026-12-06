@@ -561,3 +561,6 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Sceptre n°1 idle + faux n°2 en 3 temps (6 déc.)
 - Sceptre : tenue idle réglée (rot -20,0,0 pos 0,-0.2,0.1).
 - Faux : repos -> chargement vers l'extérieur (tick 6, rot 0,-20,-40 pos 0.52,-0.02,-0.14) -> coup final sec (tick 9, SNAP). Vérifier la fluidité du geste.
+
+## Tenues idle armes 3, 5, 6, 9, 10 + visée au curseur (6 déc.)
+- Réglages éditeur intégrés (ADJ3 : masse, épée, arc, marteau, bazooka). Fusil n°4 et bazooka n°10 : bras et arme suivent le curseur (aim) comme l'arc.
