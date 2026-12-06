@@ -384,7 +384,7 @@ public final class CombatAnimClient {
         p.rLeg(0f, 0f, 0.04f).lLeg(0f, 0f, -0.04f);
         switch (idx) {
             case 0, 4, 6 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(0.1f, 0.05f, -0.1f);                 // outil : bras plié devant
-            case 1 -> p.rArm(0.25f, 0f, 0.1f).lArm(0.08f, 0.05f, -0.12f).body(-0.2f, 0f);       // faux : bras tendu vers l'arrière
+            case 1 -> p.rArm(1.51f, 0f, 0.1f).lArm(0.08f, 0.05f, -0.12f).body(-0.2f, 0f).nod(0.19f); // faux : bras levé, réglé avec l'outil de pose (]) le 6 déc.
             case 2, 8 -> p.rArm(-0.62f, -0.12f, 0.1f).lArm(-0.2f, 0.2f, -0.2f);                    // masse / marteau : un peu plus lourd
             case 3 -> p.rArm(-1.05f, -0.3f, 0f).lArm(-1.45f, 0.75f, 0f).body(0.12f, 0f);            // carabine : deux mains
             case 5 -> p.rArm(-HP, -0.1f, 0.05f).lArm(-HP + 0.05f, 0.5f, 0f).aim(1f, 1f).body(0.15f, 0f); // arc bandé

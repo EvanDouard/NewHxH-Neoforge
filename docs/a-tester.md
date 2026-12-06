@@ -547,3 +547,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Limites : les bras en vue subjective ne sont pas réglables (seulement l'arme, onglet « Arme 1re »).
 - Onglet « FX » : à droite, ◄ ► choisit un effet (toutes les sortes d'effets de Nen, et chaque image dessinée), − + règle sa taille, « ▶ FX » le lance devant toi (côté client), « ▶ Hatsu » lance la technique de Hatsu sélectionnée (comme la touche d'incantation), « ✕ FX » efface. Les six lignes de l'onglet décalent (x droite, y haut, z avant, en blocs) et font pivoter (autour du centre de ton corps) tous les effets dont tu es la source, y compris ceux de tes vraies techniques (ex. charge du Jajanken). Le bouton « Copier les changements » ajoute à l'export l'effet sélectionné et sa taille.
 - Limites : les projectiles en vol (entités) et les créatures invoquées (clown, démon…) ne sont pas déplacés par ce réglage, seulement les effets dessinés par NenFx.
+
+## Faux n°2 : finition de la lame et pose réglée (6 déc.)
+- Manche inchangé (droit). Lame : arc large et peu profond dans son propre plan, pointe longue et effilée, plus aucune ondulation en profondeur, plus fine et plus lisse (64 segments).
+- Pose tenue réglée avec l'outil de pose : bras droit levé, tête légèrement baissée, arme tournée/décalée en 3e personne. À vérifier : la lame passe devant Kite, le manche derrière, le raccord manche/lame est naturel.

@@ -69,7 +69,7 @@ def scythe():
     """Silent Waltz, d'après l'animé : un très long manche sombre qu'on tient en son milieu, un petit clown au bout avant, et une
     lame immense, fine, en arc, accrochée au bout arrière et qui court tout le long du manche en s'en écartant (le manche est
     sa corde). Repère : la prise est à l'origine, le clown au bout +Y, la lame bombe vers -Z (devant = vers le bas quand on la tient)."""
-    m = new('scythe', px=6, yoff=2, canvas=(520, 520))
+    m = new('scythe', px=4, yoff=0, canvas=(560, 720))
     m.bone('blade', [0, -35, 0], 'weapon', rotation=[0, BLADE_ROLL, 0])      # la lame a sa propre orientation autour du manche
     SH = '#20232e'
     # manche : noir bleuté, bagues, poignée gainée au milieu
@@ -97,44 +97,45 @@ def scythe():
     m.cube(C, [-3.9, 48.6, -3.4], [7.8, 2.0, 7.0], mat(BLUE, 1.0))                            # chapeau
     m.cube(C, [-2.4, 50.4, -2.4], [4.8, 1.8, 4.8], mat(BLUE, 0.9))
     m.cube(C, [-0.9, 52.0, -0.9], [1.8, 1.8, 1.8], mat(YELLOW, 1.0))
-    # lame : grand croissant dans le plan YZ, du talon (-35) jusqu'près du bout avant ; large au tiers, pointe très fine.
-    # Le dos (épine) suit la courbe extérieure ; le corps de lame est décalé vers l'intérieur de la moitié de sa largeur.
-    N = 40
-    back = bezier((0, -35.5, -2.0), (0, 0.0, -60.0), (0, 24.0, -12.0), N)      # corde plus courte, ventre plus large : la pointe s'éloigne du manche
+    # lame : grand croissant régulier dans SON plan (YZ), qui prolonge le talon du manche puis s'ouvre en un arc large et peu profond.
+    # La courbure diminue vers la pointe (pointe longue et effilée). Le dos (épine) suit la courbe extérieure ; le corps de lame et le
+    # tranchant sont décalés vers l'intérieur. Aucune ondulation en profondeur : l'épaisseur seule donne le volume.
+    N = 64
+    L_BLADE, A0, TURN = 100.0, 50.0, 145.0           # longueur (px), angle de départ par rapport au prolongement du manche, virage total (°)
+    py, pz = -35.5, -1.5
+    back, alpha = [(0.0, py, pz)], []
+    for i in range(N):
+        sfrac = (i + 0.5) / N
+        al = math.radians(A0 + TURN * sfrac * (1.35 - 0.35 * sfrac))
+        alpha.append(al)
+        py += -math.cos(al) * L_BLADE / N
+        pz += -math.sin(al) * L_BLADE / N
+        back.append((0.0, py, pz))
 
     def wid(t):
-        return 0.35 + 9.2 * (1 - t) ** 0.85 * min(1.0, 0.25 + 3.2 * t)
+        # large et solide à la base, régulièrement effilé jusqu'à une pointe très fine
+        return 0.3 + 6.4 * (1 - t) ** 1.25 * min(1.0, 0.62 + 1.5 * t)
 
-    def inward(i):
-        # normale intérieure (vers +Z / côté du manche) de la courbe en i
-        j0, j1 = max(0, i - 1), min(N, i + 1)
-        dy, dz = back[j1][1] - back[j0][1], back[j1][2] - back[j0][2]
-        L = math.hypot(dy, dz) or 1.0
-        return (dz / L, -dy / L)          # (ny, nz) tourné de 90° ; signe vérifié ci-dessous
-    sgn = 1.0 if inward(N // 2)[1] > 0 else -1.0
-    body, edge, rib, spine = [], [], [], []
+    body, edge, spine = [], [], []
     for i, (x, y, z) in enumerate(back):
         t = i / N
-        ny, nz = inward(i)
+        al = alpha[min(i, N - 1)]
+        ny, nz = math.sin(al), -math.cos(al)          # normale intérieure (vers le centre de la courbure)
         w = wid(t)
-        xo = 7.0 * math.sin(math.pi * t) ** 1.2          # la lame sort aussi du plan : elle se déploie en profondeur
-        body.append((xo, y + sgn * ny * w / 2, z + sgn * nz * w / 2))
-        edge.append((xo, y + sgn * ny * (w - 0.3), z + sgn * nz * (w - 0.3)))
-        rib.append((xo, y + sgn * ny * w * 0.55, z + sgn * nz * w * 0.55))
-        spine.append((xo, y, z))
+        body.append((0.0, y + ny * w / 2, z + nz * w / 2))
+        edge.append((0.0, y + ny * (w - 0.25), z + nz * (w - 0.25)))
+        spine.append((0.0, y, z))
     for i in range(N):
         t0, t1 = i / N, (i + 1) / N
-        chain(m, 'blade', body[i:i + 2], (1.3 - 0.8 * t0, 1.3 - 0.8 * t1), steel('#59616f', seed=4),
-              thick=(wid(t0), wid(t1)), plane='yz', overlap=0.6)
-        chain(m, 'blade', edge[i:i + 2], (0.5, 0.4), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'),
-              thick=(0.7 * (1 - t0) + 0.2, 0.7 * (1 - t1) + 0.2), plane='yz', overlap=0.5)
-        chain(m, 'blade', rib[i:i + 2], (2.3 - 1.6 * t0, 2.3 - 1.6 * t1), steel('#7a8494', seed=8),
-              thick=(1.0 * (1 - t0) + 0.2, 1.0 * (1 - t1) + 0.2), plane='yz', overlap=0.6)
-        chain(m, 'blade', spine[i:i + 2], (1.9 - 1.2 * t0, 1.9 - 1.2 * t1), steel('#2c323d', seed=6),
-              thick=(1.1 * (1 - t0) + 0.3, 1.1 * (1 - t1) + 0.3), plane='yz', overlap=0.6)
-    for i in (3, 8, 13):                                                                    # rivets du dos
+        chain(m, 'blade', body[i:i + 2], (0.95 - 0.55 * t0, 0.95 - 0.55 * t1), steel('#59616f', seed=4),
+              thick=(wid(t0), wid(t1)), plane='yz', overlap=0.4)
+        chain(m, 'blade', edge[i:i + 2], (0.45 - 0.2 * t0, 0.45 - 0.2 * t1), blade_edge('#c9d3de', '#ffffff', '#6f7a8a'),
+              thick=(0.55 * (1 - t0) + 0.18, 0.55 * (1 - t1) + 0.18), plane='yz', overlap=0.4)
+        chain(m, 'blade', spine[i:i + 2], (1.35 - 0.85 * t0, 1.35 - 0.85 * t1), steel('#2c323d', seed=6),
+              thick=(0.9 * (1 - t0) + 0.25, 0.9 * (1 - t1) + 0.25), plane='yz', overlap=0.4)
+    for i in (4, 10, 16):                                                                   # rivets du dos
         x, y, z = spine[i]
-        m.cube('blade', [x - 0.6, y - 0.6, z - 1.0], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
+        m.cube('blade', [x - 0.6, y - 0.6, z - 0.6], [1.2, 1.2, 1.2], mat(BRASS, 1.1))
     # la lame est attachée au talon : elle grandit depuis lui (Silent Waltz)
     std_anims(m, {'loop': False, 'animation_length': 1.4, 'bones': {
         'weapon': {'position': kfs({0: [0, 0, 0], 0.3: [0, 1, 0], 1.3: [0, 0, 0]})},

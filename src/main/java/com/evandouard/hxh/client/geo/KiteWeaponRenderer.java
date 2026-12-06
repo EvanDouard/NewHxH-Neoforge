@@ -36,14 +36,26 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
         super(new KiteWeaponModel());
     }
 
+    /** Réglage fixe par arme (3e personne), issu de l'outil de pose : rotation X, Y, Z (degrés) puis décalage x, y, z (blocs, repère main), avant la pose du code. */
+    private static final float[][] ADJ3 = {
+            {0, 0, 0, 0, 0, 0}, {104f, 60f, 0f, 0.30f, 0f, -0.10f}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}};
+
     /** Réglage en direct (outil de pose, touche ]) : décalage puis rotation de l'arme dans le repère de la main, avant la pose du code. */
-    private static void applyEditor(PoseStack ps, ItemDisplayContext ctx) {
+    private static void applyEditor(PoseStack ps, ItemDisplayContext ctx, int weapon) {
         int tab = switch (ctx) {
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> 6;
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> 7;
             default -> -1;
         };
         if (tab < 0) return;
+        if (tab == 6) {
+            float[] a = ADJ3[weapon];
+            ps.translate(a[3], a[4], a[5]);
+            ps.mulPose(Axis.ZP.rotationDegrees(a[2]));
+            ps.mulPose(Axis.YP.rotationDegrees(a[1]));
+            ps.mulPose(Axis.XP.rotationDegrees(a[0]));
+        }
         float[] v = com.evandouard.hxh.client.PoseEditor.V[tab];
         ps.translate(v[3], v[4], v[5]);
         ps.mulPose(Axis.ZP.rotationDegrees(v[2]));
@@ -61,7 +73,7 @@ public class KiteWeaponRenderer extends GeoItemRenderer<KiteWeaponItem> {
         float s = HELD[i] / (LENGTH[i] / 16f); // échelle qui donne la taille tenue voulue
         ps.pushPose();
         ps.translate(0.5, 0.5, 0.5);
-        applyEditor(ps, ctx);
+        applyEditor(ps, ctx, i);
         switch (ctx) {
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
                 // repère de la main : +Y de l'objet va vers l'avant ; X de 90° le met debout, l'avant du modèle vers l'avant
