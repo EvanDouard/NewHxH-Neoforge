@@ -427,6 +427,10 @@ def preview(model, path, px=11, canvas=(300, 520)):
     sheet.alpha_composite(model.texture.resize((tw, th), Image.NEAREST), (W * len(views) + 8, 8))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     sheet.save(path)
+    import json as _j
+    labels = [(v[2]) for v in (getattr(model, 'views', None) or VIEWS)]
+    with open(path[:-4] + '.json', 'w') as _f:
+        _j.dump({'tile': [W, H], 'labels': labels}, _f)
 
 
 # ---------------------------------------------------------------------------------------------------------------
