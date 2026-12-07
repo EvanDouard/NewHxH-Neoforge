@@ -10,6 +10,10 @@ from PIL import Image
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas as cv
+from reportlab.lib.utils import simpleSplit
+
+sys.path.insert(0, os.path.dirname(__file__))
+from contexte_modeles import contexte
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PREV = os.path.join(ROOT, 'build', 'model-previews')
@@ -70,12 +74,17 @@ def model_pages(c, name, title):
     pages = [vs[i:i + per] for i in range(0, len(vs), per)]
     for pi, chunk in enumerate(pages):
         light(c)
-        c.setFillColorRGB(.1, .12, .16); c.setFont('Helvetica-Bold', 18); c.drawString(M, PH - M - 6, pretty(name))
-        c.setFont('Helvetica', 9); c.setFillColorRGB(.4, .43, .5)
-        c.drawString(M, PH - M - 20, '%s  ·  %s  ·  page %d/%d' % (title, name, pi + 1, len(pages)))
+        titre, ctx = contexte(name)
+        c.setFillColorRGB(.1, .12, .16); c.setFont('Helvetica-Bold', 17); c.drawString(M, PH - M - 6, titre)
+        c.setFont('Helvetica', 9.5); c.setFillColorRGB(.28, .31, .38)
+        lines = simpleSplit(ctx, 'Helvetica', 9.5, PW - 2 * M - 230)[:4]
+        for li, t in enumerate(lines):
+            c.drawString(M, PH - M - 22 - 12 * li, t)
+        c.setFont('Helvetica', 8); c.setFillColorRGB(.5, .53, .6)
+        c.drawString(M, PH - M - 24 - 12 * len(lines), '%s  ·  %s  ·  page %d/%d' % (title, name, pi + 1, len(pages)))
         if pi == 0:
-            c.bookmarkPage(name); c.addOutlineEntry(pretty(name), name, level=1)
-        top = PH - M - 30
+            c.bookmarkPage(name); c.addOutlineEntry(titre, name, level=1)
+        top = PH - M - 30 - 12 * len(lines)
         cw = (PW - 2 * M) / len(chunk); ch = top - M - 14
         for k, (label, im) in enumerate(chunk):
             buf, (iw, ih) = to_jpeg(im)
