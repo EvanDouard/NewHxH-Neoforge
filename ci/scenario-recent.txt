@@ -620,12 +620,12 @@ clearchat
 shot 99zzzx3d_retouche_hanzo_dos
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
 look 0 -8
-cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
 wait 25
 clearchat
 shot 99zzzx4a_retouche_gon_adulte_face
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
-cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[35f,0f],Tags:["geo_ci"]}
 wait 25
 clearchat
 shot 99zzzx4b_retouche_gon_adulte_trois_quarts
@@ -635,7 +635,7 @@ wait 25
 clearchat
 shot 99zzzx4c_retouche_gon_adulte_profil
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
-cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
 wait 25
 clearchat
 shot 99zzzx4d_retouche_gon_adulte_dos
