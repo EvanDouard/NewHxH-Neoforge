@@ -532,6 +532,7 @@ cmd kill @e[type=hxh:nen_summon]
 cmd kill @e[tag=geo_ci]
 cmd gamerule sendCommandFeedback false
 cmd fill ~-6 ~30 ~-3 ~6 ~30 ~12 minecraft:smooth_stone
+camera first
 cmd tp @s ~ ~31 ~ 0 0
 hud off
 look 0 14
