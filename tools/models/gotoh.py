@@ -1,7 +1,8 @@
 """
-Gotoh, majordome en chef des Zoldyck — même style. Grand et droit (≈ 1,85 bloc) ; cheveux noirs courts et
-lisses, peignés en arrière avec une raie sur le côté, tempes nettes ; petites lunettes rondes, visage sévère et
-digne, fine moustache ; queue-de-pie noire, gilet, chemise blanche, cravate sombre ; une pièce entre les doigts.
+Gotoh, majordome en chef des Zoldyck (anime 2011) — même style. Grand, mince et droit (≈ 1,85 bloc) ; cheveux noirs
+peignés en arrière avec une ligne de front nette ; lunettes fines et anguleuses ; visage adulte aux yeux étroits,
+expression calme et sévère ; barbe courte et taillée ; veste noire ajustée à revers discrets, chemise claire, col
+sobre et cravate sombre, poignets blancs, queue-de-pie ; une pièce entre les doigts.
 Expression « froid » : regard de tireur (yeux plissés derrière les lunettes).
 """
 from __future__ import annotations
@@ -9,10 +10,8 @@ from __future__ import annotations
 import random
 
 from adult import Body, head_box, skeleton, write_expression
-from castkit import suit_body
-from chibi import FaceGrid, crown_lock, flat, scalp, strand_paint
+from chibi import FaceGrid, cloth, crown_lock, flat, scalp, skin_mat, strand_paint
 from geolib import Model, humanoid_animations, material, rgb, shade
-from hairkit import glasses
 
 SKIN = rgb('#ecceb4')
 HAIR = rgb('#141418')
@@ -20,7 +19,7 @@ HAIR_L = rgb('#383c4c')
 LINE = rgb('#1e1a1c')
 
 BODY = Body(head=(7.6, 8.4, 7.4), head_y=21.6, hip_y=11.8, knee_y=6.0, shoulder_y=20.1, arm_x=4.5, leg_x=1.75,
-            torso_w=6.4, torso_d=3.5)
+            torso_w=6.1, torso_d=3.4)
 FACE_D = 7
 
 
@@ -50,14 +49,26 @@ def face_paint(ctx, mode='calme'):
     aim = mode == 'froid'
     material(SKIN, grad=0.06, noise=2, outline=False)(ctx)
     f = FaceGrid(ctx)
-    f.rect(0, 0, 66, 4, HAIR)
-    for x0 in (12, 40):
+    # ligne de front nette (légère pointe au milieu), tempes dégagées
+    f.poly((0, 0, 66, 0, 66, 8, 50, 8, 40, 7, 33, 9, 26, 7, 16, 8, 0, 8), HAIR)
+    f.poly((0, 8, 5, 8, 4, 22, 0, 22), HAIR)                       # pattes
+    f.poly((66, 8, 61, 8, 62, 22, 66, 22), HAIR)
+    for sx in (1, -1):
+        def px(x):
+            return x if sx == 1 else 66 - x
+        f.poly((px(9), 22, px(28), 19.5, px(28), 22, px(9), 25), LINE)          # sourcils droits, sévères
         top = 29 if aim else 28
-        f.rect(x0 + 1, top, x0 + 13, 32, (244, 242, 238))
-        f.rect(x0 + 5, top, x0 + 9, 32, rgb('#2a2228'))
-        f.poly((x0, 23, x0 + 14, 22, x0 + 14, 24, x0, 25), LINE)
+        f.poly((px(12), top + 1, px(26), top, px(26), 33, px(12), 32.5), (244, 242, 238))   # yeux étroits
+        def rx(x0, y0, x1, y1, c):
+            f.rect(min(px(x0), px(x1)), y0, max(px(x0), px(x1)), y1, c)
+        rx(17, top, 21, 33, rgb('#2a2228'))
+        rx(12, top - 1, 26, top, LINE)                                          # paupière supérieure
+        rx(12, 33, 26, 33, shade(SKIN, 0.78))
+        rx(16, 36, 24, 36, shade(SKIN, 0.9))                                    # cerne léger
     f.rect(32, 35, 33, 42, shade(SKIN, 0.82))
-    f.rect(25, 44, 41, 45, HAIR)
+    bd = shade(HAIR, 1.1)                                                    # barbe courte taillée : bande de mâchoire + menton
+    f.poly((12, 44, 19, 44, 22, 52, 28, 52, 28, 54, 38, 54, 38, 52, 44, 52, 47, 44, 54, 44, 50, 54, 42, 60, 24, 60, 16, 54), bd)
+    f.poly((26, 45, 40, 45, 38, 47, 28, 47), HAIR)                          # moustache fine
     f.rect(28, 49, 38, 49, rgb('#7a4a44'))
 
 
@@ -71,13 +82,83 @@ def head_paint(ctx):
                            fill=HAIR)
 
 
+def glasses_fines(m, b):
+    """Lunettes fines et anguleuses : verres allongés dont le coin extérieur est relevé, monture mince, branches visibles de profil."""
+    hx, hz = b.head[0] / 2, b.head[2] / 2
+    yl = b.head_y + b.head[1] * (1 - 30.5 / 60)
+    fr = flat(rgb('#2a2a30'), 0.9)
+    lens = flat(rgb('#d8e6ee'), 0.95)
+    w, h = 2.6, 1.2
+    for sx in (-1, 1):
+        cx = sx * 1.9
+        piv = [cx, yl, -hz - 0.3]
+        rot = [0, 0, -sx * 9]
+        m.cube('head', [cx - w / 2, yl - h / 2, -hz - 0.34], [w, h, 0.1], lens, pivot=piv, rotation=rot)
+        m.cube('head', [cx - w / 2 - 0.05, yl + h / 2, -hz - 0.4], [w + 0.1, 0.12, 0.1], fr, pivot=piv, rotation=rot)
+        m.cube('head', [cx - w / 2 - 0.05, yl - h / 2 - 0.12, -hz - 0.4], [w + 0.1, 0.12, 0.1], fr, pivot=piv, rotation=rot)
+        m.cube('head', [cx - w / 2 - 0.1, yl - h / 2, -hz - 0.4], [0.12, h, 0.1], fr, pivot=piv, rotation=rot)
+        m.cube('head', [cx + w / 2 - 0.02, yl - h / 2, -hz - 0.4], [0.12, h, 0.1], fr, pivot=piv, rotation=rot)
+        m.cube('head', [sx * (hx + 0.06) - 0.06, yl + 0.1, -hz - 0.2], [0.12, 0.16, hz * 2 + 0.2], fr)    # branche (profil)
+    m.cube('head', [-0.5, yl + 0.3, -hz - 0.4], [1.0, 0.12, 0.1], fr)
+
+
+def beard_relief(m, b):
+    hx, hz = b.head[0] / 2, b.head[2] / 2
+    bd = flat(HAIR, 0.9)
+    m.cube('head', [-2.2, b.head_y - 0.05, -hz - 0.14], [4.4, 1.5, 0.2], bd)                     # menton
+    for sx in (-1, 1):
+        m.cube('head', [sx * (hx + 0.08) - 0.1, b.head_y, -hz + 0.8], [0.2, 1.6, 2.4], bd)      # mâchoire (trois-quarts / profil)
+
+
+def suit(m, b):
+    sk = skin_mat(SKIN)
+    suit_c, suit_l, shirt = rgb('#17171d'), rgb('#2c2c36'), rgb('#f2f0ec')
+    sm = cloth(suit_c, suit_l, shade(suit_c, 0.7), folds=0, seed=700)
+
+    def front(ctx):
+        cloth(suit_c, suit_l, shade(suit_c, 0.72), ao_bottom=0.1, folds=0, seed=701)(ctx)
+        if ctx.face == 'north':
+            f = FaceGrid(ctx)
+            f.poly((25, 0, 41, 0, 34, 30, 32, 30), shirt)                        # chemise
+            f.poly((32, 4, 34, 4, 35, 28, 33, 31, 31, 28), rgb('#2a2a3a'))        # cravate sobre
+            f.poly((24, 0, 31, 0, 31, 9), shade(shirt, 0.92))                      # col
+            f.poly((42, 0, 35, 0, 35, 9), shade(shirt, 0.92))
+            f.poly((19, 0, 25, 0, 33, 34, 29, 36), suit_l)                         # revers discrets
+            f.poly((47, 0, 41, 0, 33, 34, 37, 36), suit_l)
+            f.rect(33, 34, 33, 60, shade(suit_c, 0.6))                             # fermeture
+            for y in (40, 50):
+                f.rect(31, y, 32, y + 1, rgb('#3c3c48'))
+            f.rect(10, 22, 19, 22, shade(suit_c, 0.55))                            # poche
+    y0, y1 = b.hip_y + 0.2, b.shoulder_y + 0.6
+    d2 = b.torso_d / 2
+    m.cube('torso', [-b.torso_w / 2, y0 - 1.0, -d2], [b.torso_w, y1 - y0 + 1.0, b.torso_d], front)
+    m.cube('torso', [-1.2, y1 - 0.2, -1.2], [2.4, 0.6, 2.4], skin_mat(shade(SKIN, 0.92)))
+    m.cube('torso', [-1.7, y1 - 0.3, -1.6], [3.4, 0.7, 3.2], cloth(shirt, seed=703))          # col sobre
+    m.bone('tails', [0, y0, d2], 'body', rotation=[-5, 0, 0])
+    m.cube('tails', [-b.torso_w / 2 + 0.4, b.knee_y + 0.6, d2 - 0.3], [b.torso_w - 0.8, y0 - b.knee_y - 0.6, 0.6], sm)
+    m.cube('tails', [-0.1, b.knee_y + 0.6, d2 + 0.25], [0.2, y0 - b.knee_y - 0.6, 0.1], flat(rgb('#0a0a0e'), 0.9))   # fente
+    for side, sx in (('right', -1), ('left', 1)):
+        cx = sx * b.arm_x
+        m.box(f'{side}_arm', (cx, 0), b.elbow_y, (2.8, b.shoulder_y - b.elbow_y + 0.6, 2.9), sm)
+        m.box(f'{side}_forearm', (cx, 0), b.wrist_y + 0.6, (2.7, b.elbow_y - b.wrist_y - 0.6, 2.8), sm)
+        m.box(f'{side}_forearm', (cx, 0), b.wrist_y - 0.1, (2.9, 0.9, 3.0), cloth(shirt, seed=702))   # poignets blancs
+        m.box(f'{side}_hand', (cx, 0), b.wrist_y - 2.3, (2.3, 2.3, 2.3), sk)
+    m.cube('body', [-b.torso_w / 2 + 0.3, b.hip_y - 1.2, -1.7], [b.torso_w - 0.6, 1.5, 3.4], sm)
+    for side, sx in (('right', -1), ('left', 1)):
+        cx = sx * b.leg_x
+        m.box(f'{side}_leg', (cx, 0), b.knee_y - 0.2, (2.8, b.hip_y - b.knee_y + 0.2, 2.9), sm)
+        m.box(f'{side}_shin', (cx, 0), 1.0, (2.7, b.knee_y - 1.0, 2.8), sm)
+        m.box(f'{side}_shin', (cx, -0.4), 0.0, (2.9, 1.1, 3.9), flat(rgb('#0e0e12'), 0.95))
+
+
 def build():
     m = Model('gotoh', density=4, tex_width=512)
     skeleton(m, BODY, arm_out=3)
     head_box(m, BODY, head_paint, FACE_D, skin=SKIN)
-    glasses(m, BODY, rgb('#3a3036'), rgb('#e0ecf2'), gy=30, w=2.0, h=1.8)
+    glasses_fines(m, BODY)
+    beard_relief(m, BODY)
     build_hair(m)
-    suit_body(m, BODY, SKIN, rgb('#16161c'), rgb('#2a2a34'), rgb('#f2f0ec'), tie=rgb('#2a2a3a'), tails=True)
+    suit(m, BODY)
     m.cube('right_hand', [-BODY.arm_x - 0.6, BODY.wrist_y - 2.6, -1.6], [1.2, 1.2, 0.3], flat(rgb('#e8c860'), 1.0))
     m.animations = humanoid_animations(arm_swing=10, leg_swing=20, breath=1.0)
     return m

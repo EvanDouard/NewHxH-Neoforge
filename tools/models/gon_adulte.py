@@ -11,15 +11,20 @@ from geolib import Model, humanoid_animations, material, mix, rgb, shade
 from gon import (BELT, BOOT, BOOT_DARK, BOOT_LIGHT, BUCKLE, BUCKLE_LIGHT, HAIR, LACE, LINE, SHORTS, SKIN, SOLE, cloth,
                  flat, hair_paint, strand_paint)
 
+import gon as _gon
+_gon.TIP_BOOST = False          # Gon adulte : cheveux très sombres, pas de teinte aux pointes
+
 SKIN_SHADE = shade(SKIN, 0.82)
 SKIN_DEEP = shade(SKIN, 0.7)
 SHORTS_DARK = shade(SHORTS, 0.66)
 IRIS = rgb('#3a1d0a')
 
 # Proportions (px, pieds à 0)
-HEAD_Y, HEAD = 31.6, (7.8, 8.2, 7.8)
-TORSO = (13.0, 10.6, 6.6)       # épaules très larges
-WAIST_Y = 20.6
+HEAD_Y, HEAD = 33.0, (8.4, 8.8, 8.2)
+TORSO = (17.0, 11.6, 8.6)       # épaules très larges, torse profond (silhouette massive)
+WAIST_Y = 21.4
+AX = 11.2                        # axe des bras
+LX = 3.8                         # axe des jambes
 
 
 def skin(k=1.0, grad=0.14):
@@ -100,9 +105,9 @@ def head_paint(ctx):
 
 def build_head(m):
     m.box('head', (0, 0), HEAD_Y, HEAD, head_paint, density=7)
-    m.box('head', (0, 0), HEAD_Y - 1.4, (3.8, 1.6, 3.6), skin(0.95))           # cou épais
+    m.box('head', (0, 0), HEAD_Y - 1.6, (5.4, 2.0, 4.8), skin(0.95))           # cou épais
     for sx in (-1, 1):
-        m.box('head', (sx * 4.2, 0.4), HEAD_Y + 2.6, (0.7, 2.0, 1.3), skin(0.95), density=7)
+        m.box('head', (sx * 4.5, 0.4), HEAD_Y + 2.8, (0.7, 2.0, 1.3), skin(0.95), density=7)
         # sourcils en relief
         m.cube('head', [sx * 1.9 - 1.4, HEAD_Y + 5.0, -HEAD[2] / 2 - 0.3], [2.8, 0.6, 0.34], flat(LINE, 0.9),
                pivot=[sx * 1.9, HEAD_Y + 5.3, -HEAD[2] / 2], rotation=[0, 0, -sx * 14])
@@ -202,13 +207,14 @@ def build_hair(m):
     def flow(name, x, z, y0, L, W, lean, bend, lit, segs, flat=0.8, twist=0.0, tip=0.05):
         """Mèche ascendante : penche de `lean` degrés vers l'extérieur à la racine (direction du point (x, z)),
         puis tourne de `bend` degrés vers l'axe le long de la mèche (bend > lean : elle finit par rentrer)."""
+        x, z = x * 1.12, z * 1.16
         r = math.hypot(x, z) or 1.0
         ux, uz = x / r, z / r
         rz, rx = -lean * ux, lean * uz
         curve = (-bend * uz, -bend * ux)
         layer = 'hair_front' if z < -1.5 else 'hair_back' if z > 1.5 else 'hair_core'
         # faisceaux plus épais (pas des aiguilles), légèrement ondulés (torsion), pointe effilée
-        lock(m, name, [x, y0, z], L, W * 1.55, rx + rnd.uniform(-1.5, 1.5), rz + rnd.uniform(-1.5, 1.5), mk(lit),
+        lock(m, name, [x, y0, z], L, W * 1.8, rx + rnd.uniform(-1.5, 1.5), rz + rnd.uniform(-1.5, 1.5), mk(lit),
              ry=twist + rnd.uniform(-14, 14), flat=flat * 0.85, curve=(curve[0] + rnd.uniform(-6, 6), curve[1] + rnd.uniform(-6, 6)), segs=segs, root=1.3, tip=tip, taper_pow=0.42,
              skew=rnd.uniform(-0.05, 0.05), belly=1.08, parent=layer)
         STRANDS.append((name, segs, L))
@@ -267,62 +273,62 @@ def build_hair(m):
 
 def build_body(m):
     tw, th, td = TORSO
-    m.box('torso', (0, 0), WAIST_Y, (tw - 2.2, th, td - 0.6), torso_paint)             # torse (taille plus fine)
-    m.box('torso', (0, 0), WAIST_Y + 4.4, (tw, th - 4.4, td), torso_paint)              # cage thoracique / épaules
-    m.box('torso', (0, -0.15), WAIST_Y + 6.4, (tw - 3.0, 3.2, td + 0.5), torso_paint)     # pectoraux en relief
+    m.box('torso', (0, 0), WAIST_Y - 0.4, (tw - 4.0, th, td - 1.8), torso_paint)             # torse (taille plus fine)
+    m.box('torso', (0, 0), WAIST_Y + 4.2, (tw, th - 4.2, td), torso_paint)              # cage thoracique / épaules
+    m.box('torso', (0, -0.2), WAIST_Y + 6.2, (tw - 3.6, 3.8, td + 0.8), torso_paint)     # pectoraux en relief
     for sx in (-1, 1):                                                                 # trapèzes
-        m.cube('torso', [sx * 3.4 - 2.2, WAIST_Y + th - 0.8, -2.2], [4.4, 2.4, 4.4], skin(0.96),
-               pivot=[sx * 3.4, WAIST_Y + th, 0], rotation=[0, 0, -sx * 22])                  # trapèzes larges
+        m.cube('torso', [sx * 4.4 - 2.8, WAIST_Y + th - 0.8, -2.8], [5.6, 2.6, 5.6], skin(0.96),
+               pivot=[sx * 4.4, WAIST_Y + th, 0], rotation=[0, 0, -sx * 22])                  # trapèzes larges
         m.cube('torso', [sx * (tw / 2) - (1.2 if sx > 0 else 0.4), WAIST_Y + 3.0, -td / 2 + 0.6], [1.6, th - 5.0, td - 1.2],
                skin(0.9), pivot=[sx * tw / 2, WAIST_Y + 6, 0], rotation=[0, 0, sx * 10])         # dorsaux évasés
         m.cube('torso', [sx * 2.2 - 2.0, WAIST_Y + 6.2, -td / 2 - 0.45], [4.0, 0.4, 0.4], skin(0.72))   # ombre sous les pecs
     for side, sx in (('right', -1), ('left', 1)):
-        cx = sx * 8.5
-        m.box(f'{side}_arm', (cx, 0), 25.2, (5.4, 5.2, 5.4), skin(0.98))                 # deltoïde
-        m.box(f'{side}_arm', (cx, 0), 21.4, (4.3, 4.6, 4.3), skin())                     # biceps
-        m.box(f'{side}_arm', (cx, -0.4), 22.4, (3.4, 2.8, 0.6), skin(1.03))              # relief du biceps
-        m.box(f'{side}_forearm', (cx, 0), 15.0, (4.0, 6.6, 4.0), skin(0.97))
-        m.box(f'{side}_forearm', (cx, 0), 15.0, (4.2, 1.4, 4.2), cloth(shade(BOOT, 0.9), seed=40))   # bande au poignet
-        m.box(f'{side}_hand', (cx, 0), 11.6, (3.8, 3.4, 3.8), skin(0.98))
+        cx = sx * AX
+        m.box(f'{side}_arm', (cx, 0), 26.2, (7.0, 6.0, 7.0), skin(0.98))                 # deltoïde
+        m.box(f'{side}_arm', (cx, 0), 22.4, (6.0, 4.8, 6.0), skin())                     # biceps / triceps
+        m.box(f'{side}_arm', (cx, -0.6), 23.2, (4.4, 3.2, 0.8), skin(1.04))              # relief du biceps
+        m.box(f'{side}_forearm', (cx, 0), 15.6, (5.4, 6.8, 5.4), skin(0.97))
+        m.box(f'{side}_forearm', (cx, 0), 15.6, (5.6, 1.4, 5.6), cloth(shade(BOOT, 0.9), seed=40))   # bande au poignet
+        m.box(f'{side}_hand', (cx, 0), 12.0, (4.8, 3.6, 4.8), skin(0.98))
     # ceinture + boucle
-    m.box('body', (0, 0), 19.4, (tw - 1.8, 1.4, td - 0.2), flat(BELT, 0.85))
-    m.box('body', (0, -(td - 0.2) / 2 - 0.1), 19.3, (2.2, 1.6, 0.3), flat(BUCKLE, 0.9))
-    m.box('body', (0, -(td - 0.2) / 2 - 0.25), 19.7, (1.0, 0.8, 0.2), flat(BUCKLE_LIGHT, 0.95))
+    m.box('body', (0, 0), 19.8, (tw - 2.4, 1.5, td - 0.6), flat(BELT, 0.85))
+    m.box('body', (0, -(td - 0.6) / 2 - 0.1), 19.7, (2.4, 1.7, 0.3), flat(BUCKLE, 0.9))
+    m.box('body', (0, -(td - 0.6) / 2 - 0.25), 20.1, (1.1, 0.9, 0.2), flat(BUCKLE_LIGHT, 0.95))
     shorts = cloth(SHORTS, shade(SHORTS, 1.1), SHORTS_DARK, ao_top=0.2, folds=3, seed=41)
-    m.box('body', (0, 0), 16.4, (tw - 2.4, 3.2, td - 0.4), shorts)
+    m.box('body', (0, 0), 16.6, (tw - 2.4, 3.4, td - 0.9), shorts)
     for side, sx in (('right', -1), ('left', 1)):
-        cx = sx * 3.0
-        m.box(f'{side}_leg', (cx, 0), 12.6, (5.6, 5.6, 5.8), shorts)
+        cx = sx * LX
+        m.box(f'{side}_leg', (cx, 0), 12.6, (7.4, 6.6, 7.6), shorts)
         # bas déchiré : dents de tissu de longueurs différentes
         for k, (dx, dz, h) in enumerate(((-2.2, -2.6, 1.6), (-0.6, -2.7, 0.9), (1.2, -2.6, 1.9), (2.3, -1.0, 1.2),
                                          (2.3, 1.4, 1.7), (0.4, 2.7, 1.0), (-1.6, 2.6, 1.8), (-2.4, 0.6, 1.1))):
             m.cube(f'{side}_leg', [cx + dx - 0.55, 12.6 - h, dz - 0.3], [1.1, h, 0.6],
                    cloth(shade(SHORTS, 0.92 - 0.04 * (k % 3)), seed=42 + k))
-        m.box(f'{side}_leg', (cx, 0), 11.6, (4.6, 1.2, 4.6), skin(0.92))                 # genou
-        m.box(f'{side}_shin', (cx, 0), 7.6, (4.2, 4.2, 4.2), skin(0.96))                 # mollet
+        m.box(f'{side}_leg', (cx, 0), 11.6, (6.0, 1.2, 6.0), skin(0.92))                 # genou
+        m.box(f'{side}_shin', (cx, 0), 7.6, (5.6, 4.2, 5.6), skin(0.96))                 # mollet
         boot = cloth(BOOT, BOOT_LIGHT, BOOT_DARK, ao_bottom=0.15, folds=1, seed=43)
-        m.box(f'{side}_shin', (cx, 0.1), 2.0, (4.4, 5.8, 4.4), boot)
-        m.box(f'{side}_shin', (cx, 0.1), 7.2, (4.8, 0.9, 4.8), cloth(BOOT_LIGHT, BOOT, BOOT_DARK, seed=44))   # revers
-        m.box(f'{side}_shin', (cx, -0.7), 0.6, (4.4, 2.0, 6.2), boot)                    # pied
-        m.box(f'{side}_shin', (cx, -3.2), 0.6, (4.0, 1.6, 1.2), cloth(BOOT_LIGHT, seed=45))
-        m.box(f'{side}_shin', (cx, -0.7), 0.0, (4.7, 0.7, 6.6), flat(SOLE, 0.9))
+        m.box(f'{side}_shin', (cx, 0.1), 2.0, (5.8, 5.8, 5.8), boot)
+        m.box(f'{side}_shin', (cx, 0.1), 7.2, (6.2, 0.9, 6.2), cloth(BOOT_LIGHT, BOOT, BOOT_DARK, seed=44))   # revers
+        m.box(f'{side}_shin', (cx, -0.7), 0.6, (5.8, 2.0, 7.4), boot)                    # pied
+        m.box(f'{side}_shin', (cx, -3.8), 0.6, (5.4, 1.6, 1.2), cloth(BOOT_LIGHT, seed=45))
+        m.box(f'{side}_shin', (cx, -0.7), 0.0, (6.1, 0.7, 7.8), flat(SOLE, 0.9))
         for k in range(3):
-            m.cube(f'{side}_shin', [cx - 0.9, 3.0 + k * 1.2, -2.32], [1.8, 0.24, 0.14], flat(LACE, 0.95))
+            m.cube(f'{side}_shin', [cx - 1.1, 3.0 + k * 1.2, -2.97], [2.2, 0.24, 0.14], flat(LACE, 0.95))
 
 
 def build():
     STRANDS.clear()
     m = Model('gon_adulte', density=4, tex_width=1024)
-    m.bone('body', [0, 18.0, 0])
+    m.bone('body', [0, 19.0, 0])
     m.bone('torso', [0, WAIST_Y, 0], 'body')
     m.bone('head', [0, HEAD_Y, 0], 'torso')
     for side, sx in (('right', -1), ('left', 1)):
-        m.bone(f'{side}_arm', [sx * 8.5, 29.4, 0], 'torso', rotation=[0, 0, -sx * 6])
-        m.bone(f'{side}_forearm', [sx * 8.5, 21.6, 0], f'{side}_arm')
-        m.bone(f'{side}_hand', [sx * 8.5, 15.0, 0], f'{side}_forearm')
-        m.bone('item_main' if side == 'right' else 'item_off', [sx * 8.5, 12.4, -1.2], f'{side}_hand')
-        m.bone(f'{side}_leg', [sx * 3.0, 18.0, 0], 'body', rotation=[0, 0, -sx * 3])
-        m.bone(f'{side}_shin', [sx * 3.0, 11.6, 0], f'{side}_leg', rotation=[0, -sx * 8, 0])
+        m.bone(f'{side}_arm', [sx * AX, 30.6, 0], 'torso', rotation=[0, 0, -sx * 5])
+        m.bone(f'{side}_forearm', [sx * AX, 22.2, 0], f'{side}_arm')
+        m.bone(f'{side}_hand', [sx * AX, 15.6, 0], f'{side}_forearm')
+        m.bone('item_main' if side == 'right' else 'item_off', [sx * AX, 12.6, -1.4], f'{side}_hand')
+        m.bone(f'{side}_leg', [sx * LX, 19.0, 0], 'body', rotation=[0, 0, -sx * 3])
+        m.bone(f'{side}_shin', [sx * LX, 11.6, 0], f'{side}_leg', rotation=[0, -sx * 8, 0])
     build_head(m)
     build_hair(m)
     build_body(m)

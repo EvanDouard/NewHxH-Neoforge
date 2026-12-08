@@ -14,7 +14,7 @@ from geolib import Model, humanoid_animations, layered, material, only, rgb, sha
 # Palette (relevée sur la référence)
 SKIN = rgb('#f6cfa8')
 HAIR = rgb('#121214')
-HAIR_LIT = rgb('#1d3a24')          # vert très foncé sur les faces éclairées
+HAIR_LIT = rgb('#1c4a2c')          # vert très foncé sur les faces éclairées
 JACKET = rgb('#3ea64c')
 JACKET_LIGHT = rgb('#55c062')
 JACKET_DARK = rgb('#226b2e')
@@ -31,11 +31,16 @@ BOOT_LIGHT = rgb('#47a853')
 BOOT_DARK = rgb('#1c5725')
 SOLE = rgb('#1a1a1a')
 LACE = rgb('#e9e2c8')
-EYE_IRIS = rgb('#6e3a12')
-EYE_IRIS_LIGHT = rgb('#9a5a24')
+EYE_IRIS = rgb('#7a5420')            # noisette
+EYE_IRIS_LIGHT = rgb('#b8863a')
 LINE = rgb('#1a1110')
 
 RND = random.Random(7)
+TIP_BOOST = True      # Gon enfant : base noire, pointes teintées de vert très foncé (Gon adulte : désactivé)
+
+
+def _tip(t):
+    return (0.25 + 1.15 * t ** 1.6) if TIP_BOOST else 1.0
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -51,7 +56,7 @@ def hair_paint(lit=0.0):
         for y in range(ctx.h):
             t = 1 - y / max(1, ctx.h - 1)   # 1 en haut de la face (vers la pointe)
             for x in range(ctx.w):
-                k = lit_face * (0.22 + 0.25 * t) * (0.55 + lit)
+                k = lit_face * (0.22 + 0.25 * t) * (0.55 + lit) * _tip(t)
                 c = mix(HAIR, HAIR_LIT, min(1, k))
                 if ctx.face in ('north', 'west') and x == 1 and t > 0.3:
                     c = mix(c, rgb('#2e5a37'), 0.5 * lit_face)        # liseré de reflet
@@ -93,7 +98,7 @@ def strand_paint(t, lit=0.0):
     def paint(ctx):
         px = ctx.img.load()
         lit_face = {'north': 0.5, 'up': 0.3, 'west': 0.7, 'east': 0.14, 'south': 0.1, 'down': 0.0}[ctx.face]
-        k = lit_face * (0.22 + 0.3 * t) * (0.55 + lit)
+        k = lit_face * (0.22 + 0.3 * t) * (0.55 + lit) * _tip(t)
         c = mix(HAIR, HAIR_LIT, min(1, k))
         for yy in range(ctx.h):
             for xx in range(ctx.w):
@@ -152,6 +157,11 @@ def build_hair(m):
         ('g_bl1', -2.6, 24.6, 4.3, 5.8, 5.0, 154, 18, 0, 0.36, 10, 0.18, dict(tip=0.14, skew=0.1)),
         ('g_bl2', 2.6, 24.2, 4.4, 5.0, 4.6, 164, -22, 0, 0.36, 10, -0.18, dict(tip=0.16, skew=-0.1)),
     ]
+    small += [                                           # mèches secondaires courtes, serrées entre les grandes (groupes distincts)
+        ('g_s1', -1.7, 25.2, -1.6, 4.2, 3.8, 6, 20, 4, 0.6, 8, 0.14, dict(tip=0.16)),
+        ('g_s2', 2.6, 25.0, -1.0, 3.8, 3.6, 12, -26, -6, 0.6, 8, 0.1, dict(tip=0.16)),
+        ('g_s3', -0.6, 24.8, 1.8, 4.4, 3.8, 34, 8, 0, 0.6, 8, 0.08, dict(tip=0.16)),
+    ]
     arched(m, dominant, mk, segs=2)
     arched(m, intermediate, mk, segs=2)
     arched(m, small, mk, segs=2)
@@ -182,8 +192,10 @@ def face_paint(ctx):
     P = lambda *v: [round(v[i] * (sx if i % 2 == 0 else sy)) for i in range(len(v))]
     # ombres de modelé : bas des joues et mâchoire carrée, sous la frange
     d.rectangle(P(0, 54, 66, 60), fill=shade(SKIN, 0.92))
-    d.rectangle(P(0, 50, 4, 60), fill=shade(SKIN, 0.88))
-    d.rectangle(P(62, 50, 66, 60), fill=shade(SKIN, 0.88))
+    d.polygon(P(0, 44, 7, 60, 0, 60), fill=shade(SKIN, 0.9))                 # mâchoire adoucie (moins carrée)
+    d.polygon(P(66, 44, 59, 60, 66, 60), fill=shade(SKIN, 0.9))
+    d.rectangle(P(10, 44, 18, 48), fill=rgb('#f2b898'))                      # joues rosées, visage plus enfantin
+    d.rectangle(P(48, 44, 56, 48), fill=rgb('#f2b898'))
     d.rectangle(P(0, 12, 66, 16), fill=shade(SKIN, 0.9))
     # naissance des cheveux : bande sombre plus fine (le front se voit), mèches sur les tempes
     d.rectangle(P(0, 0, 66, 9), fill=HAIR)
@@ -191,15 +203,15 @@ def face_paint(ctx):
     d.polygon(P(0, 9, 7, 9, 0, 26), fill=HAIR)
     d.polygon(P(66, 9, 59, 9, 66, 26), fill=HAIR)
     # sourcils (sous les sourcils en relief) : épais, relevés à l'extérieur, abaissés vers le centre : déterminé
-    d.polygon(P(9, 17, 16, 14, 27, 19, 27, 22, 16, 17, 9, 20), fill=LINE)          # sourcils arqués, énergiques
-    d.polygon(P(57, 17, 50, 14, 39, 19, 39, 22, 50, 17, 57, 20), fill=LINE)
+    d.polygon(P(8, 17, 16, 12, 27, 18, 27, 22, 16, 16, 8, 20), fill=LINE)          # sourcils arqués, énergiques
+    d.polygon(P(58, 17, 50, 12, 39, 18, 39, 22, 50, 16, 58, 20), fill=LINE)
     # yeux : grands, plus hauts, iris brun chaud, pupille nette et contourée, deux reflets (regard ouvert)
-    for x0, inner_right in ((11, True), (42, False)):
-        x1 = x0 + 13
+    for x0, inner_right in ((10, True), (42, False)):
+        x1 = x0 + 14
         d.rectangle(P(x0, 25, x1, 42), fill=(252, 252, 252, 255))
         ix0 = x0 + (3 if inner_right else 0)
-        d.rectangle(P(ix0, 27, ix0 + 10, 42), fill=EYE_IRIS)                # iris agrandi
-        d.rectangle(P(ix0, 36, ix0 + 9, 42), fill=EYE_IRIS_LIGHT)          # bas de l'iris plus clair
+        d.rectangle(P(ix0, 27, ix0 + 11, 42), fill=EYE_IRIS)                # iris agrandi
+        d.rectangle(P(ix0, 36, ix0 + 11, 42), fill=EYE_IRIS_LIGHT)          # bas de l'iris plus clair
         d.rectangle(P(ix0, 27, ix0 + 9, 29), fill=shade(EYE_IRIS, 0.6))    # ombre de la paupière
         d.rectangle(P(ix0 + 2, 30, ix0 + 7, 39), fill=rgb('#1a0c05'))      # pupille
         d.rectangle(P(ix0 + 1, 28, ix0 + 5, 32), fill=(255, 255, 255, 255))     # reflet net
@@ -289,6 +301,9 @@ def build_jacket(m):
         m.cube('torso', [sx * 1.3 - 0.9, 14.9, -2.65], [1.8, 1.7, 0.6], flat(COLLAR, 0.8),
                pivot=[sx * 0.6, 16.4, -2.3], rotation=[0, 0, rz])
     m.cube('torso', [-0.55, 15.1, -2.42], [1.1, 1.2, 0.3], flat(RED, 0.85))
+    # liseré rouge continu : ourlet bas (devant, côtés, dos) qui rejoint la fermeture
+    hem = cloth(RED, shade(RED, 1.1), RED_DARK, seed=17)
+    m.cube('torso', [-3.78, 9.55, -2.14], [7.56, 0.5, 4.28], hem)
     # fermeture centrale rouge/orange, en relief
     m.cube('torso', [-0.42, 9.8, -2.45], [0.84, 5.4, 0.36], cloth(RED, shade(RED, 1.1), RED_DARK, seed=3))
     # motifs de poitrine : crochets anguleux rouge foncé, symétriques, en relief
@@ -340,8 +355,6 @@ def build_waist_and_legs(m):
         m.box(f'{side}_leg', (cx, 0), 4.3, (3.8, 3.2, 4.0), shorts)
         m.box(f'{side}_leg', (cx, 0), 3.95, (4.1, 0.8, 4.3), cloth(shade(SHORTS, 0.9), shade(SHORTS, 1.05), seed=9))
         m.cube(f'{side}_leg', [cx + sx * 1.9 - 0.1, 4.6, -0.3], [0.2, 2.8, 0.6], seam)   # couture latérale
-        m.cube(f'{side}_leg', [cx - 0.15, 4.75, -2.1], [0.3, 2.2, 0.15], seam)          # pli devant
-        m.cube(f'{side}_leg', [cx - sx * 1.9 - 0.08, 4.4, -1.6], [0.16, 3.0, 3.2], seam)  # intérieur ombré
         # genou nu entre le short et la botte
         m.box(f'{side}_shin', (cx, 0), 2.6, (2.7, 1.5, 2.7), layered(material(SKIN, grad=0.18, noise=2, edge=0.86)))
         # botte verte montante : pied, tige jusqu'au haut du mollet, revers, laçage, semelle sombre
@@ -353,11 +366,11 @@ def build_waist_and_legs(m):
         m.box(f'{side}_shin', (cx, -0.4), 0.0, (3.5, 0.5, 4.7), flat(SOLE, 0.9))
         m.box(f'{side}_shin', (cx, 1.75), 0.45, (3.15, 0.9, 0.5), flat(BOOT_DARK, 0.85))        # talon
         # laçage : sur le dessus du pied puis sur le devant de la tige
-        m.cube(f'{side}_shin', [cx - 0.6, 1.0, -2.68], [1.2, 0.95, 0.12], flat(BOOT_DARK, 0.85))
-        m.cube(f'{side}_shin', [cx - 0.6, 1.95, -1.6], [1.2, 0.9, 0.14], flat(BOOT_DARK, 0.85))
-        for k in range(2):
-            m.cube(f'{side}_shin', [cx - 0.7, 1.12 + k * 0.42, -2.78], [1.4, 0.17, 0.12], flat(LACE, 0.95))
-            m.cube(f'{side}_shin', [cx - 0.7, 2.05 + k * 0.42, -1.72], [1.4, 0.17, 0.12], flat(LACE, 0.95))
+        # simplifié : une bande de tissu cousue sur le devant de la tige + une piqûre claire (pas d'armure)
+        m.cube(f'{side}_shin', [cx - 0.5, 1.0, -2.68], [1.0, 0.95, 0.1], flat(BOOT_DARK, 0.85))
+        m.cube(f'{side}_shin', [cx - 0.5, 1.95, -1.6], [1.0, 0.9, 0.1], flat(BOOT_DARK, 0.85))
+        m.cube(f'{side}_shin', [cx - 0.07, 1.05, -2.74], [0.14, 0.85, 0.1], flat(LACE, 0.95))
+        m.cube(f'{side}_shin', [cx - 0.07, 1.98, -1.66], [0.14, 0.8, 0.1], flat(LACE, 0.95))
     # ceinture noire et boucle métallique au centre
     m.cube('body', [-4.0, 8.85, -2.45], [8.0, 1.25, 4.9], cloth(BELT, shade(BELT, 1.8), seed=12))
     m.cube('body', [-0.9, 8.95, -2.55], [1.8, 1.0, 0.3], flat(BUCKLE, 0.75))

@@ -584,3 +584,11 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 
 ## Boule chargée devant la main (6 déc.)
 - En vue subjective, la boule du Jajanken (et autres boules tenues) est redessinée après la main, profondeur vidée : elle passe devant la main. Vérifier `99zzzf`/`99zzzg` (regard bas) et que rien d'autre dans l'interface n'est perturbé.
+
+## Retouches modèles — audit volume 3 (8 déc.) : Gon, Gon adulte, Ging, Gotoh, Hanzo
+- **Gon adulte** : morphologie d'abord — épaules ~30 % plus larges, torse plus profond, bras/cuisses/mollets nettement plus épais, tête un peu plus grande ; cheveux plus larges et plus épais. Vérifier face, profil et dos (le corps ne doit plus paraître minuscule face à la chevelure ; cheveux toujours très sombres).
+- **Hanzo** (tenue de l'examen) : haut noir, épaulières matelassées épaisses, foulard rouge noué (nœud + pans), sourcils plumeux effilés, bandelettes crème enroulées aux poignets et chevilles, pantalon gris, bandoulière en diagonale ; lame cachée retirée (aucune arme).
+- **Ging** (présentation) : chemise ample à manches longues, pantalon clair ample sur bottes noires hautes étroites, panneau de tissu sans manches en pans (devant/dos), ceinture sombre, écharpe gris-bleu, turban beige relevé (front dégagé, mèches noires), pointes groupées moins nombreuses, barbe courte irrégulière, yeux noisette mi-clos.
+- **Gotoh** : ligne de front nette, lunettes fines et anguleuses (branches visibles de profil), barbe courte taillée, veste ajustée avec revers/col/cravate/poignets blancs (moins de bandes verticales), yeux étroits.
+- **Gon** : mèches en groupes (3 petites mèches ajoutées), pointes teintées de vert très foncé / base noire, yeux noisette plus grands, joues rosées, mâchoire adoucie, ourlet rouge continu, détails genou/botte simplifiés (bandes + piqûre). Captures : `99zzzx*` (scénario rapide).
+- Limites : vues de dessus non captées par l'autopilote ; les mèches de Ging/Gon restent des blocs (pas de tissu souple).

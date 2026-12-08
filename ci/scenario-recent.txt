@@ -528,4 +528,115 @@ wait 60
 clearchat
 shot 99zzzw_kite_galerie_epee_sceptre_marteau_bouclier_mystere
 cmd kill @e[type=hxh:nen_summon]
+# --- Retouches modèles (audit vol. 3) : Gon, Gon adulte, Ging, Gotoh, Hanzo — face / trois-quarts / profil / dos ---
+cmd kill @e[tag=geo_ci]
+cmd gamerule sendCommandFeedback false
+cmd fill ~-6 ~30 ~-3 ~6 ~30 ~12 minecraft:smooth_stone
+cmd tp @s ~ ~31 ~ 0 0
+hud off
+look 0 14
+cmd summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx0a_retouche_gon_face
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx0b_retouche_gon_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx0c_retouche_gon_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx0d_retouche_gon_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+look 0 8
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx1a_retouche_ging_face
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx1b_retouche_ging_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx1c_retouche_ging_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx1d_retouche_ging_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+look 0 6
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx2a_retouche_gotoh_face
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx2b_retouche_gotoh_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx2c_retouche_gotoh_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx2d_retouche_gotoh_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+look 0 8
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx3a_retouche_hanzo_face
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx3b_retouche_hanzo_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx3c_retouche_hanzo_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx3d_retouche_hanzo_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+look 0 -8
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx4a_retouche_gon_adulte_face
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx4b_retouche_gon_adulte_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx4c_retouche_gon_adulte_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzx4d_retouche_gon_adulte_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
 quit
