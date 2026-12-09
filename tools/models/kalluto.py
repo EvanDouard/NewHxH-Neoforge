@@ -41,21 +41,23 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=36)
     rr = R + 0.22
     # carré lisse : mèches du sommet qui suivent le crâne et tombent droit jusqu'au menton, coupe nette
-    for i, az in enumerate(range(0, 360, 20)):
+    hx, hz = b.head[0] / 2, b.head[2] / 2
+    m.cube('hair', [-hx - 0.2, top - 0.9, -hz + 0.2], [b.head[0] + 0.4, 1.3, b.head[2] + 0.2], mk(0.2)(0.4))   # dessus plat arrondi
+    for i, az in enumerate(range(0, 360, 30)):
         if 136 < az < 224:
             continue
-        crown_lock(m, f'k_m{i}', c, rr, az, 96, 10.2, 3.6, mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
+        crown_lock(m, f'k_m{i}', c, rr, az, 102, 9.6, 5.0, mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
                    flat=0.3, turn=96, tip=0.9, segs=4, taper_pow=0.15)
     # bas du carré : rideau droit de l'équateur du crâne jusqu'au menton, coupe nette
-    for i, az in enumerate(range(-126, 127, 14)):
+    for i, az in enumerate(range(-126, 127, 18)):
         a = math.radians(az)
         r = rr - 0.5
-        lock(m, f'k_c{i}', [c[0] + r * math.sin(a), c[1] + 0.8, c[2] + r * math.cos(a)], 5.6, 3.2, 180, 0,
+        lock(m, f'k_c{i}', [c[0] + r * math.sin(a), c[1] + 0.8, c[2] + r * math.cos(a)], 5.6 + (0.3 if i % 3 == 0 else -0.2 * (i % 2)), 4.6, 180, 0,
              mk(0.08 + 0.04 * (i % 2)), flat=0.3, curve=(-8 * math.cos(a), 0), segs=3, root=1.05, tip=0.92,
              taper_pow=0.15, belly=1.02)
     # frange droite épaisse
-    for j, az in enumerate((142, 152, 162, 172, 182, 192, 202, 212, 220)):     # frange : mèches fines, bord net
-        crown_lock(m, f'k_f{j}', c, rr + 0.05 + 0.04 * (j % 2), az, 90, 8.6 - 0.3 * (j % 2), 2.3, mk(0.24 - 0.04 * (j % 2)),
+    for j, az in enumerate((146, 163, 180, 197, 214)):     # frange : quelques mèches larges, ligne nette au-dessus des yeux
+        crown_lock(m, f'k_f{j}', c, rr + 0.05 + 0.04 * (j % 2), az, 90, 8.6, 3.8, mk(0.24 - 0.04 * (j % 2)),
                    flat=0.22, turn=74, tip=0.7, segs=3, taper_pow=0.1)
 
 
@@ -90,13 +92,18 @@ def kimono_paint(ctx):
     cloth(KIMONO, KIMONO_L, shade(KIMONO, 0.7), ao_bottom=0.08, folds=3, seed=310)(ctx)
     f = FaceGrid(ctx)
     rnd = random.Random(ctx.w * 7 + ctx.h)
-    for _ in range(4):                                             # petites fleurs
-        x, y = rnd.uniform(6, 56), rnd.uniform(6, 50)
-        f.rect(x, y + 2, x + 6, y + 4, FLOWER)
-        f.rect(x + 2, y, x + 4, y + 6, FLOWER)
+    for _ in range(3):                                             # motifs clairsemés, tailles et espacements variés
+        x, y = rnd.uniform(4, 56), rnd.uniform(4, 52)
+        sz = rnd.choice((2, 3, 5, 7))
+        f.poly((x + sz / 2, y, x + sz, y + sz / 2, x + sz / 2, y + sz, x, y + sz / 2), shade(FLOWER, rnd.uniform(0.85, 1.0)))
+    for _ in range(3):
+        x, y = rnd.uniform(2, 60), rnd.uniform(2, 56)
+        f.rect(x, y, x + 1.5, y + 1.5, shade(FLOWER, 0.9))
     if ctx.face == 'north':
-        f.poly((20, 0, 27, 0, 40, 40, 34, 46), shade(KIMONO_L, 1.1))
-        f.poly((27, 0, 39, 0, 33, 20), SKIN)
+        f.poly((27, 0, 39, 0, 33, 20), SKIN)                       # col en V
+        f.poly((18, 0, 27, 0, 42, 44, 36, 48), shade(KIMONO_L, 1.1))   # pan gauche passant par-dessus
+        f.poly((18, 0, 21, 0, 36, 46, 34, 48), shade(FLOWER, 0.9))      # liseré clair du col
+        f.poly((46, 0, 39, 0, 33, 20, 35, 22), shade(KIMONO, 0.75))     # pan droit en dessous (ombre)
 
 
 def build_body(m):
@@ -115,6 +122,8 @@ def build_body(m):
         cx = sx * b.arm_x
         m.box(f'{side}_arm', (cx, 0), b.elbow_y - 0.2, (2.6, b.shoulder_y - b.elbow_y + 0.8, 2.6), sleeve)
         m.box(f'{side}_forearm', (cx, 0.3), b.wrist_y + 0.6, (3.0, b.elbow_y - b.wrist_y - 0.4, 3.8), sleeve)
+        m.cube(f'{side}_forearm', [cx - 1.7, b.wrist_y - 0.5, -2.4], [3.4, 1.7, 4.6], sleeve, pivot=[cx, b.wrist_y + 1.0, 0],
+               rotation=[0, 0, -sx * 7])      # bas de manche large qui s'évase et retombe
         m.box(f'{side}_hand', (cx, 0), b.wrist_y - 1.8, (2.0, 2.2, 2.0), skin_mat(SKIN))
     # éventail fermé dans la main droite
     cx = -b.arm_x

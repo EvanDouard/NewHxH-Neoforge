@@ -41,26 +41,32 @@ def build_hair(m):
     c, R = (0.0, top - 3.7, 0.3), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.12)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.25
-    for i, az in enumerate(range(-76, 77, 12)):                   # rideau jusqu'à la taille
+    # plan arrière : grandes nappes larges (deux profondeurs, longueurs très inégales) + mèches fines plus longues
+    for i, (az, L, W) in enumerate(((-66, 17.0, 5.0), (-40, 21.5, 5.4), (-14, 24.5, 5.6), (12, 22.0, 5.6), (38, 25.5, 5.4),
+                                    (64, 18.5, 5.0))):
         a = math.radians(az)
-        r = rr + 0.15 + (0.45 if i % 2 else 0.0)                  # deux plans de mèches
-        x, z = c[0] + r * math.sin(a), c[2] + r * math.cos(a)
-        side = abs(az) / 76
-        L = 22.5 - 3.5 * side + rnd.uniform(-2.6, 1.6)
-        lock(m, f'k_c{i}', [x, c[1] + 2.0, z], L + 1.6, 3.8 + (0.0 if i % 2 else 0.6), 178, az * 0.05, mk(0.05 + 0.04 * (i % 2)),
-             ry=rnd.uniform(-6, 6), flat=0.38, curve=(-16 * math.cos(a), az * 0.04), segs=5, root=1.05, tip=0.12,
-             taper_pow=0.45, belly=1.08, skew=rnd.uniform(-0.12, 0.12))
-    for sx in (-1, 1):                                            # côtés courts (cachent la tête) + devant épaules
-        for j, az in enumerate((88, 102)):
+        r = rr + 0.3 + (0.9 if i % 2 else 0.0)
+        lock(m, f'k_c{i}', [c[0] + r * math.sin(a), c[1] + 2.0, c[2] + r * math.cos(a)], L + rnd.uniform(-1, 1), W, 179,
+             az * 0.05, mk(0.03 + 0.05 * (i % 2)), ry=rnd.uniform(-4, 4), flat=0.36, curve=(-14 * math.cos(a), az * 0.05),
+             segs=5, root=1.05, tip=0.08, taper_pow=0.5, belly=1.1, skew=rnd.uniform(-0.15, 0.15))
+    for i, (az, L) in enumerate(((-52, 26.0), (-26, 28.0), (0, 21.0), (26, 27.5), (52, 24.0))):    # mèches fines qui se détachent
+        a = math.radians(az)
+        r = rr + 1.7
+        lock(m, f'k_t{i}', [c[0] + r * math.sin(a), c[1] + 1.4, c[2] + r * math.cos(a)], L, 1.7, 179, rnd.uniform(-3, 3),
+             mk(0.12), ry=rnd.uniform(-6, 6), flat=0.4, curve=(-13 * math.cos(a), rnd.uniform(-4, 4)), segs=5, root=1.0,
+             tip=0.04, taper_pow=0.6)
+    # plans latéraux : mèches qui longent les épaules (derrière elles), puis mèches avant qui passent devant le manteau
+    for sx in (-1, 1):
+        for j, (az, L, W) in enumerate(((90, 12.5, 3.8), (104, 15.5, 3.2))):
             a = math.radians(sx * az)
-            r = rr + 0.2
-            lock(m, f'k_cs{sx}{j}', [c[0] + r * math.sin(a), c[1] + 2.0, c[2] + r * math.cos(a)], 9.0, 3.4, 180, 0,
-                 mk(0.1), flat=0.38, segs=3, root=1.05, tip=0.2, taper_pow=0.4)
-        for j, az in enumerate((118, 130)):
+            r = rr + 0.3 + 0.4 * j
+            lock(m, f'k_cs{sx}{j}', [c[0] + r * math.sin(a), c[1] + 2.0, c[2] + r * math.cos(a)], L, W, 180, 0,
+                 mk(0.1), flat=0.38, segs=4, root=1.05, tip=0.1, taper_pow=0.5, curve=(4, 0))
+        for j, (az, L, W) in enumerate(((120, 15.5, 3.4), (132, 11.0, 2.6), (112, 8.5, 2.0))):
             a = math.radians(sx * az)
-            r = rr + 0.15
-            lock(m, f'k_s{sx}{j}', [c[0] + r * math.sin(a), c[1] + 0.6, c[2] + r * math.cos(a)], 12.5 - 1.2 * j, 3.2,
-                 180, -sx * 4, mk(0.14), flat=0.4, curve=(-6, sx * 6), segs=4, root=1.05, tip=0.1, taper_pow=0.5)
+            r = rr + 0.5 + 0.2 * j
+            lock(m, f'k_s{sx}{j}', [c[0] + r * math.sin(a), c[1] + 0.6, c[2] + r * math.cos(a) + 0.2], L, W,
+                 176 - 2 * j, -sx * 5, mk(0.14), flat=0.4, curve=(-8, sx * 7), segs=4, root=1.05, tip=0.08, taper_pow=0.55)
     for j, (az, L, lean) in enumerate(((154, 3.4, -8), (170, 3.8, -2), (192, 3.6, 4), (208, 3.2, 10))):   # frange
         crown_lock(m, f'k_f{j}', c, rr + 0.1, az, 46, L, 3.0, mk(0.3), flat=0.42, turn=40, tip=0.1, segs=3, lean=lean)
     # casquette souple : calotte bouffante, bandeau, visière
@@ -68,10 +74,12 @@ def build_hair(m):
     hat = cloth(HAT, HAT_L, shade(HAT, 0.7), folds=3, seed=300)
     m.bone('hat', [0, top, 0], 'head', rotation=[-6, 0, 4])
     m.cube('hat', [-hx - 0.35, top - 1.5, -hz - 0.35], [b.head[0] + 0.7, 1.6, b.head[2] + 0.7], cloth(shade(HAT, 0.85), seed=301))
-    for k, (dy, g, h) in enumerate(((0.0, 0.7, 1.5), (1.5, 0.15, 0.6))):    # calotte souple
-        m.cube('hat', [-hx - g, top + dy, -hz - g + 0.5], [b.head[0] + 2 * g, h, b.head[2] + 2 * g], hat)
-    m.cube('hat', [-hx + 0.2, top - 1.3, -hz - 3.2], [b.head[0] - 0.4, 0.45, 2.9], cloth(shade(HAT, 0.8), seed=302),
-           pivot=[0, top - 1.3, -hz - 0.3], rotation=[-6, 0, 0])
+    for k, (dy, g, h) in enumerate(((0.0, 0.55, 1.3), (1.2, 0.3, 0.8), (1.9, -0.35, 0.7))):    # calotte bombée, souple
+        m.cube('hat', [-hx - g, top + dy, -hz - g + 0.4 + 0.1 * k], [b.head[0] + 2 * g, h, b.head[2] + 2 * g - 0.2 * k], hat)
+    m.cube('hat', [-hx + 0.3, top - 1.4, -hz - 3.0], [b.head[0] - 0.6, 0.5, 2.7], cloth(shade(HAT, 0.8), seed=302),
+           pivot=[0, top - 1.3, -hz - 0.3], rotation=[-4, 0, 0])
+    m.cube('hat', [-hx + 0.9, top - 1.8, -hz - 3.6], [b.head[0] - 1.8, 0.4, 1.2], cloth(shade(HAT, 0.75), seed=304),
+           pivot=[0, top - 1.3, -hz - 0.3], rotation=[-16, 0, 0])                   # bord de visière incurvé
 
 
 def face_paint(ctx, mode='calme'):

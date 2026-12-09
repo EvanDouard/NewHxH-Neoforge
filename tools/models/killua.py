@@ -13,8 +13,8 @@ from geolib import Model, humanoid_animations, material, mix, rgb, shade
 # ---------------------------------------------------------------------------------------------------------------
 # Palette
 SKIN = rgb('#fbe6d7')
-HAIR_LIGHT = rgb('#fbfcff')          # faces éclairées : presque blanc
-HAIR_SHADOW = rgb('#bec4da')         # faces à l'ombre : gris bleuté
+HAIR_LIGHT = rgb('#eef1fa')          # faces éclairées : presque blanc
+HAIR_SHADOW = rgb('#a9b0cc')         # faces à l'ombre : gris bleuté
 HAIR_RIM = rgb('#dcdcf7')            # reflet légèrement violacé
 EYE = rgb('#2a7ff0')
 EYE_DARK = rgb('#0c1a3d')
@@ -66,37 +66,32 @@ def build_hair(m):
     # portent la silhouette ; 5 intermédiaires épaisses font les transitions sommet / côtés / arrière ; 4 petites
     # seulement. Directions variées (pas de couronne radiale), côtés moins écartés, plus tournés vers l'arrière.
     dominant = [
-        ('k_top', 0.4, 25.8, -0.6, 7.6, 6.8, 22, -28, 14, 0.41, 24, 0.1, dict(skew=-0.1, tip=0.05, root=1.2)),
-        ('k_top_r', -2.6, 25.6, 0.6, 8.2, 6.4, 20, 38, -22, 0.33, 26, 0.06, dict(skew=0.12, tip=0.07, root=1.2)),
-        ('k_top_l', 2.8, 25.2, 0.0, 7.4, 6.0, 8, -46, 28, 0.47, 22, 0.04, dict(skew=-0.08, tip=0.08, root=1.2)),
-        ('k_back', 0.6, 24.8, 2.6, 7.6, 6.8, 60, -14, 6, 0.33, 26, 0.0, dict(skew=0.08, tip=0.06, root=1.2)),
-        ('k_side_r', -4.1, 24.0, 0.8, 6.4, 5.7, 44, 58, 16, 0.35, 26, 0.04, dict(skew=0.1, tip=0.16, root=1.25)),
+        ('k_top', 0.4, 25.8, -0.6, 9.4, 7.6, 18, -22, 14, 0.41, 24, 0.1, dict(skew=-0.1, tip=0.1, root=1.2)),        # vers le haut
+        ('k_top_r', -2.6, 25.6, 0.6, 7.2, 6.8, 36, 52, -22, 0.33, 26, 0.06, dict(skew=0.12, tip=0.12, root=1.2)),   # sur le côté
+        ('k_top_l', 2.8, 25.2, 0.0, 5.6, 5.4, 6, -58, 28, 0.47, 22, 0.04, dict(skew=-0.08, tip=0.1, root=1.2)),
+        ('k_back', 0.6, 24.8, 2.6, 9.0, 7.4, 70, -10, 6, 0.33, 26, 0.0, dict(skew=0.08, tip=0.1, root=1.2)),        # vers l'arrière
+        ('k_side_r', -4.1, 24.0, 0.8, 6.0, 5.7, 52, 62, 16, 0.35, 26, 0.04, dict(skew=0.1, tip=0.2, root=1.25)),
     ]
     intermediate = [
-        ('k_i_front', -0.8, 25.6, -2.8, 4.8, 4.3, -22, 24, -12, 0.43, 16, 0.06, dict(tip=0.18, skew=0.06)),
-        ('k_i1', 2.2, 25.4, -1.8, 4.2, 4.1, -6, -40, 6, 0.45, 18, 0.04, dict(tip=0.2)),
-        ('k_i_side_l', 4.1, 23.8, 1.0, 4.6, 4.3, 48, -57, -20, 0.42, 20, 0.0, dict(skew=-0.1, tip=0.18, root=1.25)),
-        ('k_i3', -2.8, 23.6, 3.2, 4.8, 4.4, 70, 35, 24, 0.37, 18, -0.04, dict(skew=0.08, tip=0.16)),
-        ('k_i4', 3.0, 23.4, 3.0, 4.4, 4.3, 64, -40, -24, 0.37, 18, -0.06, dict(skew=-0.08, tip=0.16)),
+        ('k_i_front', -0.8, 25.6, -2.8, 4.4, 4.5, -22, 24, -12, 0.43, 16, 0.06, dict(tip=0.22, skew=0.06)),
+        ('k_i_side_l', 4.1, 23.8, 1.0, 4.2, 4.4, 56, -62, -20, 0.42, 20, 0.0, dict(skew=-0.1, tip=0.2, root=1.25)),
+        ('k_i3', -2.8, 23.6, 3.2, 5.2, 4.6, 78, 28, 24, 0.37, 18, -0.04, dict(skew=0.08, tip=0.2)),
     ]
     small = [
         ('k_s1', -4.9, 23.2, -3.0, 4.8, 2.8, -10, 160, 8, 0.55, 14, 0.02, dict(tip=0.1, skew=0.1)),   # encadrent le visage
         ('k_s2', 4.9, 23.0, -2.8, 4.2, 2.6, -10, -156, -8, 0.55, 14, -0.02, dict(tip=0.1, skew=-0.1)),
-        # arrière : deux couches plates qui retombent vers la nuque, continuité avec le sommet
         ('k_bl1', -1.6, 25.4, 4.2, 6.4, 5.1, 158, 10, 0, 0.36, 10, -0.06, dict(tip=0.16)),
-        ('k_bl2', 2.0, 24.2, 4.4, 5.4, 4.8, 162, -14, 0, 0.36, 10, -0.1, dict(tip=0.18)),
         ('k_bl3', -3.4, 24.4, 4.6, 6.8, 4.4, 172, 18, 10, 0.4, 14, -0.08, dict(tip=0.12, skew=0.1)),
-        ('k_bl4', 3.6, 24.2, 4.6, 6.6, 4.2, 172, -18, -10, 0.4, 14, -0.1, dict(tip=0.12, skew=-0.1)),
-        ('k_bl5', 0.2, 24.0, 5.0, 6.4, 5.0, 176, 4, 0, 0.36, 10, -0.12, dict(tip=0.14)),
+        ('k_bl5', 2.6, 24.0, 5.0, 5.4, 5.0, 174, -8, 0, 0.36, 10, -0.12, dict(tip=0.14)),
     ]
     arched(m, dominant, mk, segs=4)
     arched(m, intermediate, mk, segs=3)
     arched(m, small, mk, segs=2)
     # frange simplifiée : 3 mèches principales bien identifiables, longueurs différentes, qui se chevauchent
     # (profondeurs décalées) et retombent en se courbant ; sourcils dégagés
-    for name, x, z, L, W, rz, arc, skew in (('kb_1', -2.5, -4.92, 4.2, 4.2, -24, 14, 0.14),
-                                             ('kb_2', 0.2, -5.18, 5.0, 4.4, 8, 16, -0.08),
-                                             ('kb_3', 2.9, -5.0, 3.6, 3.8, 30, 14, -0.14)):
+    for name, x, z, L, W, rz, arc, skew in (('kb_1', -2.7, -4.92, 4.8, 4.0, -30, 14, 0.14),
+                                             ('kb_2', 0.0, -5.18, 3.2, 3.6, 4, 16, -0.08),
+                                             ('kb_3', 2.6, -5.0, 5.4, 4.2, 34, 14, -0.14)):
         lock(m, name, [x, 25.8, z], L, W, 168, rz, mk(0.1), flat=0.6, curve=(-arc, arc * (1 if rz > 0 else -1) * 0.5),
              segs=2, root=1.15, tip=0.1, skew=skew)
 

@@ -74,18 +74,18 @@ def build_hair(m):
     for sx in (-1, 1):
         m.cube('hair', [sx * (hx + 0.05) - 0.25, top - 3.4, -1.8], [0.5, 2.6, 4.2], base)
     # (nom, x, y, z, longueur, largeur, rx, rz, ry, aplatissement, courbure, éclairage, options)
+    # coiffure organisée : masse plaquée au crâne (cubes ci-dessus) + quelques mèches dominantes larges, longues, dirigées
+    # vers l'arrière et le haut (longueurs, largeurs, inclinaisons très différentes), puis de petites mèches qui cassent le contour
     spikes = [
-        ('h_f1', 0.4, top - 0.2, -3.0, 8.8, 6.1, 61, -2, 6, 0.44, 34, 0.3, dict(tip=0.05, skew=-0.06)),
-        ('h_f2', -2.4, top - 0.4, -2.6, 8.0, 5.4, 63, 7, -8, 0.44, 32, 0.24, dict(tip=0.06, skew=0.08)),
-        ('h_f3', 2.9, top - 0.5, -2.4, 7.4, 5.1, 65, -8, 10, 0.44, 32, 0.2, dict(tip=0.06)),
-        ('h_m1', -0.8, top + 0.3, 0.0, 8.2, 5.6, 74, 3, 0, 0.44, 22, 0.14, dict(tip=0.05)),
-        ('h_m2', 1.8, top + 0.2, 0.6, 7.4, 5.1, 78, -5, 8, 0.44, 22, 0.1, dict(tip=0.06)),
-        ('h_m3', -3.0, top - 0.2, 0.8, 6.8, 4.9, 80, 9, -6, 0.44, 20, 0.08, dict(tip=0.06)),
-        ('h_b1', 0.2, top - 0.6, 2.8, 7.0, 5.6, 86, 1, 0, 0.40, 14, 0.02, dict(tip=0.06)),
-        ('h_b2', -2.6, top - 1.2, 2.8, 5.8, 4.9, 94, 10, 0, 0.40, 12, -0.02, dict(tip=0.08)),
-        ('h_b3', 2.8, top - 1.2, 2.6, 5.6, 4.9, 92, -11, 0, 0.40, 12, -0.04, dict(tip=0.08)),
-        ('h_s1', -hx, top - 1.6, -0.2, 4.2, 3.9, 73, 23, 0, 0.40, 12, 0.06, dict(tip=0.1)),
-        ('h_s2', hx, top - 1.6, 0.2, 4.0, 3.9, 75, -24, 0, 0.40, 12, 0.0, dict(tip=0.1)),
+        ('h_d1', 0.3, top - 0.3, -2.6, 6.6, 6.6, 52, -4, 6, 0.44, 30, 0.3, dict(tip=0.12, skew=-0.08)),      # mèche avant, dressée
+        ('h_d2', -0.6, top + 0.2, 0.2, 12.8, 7.2, 86, 4, 0, 0.42, 26, 0.18, dict(tip=0.08, skew=0.1)),          # dominante centrale
+        ('h_d3', 2.4, top + 0.1, 0.8, 10.6, 6.0, 100, -14, 8, 0.42, 22, 0.1, dict(tip=0.07, skew=-0.12)),
+        ('h_d4', -2.8, top - 0.2, 1.2, 9.2, 5.6, 94, 18, -6, 0.42, 22, 0.08, dict(tip=0.08)),
+        ('h_d5', 0.2, top - 0.6, 2.9, 12.2, 6.6, 114, 2, 0, 0.40, 18, 0.02, dict(tip=0.07, skew=0.08)),         # nuque, vers l'arrière
+        ('h_d6', 3.2, top - 0.9, -1.4, 7.0, 5.0, 74, -34, 10, 0.42, 20, 0.14, dict(tip=0.1)),                    # côté droit
+        ('h_s1', -3.4, top - 0.8, -1.0, 4.6, 3.8, 66, 40, 0, 0.4, 14, 0.12, dict(tip=0.16)),
+        ('h_s2', 1.6, top - 0.2, -1.8, 3.8, 3.2, 40, 6, 0, 0.4, 10, 0.2, dict(tip=0.2)),
+        ('h_s3', -1.8, top - 1.4, 3.0, 5.2, 4.0, 104, 16, 0, 0.4, 12, -0.02, dict(tip=0.14)),
     ]
     arched(m, spikes, mk, segs=3)
 

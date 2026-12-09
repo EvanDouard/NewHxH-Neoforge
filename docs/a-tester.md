@@ -592,3 +592,11 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - **Gotoh** : ligne de front nette, lunettes fines et anguleuses (branches visibles de profil), barbe courte taillée, veste ajustée avec revers/col/cravate/poignets blancs (moins de bandes verticales), yeux étroits.
 - **Gon** : mèches en groupes (3 petites mèches ajoutées), pointes teintées de vert très foncé / base noire, yeux noisette plus grands, joues rosées, mâchoire adoucie, ourlet rouge continu, détails genou/botte simplifiés (bandes + piqûre). Captures : `99zzzx*` (scénario rapide).
 - Limites : vues de dessus non captées par l'autopilote ; les mèches de Ging/Gon restent des blocs (pas de tissu souple).
+
+## Retouches modèles — audit volume 4 (9 déc.) : Hisoka, Illumi, Kalluto, Killua, Kite
+- **Hisoka** : coiffure réorganisée — masse plaquée au crâne + 6 mèches dominantes larges et longues dirigées vers l'arrière/le haut (longueurs, largeurs et inclinaisons très différentes), 3 petites mèches ; tenue, palette et marques étoile/larme inchangées.
+- **Illumi** : chevelure en 5 grandes nappes arrière sur deux plans + 4 mèches fines plus longues, deux sections latérales qui encadrent le visage (épaules et bras lisibles), frange en 6 mèches fines ; longueur conservée.
+- **Kalluto** : dessus aplati, mèches plus larges (moins de bandes), bas du carré aux longueurs légèrement inégales, frange en 5 mèches ; kimono : col en V avec pan par-dessus, bas de manches évasés, motifs clairsemés de tailles variées.
+- **Killua** : moins de mèches (5 dominantes de directions/tailles variées, 3 intermédiaires, 5 petites), argent légèrement plus foncé/varié, frange irrégulière ; tenue et visages inchangés.
+- **Kite** : trois plans de mèches (arrière : 6 nappes larges + 5 mèches fines longues ; latérales le long des épaules ; avant devant le manteau), casquette à calotte bombée en 3 niveaux et visière incurvée.
+- Captures : `99zzzy*` (scénario rapide). Limites : vue de dessus non captée en jeu ; le dôme de la coupe de Kalluto reste un peu « casque » (généré par le crâne commun) ; texte logo/accessoire inchangé.

@@ -41,44 +41,35 @@ def build_hair(m):
     c, R = (0.0, top - 3.7, 0.3), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=40, front_phi=20)
     rr = R + 0.25
-    # rideau : longues mèches droites qui pendent de la ligne équatoriale du crâne jusqu'à la taille
-    for i, az in enumerate(range(-72, 73, 12)):
+    # chevelure en grandes nappes distinctes (pas un rideau de tubes) : masse arrière centrale en 5 nappes larges sur deux
+    # plans (longueurs et bords inférieurs inégaux), quelques mèches fines plus longues qui dépassent
+    for i, (az, L, W) in enumerate(((-62, 14.6, 4.4), (-31, 16.6, 5.0), (0, 18.0, 5.4), (31, 15.8, 5.0), (62, 14.0, 4.4))):
         a = math.radians(az)
-        r = rr + 0.15 + (0.4 if i % 2 else 0.0)          # deux plans : nappes intérieures et extérieures
-        x, z = c[0] + r * math.sin(a), c[2] + r * math.cos(a)
-        side = abs(az) / 72
-        L = 16.5 - 3.0 * side + rnd.uniform(-1.2, 1.0) + (0.8 if i % 2 == 0 else 0.0)
-        lock(m, f'i_c{i}', [x, c[1] + 0.4, z], L, 3.6 + (0.8 if i % 2 == 0 else 0.0), 180 + 4 * math.cos(a), rnd.uniform(-1.0, 1.0),
-             mk(0.04 + 0.03 * (i % 2)), ry=-az * 0.0, flat=0.26, curve=(-10 * math.cos(a), 0), segs=4, root=1.05,
-             tip=0.75 + 0.15 * (i % 2), taper_pow=0.15, belly=1.0, skew=rnd.uniform(-0.03, 0.03))
-    # dessus lisse : mèches qui partent du sommet et suivent le crâne jusqu'au rideau
-    for i, az in enumerate(range(0, 360, 24)):
+        r = rr + 0.2 + (0.55 if i % 2 else 0.0)
+        lock(m, f'i_n{i}', [c[0] + r * math.sin(a), c[1] + 0.4, c[2] + r * math.cos(a)], L + rnd.uniform(-0.5, 0.5), W,
+             180 + 3 * math.cos(a), rnd.uniform(-1.5, 1.5), mk(0.05 + 0.03 * (i % 2)), flat=0.3, curve=(-8 * math.cos(a), 0),
+             segs=4, root=1.05, tip=0.6, taper_pow=0.35, belly=1.05, skew=rnd.uniform(-0.05, 0.05))
+    for i, (az, L) in enumerate(((-46, 19.5), (-14, 20.5), (20, 19.0), (50, 17.5))):    # mèches fines qui dépassent
+        a = math.radians(az)
+        r = rr + 1.0
+        lock(m, f'i_f{i}', [c[0] + r * math.sin(a), c[1] + 0.2, c[2] + r * math.cos(a)], L, 1.6, 181, rnd.uniform(-2, 2),
+             mk(0.1), flat=0.35, curve=(-6 * math.cos(a), rnd.uniform(-2, 2)), segs=4, root=1.0, tip=0.9, taper_pow=0.5)
+    # dessus lisse : mèches larges qui partent du sommet et suivent le crâne
+    for i, az in enumerate(range(0, 360, 30)):
         if 140 < az < 220:
             continue
-        crown_lock(m, f'i_t{i}', c, rr + 0.1, az, 98, 9.8, 4.0, mk(0.16 + 0.04 * math.cos(math.radians(az - 120))),
+        crown_lock(m, f'i_t{i}', c, rr + 0.1, az, 98, 9.8, 5.2, mk(0.16 + 0.04 * math.cos(math.radians(az - 120))),
                    flat=0.3, turn=96, tip=0.85, segs=4, taper_pow=0.2)
-    # côtés : rideau court (jusqu'aux épaules) qui cache le côté de la tête sans recouvrir les bras
+    # côtés : deux sections latérales qui encadrent le visage et tombent devant l'épaule (les bras restent lisibles)
     for sx in (-1, 1):
-        for j, az in enumerate((86, 100, 112)):
+        for j, (az, L, W) in enumerate(((98, 10.5, 4.2), (124, 13.5, 3.4))):
             a = math.radians(sx * az)
-            r = rr + 0.2
-            lock(m, f'i_cs{sx}{j}', [c[0] + r * math.sin(a), c[1] + 0.4, c[2] + r * math.cos(a)], 7.6 - 0.4 * j, 3.4,
-                 180, 0, mk(0.08), flat=0.32, segs=3, root=1.05, tip=0.85, taper_pow=0.25, belly=1.02)
-    # deux longues mèches devant les épaules (jusqu'à la poitrine)
-    for sx in (-1, 1):
-        for j, az in enumerate((120, 130)):
-            a = math.radians(sx * az)
-            r = rr + 0.1
-            lock(m, f'i_s{sx}{j}', [c[0] + r * math.sin(a), c[1] + 0.8, c[2] + r * math.cos(a)], 12.0 - 1.0 * j,
-                 3.0, 180, 0, mk(0.1), flat=0.32, curve=(0, 0), segs=4, root=1.05, tip=0.8, taper_pow=0.25,
-                 belly=1.02)
-        for j, az in enumerate((84, 102, 120, 136)):
-            crown_lock(m, f'i_sv{sx}{j}', c, rr + 0.2, sx * az, 92, 9.5 - 0.6 * j, 3.8, mk(0.14 + 0.02 * j), flat=0.3,
-                       turn=86, tip=0.85, segs=4, taper_pow=0.2)
-    # frange droite coupée net au-dessus des yeux
-    for j, az in enumerate((150, 165, 180, 195, 210)):
-        crown_lock(m, f'i_f{j}', c, rr + 0.1, az, 92, 6.6, 3.6, mk(0.22), flat=0.28, turn=70, tip=0.95, segs=3,
-                   taper_pow=0.15)
+            r = rr + 0.15 + 0.35 * j
+            lock(m, f'i_s{sx}{j}', [c[0] + r * math.sin(a), c[1] + 0.6, c[2] + r * math.cos(a)], L, W, 180, 0, mk(0.1),
+                 flat=0.3, segs=4, root=1.05, tip=0.8, taper_pow=0.3, belly=1.04)
+    # frange : quelques mèches frontales fines, séparation légèrement décentrée, longueurs différentes
+    for j, (az, L, W) in enumerate(((146, 6.0, 3.0), (160, 6.8, 2.6), (174, 5.4, 2.4), (190, 6.4, 2.6), (204, 7.2, 3.0), (218, 5.8, 3.0))):
+        crown_lock(m, f'i_b{j}', c, rr + 0.1, az, 92, L, W, mk(0.22), flat=0.28, turn=70, tip=0.95, segs=3, taper_pow=0.2)
 
 
 def face_paint(ctx, mode='calme'):
