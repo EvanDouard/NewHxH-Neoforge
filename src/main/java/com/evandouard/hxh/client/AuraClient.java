@@ -155,7 +155,12 @@ public final class AuraClient {
         if (e.isInvisible() || !e.hasData(ModAttachments.HUNTER)) return null;
         HunterData d = e.getData(ModAttachments.HUNTER);
         if (!d.nenUnlocked() || d.mode() == NenMode.ZETSU) return null;
-        if (NenFxClient.chargingFist(e)) return null; // Jajanken en charge : aucune aura sur le corps, tout est dans le poing
+        float chargeAge = NenFxClient.chargeAge(e);
+        float retreat = 1f; // Jajanken en charge : l'aura du corps se retire peu à peu, aspirée vers le poing
+        if (chargeAge >= 0f) {
+            retreat = 1f - Mth.clamp(chargeAge / NenFxClient.TRANSFER_TICKS, 0f, 1f);
+            if (retreat <= 0.02f) return null;
+        }
         if (d.aura() <= 0.05f) return null; // plus une goutte d'aura : plus rien autour du corps
         int viewerGyo = SensesClient.localGyoLevel();
         if (d.mode() == NenMode.IN && viewerGyo < com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN) return null;
@@ -166,7 +171,7 @@ public final class AuraClient {
             return new Look(true, 0.5f + 0.9f * charge, color, 0f, true);
         }
         boolean fists = d.ryuAttack() >= RYU_FISTS_FROM && d.mode() != NenMode.IN;
-        float body = fists ? 0.3f : 1f;
+        float body = (fists ? 0.3f : 1f) * retreat;
         boolean wild = d.wildAura() || com.evandouard.hxh.hatsu.HatsuKits.wildAuraByDefault(d.kit());
         if (d.mode() == NenMode.IN) {
             // In : pâle au palier 25, nette au palier 50

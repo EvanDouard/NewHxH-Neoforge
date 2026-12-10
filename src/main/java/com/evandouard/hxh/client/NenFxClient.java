@@ -1481,10 +1481,12 @@ public final class NenFxClient {
      *         minuscule et aveuglante (ceux qui la regardent sont éblouis).</li>
      * </ul>
      */
-    /** Le lanceur charge un Jajanken (la boule est dans son poing) : toute son aura est dans le poing, plus rien sur le corps. */
-    static boolean chargingFist(LivingEntity e) {
-        for (Fx f : ACTIVE) if (f.kind == NenFx.Kind.CHARGE_ORB && f.size <= 2.5f && f.source == e.getId()) return true;
-        return false;
+    /** Âge (ticks) de la charge de Jajanken du lanceur, ou -1 : sert à retirer peu à peu l'aura du corps vers le poing. */
+    static float chargeAge(LivingEntity e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return -1f;
+        for (Fx f : ACTIVE) if (f.kind == NenFx.Kind.CHARGE_ORB && f.size <= 2.5f && f.source == e.getId()) return fxNow(mc) - f.start;
+        return -1f;
     }
 
     private static void chargeOrb(Ctx c, Fx f, float age) {
@@ -1544,7 +1546,46 @@ public final class NenFxClient {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
-        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self);
+        float peak = Mth.clamp((age - (f.duration - 16f)) / 14f, 0f, 1f); // dernier instant avant le départ automatique
+        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
+        if (!self && age < TRANSFER_TICKS + 10f) transferArcs(c, src, at, age, color);
+    }
+
+    /** Durée (ticks) pendant laquelle l'aura du corps se retire vers le poing. */
+    static final float TRANSFER_TICKS = 24f;
+
+    /**
+     * L'aura du corps est aspirée : des rubans d'énergie partent des côtés du corps (là où était l'aura), à toutes
+     * les hauteurs, et s'incurvent vers le poing droit. Intenses au début, ils s'espacent ensuite.
+     */
+    private static void transferArcs(Ctx c, Entity src, Vec3 fist, float age, int color) {
+        Mesh3D.Ctx mm = mesh(c);
+        VertexConsumer glow = Mesh3D.glow(mm);
+        float h = src.getBbHeight(), w = Math.max(0.5f, src.getBbWidth());
+        float strength = Mth.clamp(1f - (age - TRANSFER_TICKS * 0.5f) / (TRANSFER_TICKS * 0.5f + 10f), 0.15f, 1f);
+        Vec3 base = src.getPosition(c.pt);
+        int n = Math.round(18 * strength) + 4;
+        for (int k = 0; k < n; k++) {
+            float cyc = age * 0.09f + k * 0.2f;
+            int gen = (int) Math.floor(cyc);
+            float ph = cyc - gen;
+            float ang = (k * 2.399f + gen * 1.3f);
+            float hy = h * (0.05f + 0.9f * hash(k * 7 + gen * 3, 11));
+            Vec3 start = base.add(Mth.cos(ang) * w * 0.8f, hy, Mth.sin(ang) * w * 0.8f);
+            java.util.List<Vec3> path = new java.util.ArrayList<>();
+            for (int sgm = 0; sgm <= 6; sgm++) {
+                float t = Math.min(1f, Math.max(0f, ph - (6 - sgm) * 0.05f));
+                float e = t * t * (3f - 2f * t);
+                // trajectoire courbe : droite vers le poing, plus un enroulement qui se résorbe à l'arrivée
+                Vec3 p = start.lerp(fist, e);
+                float wind = (1f - e) * e * 1.6f;
+                Vec3 side = fist.subtract(start).cross(new Vec3(0, 1, 0));
+                side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
+                path.add(p.add(side.scale(wind * w * 0.8f * (k % 2 == 0 ? 1 : -1))).add(0, wind * 0.25f, 0));
+            }
+            float fade = Mth.sin(Mth.PI * ph) * strength;
+            Mesh3D.tube(mm, glow, path, 0.006f, 0.03f, AuraOrb3D.mix(0xFF8A10, 0xFFD050, ph), 0.5f * fade, 5, false);
+        }
     }
 
     /**
@@ -1552,20 +1593,21 @@ public final class NenFxClient {
      * de plus en plus. Un noyau chaud et une enveloppe très translucide (jamais une boule blanche opaque), des traînées
      * qui aspirent vers le centre, plus nombreuses et plus vives à mesure que la charge monte.
      */
-    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power, float boost, boolean additive) {
+    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power, float boost, boolean additive, float peak) {
         Mesh3D.Ctx mm = mesh(c);
         // 3e personne : sur un ciel clair, la lumière additive sature en blanc ; on mélange en translucide pour garder l'orange
         VertexConsumer glow = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
         int rgb = color & 0xFFFFFF;
         float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
         Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFD060, 0.3f), 0.45f, 8, 12, null, false, false);
-        Mesh3D.sphere(mm, glow, at, r * 0.2f * pulse, 0xFFE8A0, 0.35f, 6, 10, null, false, false); // cœur jaune clair
+        Mesh3D.sphere(mm, glow, at, r * (0.2f + 0.12f * peak) * pulse, 0xFFF0C0, 0.35f + 0.4f * peak, 6, 10, null, false, false); // cœur jaune clair
         Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
                 d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
-        // lignes de vitesse : traits fins et courts qui foncent vers le poing, puis réapparaissent ailleurs
-        int rays = Math.round((8 + 10 * power) * (1f + 0.5f * (boost - 1f)));
+        // lignes radiales contrastées : claires (lumière) et sombres (encre) en alternance, qui foncent vers le poing
+        int rays = Math.round((10 + 12 * power + 18 * peak) * (1f + 0.5f * (boost - 1f)));
+        VertexConsumer ink = Mesh3D.solid(mm);
         for (int k = 0; k < rays; k++) {
-            float sp = 0.2f * boost;
+            float sp = (0.2f + 0.15f * peak) * boost;
             float cyc = age * sp + k * 0.381f;
             int gen = (int) Math.floor(cyc);
             float ph = cyc - gen;
@@ -1574,8 +1616,23 @@ public final class NenFxClient {
             float far = r * (3.4f * boost) * (1f - ph * ph) + r * 0.7f;
             float near = Math.max(r * 0.6f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
             float fadeR = Mth.sin(Mth.PI * ph) * (0.4f + 0.6f * power);
-            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0.0015f + r * 0.004f, 0.0015f + r * 0.004f,
-                    AuraOrb3D.mix(rgb, 0xFFB030, 0.3f), 0.4f * fadeR, 3, false);
+            List<Vec3> seg = List.of(at.add(d.scale(far)), at.add(d.scale(near)));
+            float wR = 0.0015f + r * (0.004f + 0.003f * peak);
+            if (k % 2 == 0) Mesh3D.tube(mm, glow, seg, wR, wR, k % 4 == 0 ? 0xFFF4D0 : AuraOrb3D.mix(rgb, 0xFFB030, 0.3f), 0.5f * fadeR, 3, false);
+            else Mesh3D.tube(mm, ink, seg, wR * 1.3f, wR * 1.3f, 0x1A0C04, 0.75f * fadeR, 3, false);
+        }
+        // micro-lignes verticales pulsées et petites étincelles dorées autour du poing (de plus en plus nombreuses)
+        int ticks = 6 + Math.round(10 * power);
+        for (int k = 0; k < ticks; k++) {
+            float cyc = age / (5f + 3f * hash(k, 21)) + hash(k, 22);
+            int gen = (int) Math.floor(cyc);
+            float ph = cyc - gen;
+            float ang = (k + gen * 5) * 2.399f;
+            float rr = r * (0.5f + 0.9f * hash(k + gen * 7, 23));
+            Vec3 b0 = at.add(Mth.cos(ang) * rr, (hash(k + gen, 24) - 0.5f) * r, Mth.sin(ang) * rr);
+            float a = Mth.sin(Mth.PI * ph);
+            Mesh3D.tube(mm, glow, List.of(b0, b0.add(0, r * (0.5f + 0.5f * hash(k, 25)), 0)), r * 0.012f, r * 0.004f, 0xFFD870, 0.6f * a, 3, false);
+            Mesh3D.sphere(mm, glow, b0.add(0, r * 0.9f * ph, 0), r * 0.025f, 0xFFE090, 0.8f * a, 4, 6, null, false, false);
         }
         int n = Math.round((12 + (int) (power * 14)) * (1f + 0.45f * (boost - 1f)));
         for (int k = 0; k < n; k++) {

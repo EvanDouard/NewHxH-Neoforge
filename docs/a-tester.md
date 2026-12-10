@@ -636,3 +636,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Charge : plus d'anneaux orbitaux ni d'anneau de changement de palier ; uniquement noyau, arcs en spirale (plus nombreux) et lignes de tension fines.
 - Impact : pointes plafonnées (longueur ≤ 2,2 + 0,5×taille blocs, largeur ≤ 0,14) au lieu de rayons de la taille de l'écran.
 - Ren : 72 micro-lignes verticales, du sol jusqu'au-dessus de la tête.
+
+## Jajanken : transfert de l'aura du corps vers le poing (10 déc.)
+- Au début de la charge, l'aura du corps se retire **progressivement** (~1,2 s) au lieu de disparaître d'un coup ; en 3e personne, des rubans d'énergie jaune-or → orange partent des côtés du corps, à toutes les hauteurs, et s'incurvent vers le poing droit (intenses au début, plus rares ensuite).
+- Lignes radiales contrastées : claires et sombres (encre) en alternance vers le poing ; micro-lignes verticales pulsées et étincelles dorées autour du poing (plus nombreuses avec la charge).
+- Pic final : dans les ~16 derniers ticks avant le départ automatique, le noyau grossit/brille (cœur jaune très clair) et les lignes radiales s'intensifient. Un lancer relâché plus tôt n'a pas ce pic.
