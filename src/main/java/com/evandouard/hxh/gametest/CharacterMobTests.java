@@ -452,6 +452,10 @@ public final class CharacterMobTests {
         b.setPos(pb.x, pb.y, pb.z);
         a.setDeltaMovement(0, 0, 1.2);
         b.setDeltaMovement(0, 0, 1.2);
+        StringBuilder trace = new StringBuilder();
+        for (int t : new int[]{1, 2, 4, 8}) helper.runAfterDelay(t, () -> trace.append(" t").append(t).append("[")
+                .append(a.isRemoved() ? "X" : String.format("%.1f", a.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z))
+                .append("/").append(b.isRemoved() ? "X" : String.format("%.1f", b.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z)).append("]"));
         helper.runAfterDelay(60, () -> {
             int dentClassic = 0, dentEpic = 0;
             for (int x = 0; x <= 6; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
@@ -460,7 +464,7 @@ public final class CharacterMobTests {
                 if (helper.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) dentEpic++;
             helper.assertTrue(dentEpic > dentClassic * 2 && dentEpic > 20,
                     "l'ultime doit détruire bien plus que la classique : classique " + dentClassic + ", ultime " + dentEpic
-                            + " [orbes retirées : " + a.isRemoved() + "/" + b.isRemoved() + ", pos " + a.position() + " / " + b.position()
+                            + trace + " [orbes retirées : " + a.isRemoved() + "/" + b.isRemoved() + ", pos " + a.position() + " / " + b.position()
                             + ", pierre au centre " + helper.getBlockState(new net.minecraft.core.BlockPos(10, 3, 7)) + ", règle " + com.evandouard.hxh.HxHGameRules.canDestroy(level) + "]");
             helper.succeed();
         });
