@@ -455,7 +455,7 @@ public final class CharacterMobTests {
         StringBuilder trace = new StringBuilder();
         for (int t : new int[]{1, 2, 4, 8}) helper.runAfterDelay(t, () -> trace.append(" t").append(t).append("[")
                 .append(a.isRemoved() ? "X" : String.format("%.1f", a.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z))
-                .append("/").append(b.isRemoved() ? "X" : String.format("%.1f", b.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z)).append("]"));
+                .append(" tick=").append(b.tickCount).append(" dz=").append(String.format("%.2f", b.getDeltaMovement().z)).append(" near=").append(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, b.getBoundingBox().inflate(6)).size()).append("/").append(b.isRemoved() ? "X" : String.format("%.1f", b.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z)).append("]"));
         helper.runAfterDelay(60, () -> {
             int dentClassic = 0, dentEpic = 0;
             for (int x = 0; x <= 6; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
