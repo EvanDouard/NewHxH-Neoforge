@@ -655,3 +655,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Charge (3e personne) : une gaine d'aura dorée enveloppe le poing et l'avant-bras (plus longue et plus épaisse en ultime : presque le bras entier), en plus de la boule compacte.
 - Lancer : la boule est moins « comète » (traînée environ deux fois plus courte, flammes plus courtes).
 - NON fait : transformer la Pierre en vrai coup de poing instantané (au lieu d'un projectile qui vole et creuse). C'est un changement de mécanique (portée, creusement, portage de la cible, tests) : à valider avant de le faire.
+
+## Jajanken : vrai coup de poing, même portée, destruction différente (10 déc., soir)
+- Portée **8 blocs pour les deux** (avant : 20), vitesse 1,2 bloc/tick (~0,3 s : rapide mais pas instantané).
+- Classique : petite cuvette (rayon ≤ 1,6) + blocs qui sautent autour ; dégâts de base 4. Ultime : cratère sur tout le rayon d'explosion (jusqu'à 16) ; dégâts de base 10, explosion et traînée ×1,6.
+- GameTest `jajankenClassicMakesASmallDentAndTheUltimateACrater`. À tester en jeu : frapper un mur à 3, 6 et 9 blocs (le 9e ne doit pas être atteint), comparer les deux creux.
