@@ -75,6 +75,17 @@ public final class NenFxClient {
     }
 
     private static final List<Fx> ACTIVE = new ArrayList<>();
+    /** Coups de poing chargés en cours : entité → (temps du coup, ultime ?). L'aura suit le bras pendant la frappe. */
+    private static final java.util.Map<Integer, long[]> PUNCHES = new java.util.HashMap<>();
+
+    /** Le coup part : on retient si c'était la charge ultime (la gaine d'aura est alors plus grosse). */
+    public static void punchStarted(int entityId) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        boolean epic = false;
+        for (Fx f : ACTIVE) if (f.kind == NenFx.Kind.CHARGE_ORB && f.source == entityId && f.size > 1.5f && f.size <= 2.5f) epic = true;
+        PUNCHES.put(entityId, new long[]{mc.level.getGameTime(), epic ? 1 : 0});
+    }
     private static final List<Fx> PENDING = new ArrayList<>();
 
     private NenFxClient() {}
@@ -270,7 +281,42 @@ public final class NenFxClient {
                 if (edit) c.pose.popPose();
             }
         }
+        drawPunches(c);
         c.buffers.endBatch();
+    }
+
+    /**
+     * Aura du coup de poing : pendant la frappe, l'aura enveloppe le poing et le bras tendu (gaine dorée dense) et un
+     * éclat chaud suit le poing. Elle disparaît en quelques ticks, sans rayons permanents.
+     */
+    private static void drawPunches(Ctx c) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || PUNCHES.isEmpty()) return;
+        Iterator<java.util.Map.Entry<Integer, long[]>> it = PUNCHES.entrySet().iterator();
+        while (it.hasNext()) {
+            var en = it.next();
+            float age = mc.level.getGameTime() - en.getValue()[0] + c.pt;
+            Entity src = mc.level.getEntity(en.getKey());
+            if (src == null || age > 12f) { it.remove(); continue; }
+            if (firstPerson(src) || src.isInvisible()) continue;
+            boolean epic = en.getValue()[1] == 1;
+            float k = Mth.clamp(age / 3f, 0f, 1f); // le bras part
+            float fade = 1f - Mth.clamp((age - 5f) / 7f, 0f, 1f);
+            Vec3 look = src.getViewVector(c.pt);
+            Vec3 right = horizontalRight(src, c.pt);
+            float h = src.getBbHeight();
+            Vec3 shoulder = center(src, c.pt).add(right.scale(0.3 * Math.max(0.6f, src.getBbWidth()))).add(0, h * 0.2f, 0);
+            Vec3 fist = shoulder.add(look.scale(0.4 + (epic ? 1.7 : 1.3) * k));
+            float w = h * (epic ? 0.12f : 0.085f);
+            Mesh3D.Ctx mm = mesh(c);
+            List<Vec3> path = new ArrayList<>();
+            for (int i = 0; i <= 6; i++) path.add(shoulder.lerp(fist, i / 6f));
+            Mesh3D.tube(mm, Mesh3D.solid(mm), path, t -> w * (0.7f + 0.7f * t) * (1f + 0.1f * Mth.sin(t * 11f - c.pt * 3f)),
+                    epic ? 0xFFC030 : 0xFFA020, 0.5f * fade, 8, false, true);
+            VertexConsumer glow = Mesh3D.glow(mm);
+            Mesh3D.sphere(mm, glow, fist, w * (epic ? 2.6f : 2.0f), 0xFFE9A8, 0.7f * fade, 8, 14, null, false, false);
+            Mesh3D.sphere(mm, glow, fist, w * (epic ? 4.2f : 3.2f), 0xFFA020, 0.35f * fade, 10, 18, null, false, true);
+        }
     }
 
     /** Contexte de dessin d'une image. */

@@ -664,3 +664,4 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Jajanken : le coup part comme un poing d'aura (10 déc., soir)
 - La comète est remplacée par un **poing d'aura** : masse dense au noyau chaud, avant bombé, arrière effilé, contour dentelé comme l'enveloppe du Ren, quelques traits de vitesse courts (plus nombreux et plus longs pour l'ultime). Plus de longue traînée ni de rayons permanents.
 - À regarder (captures `99zzzz4*` classique, `99zzzz5*` ultime) : le poing se lit-il comme un coup physique ? Pas encore fait : aura qui enveloppe le bras pendant la frappe, ajustement de l'animation du bras.
+- Aura du coup : en 3e personne, pendant la frappe (≈12 ticks) une gaine d'aura dorée enveloppe le bras tendu et un éclat chaud suit le poing (plus gros en ultime). Pas encore en vue subjective.

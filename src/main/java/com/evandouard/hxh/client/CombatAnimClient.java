@@ -63,6 +63,7 @@ public final class CombatAnimClient {
         if (prev != null && mc.level.getEntity(payload.entityId()) instanceof LivingEntity e) {
             from = evaluate(prev, e, mc.level.getGameTime() - prev.start());
         }
+        if (anim == CombatAnim.CHARGED_PUNCH) NenFxClient.punchStarted(payload.entityId());
         if (anim == CombatAnim.STOP) PLAYING.remove(payload.entityId());
         else PLAYING.put(payload.entityId(), new Playing(anim, mc.level.getGameTime(), from));
     }
