@@ -604,3 +604,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Charge du Jajanken : plus de gros disque blanc (10 déc.)
 - La boule chargée n'est plus une sphère/halo qui sature en blanc : noyau chaud + enveloppe très translucide, et des traînées d'aura qui convergent en spirale vers le poing (plus nombreuses et vives avec les paliers), couleurs orange → ambre → or pâle (jamais blanc plein). Le Jajanken ultime (« epic ») garde l'ancien rendu.
 - À tester : tenir la touche de lancement 3 s en vue subjective (regard droit, vers le bas) et en 3e personne ; vérifier que rien ne couvre l'écran. Capture : `99zzzg2`.
+
+## Jajanken : Pierre — chaîne d'animation revue (10 déc., 2)
+- **Charge** : plus de flash blanc aux changements de palier : une onde de couleur (anneau) jaillit du poing ; l'aura converge toujours en spirale vers le poing.
+- **Vol** : la Pierre lancée est une comète d'aura (cœur chaud, enveloppe translucide, flammes d'aura qui s'enroulent, longue traînée effilée), orange → or. Le Jajanken ultime garde sa sphère blanche.
+- **Impact** : pointes et noyau moins blancs (30 % de blanc au lieu de 60 %), boule de feu translucide qui gonfle ; onde de choc au sol inchangée.
+- À regarder : charge complète en 1re et 3e personne, lancer (traînée visible derrière la boule), impact sur un mur/un mob. Dis-moi s'il reste un flash blanc et à quel moment (charge / départ / impact).

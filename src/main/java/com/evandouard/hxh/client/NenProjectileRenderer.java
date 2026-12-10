@@ -32,7 +32,8 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
                     .subtract(e.getPosition(pt).add(0, e.getBbHeight() / 2, 0));
             Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
             boolean white = (color & 0xFFFFFF) == 0xFFFFFF;
-            AuraOrb3D.render(ctx, net.minecraft.world.phys.Vec3.ZERO, r, white ? 0xFFF4C0 : color, age, white);
+            if (white) AuraOrb3D.render(ctx, net.minecraft.world.phys.Vec3.ZERO, r, 0xFFF4C0, age, true);
+            else comet(e, pt, ctx, r, color, age);
         } else if (e.kind() == NenProjectile.CARD) {
             // Carte à jouer qui tournoie à plat, avec une traînée rose
             pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
@@ -142,6 +143,43 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose.last(), 0, 0, 1);
         }
         pose.popPose();
+    }
+
+    /**
+     * Pierre lancée comme dans l'anime : une boule d'aura dense au cœur chaud, enveloppée de flammes d'aura qui
+     * s'enroulent, et une longue traînée effilée derrière elle. Jamais de blanc plein : orange → or.
+     */
+    private static void comet(NenProjectile e, float pt, Mesh3D.Ctx ctx, float r, int color, float age) {
+        net.minecraft.world.phys.Vec3 v = e.position().subtract(new net.minecraft.world.phys.Vec3(e.xo, e.yo, e.zo));
+        if (v.lengthSqr() < 1e-6) v = e.getDeltaMovement();
+        if (v.lengthSqr() < 1e-6) v = net.minecraft.world.phys.Vec3.directionFromRotation(e.getXRot(), e.getYRot());
+        net.minecraft.world.phys.Vec3 back = v.normalize().scale(-1);
+        int rgb = color & 0xFFFFFF;
+        int hot = AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f);
+        VertexConsumer glow = Mesh3D.glow(ctx);
+        float pulse = 1f + 0.06f * Mth.sin(age * 1.2f);
+        Mesh3D.sphere(ctx, glow, net.minecraft.world.phys.Vec3.ZERO, r * 0.45f * pulse, hot, 0.85f, 8, 14, null, false, false);
+        Mesh3D.sphere(ctx, glow, net.minecraft.world.phys.Vec3.ZERO, r * pulse, rgb, 0.4f, 12, 20,
+                d -> 1f + 0.12f * Mth.sin((float) (d.y * 6 + age * 0.7f)) * Mth.cos((float) (Math.atan2(d.z, d.x) * 3 - age * 0.5f)), false, true);
+        // flammes d'aura qui s'enroulent autour de la boule et filent vers l'arrière
+        net.minecraft.world.phys.Vec3[] bs = Mesh3D.basis(back);
+        for (int k = 0; k < 9; k++) {
+            float ph = k / 9f;
+            float ang = age * 0.35f + k * 2.4f;
+            float len = r * (3.5f + 3f * ((k * 37) % 10) / 10f);
+            java.util.List<net.minecraft.world.phys.Vec3> path = new java.util.ArrayList<>();
+            for (int sgm = 0; sgm <= 6; sgm++) {
+                float t = sgm / 6f;
+                float rad = r * (0.85f - 0.55f * t);
+                float a2 = ang + t * 1.6f;
+                path.add(back.scale(len * t).add(bs[0].scale(Mth.cos(a2) * rad)).add(bs[1].scale(Mth.sin(a2) * rad)));
+            }
+            Mesh3D.tube(ctx, glow, path, t -> r * 0.11f * (1f - t), AuraOrb3D.mix(rgb, 0xFFFFFF, 0.15f + 0.3f * ph), 0.55f, 5, false);
+        }
+        // longue traînée centrale qui s'effile
+        java.util.List<net.minecraft.world.phys.Vec3> tail = new java.util.ArrayList<>();
+        for (int sgm = 0; sgm <= 8; sgm++) tail.add(back.scale(r * 7.5f * sgm / 8f));
+        Mesh3D.tube(ctx, glow, tail, t -> r * 0.8f * (1f - t), rgb, 0.35f, 8, false, true);
     }
 
     @Override

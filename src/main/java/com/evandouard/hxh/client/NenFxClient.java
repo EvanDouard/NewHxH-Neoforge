@@ -717,7 +717,7 @@ public final class NenFxClient {
         float alpha = t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f;
         float half = 0.5f * size * s;
         Mesh3D.Ctx m = mesh(c);
-        int rgb = color & 0xFFFFFF, light = AuraOrb3D.mix(rgb, 0xFFFFFF, 0.6f);
+        int rgb = color & 0xFFFFFF, light = AuraOrb3D.mix(rgb, 0xFFFFFF, texture == SLASH ? 0.6f : 0.3f);
         if (texture == SLASH) {
             // coupure en 3D : un croissant effilé qui balaie l'espace, avec une traînée lumineuse
             Vec3 axis = new Vec3(hash(seed, 2) - 0.5, hash(seed, 3) - 0.5, hash(seed, 4) - 0.5);
@@ -746,7 +746,8 @@ public final class NenFxClient {
             Mesh3D.cone(m, g, at.add(d.scale(half * 0.15f)), at.add(d.scale(len)), half * 0.13f, i % 2 == 0 ? light : rgb, alpha, 5, false);
         }
         Mesh3D.sphere(m, g, at, half * (0.5f + 0.9f * t), rgb, alpha * 0.7f, 8, 12, null, false, true);
-        Mesh3D.sphere(m, g, at, half * 0.3f * (1f - t), light, alpha, 6, 8, null, false, false);
+        Mesh3D.sphere(m, g, at, half * 0.3f * (1f - t), light, alpha * 0.85f, 6, 8, null, false, false);
+        Mesh3D.sphere(m, g, at, half * (0.35f + 1.5f * t), rgb, alpha * 0.2f, 8, 12, null, false, true);   // boule de feu qui gonfle
     }
 
     /** Anneau au sol qui s'élargit. */
@@ -1535,7 +1536,14 @@ public final class NenFxClient {
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         if (epic) AuraOrb3D.render(mesh(c), at, half, color, age, blinding);
         else gatherAura(c, at, half, color, age, power);
-        if (flash > 0) billboard(c, RenderType.eyes(GLOW_HQ), at, (self ? 0.35f * handScale(c) : 1f) * (epic ? 4f : 1.6f), 0, 0xFFFFFFFF, flash);
+        if (flash > 0 && epic) billboard(c, RenderType.eyes(GLOW_HQ), at, (self ? 0.35f * handScale(c) : 1f) * 4f, 0, 0xFFFFFFFF, flash);
+        else if (flash > 0) {
+            // Changement de palier : une onde de couleur qui jaillit du poing (pas un flash blanc)
+            Mesh3D.Ctx mm = mesh(c);
+            Vec3 axis = at.subtract(c.cam);
+            axis = axis.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : axis.normalize();
+            Mesh3D.torus(mm, Mesh3D.glow(mm), at, axis, half * (1.3f + 2.4f * (1f - flash)), half * 0.07f, color & 0xFFFFFF, 0.8f * flash, 32, 6, false);
+        }
         if (blinding) {
             // Petite étoile incandescente : cœur blanc lisse (sphères 3D), grand halo doux et rayons tournants en haute définition
             float pulse = 0.85f + 0.15f * Mth.sin(age * 1.7f);
