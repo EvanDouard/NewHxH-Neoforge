@@ -459,7 +459,9 @@ public final class CharacterMobTests {
             for (int x = 7; x <= 13; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
                 if (helper.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) dentEpic++;
             helper.assertTrue(dentEpic > dentClassic * 2 && dentEpic > 20,
-                    "l'ultime doit détruire bien plus que la classique : classique " + dentClassic + ", ultime " + dentEpic);
+                    "l'ultime doit détruire bien plus que la classique : classique " + dentClassic + ", ultime " + dentEpic
+                            + " [orbes retirées : " + a.isRemoved() + "/" + b.isRemoved() + ", pos " + a.position() + " / " + b.position()
+                            + ", pierre au centre " + helper.getBlockState(new net.minecraft.core.BlockPos(10, 3, 7)) + ", règle " + com.evandouard.hxh.HxHGameRules.canDestroy(level) + "]");
             helper.succeed();
         });
     }
