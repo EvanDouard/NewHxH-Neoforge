@@ -600,3 +600,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - **Killua** : moins de mèches (5 dominantes de directions/tailles variées, 3 intermédiaires, 5 petites), argent légèrement plus foncé/varié, frange irrégulière ; tenue et visages inchangés.
 - **Kite** : trois plans de mèches (arrière : 6 nappes larges + 5 mèches fines longues ; latérales le long des épaules ; avant devant le manteau), casquette à calotte bombée en 3 niveaux et visière incurvée.
 - Captures : `99zzzy*` (scénario rapide). Limites : vue de dessus non captée en jeu ; le dôme de la coupe de Kalluto reste un peu « casque » (généré par le crâne commun) ; texte logo/accessoire inchangé.
+
+## Charge du Jajanken : plus de gros disque blanc (10 déc.)
+- La boule chargée n'est plus une sphère/halo qui sature en blanc : noyau chaud + enveloppe très translucide, et des traînées d'aura qui convergent en spirale vers le poing (plus nombreuses et vives avec les paliers), couleurs orange → ambre → or pâle (jamais blanc plein). Le Jajanken ultime (« epic ») garde l'ancien rendu.
+- À tester : tenir la touche de lancement 3 s en vue subjective (regard droit, vers le bas) et en 3e personne ; vérifier que rien ne couvre l'écran. Capture : `99zzzg2`.

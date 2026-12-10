@@ -198,6 +198,10 @@ shot 99zzzf_jajanken_charge_main_vue_normale
 look 0 80
 wait 1
 shot 99zzzg_jajanken_charge_main_regard_bas
+look 0 0
+wait 60
+clearchat
+shot 99zzzg2_jajanken_charge_palier_2_aura_concentree
 release key.hxh.cast
 wait 5
 look 0 0

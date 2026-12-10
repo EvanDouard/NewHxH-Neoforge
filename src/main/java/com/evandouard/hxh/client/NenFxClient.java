@@ -1492,9 +1492,12 @@ public final class NenFxClient {
         float half, flash = 0f;
         int color;
         boolean blinding = false;
+        float power = 1f;
         if (!epic) {
             float cycle = 26f;
+            if (gon) colors = new int[]{NenFx.ENHANCER, 0xFFFFA828, 0xFFFFC84A, 0xFFFFE08C}; // jamais de blanc plein : l'aura se concentre
             int tier = Math.min(colors.length - 1, (int) (age / cycle));
+            power = Math.min(1f, age / (cycle * 3f));
             float inCycle = age - tier * cycle;
             half = Math.max(0.3f, src.getBbHeight() * 0.25f) * (1f + 0.06f * Mth.sin(age * 1.1f));
             color = colors[tier];
@@ -1530,7 +1533,8 @@ public final class NenFxClient {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
-        AuraOrb3D.render(mesh(c), at, half, color, age, epic && blinding);
+        if (epic) AuraOrb3D.render(mesh(c), at, half, color, age, blinding);
+        else gatherAura(c, at, half, color, age, power);
         if (flash > 0) billboard(c, RenderType.eyes(GLOW_HQ), at, (self ? 0.35f * handScale(c) : 1f) * (epic ? 4f : 1.6f), 0, 0xFFFFFFFF, flash);
         if (blinding) {
             // Petite étoile incandescente : cœur blanc lisse (sphères 3D), grand halo doux et rayons tournants en haute définition
@@ -1557,6 +1561,39 @@ public final class NenFxClient {
                 ImpactFrameClient.glare(0.2f);
             }
         }
+    }
+
+    /**
+     * Charge de la Pierre comme dans l'anime : l'aura de l'environnement converge en spirale vers le poing, qui rougeoie
+     * de plus en plus. Un noyau chaud et une enveloppe très translucide (jamais une boule blanche opaque), des traînées
+     * qui aspirent vers le centre, plus nombreuses et plus vives à mesure que la charge monte.
+     */
+    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power) {
+        Mesh3D.Ctx mm = mesh(c);
+        VertexConsumer glow = Mesh3D.glow(mm);
+        int rgb = color & 0xFFFFFF;
+        float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
+        Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 0.7f, 8, 12, null, false, false);
+        Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
+                d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
+        int n = 8 + (int) (power * 10);
+        for (int k = 0; k < n; k++) {
+            float ph = (age * (0.045f + 0.02f * power) + k * 0.618f) % 1f;       // 0 = loin, 1 = au poing
+            float y = Mth.sin(k * 1.7f) * 0.85f;
+            float cy = Mth.sqrt(Math.max(0f, 1f - y * y));
+            List<Vec3> path = new ArrayList<>();
+            for (int s = 4; s >= 0; s--) {
+                float pp = Math.max(0f, ph - s * 0.05f);
+                float th = k * 2.399f + pp * 2.4f + age * 0.02f;
+                float rad = r * (3.4f * (1f - pp) * (1f - pp) + 0.45f);
+                path.add(at.add(Mth.cos(th) * cy * rad, y * rad, Mth.sin(th) * cy * rad));
+            }
+            float fade = Math.min(1f, ph * 4f) * (0.5f + 0.5f * power);
+            int col = AuraOrb3D.mix(rgb, 0xFFFFFF, 0.2f + 0.3f * ph);
+            Mesh3D.tube(mm, glow, path, 0f, r * 0.05f, col, 0.65f * fade, 5, false);
+        }
+        Vec3 ax = new Vec3(Mth.sin(age * 0.05f), 1, Mth.cos(age * 0.05f)).normalize();
+        Mesh3D.torus(mm, glow, at, ax, r * (1.2f + 0.1f * Mth.sin(age * 0.2f)), r * 0.03f, rgb, 0.45f * power + 0.15f, 28, 6, false);
     }
 
     /** Grosse masse d'aura élastique devant la poitrine, entre les mains ; elle respire sans clignoter. */
