@@ -737,13 +737,16 @@ public final class NenFxClient {
         }
         // impact en 3D : un éclat de pointes qui jaillissent du point, et une bulle de choc qui gonfle
         VertexConsumer g = Mesh3D.glow(m);
-        int spikes = 7 + (int) (size * 2);
+        // plus de grands cônes : de fines traînées lumineuses qui jaillissent du point d'impact (courtes, brèves)
+        int spikes = 14 + (int) (size * 2);
+        float reach = Math.min(half * 1.6f, 1.6f + 0.35f * size);
         for (int i = 0; i < spikes; i++) {
             Vec3 d = new Vec3(hash(seed, i * 3 + 5) - 0.5, hash(seed, i * 3 + 6) - 0.5, hash(seed, i * 3 + 7) - 0.5);
             if (d.lengthSqr() < 1e-4) continue;
             d = d.normalize();
-            float len = Math.min(half * (0.9f + 0.8f * hash(seed, i + 40)) * s, 2.2f + 0.5f * size);
-            Mesh3D.cone(m, g, at.add(d.scale(Math.min(half * 0.15f, 0.4f))), at.add(d.scale(len)), Math.min(half * 0.13f, 0.14f), i % 2 == 0 ? light : rgb, alpha, 5, false);
+            float out = reach * (0.5f + 0.5f * hash(seed, i + 40)) * ease(Math.min(1f, t * 3f));
+            Vec3 p0 = at.add(d.scale(out * 0.45f)), p1 = at.add(d.scale(out));
+            Mesh3D.tube(m, g, java.util.List.of(p0, p1), 0.02f + 0.01f * size * 0.25f, 0.004f, i % 3 == 0 ? light : rgb, alpha * 0.8f, 3, false);
         }
         Mesh3D.sphere(m, g, at, half * (0.5f + 0.9f * t), rgb, alpha * 0.7f, 8, 12, null, false, true);
         Mesh3D.sphere(m, g, at, half * 0.3f * (1f - t), light, alpha * 0.85f, 6, 8, null, false, false);
@@ -1547,6 +1550,7 @@ public final class NenFxClient {
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         float peak = Mth.clamp((age - (f.duration - 16f)) / 14f, 0f, 1f); // dernier instant avant le départ automatique
+        if (epic && self) ImpactFrameClient.dim(0.12f + 0.13f * power); // ambiance plus lourde pendant la charge ultime
         gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
         if (!self && age < TRANSFER_TICKS + 10f) transferArcs(c, src, at, age, color);
     }
@@ -1681,7 +1685,6 @@ public final class NenFxClient {
             float rr = r * (0.5f + 0.9f * hash(k + gen * 7, 23));
             Vec3 b0 = at.add(Mth.cos(ang) * rr, (hash(k + gen, 24) - 0.5f) * r, Mth.sin(ang) * rr);
             float a = Mth.sin(Mth.PI * ph);
-            Mesh3D.tube(mm, glow, List.of(b0, b0.add(0, r * (0.5f + 0.5f * hash(k, 25)), 0)), r * 0.012f, r * 0.004f, 0xFFD870, 0.6f * a, 3, false);
             Mesh3D.sphere(mm, glow, b0.add(0, r * 0.9f * ph, 0), r * 0.025f, 0xFFE090, 0.8f * a, 4, 6, null, false, false);
         }
         // lignes sombres (encre) en dernier : changer de tampon invalide les références précédentes

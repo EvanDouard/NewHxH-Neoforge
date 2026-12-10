@@ -645,3 +645,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Style « anime » : Ren en enveloppe + Jajanken en rubans spiralés (10 déc., soir)
 - **Ren** : les pointes fines sont remplacées par une grosse enveloppe d'aura en goutte (large en bas, haute et effilée), trois couches (cœur blanc-jaune, corps jaune dense, bord jaune-or) dont le contour est en dents de scie qui monte et vacille ; micro-lignes verticales conservées. Le contour noir encré de l'anime n'est pas reproduit (seul l'assombrissement de l'écran).
 - **Charge du Jajanken** : 7 rubans (12 en ultime) en spirale qui arrivent tous au centre (effilés aux bouts, plus larges au milieu) ; centre à deux couleurs (cœur jaune-blanc, halo et pointes orange) ; cercle de petits traits autour de l'orbe qui s'allument un à un avec la charge (jauge), plus de traits en ultime.
+
+## Jajanken « Razor » / « Gon adulte » : impact sans cônes, ambiance ultime (10 déc., soir)
+- Impact : les grands cônes sont remplacés par de fines traînées lumineuses courtes qui jaillissent du point (plafonnées), en plus de la boule de feu translucide, de l'onde de choc, de la poussière et des débris (classique modéré, ultime beaucoup plus large).
+- Charge : plus de petits bâtonnets verticaux autour du poing (il reste les étincelles dorées).
+- Ultime : l'écran du lanceur s'assombrit peu à peu pendant la charge (jusqu'à 25 %) pour une pression plus lourde.
