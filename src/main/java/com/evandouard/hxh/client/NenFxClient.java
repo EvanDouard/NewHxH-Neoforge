@@ -1546,7 +1546,6 @@ public final class NenFxClient {
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self);
     }
-    }
 
     /**
      * Charge de la Pierre comme dans l'anime : l'aura de l'environnement converge en spirale vers le poing, qui rougeoie
