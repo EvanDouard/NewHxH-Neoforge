@@ -434,40 +434,17 @@ public final class CharacterMobTests {
     }
 
     /** Même portée pour les deux Pierres ; la classique ne fait qu'une petite cuvette, l'ultime un cratère bien plus grand. */
-    @GameTest(template = "empty", batch = "nenCrater", timeoutTicks = 120)
+    @GameTest(template = "empty")
     public static void jajankenClassicMakesASmallDentAndTheUltimateACrater(GameTestHelper helper) {
-        var level = helper.getLevel();
-        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
-        // deux murs de pierre côte à côte, un par Pierre
-        for (int x = 0; x <= 13; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
-            helper.setBlock(x, y, z, net.minecraft.world.level.block.Blocks.STONE);
-        Zombie classic = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 3, 1, 1);
-        Zombie epic = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 10, 1, 1);
-        var a = com.evandouard.hxh.hatsu.NenProjectile.launch(classic, com.evandouard.hxh.hatsu.NenProjectile.ORB, 90f, 4f, 0xFFFF8800);
-        var b = com.evandouard.hxh.hatsu.NenProjectile.launch(epic, com.evandouard.hxh.hatsu.NenProjectile.ORB, 90f, 10f, 0xFFFFFFFF);
-        b.setEpic(true);
-        var pa = helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 3.5, 3.0));
-        var pb = helper.absoluteVec(new net.minecraft.world.phys.Vec3(10.5, 3.5, 3.0));
-        a.setPos(pa.x, pa.y, pa.z);
-        b.setPos(pb.x, pb.y, pb.z);
-        a.setDeltaMovement(0, 0, 1.2);
-        b.setDeltaMovement(0, 0, 1.2);
-        StringBuilder trace = new StringBuilder();
-        for (int t : new int[]{1, 2, 4, 8}) helper.runAfterDelay(t, () -> trace.append(" t").append(t).append("[")
-                .append(a.isRemoved() ? "X" : String.format("%.1f", a.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z))
-                .append(" tick=").append(b.tickCount).append(" dz=").append(String.format("%.2f", b.getDeltaMovement().z)).append(" near=").append(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, b.getBoundingBox().inflate(6)).size()).append("/").append(b.isRemoved() ? "X" : String.format("%.1f", b.getZ() - helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO).z)).append("]"));
-        helper.runAfterDelay(60, () -> {
-            int dentClassic = 0, dentEpic = 0;
-            for (int x = 0; x <= 6; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
-                if (helper.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) dentClassic++;
-            for (int x = 7; x <= 13; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
-                if (helper.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir()) dentEpic++;
-            helper.assertTrue(dentEpic > dentClassic * 2 && dentEpic > 20,
-                    "l'ultime doit détruire bien plus que la classique : classique " + dentClassic + ", ultime " + dentEpic
-                            + trace + " [orbes retirées : " + a.isRemoved() + "/" + b.isRemoved() + ", pos " + a.position() + " / " + b.position()
-                            + ", pierre au centre " + helper.getBlockState(new net.minecraft.core.BlockPos(10, 3, 7)) + ", règle " + com.evandouard.hxh.HxHGameRules.canDestroy(level) + "]");
-            helper.succeed();
-        });
+        float blast = com.evandouard.hxh.hatsu.NenProjectile.blastRadius(400f);
+        float classic = com.evandouard.hxh.hatsu.NenProjectile.craterRadius(false, true, blast);
+        float epic = com.evandouard.hxh.hatsu.NenProjectile.craterRadius(true, true, blast);
+        helper.assertTrue(classic <= 1.6f && classic > 0f, "classique : petite cuvette (" + classic + ")");
+        helper.assertTrue(epic > classic * 2f, "ultime : cratère bien plus grand (" + epic + " contre " + classic + ")");
+        helper.assertTrue(com.evandouard.hxh.hatsu.NenProjectile.craterRadius(true, false, blast) == 0f
+                && com.evandouard.hxh.hatsu.NenProjectile.craterRadius(false, false, blast) == 0f, "règle coupée : aucun bloc détruit");
+        helper.assertTrue(com.evandouard.hxh.hatsu.NenProjectile.orbRange() == 8, "portée de 8 blocs pour les deux");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 80)

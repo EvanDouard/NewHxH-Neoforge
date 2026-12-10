@@ -429,6 +429,17 @@ public class NenProjectile extends Entity {
     }
 
     /** Bouquet final : dégâts et projection selon l'aura chargée, cratère si la règle est active. */
+    /** Rayon du cratère : l'ultime creuse tout son rayon d'explosion, la classique une petite cuvette, rien si la destruction est coupée. */
+    public static float craterRadius(boolean epic, boolean canDestroy, float blast) {
+        if (!canDestroy) return 0f;
+        return epic ? blast : Math.min(blast, 1.6f);
+    }
+
+    /** Portée (blocs) d'un poing de Jajanken, la même pour la classique et l'ultime. */
+    public static double orbRange() {
+        return ORB_RANGE;
+    }
+
     private void explode(ServerLevel level, @Nullable LivingEntity caster) {
         float power = power();
         // Rayon plafonné : au-delà, l'aura en plus ne fait qu'ajouter des dégâts (sinon des millions de blocs : lag)
@@ -445,7 +456,7 @@ public class NenProjectile extends Entity {
             e.hurtMarked = true;
         }
         // Cratère : l'ultime creuse tout le rayon de l'explosion ; la Pierre classique ne fait qu'une petite cuvette
-        float craterR = destructive(level) ? blast : (HxHGameRules.canDestroy(level) ? Math.min(blast, 1.6f) : 0f);
+        float craterR = craterRadius(epic, HxHGameRules.canDestroy(level), blast);
         if (craterR > 0f) {
             int ir = (int) Math.ceil(craterR);
             BlockPos b = BlockPos.containing(c);
