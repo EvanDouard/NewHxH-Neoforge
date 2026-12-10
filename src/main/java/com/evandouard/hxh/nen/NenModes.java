@@ -163,8 +163,9 @@ public final class NenModes {
             case ZETSU -> data.setAura(data.aura() + regen * (float) (HxHConfig.ZETSU_REGEN_MULTIPLIER.get()
                     + data.masteryLevel(com.evandouard.hxh.data.Mastery.ZETSU) * 0.02));
             case REN -> {
-                data.setAura(data.aura() - (float) (HxHConfig.REN_DRAIN_PER_SECOND.get()
-                        * NenCost.factor(data, com.evandouard.hxh.data.Mastery.REN) / 20.0));
+                float renDrain = (float) (HxHConfig.REN_DRAIN_PER_SECOND.get()
+                        * NenCost.factor(data, com.evandouard.hxh.data.Mastery.REN) / 20.0);
+                data.setAura(data.aura() - renDrain + renGeneration(data, renDrain));
                 if (data.aura() <= 0) exhaust(entity, data);
             }
             case KEN -> {
@@ -192,6 +193,19 @@ public final class NenModes {
                 default -> { }
             }
         }
+    }
+
+    /** Niveau de Ren à partir duquel le Ren génère plus d'aura qu'il n'en consomme. */
+    public static final int REN_GENERATION_FROM = 50;
+
+    /**
+     * Aura régénérée par tick en Ren : rien avant le niveau 50 ; ensuite un multiple de la consommation du Ren
+     * (×1,2 au niveau 50, +0,02 par niveau, ×2,2 au niveau 100), donc le Ren finit par produire plus qu'il ne coûte.
+     */
+    public static float renGeneration(HunterData data, float drainPerTick) {
+        int lvl = data.masteryLevel(com.evandouard.hxh.data.Mastery.REN);
+        if (lvl < REN_GENERATION_FROM) return 0f;
+        return drainPerTick * (1.2f + 0.02f * (lvl - REN_GENERATION_FROM));
     }
 
     /** Joueurs ayant déjà été rechargés par le sommeil en cours ; joueurs prévenus que leur aura est à plat. */

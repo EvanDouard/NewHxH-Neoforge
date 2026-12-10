@@ -616,3 +616,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - **Ren** : aura or (couleur tirée à 60 % vers l'or), cœur blanc-jaune, fines lignes verticales dorées qui pulsent autour du corps et au-dessus de la tête, lueur dorée au sol, décor de l'écran légèrement assombri (joueur local, 20 %).
 - **Jajanken classique/ultime** : arcs orange-or qui convergent vers le poing en sphère lumineuse, lignes radiales qui filent vers le poing (plus denses/rapides en ultime : arcs ×1,8, noyau plus gros), anneau de couleur au changement de palier, comète dorée au lancer (plus grosse en ultime), impact + onde de choc, poussière (POOF + fumée) et cratère (ultime).
 - Captures : `99zzzz1*` (Ren), `99zzzz2*` (classique), `99zzzz3*` (ultime). Limites : le poing ramené au torse dépend de la pose `CHARGE` existante (non modifiée) ; assombrissement uniquement pour le joueur local.
+
+## Ren : génération d'aura dès le niveau 50 (10 déc.)
+- À partir du niveau 50 de maîtrise du Ren, le Ren régénère de l'aura : ×1,2 de sa consommation au niveau 50, +0,02 par niveau (×2,2 au niveau 100), donc le bilan devient positif. Avant le niveau 50, rien ne change.
+- À tester : `/hunter` pour mettre Ren à 50 puis 100, passer en Ren et regarder la jauge d'aura monter ; à 49, elle doit descendre.

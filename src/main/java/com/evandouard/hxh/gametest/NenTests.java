@@ -104,6 +104,26 @@ public final class NenTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void renGeneratesMoreAuraFromLevel50(GameTestHelper helper) {
+        Zombie z = nenZombie(helper);
+        HunterData data = HunterStats.get(z);
+        data.setMasteryLevel(com.evandouard.hxh.data.Mastery.REN, 49);
+        helper.assertTrue(NenModes.renGeneration(data, 1f) == 0f, "Avant le niveau 50, le Ren ne génère rien");
+        data.setMasteryLevel(com.evandouard.hxh.data.Mastery.REN, 50);
+        helper.assertTrue(NenModes.renGeneration(data, 1f) > 1f, "Au niveau 50, le Ren génère plus qu'il ne consomme");
+        data.setMasteryLevel(com.evandouard.hxh.data.Mastery.REN, 100);
+        helper.assertTrue(NenModes.renGeneration(data, 1f) > 2f, "Au niveau 100, la génération est plus forte encore");
+        helper.assertTrue(NenModes.trySetMode(z, NenMode.REN) == null, "Ren refusé");
+        data.setAura(data.auraMax() * 0.5f);
+        float before = data.aura();
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(data.mode() == NenMode.REN && data.aura() > before,
+                    "Niveau 100 : l'aura doit augmenter en Ren (" + before + " -> " + data.aura() + ")");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void modesChangeDamage(GameTestHelper helper) {
         Zombie z = nenZombie(helper);
