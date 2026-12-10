@@ -236,8 +236,9 @@ public final class AuraClient {
         float h = e.getBbHeight(), w = e.getBbWidth();
         int n = Math.round(8 + (look.strength() >= REN_STRENGTH ? 34 : 22) * look.strength());
         float life = 14f - 4f * look.strength();
-        float maxTongue = h * (0.25f + 0.55f * look.strength());
-        float alphaBody = look.fists() ? 0.1f : 1f;
+        float maxTongue = h * (0.25f + 0.55f * look.strength()) * (0.35f + 0.65f * Math.min(1f, look.bodyVisibility()));
+        float vis = Mth.clamp(look.bodyVisibility(), 0f, 1f);
+        float alphaBody = (look.fists() ? 0.1f : 1f) * vis;
         Mesh3D.Ctx m = new Mesh3D.Ctx(pose, buffers, cam);
         for (int i = 0; i < n; i++) {
             float phase = ((time / life) + hash(i + 17)) % 1f;
@@ -251,7 +252,7 @@ public final class AuraClient {
             float a = alphaBody * Math.min(1f, (1f - phase) * 2.5f) * front(cam, feet, ang);
             tongue3d(m, base, size * (look.strength() >= REN_STRENGTH ? 0.2f : 0.3f), size * flick, look.color(), a, time, i, false);
         }
-        if (look.strength() >= REN_STRENGTH) renExtras(m, e, feet, look, time);
+        if (look.strength() >= REN_STRENGTH && look.bodyVisibility() > 0.5f) renExtras(m, e, feet, look, time);
         // cœur blanc-jaune additif (Ren surtout)
         if (look.strength() >= 0.6f) {
             for (int i = 0; i < n; i += 2) {

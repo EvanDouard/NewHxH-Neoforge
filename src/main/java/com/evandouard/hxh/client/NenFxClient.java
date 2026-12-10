@@ -1584,7 +1584,7 @@ public final class NenFxClient {
                 path.add(p.add(side.scale(wind * w * 0.8f * (k % 2 == 0 ? 1 : -1))).add(0, wind * 0.25f, 0));
             }
             float fade = Mth.sin(Mth.PI * ph) * strength;
-            Mesh3D.tube(mm, glow, path, 0.006f, 0.03f, AuraOrb3D.mix(0xFF8A10, 0xFFD050, ph), 0.5f * fade, 5, false);
+            Mesh3D.tube(mm, glow, path, 0.01f, 0.05f, AuraOrb3D.mix(0xFF8A10, 0xFFD050, ph), 0.8f * fade, 5, false);
         }
     }
 
@@ -1646,9 +1646,9 @@ public final class NenFxClient {
                 float rad = r * (3.4f * (1f - pp) * (1f - pp) + 0.45f);
                 path.add(at.add(Mth.cos(th) * cy * rad, y * rad, Mth.sin(th) * cy * rad));
             }
-            float fade = Math.min(1f, ph * 4f) * (0.5f + 0.5f * power);
+            float fade = Math.min(1f, ph * 4f) * (0.7f + 0.3f * power);
             int col = AuraOrb3D.mix(0xFF8A10, 0xFFC850, ph * ph);
-            Mesh3D.tube(mm, glow, path, r * 0.01f, r * 0.045f, col, 0.45f * fade, 5, false); // fins, sans pointe : plusieurs arcs ne saturent plus en blanc
+            Mesh3D.tube(mm, glow, path, r * 0.015f, r * 0.07f, col, 0.7f * fade, 5, false); // fins, sans pointe : plusieurs arcs ne saturent plus en blanc
         }
     }
 
