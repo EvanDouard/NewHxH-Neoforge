@@ -878,6 +878,24 @@ camera front
 wait 1
 clearchat
 shot 99zzzzB3_nouv_ultime_charge_face_milieu
+wait 2
+clearchat
+shot 99zzzzB3a_nouv_ultime_rafale_face_1
+wait 2
+clearchat
+shot 99zzzzB3b_nouv_ultime_rafale_face_2
+wait 2
+clearchat
+shot 99zzzzB3c_nouv_ultime_rafale_face_3
+wait 2
+clearchat
+shot 99zzzzB3d_nouv_ultime_rafale_face_4
+wait 2
+clearchat
+shot 99zzzzB3e_nouv_ultime_rafale_face_5
+wait 2
+clearchat
+shot 99zzzzB3f_nouv_ultime_rafale_face_6
 camera first
 wait 50
 clearchat

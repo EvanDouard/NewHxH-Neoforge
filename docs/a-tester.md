@@ -665,3 +665,10 @@ Techniques `gon_rock_new` (classique) et `gon_rock_new_epic` (ultime, niveau de 
 - [ ] Classique : ne détruit rien. Ultime : tranchée dans le sol et ce qu'il y a derrière la cible (profil du croquis : creusement sous le sol et arc dans le ciel), identique avec ou sans ennemi, seulement si la règle NEN_DESTRUCTION est active.
 - [ ] À l'impact : image d'impact (lignes de manga), léger ralenti, zoom/secousse de caméra ; l'ultime passe brièvement en caméra de dos si on est en vue subjective.
 - Non vérifié visuellement : la finesse des lignes rouges du profil, le ralenti en vrai jeu (CI uniquement).
+
+## Jajanken ultime (nouvelle version) : aura façon anime, rafales brèves (10 déc., nuit)
+- [ ] Entre les rafales, l'aura est une masse compacte et bosselée (noyau jaune clair, couche orangée, enveloppe dorée, traînées qui tournent) ; le poing reste identifiable au début ; plus aucun anneau ni cercle parfait.
+- [ ] Rafales : toutes les ~2 s (de plus en plus rapprochées) la masse gonfle d'un coup, des filaments courbes (fins/longs et épais/courts) jaillissent, un flash presque blanc et de longs rayons dorés apparaissent puis disparaissent brutalement ; dernier éclat plus fort juste avant le départ. Les rayons ne restent pas pendant toute la charge.
+- [ ] Coup : l'aura reste serrée autour du poing, courte traînée derrière lui ; ce n'est pas un projectile.
+- [ ] Impact : flash blanc-jaune bosselé, rayons très courts et intenses, onde de choc irrégulière, nombreuses particules (débris du bloc touché, étincelles dorées, poussière).
+- Captures CI : 99zzzzB3a à B3f (rafales vues de face).
