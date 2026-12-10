@@ -1558,8 +1558,8 @@ public final class NenFxClient {
         VertexConsumer glow = Mesh3D.glow(mm);
         int rgb = color & 0xFFFFFF;
         float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
-        Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 0.7f, 8, 12, null, false, false);
-        Mesh3D.sphere(mm, glow, at, r * 0.2f * pulse, 0xFFE8A0, 0.5f, 6, 10, null, false, false); // cœur jaune clair
+        Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFD060, 0.3f), 0.45f, 8, 12, null, false, false);
+        Mesh3D.sphere(mm, glow, at, r * 0.2f * pulse, 0xFFE8A0, 0.35f, 6, 10, null, false, false); // cœur jaune clair
         Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
                 d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
         // lignes de vitesse : traits fins et courts qui foncent vers le poing, puis réapparaissent ailleurs
