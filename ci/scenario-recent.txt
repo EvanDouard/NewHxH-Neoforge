@@ -779,19 +779,18 @@ cmd hunter nen refill
 camera first
 look 0 0
 hold key.hxh.cast
-wait 15
+wait 8
 clearchat
 shot 99zzzz2a_classique_charge_1re_debut
-wait 15
+wait 4
+clearchat
+shot 99zzzz2b_classique_charge_1re_milieu
 camera front
 wait 1
 clearchat
 shot 99zzzz2d_classique_charge_face
 camera first
-wait 14
-clearchat
-shot 99zzzz2b_classique_charge_1re_milieu
-wait 20
+wait 3
 clearchat
 shot 99zzzz2c_classique_charge_1re_fin
 release key.hxh.cast
@@ -800,22 +799,21 @@ cmd hunter nen refill
 cmd hunter hatsu select gon_rock_epic
 look 0 0
 hold key.hxh.cast
-wait 10
+wait 5
 clearchat
 shot 99zzzz3a_ultime_charge_1re_debut
-wait 10
+wait 4
+clearchat
+shot 99zzzz3b_ultime_charge_1re_gonflee
+wait 4
+clearchat
+shot 99zzzz3c_ultime_charge_1re_noyau
 camera front
 wait 1
 clearchat
 shot 99zzzz3e_ultime_charge_face
 camera first
-wait 8
-clearchat
-shot 99zzzz3b_ultime_charge_1re_gonflee
-wait 10
-clearchat
-shot 99zzzz3c_ultime_charge_1re_noyau
-wait 15
+wait 3
 clearchat
 shot 99zzzz3d_ultime_charge_1re_tardive
 release key.hxh.cast
