@@ -32,7 +32,7 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
                     .subtract(e.getPosition(pt).add(0, e.getBbHeight() / 2, 0));
             Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
             boolean white = (color & 0xFFFFFF) == 0xFFFFFF;
-            if (white) AuraOrb3D.render(ctx, net.minecraft.world.phys.Vec3.ZERO, r, 0xFFF4C0, age, true);
+            if (white) comet(e, pt, ctx, r * 1.15f, 0xFFD060, age); // ultime : même comète dorée, plus grosse
             else comet(e, pt, ctx, r, color, age);
         } else if (e.kind() == NenProjectile.CARD) {
             // Carte à jouer qui tournoie à plat, avec une traînée rose

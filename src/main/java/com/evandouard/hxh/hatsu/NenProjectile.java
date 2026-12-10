@@ -465,9 +465,9 @@ public class NenProjectile extends Entity {
         float impactSize = Math.min(24f, 2.5f + power / 25f);
         int col = color();
         if (epic) {
-            // sphère éblouissante d'abord, la déflagration apparaît quand elle s'efface
+            // bref éclat doré d'abord (4 ticks), la déflagration apparaît juste après
             NenFx.blastSphereAt(level, c, blast);
-            NenTasks.later(4, () -> {
+            NenTasks.later(2, () -> {
                 NenFx.impactAt(level, c, impactSize, col);
                 NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, col);
             });
@@ -475,6 +475,11 @@ public class NenProjectile extends Entity {
             NenFx.impactAt(level, c, impactSize, col);
             NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, col);
         }
+        // poussière : nuage bas qui roule autour du point d'impact (plus large et plus dense pour l'ultime)
+        int dust = epic ? 70 : 24;
+        double spread = Math.min(6.0, blast * (epic ? 0.9 : 0.6));
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, c.x, c.y + 0.2, c.z, dust, spread, 0.25, spread, 0.06);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 0.3, c.z, dust / 4, spread * 0.6, 0.2, spread * 0.6, 0.02);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.4f, 0.8f);
         discard();
     }

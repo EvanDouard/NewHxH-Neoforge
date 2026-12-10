@@ -610,3 +610,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - **Vol** : la Pierre lancée est une comète d'aura (cœur chaud, enveloppe translucide, flammes d'aura qui s'enroulent, longue traînée effilée), orange → or. Le Jajanken ultime garde sa sphère blanche.
 - **Impact** : pointes et noyau moins blancs (30 % de blanc au lieu de 60 %), boule de feu translucide qui gonfle ; onde de choc au sol inchangée.
 - À regarder : charge complète en 1re et 3e personne, lancer (traînée visible derrière la boule), impact sur un mur/un mob. Dis-moi s'il reste un flash blanc et à quel moment (charge / départ / impact).
+
+## Ren et Jajanken « comme l'anime » (10 déc.)
+- **Flashs** : l'éclat de l'ultime est une sphère dorée translucide de 4 ticks (éclat d'écran doré ≤ 2 ticks, 30 % max) ; plus aucun disque/voile blanc prolongé. Le voile d'éblouissement est ocre clair.
+- **Ren** : aura or (couleur tirée à 60 % vers l'or), cœur blanc-jaune, fines lignes verticales dorées qui pulsent autour du corps et au-dessus de la tête, lueur dorée au sol, décor de l'écran légèrement assombri (joueur local, 20 %).
+- **Jajanken classique/ultime** : arcs orange-or qui convergent vers le poing en sphère lumineuse, lignes radiales qui filent vers le poing (plus denses/rapides en ultime : arcs ×1,8, noyau plus gros), anneau de couleur au changement de palier, comète dorée au lancer (plus grosse en ultime), impact + onde de choc, poussière (POOF + fumée) et cratère (ultime).
+- Captures : `99zzzz1*` (Ren), `99zzzz2*` (classique), `99zzzz3*` (ultime). Limites : le poing ramené au torse dépend de la pose `CHARGE` existante (non modifiée) ; assombrissement uniquement pour le joueur local.

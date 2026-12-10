@@ -174,7 +174,7 @@ public final class AuraClient {
             return new Look(false, 0.45f * (0.3f + 0.7f * k), color, body, false);
         }
         return switch (d.mode()) {
-            case REN -> new Look(true, 1.6f, color, body, fists); // Ren : aura bien plus grosse et large
+            case REN -> new Look(true, 1.6f, mixToward(color, 0xFFC830, 0.6f), body, fists); // Ren : aura bien plus grosse et large
             case KEN -> new Look(true, 0.6f, color, body, fists);
             case TEN -> wild ? new Look(true, 0.35f, color, body, fists) : new Look(false, 0.8f, color, body, fists);
             default -> wild ? new Look(true, 0.25f, color, body, fists) : new Look(false, 0.45f, color, body, fists);
@@ -193,6 +193,11 @@ public final class AuraClient {
         boolean drew = false;
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (!(entity instanceof LivingEntity e) || entity.distanceToSqr(cam) > 64 * 64) continue;
+            // Ren du joueur local : le décor s'assombrit un peu, l'aura ressort
+            if (e == mc.player) {
+                Look own = look(e);
+                if (own != null && own.strength() >= REN_STRENGTH) ImpactFrameClient.dim(0.2f);
+            }
             // Son propre corps en vue à la première personne : rien (ça boucherait la vue)
             if (NenFxClient.firstPerson(e)) continue;
             HunterData hd = e.hasData(ModAttachments.HUNTER) ? e.getData(ModAttachments.HUNTER) : null;
@@ -240,7 +245,8 @@ public final class AuraClient {
             float a = alphaBody * Math.min(1f, (1f - phase) * 2.5f) * front(cam, feet, ang);
             tongue3d(m, base, size * 0.3f, size * flick, look.color(), a, time, i, false);
         }
-        // cœur blanc additif (Ren surtout)
+        if (look.strength() >= REN_STRENGTH) renExtras(m, e, feet, look, time);
+        // cœur blanc-jaune additif (Ren surtout)
         if (look.strength() >= 0.6f) {
             for (int i = 0; i < n; i += 2) {
                 float phase = ((time / life) + hash(i + 17)) % 1f;
@@ -251,9 +257,47 @@ public final class AuraClient {
                 if (size < 0.05f) continue;
                 Vec3 base = new Vec3(feet.x() + Mth.cos(ang) * rad, y, feet.z() + Mth.sin(ang) * rad);
                 float a = alphaBody * Math.min(1f, (1f - phase) * 2.5f) * 0.8f * front(cam, feet, ang);
-                tongue3d(m, base, size * 0.16f, size, dim(mixWhite(look.color(), 0.6f), a), a, time, i, true);
+                tongue3d(m, base, size * 0.16f, size, dim(mixWhite(look.color(), 0.75f), a), a, time, i, true);
             }
         }
+    }
+
+    /** Seuil de force à partir duquel l'aura est celle du Ren. */
+    public static final float REN_STRENGTH = 1.5f;
+
+    /**
+     * Ren comme dans l'anime : fines lignes verticales dorées qui pulsent autour du corps et de la tête, et lueur
+     * dorée sur le sol. (L'assombrissement de l'environnement est fait à l'écran, voir {@link ImpactFrameClient}.)
+     */
+    private static void renExtras(Mesh3D.Ctx m, LivingEntity e, Vec3 feet, Look look, float time) {
+        float h = e.getBbHeight(), w = e.getBbWidth();
+        int gold = look.color();
+        // lueur au sol : disque doux de deux anneaux concentriques qui palpitent
+        float pulse = 0.85f + 0.15f * Mth.sin(time * 0.35f);
+        Vec3 ground = feet.add(0, 0.03, 0);
+        Mesh3D.torus(m, Mesh3D.glow(m), ground, new Vec3(0, 1, 0), w * 1.1f * pulse, w * 0.5f, dim(gold, 0.5f), 0.5f, 28, 5, false);
+        Mesh3D.torus(m, Mesh3D.glow(m), ground, new Vec3(0, 1, 0), w * 0.55f, w * 0.4f, dim(mixWhite(gold, 0.5f), 0.55f), 0.55f, 24, 5, false);
+        // fines lignes verticales (corps et au-dessus de la tête), longueurs et phases différentes
+        int n = 22;
+        for (int i = 0; i < n; i++) {
+            float ang = i * 2.39996f;
+            float rad = w * (0.55f + 0.55f * hash(i + 91));
+            float ph = ((time / (9f + 5f * hash(i + 5))) + hash(i + 3)) % 1f;
+            float len = h * (0.35f + 0.5f * hash(i + 41));
+            float y0 = (float) feet.y() + h * (-0.05f + 0.85f * ph) - len * 0.2f;
+            float a = Mth.sin(Mth.PI * ph) * (0.6f + 0.4f * Mth.sin(time * 0.9f + i));
+            if (a < 0.08f) continue;
+            Vec3 b = new Vec3(feet.x() + Mth.cos(ang) * rad, y0, feet.z() + Mth.sin(ang) * rad);
+            Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(b, b.add(0, len, 0)), 0.012f, 0.002f,
+                    dim(mixWhite(gold, 0.35f), a), a, 4, false);
+        }
+    }
+
+    private static int mixToward(int rgb, int to, float t) {
+        int r = (int) Mth.lerp(t, (rgb >> 16) & 255, (to >> 16) & 255);
+        int g = (int) Mth.lerp(t, (rgb >> 8) & 255, (to >> 8) & 255);
+        int b = (int) Mth.lerp(t, rgb & 255, to & 255);
+        return (r << 16) | (g << 8) | b;
     }
 
     /** Volutes : petites lueurs qui montent lentement autour du corps, dérivent et s'effacent. */

@@ -29,6 +29,8 @@ public final class ImpactFrameClient {
     private static int seed;
     /** Éblouissement de cette image (Pierre sans retenue regardée en face), remis à zéro après dessin. */
     private static float glare;
+    /** Assombrissement de l'environnement (Ren du joueur local) : relatif, jamais un écran noir. */
+    private static float dim;
 
     private ImpactFrameClient() {}
 
@@ -51,6 +53,11 @@ public final class ImpactFrameClient {
         glare = Math.max(glare, amount);
     }
 
+    /** Assombrit un peu l'écran pour cette image (0..0,3) : le Ren qui « éclaire » plus que le décor. */
+    static void dim(float amount) {
+        dim = Math.max(dim, Math.min(0.3f, amount));
+    }
+
     public static boolean active() {
         Minecraft mc = Minecraft.getInstance();
         return start >= 0 && mc.level != null && mc.level.getGameTime() - start <= duration;
@@ -58,8 +65,12 @@ public final class ImpactFrameClient {
 
     private static void render(GuiGraphics g, float pt) {
         Minecraft mc = Minecraft.getInstance();
+        if (dim > 0.01f) {
+            g.fill(0, 0, g.guiWidth(), g.guiHeight(), (Mth.clamp((int) (dim * 255), 0, 255) << 24) | 0x0A0600);
+            dim = 0;
+        }
         if (glare > 0.01f) {
-            g.fill(0, 0, g.guiWidth(), g.guiHeight(), (Mth.clamp((int) (glare * 255), 0, 255) << 24) | 0xFFFDF2);
+            g.fill(0, 0, g.guiWidth(), g.guiHeight(), (Mth.clamp((int) (glare * 255), 0, 255) << 24) | 0xFFE9A8);
             glare = 0;
         }
         if (start < 0 || mc.level == null) return;

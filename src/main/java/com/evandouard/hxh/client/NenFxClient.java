@@ -765,19 +765,22 @@ public final class NenFxClient {
     }
 
     /**
-     * Jajanken ultime : une sphère blanche éblouissante jaillit du centre et atteint le rayon de l'explosion en 3 ticks,
-     * puis s'évanouit en deux ticks pour laisser voir la déflagration.
+     * Jajanken ultime : flash doré bref (quelques images) au centre de l'explosion. Ni sphère opaque ni voile blanc
+     * prolongé : la sphère est translucide, jaune-or avec un cœur blanc-jaune, et disparaît en 4 ticks pour laisser
+     * voir le poing, la cible et le cratère.
      */
     private static void blastSphere(Ctx c, Fx f, float age) {
-        float grow = 3f;
-        float radius = Math.max(0.3f, f.size * ease(Math.min(1f, age / grow)));
-        float fade = age < grow ? 1f : Math.max(0f, 1f - (age - grow) / (f.duration - grow));
+        float grow = 2f, life = 4f;
+        if (age >= life) return;
+        float radius = Math.max(0.3f, f.size * 0.8f * ease(Math.min(1f, age / grow)));
+        float fade = age < grow ? 1f : Math.max(0f, 1f - (age - grow) / (life - grow));
         if (fade <= 0.01f) return;
         Mesh3D.Ctx m = mesh(c);
-        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius, 0xFFFFFF, fade, 14, 24, null, false, false);
-        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius * 1.1f, 0xFFF4D0, fade * 0.45f, 12, 20, null, false, true);
-        billboard(c, RenderType.eyes(GLOW_HQ), f.at, radius * 1.6f, 0, 0xFFFFFFFF, fade * 0.6f);
-        if (c.cam.distanceToSqr(f.at) < (double) radius * radius) ImpactFrameClient.glare(Math.min(0.95f, fade)); // dedans : l'écran blanchit
+        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius * 0.55f, 0xFFF0B0, fade * 0.55f, 12, 20, null, false, false);
+        Mesh3D.sphere(m, Mesh3D.glow(m), f.at, radius, 0xFFB020, fade * 0.3f, 12, 20, null, false, true);
+        billboard(c, RenderType.eyes(GLOW_HQ), f.at, radius * 1.3f, 0, 0xFFFFC040, fade * 0.35f);
+        // dedans : un éclat doré très court (2 ticks), jamais un écran blanc
+        if (age < 2f && c.cam.distanceToSqr(f.at) < (double) radius * radius) ImpactFrameClient.glare(0.3f * fade);
     }
 
     /** Boule d'aura avec traînée ; à l'arrivée, impact. */
@@ -1488,11 +1491,10 @@ public final class NenFxClient {
         boolean epic = f.size > 1.5f;
         // Jajanken : orange → jaune → blanc ; une autre couleur (boule de Silva…) garde la sienne en s'éclaircissant
         boolean gon = (f.color & 0xFFFFFF) == (NenFx.ENHANCER & 0xFFFFFF) || epic;
-        int[] colors = gon ? new int[]{NenFx.ENHANCER, 0xFFFFC23A, 0xFFFFF4C8, 0xFFFFFFFF}
+        int[] colors = gon ? new int[]{NenFx.ENHANCER, 0xFFFFA828, 0xFFFFC84A, 0xFFFFE08C}
                 : new int[]{f.color, f.color, 0xFF000000 | AuraOrb3D.mix(f.color, 0xFFFFFF, 0.3f), 0xFF000000 | AuraOrb3D.mix(f.color, 0xFFFFFF, 0.5f)};
         float half, flash = 0f;
         int color;
-        boolean blinding = false;
         float power = 1f;
         if (!epic) {
             float cycle = 26f;
@@ -1509,16 +1511,18 @@ public final class NenFxClient {
             float small = 0.22f;
             if (age < grow) {
                 half = 0.2f + (maxHalf - 0.2f) * ease(age / grow);
-                color = colors[Math.min(2, (int) (age / grow * 3))];
+                color = colors[Math.min(3, (int) (age / grow * 4))];
+                power = age / grow;
             } else if (age < grow + squeeze) {
                 float k = (age - grow) / squeeze;
                 half = maxHalf + (small - maxHalf) * ease(k);
-                color = 0xFFFFFFFF;
+                color = colors[3];
+                power = 1f;
                 flash = k;
             } else {
-                half = small * (1f + 0.15f * Mth.sin(age * 2.3f));
-                color = 0xFFFFFFFF;
-                blinding = true;
+                half = small * 1.6f * (1f + 0.12f * Mth.sin(age * 2.3f)); // noyau compact et dense, jamais un disque blanc
+                color = colors[3];
+                power = 1f;
             }
         }
         Vec3 look = src.getViewVector(c.pt);
@@ -1534,40 +1538,13 @@ public final class NenFxClient {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
-        if (epic) AuraOrb3D.render(mesh(c), at, half, color, age, blinding);
-        else gatherAura(c, at, half, color, age, power);
-        if (flash > 0 && epic) billboard(c, RenderType.eyes(GLOW_HQ), at, (self ? 0.35f * handScale(c) : 1f) * 4f, 0, 0xFFFFFFFF, flash);
-        else if (flash > 0) {
+        gatherAura(c, at, half, color, age, power, epic ? 1.8f : 1f);
+        if (flash > 0) {
             // Changement de palier : une onde de couleur qui jaillit du poing (pas un flash blanc)
             Mesh3D.Ctx mm = mesh(c);
             Vec3 axis = at.subtract(c.cam);
             axis = axis.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : axis.normalize();
             Mesh3D.torus(mm, Mesh3D.glow(mm), at, axis, half * (1.3f + 2.4f * (1f - flash)), half * 0.07f, color & 0xFFFFFF, 0.8f * flash, 32, 6, false);
-        }
-        if (blinding) {
-            // Petite étoile incandescente : cœur blanc lisse (sphères 3D), grand halo doux et rayons tournants en haute définition
-            float pulse = 0.85f + 0.15f * Mth.sin(age * 1.7f);
-            float hs = self ? 0.7f * handScale(c) : 5f;
-            Mesh3D.Ctx mm = mesh(c);
-            float coreR = (self ? 0.05f * handScale(c) : 0.35f) * pulse;
-            Mesh3D.sphere(mm, Mesh3D.glow(mm), at, coreR, 0xFFFFFF, 1f, 10, 16, null, false, false);
-            Mesh3D.sphere(mm, Mesh3D.glow(mm), at, coreR * 1.7f, 0xFFF4C8, 0.45f, 10, 16, null, false, true);
-            billboard(c, RenderType.eyes(GLOW_HQ), at, hs * pulse, 0, 0xFFFFFFFF, 0.95f);
-            billboard(c, RenderType.eyes(STAR_HQ), at, hs * 0.75f * pulse, age * 0.06f, 0xFFFFF4C8, 0.95f);
-            billboard(c, RenderType.eyes(STAR_HQ), at, hs * 0.5f * pulse, -age * 0.09f + 0.4f, 0xFFFFFFFF, 0.8f);
-            if (!self) {
-                // Ceux qui la regardent sont éblouis
-                Vec3 to = at.subtract(c.cam);
-                double dist = to.length();
-                Vector3f fwd = c.camera.getLookVector();
-                double dot = dist < 1e-3 ? 1 : (fwd.x() * to.x + fwd.y() * to.y + fwd.z() * to.z) / dist;
-                if (dot > 0.6 && dist < 24) {
-                    float g = (float) ((dot - 0.6) / 0.4) * (float) (1 - dist / 24) * pulse;
-                    ImpactFrameClient.glare(Math.min(0.8f, g));
-                }
-            } else {
-                ImpactFrameClient.glare(0.2f);
-            }
         }
     }
 
@@ -1576,17 +1553,30 @@ public final class NenFxClient {
      * de plus en plus. Un noyau chaud et une enveloppe très translucide (jamais une boule blanche opaque), des traînées
      * qui aspirent vers le centre, plus nombreuses et plus vives à mesure que la charge monte.
      */
-    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power) {
+    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power, float boost) {
         Mesh3D.Ctx mm = mesh(c);
         VertexConsumer glow = Mesh3D.glow(mm);
         int rgb = color & 0xFFFFFF;
         float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
         Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 0.7f, 8, 12, null, false, false);
+        Mesh3D.sphere(mm, glow, at, r * 0.2f * pulse, 0xFFF2B8, 0.55f, 6, 10, null, false, false); // cœur blanc-jaune
         Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
                 d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
-        int n = 8 + (int) (power * 10);
+        // lignes radiales dynamiques : traits courts qui filent vers le poing, plus denses et plus rapides en ultime
+        int rays = Math.round((6 + 8 * power) * boost);
+        for (int k = 0; k < rays; k++) {
+            float ph = (age * (0.11f * boost) + k * 0.381f) % 1f;
+            float a1 = k * 2.399f, a2 = k * 1.37f + 0.6f;
+            Vec3 d = new Vec3(Mth.cos(a1) * Mth.cos(a2), Mth.sin(a2), Mth.sin(a1) * Mth.cos(a2));
+            float far = r * (3.2f * boost) * (1f - ph) + r * 0.6f;
+            float near = Math.max(r * 0.5f, far - r * (0.9f + 0.5f * boost));
+            float fadeR = Math.min(1f, ph * 5f) * (0.35f + 0.65f * power);
+            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0.004f + r * 0.012f, 0f,
+                    AuraOrb3D.mix(rgb, 0xFFFFFF, 0.4f), 0.6f * fadeR, 4, false);
+        }
+        int n = Math.round((8 + (int) (power * 10)) * boost);
         for (int k = 0; k < n; k++) {
-            float ph = (age * (0.045f + 0.02f * power) + k * 0.618f) % 1f;       // 0 = loin, 1 = au poing
+            float ph = (age * (0.045f + 0.02f * power) * (0.9f + 0.4f * boost) + k * 0.618f) % 1f;       // 0 = loin, 1 = au poing
             float y = Mth.sin(k * 1.7f) * 0.85f;
             float cy = Mth.sqrt(Math.max(0f, 1f - y * y));
             List<Vec3> path = new ArrayList<>();

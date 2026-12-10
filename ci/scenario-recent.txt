@@ -753,4 +753,64 @@ wait 25
 clearchat
 shot 99zzzy4d_retouche_kite_dos
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
+# --- Ren et Jajanken « comme l'anime » : Ren doré, charge, lancer, impact (1re et 3e personne) ---
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu set gon
+cmd hunter nen level 60
+cmd hunter nen refill
+cmd fill ~-4 ~ ~7 ~4 ~5 ~8 minecraft:stone
+camera first
+look 0 0
+key key.hxh.ren
+wait 50
+clearchat
+shot 99zzzz1a_ren_dore_vue_subjective
+camera back
+wait 3
+clearchat
+shot 99zzzz1b_ren_dore_3e_personne
+key key.hxh.ren
+camera first
+cmd hunter hatsu select gon_rock
+cmd hunter nen refill
+look 0 0
+hold key.hxh.cast
+wait 75
+clearchat
+shot 99zzzz2a_jajanken_classique_charge_1re
+camera back
+wait 2
+clearchat
+shot 99zzzz2b_jajanken_classique_charge_3e
+release key.hxh.cast
+wait 3
+clearchat
+shot 99zzzz2c_jajanken_classique_lancer_3e
+wait 5
+clearchat
+shot 99zzzz2d_jajanken_classique_impact_3e
+cmd hunter hatsu select gon_rock_epic
+cmd hunter nen refill
+camera first
+look 0 0
+cmd hunter hatsu cast
+wait 45
+clearchat
+shot 99zzzz3a_jajanken_ultime_charge_1re
+camera back
+wait 2
+clearchat
+shot 99zzzz3b_jajanken_ultime_charge_3e
+cmd hunter hatsu release
+wait 3
+clearchat
+shot 99zzzz3c_jajanken_ultime_lancer_3e
+wait 4
+clearchat
+shot 99zzzz3d_jajanken_ultime_impact_3e
+wait 6
+clearchat
+shot 99zzzz3e_jajanken_ultime_cratere_3e
 quit
