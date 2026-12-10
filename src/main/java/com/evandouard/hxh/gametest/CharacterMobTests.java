@@ -437,7 +437,7 @@ public final class CharacterMobTests {
     @GameTest(template = "empty", timeoutTicks = 120)
     public static void jajankenClassicMakesASmallDentAndTheUltimateACrater(GameTestHelper helper) {
         var level = helper.getLevel();
-        level.getGameRules().getRule(com.evandouard.hxh.hatsu.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
         // deux murs de pierre côte à côte, un par Pierre
         for (int x = 0; x <= 13; x++) for (int y = 1; y <= 8; y++) for (int z = 6; z <= 9; z++)
             helper.setBlock(x, y, z, net.minecraft.world.level.block.Blocks.STONE);
