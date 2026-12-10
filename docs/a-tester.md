@@ -650,3 +650,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Impact : les grands cônes sont remplacés par de fines traînées lumineuses courtes qui jaillissent du point (plafonnées), en plus de la boule de feu translucide, de l'onde de choc, de la poussière et des débris (classique modéré, ultime beaucoup plus large).
 - Charge : plus de petits bâtonnets verticaux autour du poing (il reste les étincelles dorées).
 - Ultime : l'écran du lanceur s'assombrit peu à peu pendant la charge (jusqu'à 25 %) pour une pression plus lourde.
+
+## Jajanken : poing d'aura plutôt que projectile magique (10 déc., soir)
+- Charge (3e personne) : une gaine d'aura dorée enveloppe le poing et l'avant-bras (plus longue et plus épaisse en ultime : presque le bras entier), en plus de la boule compacte.
+- Lancer : la boule est moins « comète » (traînée environ deux fois plus courte, flammes plus courtes).
+- NON fait : transformer la Pierre en vrai coup de poing instantané (au lieu d'un projectile qui vole et creuse). C'est un changement de mécanique (portée, creusement, portage de la cible, tests) : à valider avant de le faire.

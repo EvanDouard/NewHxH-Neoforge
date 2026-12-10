@@ -1552,7 +1552,30 @@ public final class NenFxClient {
         float peak = Mth.clamp((age - (f.duration - 16f)) / 14f, 0f, 1f); // dernier instant avant le départ automatique
         if (epic && self) ImpactFrameClient.dim(0.12f + 0.13f * power); // ambiance plus lourde pendant la charge ultime
         gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
-        if (!self && age < TRANSFER_TICKS + 10f) transferArcs(c, src, at, age, color);
+        if (!self) {
+            if (age < TRANSFER_TICKS + 10f) transferArcs(c, src, at, age, color);
+            forearmAura(c, src, at, half, age, power, epic);
+        }
+    }
+
+    /**
+     * L'aura enveloppe le poing et l'avant-bras (le bras entier en ultime), comme une gaine dorée dense, au lieu d'une
+     * boule posée à côté de la main.
+     */
+    private static void forearmAura(Ctx c, Entity src, Vec3 fist, float half, float age, float power, boolean epic) {
+        Mesh3D.Ctx mm = mesh(c);
+        Vec3 toBody = center(src, c.pt).add(0, src.getBbHeight() * 0.25f, 0).subtract(fist);
+        if (toBody.lengthSqr() < 1e-4) return;
+        Vec3 dir = toBody.normalize();
+        float len = (epic ? 0.95f : 0.45f) * src.getBbHeight() * 0.55f;
+        float w = Math.max(0.1f, src.getBbHeight() * (epic ? 0.11f : 0.075f)) * (0.6f + 0.5f * power);
+        List<Vec3> path = new ArrayList<>();
+        for (int k = 0; k <= 6; k++) {
+            float t = k / 6f;
+            path.add(fist.add(dir.scale(len * t)).add(0, 0.03f * Mth.sin(age * 0.8f + t * 5f), 0));
+        }
+        int rgb = epic ? 0xFFC030 : 0xFFA020;
+        Mesh3D.tube(mm, Mesh3D.solid(mm), path, t -> w * (1.15f - 0.55f * t) * (1f + 0.08f * Mth.sin(age * 1.4f + t * 9f)), rgb, 0.38f + 0.2f * power, 8, false, true);
     }
 
     /** Durée (ticks) pendant laquelle l'aura du corps se retire vers le poing. */

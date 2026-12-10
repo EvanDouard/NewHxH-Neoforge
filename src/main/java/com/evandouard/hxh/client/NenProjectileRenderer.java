@@ -166,7 +166,7 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
         for (int k = 0; k < 9; k++) {
             float ph = k / 9f;
             float ang = age * 0.35f + k * 2.4f;
-            float len = r * (3.5f + 3f * ((k * 37) % 10) / 10f);
+            float len = r * (2.0f + 1.8f * ((k * 37) % 10) / 10f); // traînée courte : un poing d'aura, pas une comète
             java.util.List<net.minecraft.world.phys.Vec3> path = new java.util.ArrayList<>();
             for (int sgm = 0; sgm <= 6; sgm++) {
                 float t = sgm / 6f;
@@ -178,7 +178,7 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
         }
         // longue traînée centrale qui s'effile
         java.util.List<net.minecraft.world.phys.Vec3> tail = new java.util.ArrayList<>();
-        for (int sgm = 0; sgm <= 8; sgm++) tail.add(back.scale(r * 7.5f * sgm / 8f));
+        for (int sgm = 0; sgm <= 8; sgm++) tail.add(back.scale(r * 4.2f * sgm / 8f));
         Mesh3D.tube(ctx, glow, tail, t -> r * 0.8f * (1f - t), rgb, 0.35f, 8, false, true);
     }
 
