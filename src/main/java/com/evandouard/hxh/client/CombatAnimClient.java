@@ -724,7 +724,7 @@ public final class CombatAnimClient {
                 float k = Math.max(0f, strike(t, 0f, 2.5f, 5.5f, 8f));
                 arm(renderer, event, mainSide, k, Math.max(0f, 1f - t / 2f), 0.7f);
             }
-            case JAJANKEN_READY -> arm(renderer, event, mainSide, 0.22f * CombatPose.Ease.SMOOTH.apply(t / 7f), 0f, 0.5f);
+            case JAJANKEN_READY -> arm(renderer, event, mainSide, 0.85f * CombatPose.Ease.SMOOTH.apply(t / 7f), 0f, 0.5f);
             case JAJANKEN_STRIKE -> arm(renderer, event, mainSide, Math.max(0f, strike(t, 0f, 1.5f, 4f, 6f)), 0f, 0.95f);
             case KICK -> arm(renderer, event, mainSide, 0f, 0f, 0f); // la jambe ne se voit pas en vue subjective
             case THROW -> arm(renderer, event, mainSide, Math.max(0f, strike(t, 1.5f, 1.5f, 2f, 5f)), 0f, 0.6f);

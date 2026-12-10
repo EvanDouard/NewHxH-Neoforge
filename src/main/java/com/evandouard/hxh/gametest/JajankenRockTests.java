@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -49,8 +50,8 @@ public final class JajankenRockTests {
     @GameTest(template = "empty")
     public static void jajankenRockPunchReachesTwoBlocksOnly(GameTestHelper helper) {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
-        Zombie near = helper.spawn(EntityType.ZOMBIE, 4, 1, 3);
-        Zombie far = helper.spawn(EntityType.ZOMBIE, 1, 1, 6);
+        Husk near = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        Husk far = helper.spawn(EntityType.HUSK, 1, 1, 6);
         float nearHp = near.getHealth(), farHp = far.getHealth();
         JajankenRock.strike(gon, classic(), 1f, 1f);
         helper.assertTrue(near.getHealth() < nearHp, "l'ennemi à 2 blocs est touché");
@@ -115,7 +116,7 @@ public final class JajankenRockTests {
         level.getGameRules().getRule(HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
         wall(helper, 5, 8);
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
-        Zombie enemy = helper.spawn(EntityType.ZOMBIE, 4, 1, 3);
+        Husk enemy = helper.spawn(EntityType.HUSK, 4, 1, 3);
         float hp = enemy.getHealth();
         JajankenRock.strike(gon, epic(), 1f, 1f);
         helper.runAfterDelay(40, () -> {

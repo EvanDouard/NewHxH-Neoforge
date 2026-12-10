@@ -655,3 +655,13 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Charge (3e personne) : une gaine d'aura dorée enveloppe le poing et l'avant-bras (plus longue et plus épaisse en ultime : presque le bras entier), en plus de la boule compacte.
 - Lancer : la boule est moins « comète » (traînée environ deux fois plus courte, flammes plus courtes).
 - NON fait : transformer la Pierre en vrai coup de poing instantané (au lieu d'un projectile qui vole et creuse). C'est un changement de mécanique (portée, creusement, portage de la cible, tests) : à valider avant de le faire.
+
+## Jajanken Pierre (nouvelle version) : coup de poing chargé, classique et ultime (10 déc., nuit)
+Techniques `gon_rock_new` (classique) et `gon_rock_new_epic` (ultime, niveau de Nen 60), à côté de l'ancien Jajanken qui est inchangé.
+- [ ] Maintenir la touche : le joueur prend une pose « prêt à frapper » (bras armé devant lui) et ne bouge plus ; son aura de corps redescend et sa protection baisse (jusqu'à +60 % de dégâts subis), toute attaque reçue interrompt la charge.
+- [ ] Un petit cercle d'aura apparaît dans le poing et grossit avec la charge ; en vue subjective le bras et le cercle doivent être visibles en bas à droite, vers le centre.
+- [ ] Ultime : charge plus longue ; la sphère devient blanche et éblouissante (voile blanc en vue subjective).
+- [ ] Relâcher : coup de poing à 2 blocs devant (portée identique classique/ultime) ; dégâts proportionnels à la durée de charge (classique 5 → 20, ultime 16 → 80).
+- [ ] Classique : ne détruit rien. Ultime : tranchée dans le sol et ce qu'il y a derrière la cible (profil du croquis : creusement sous le sol et arc dans le ciel), identique avec ou sans ennemi, seulement si la règle NEN_DESTRUCTION est active.
+- [ ] À l'impact : image d'impact (lignes de manga), léger ralenti, zoom/secousse de caméra ; l'ultime passe brièvement en caméra de dos si on est en vue subjective.
+- Non vérifié visuellement : la finesse des lignes rouges du profil, le ralenti en vrai jeu (CI uniquement).

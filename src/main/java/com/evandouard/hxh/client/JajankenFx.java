@@ -78,7 +78,7 @@ final class JajankenFx {
         Vec3 at;
         float r;
         if (self) {
-            at = NenFxClient.handOnScreen(c, 0.46, -0.34);
+            at = NenFxClient.handOnScreen(c, 0.36, -0.27);
             float hs = NenFxClient.handScale(c);
             r = (epic ? 0.025f + 0.11f * (float) Math.pow(cg, 1.4) : 0.022f + 0.035f * cg) * hs * gate;
         } else {
