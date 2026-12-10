@@ -1685,8 +1685,8 @@ public final class NenFxClient {
             Mesh3D.sphere(mm, glow, b0.add(0, r * 0.9f * ph, 0), r * 0.025f, 0xFFE090, 0.8f * a, 4, 6, null, false, false);
         }
         // lignes sombres (encre) en dernier : changer de tampon invalide les références précédentes
-        int rays = Math.round((8 + 10 * power + 16 * peak) * (1f + 0.5f * (boost - 1f)));
-        for (int k = 0; k < rays; k++) {
+        int darkRays = Math.round((8 + 10 * power + 16 * peak) * (1f + 0.5f * (boost - 1f)));
+        for (int k = 0; k < darkRays; k++) {
             float sp = (0.2f + 0.15f * peak) * boost;
             float cyc = age * sp + k * 0.381f;
             int gen = (int) Math.floor(cyc);
