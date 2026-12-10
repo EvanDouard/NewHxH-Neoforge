@@ -135,9 +135,9 @@ final class JajankenFx {
 
     /** Surface bosselée qui bouge : jamais une sphère lisse. */
     private static Mesh3D.Warp lumpy(float amp, float time, int seed) {
-        return d -> 1f + amp * (0.5f * Mth.sin(d.x * 3.3f + time * 0.9f + seed)
-                + 0.35f * Mth.sin(d.y * 4.7f - time * 1.3f + seed * 2f)
-                + 0.3f * Mth.sin(d.z * 3.9f + time * 1.1f - seed));
+        return d -> 1f + amp * (0.5f * Mth.sin((float) d.x * 3.3f + time * 0.9f + seed)
+                + 0.35f * Mth.sin((float) d.y * 4.7f - time * 1.3f + seed * 2f)
+                + 0.3f * Mth.sin((float) d.z * 3.9f + time * 1.1f - seed));
     }
 
     /** Filament courbe et asymétrique qui part de {@code from} dans la direction {@code dir}. */
