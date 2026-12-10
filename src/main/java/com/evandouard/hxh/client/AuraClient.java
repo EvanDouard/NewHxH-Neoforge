@@ -240,6 +240,12 @@ public final class AuraClient {
         float vis = Mth.clamp(look.bodyVisibility(), 0f, 1f);
         float alphaBody = (look.fists() ? 0.1f : 1f) * vis;
         Mesh3D.Ctx m = new Mesh3D.Ctx(pose, buffers, cam);
+        if (look.strength() >= REN_STRENGTH) {
+            // Ren : grosse enveloppe d'aura en goutte, dense au cœur, au contour déchiqueté qui vacille (comme dans l'anime)
+            renEnvelope(m, feet, h, w, look, time);
+            if (look.bodyVisibility() > 0.5f) renExtras(m, e, feet, look, time);
+            return;
+        }
         for (int i = 0; i < n; i++) {
             float phase = ((time / life) + hash(i + 17)) % 1f;
             float ang = i * 2.39996f + Mth.sin(time * 0.05f + i) * 0.3f;
@@ -266,6 +272,39 @@ public final class AuraClient {
                 float a = alphaBody * Math.min(1f, (1f - phase) * 2.5f) * 0.8f * front(cam, feet, ang);
                 tongue3d(m, base, size * 0.16f, size, dim(mixWhite(look.color(), 0.75f), a), a, time, i, true);
             }
+        }
+    }
+
+    private static float tri(float x) {
+        return Math.abs(x - (float) Math.floor(x) - 0.5f) * 2f;
+    }
+
+    /**
+     * Enveloppe du Ren : volume en forme de flamme (large en bas, haute et effilée au sommet) autour du corps. Trois
+     * couches : cœur blanc-jaune, corps jaune dense, bord jaune-or au contour en dents de scie qui monte et vacille.
+     */
+    private static void renEnvelope(Mesh3D.Ctx m, Vec3 feet, float h, float w, Look look, float time) {
+        float vis = Mth.clamp(look.bodyVisibility(), 0f, 1f);
+        if (vis < 0.03f) return;
+        Vec3 center = feet.add(0, h * 0.55f, 0);
+        float ax = w * 1.6f * (0.55f + 0.45f * vis), top = h * 1.05f * vis + h * 0.1f, bot = h * 0.62f;
+        int gold = look.color();
+        for (int layer = 0; layer < 3; layer++) {
+            float k = layer == 0 ? 0.62f : layer == 1 ? 0.82f : 1f;
+            float tooth = layer == 2 ? 0.14f : layer == 1 ? 0.06f : 0f;
+            final float kk = k, tt = tooth;
+            Mesh3D.Warp warp = d -> {
+                float ay = d.y > 0 ? top : bot;
+                float hor = (float) (d.x * d.x + d.z * d.z);
+                float rr = (float) (1.0 / Math.sqrt(hor / (ax * ax) + d.y * d.y / (ay * ay)));
+                float ang = (float) Math.atan2(d.z, d.x);
+                float j = 1f + tt * (tri(ang * 2.2f + (float) d.y * 3f - time * 0.07f) * 1.6f - 0.8f + 0.5f * (float) Math.max(0, d.y));
+                return rr * kk * j;
+            };
+            int rgb = layer == 0 ? mixWhite(gold, 0.7f) : layer == 1 ? gold : mixToward(gold, 0xFFB000, 0.4f);
+            float alpha = layer == 0 ? 0.28f : layer == 1 ? 0.2f : 0.3f;
+            var vc = layer == 0 ? Mesh3D.glow(m) : Mesh3D.solid(m);
+            Mesh3D.sphere(m, vc, center, 1f, rgb, alpha * vis, 22, 40, warp, false, layer == 2);
         }
     }
 

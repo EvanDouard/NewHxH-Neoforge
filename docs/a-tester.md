@@ -641,3 +641,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Au début de la charge, l'aura du corps se retire **progressivement** (~1,2 s) au lieu de disparaître d'un coup ; en 3e personne, des rubans d'énergie jaune-or → orange partent des côtés du corps, à toutes les hauteurs, et s'incurvent vers le poing droit (intenses au début, plus rares ensuite).
 - Lignes radiales contrastées : claires et sombres (encre) en alternance vers le poing ; micro-lignes verticales pulsées et étincelles dorées autour du poing (plus nombreuses avec la charge).
 - Pic final : dans les ~16 derniers ticks avant le départ automatique, le noyau grossit/brille (cœur jaune très clair) et les lignes radiales s'intensifient. Un lancer relâché plus tôt n'a pas ce pic.
+
+## Style « anime » : Ren en enveloppe + Jajanken en rubans spiralés (10 déc., soir)
+- **Ren** : les pointes fines sont remplacées par une grosse enveloppe d'aura en goutte (large en bas, haute et effilée), trois couches (cœur blanc-jaune, corps jaune dense, bord jaune-or) dont le contour est en dents de scie qui monte et vacille ; micro-lignes verticales conservées. Le contour noir encré de l'anime n'est pas reproduit (seul l'assombrissement de l'écran).
+- **Charge du Jajanken** : 7 rubans (12 en ultime) en spirale qui arrivent tous au centre (effilés aux bouts, plus larges au milieu) ; centre à deux couleurs (cœur jaune-blanc, halo et pointes orange) ; cercle de petits traits autour de l'orbe qui s'allument un à un avec la charge (jauge), plus de traits en ultime.

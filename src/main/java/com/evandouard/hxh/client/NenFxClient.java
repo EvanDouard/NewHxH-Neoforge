@@ -1597,15 +1597,67 @@ public final class NenFxClient {
         Mesh3D.Ctx mm = mesh(c);
         // 3e personne : sur un ciel clair, la lumière additive sature en blanc ; on mélange en translucide pour garder l'orange
         VertexConsumer glow = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
-        int rgb = color & 0xFFFFFF;
-        float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
-        Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFD060, 0.3f), 0.45f, 8, 12, null, false, false);
-        Mesh3D.sphere(mm, glow, at, r * (0.2f + 0.12f * peak) * pulse, 0xFFF0C0, 0.35f + 0.4f * peak, 6, 10, null, false, false); // cœur jaune clair
-        Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
-                d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
-        // lignes radiales contrastées : claires (lumière) et sombres (encre) en alternance, qui foncent vers le poing
-        int rays = Math.round((10 + 12 * power + 18 * peak) * (1f + 0.5f * (boost - 1f)));
         VertexConsumer ink = Mesh3D.solid(mm);
+        final int ORANGE = 0xFF7A10, GOLD = 0xFFD23C, HOT = 0xFFF2B8;
+        float pulse = 1f + 0.07f * Mth.sin(age * 1.3f);
+        float grow = 0.55f + 0.45f * power + 0.25f * peak;
+
+        // 1. Rubans d'aura en spirale, tous reliés au centre : fins au loin, plus larges au milieu, effilés au cœur
+        int ribbons = boost > 1.5f ? 12 : 7;
+        for (int k = 0; k < ribbons; k++) {
+            float baseAng = k * Mth.TWO_PI / ribbons + age * 0.035f * (k % 2 == 0 ? 1f : 0.8f);
+            float tilt = Mth.sin(k * 2.1f) * 0.75f;
+            List<Vec3> path = new ArrayList<>();
+            int segs = 12;
+            for (int sg = 0; sg <= segs; sg++) {
+                float t = sg / (float) segs;                       // 0 = loin, 1 = au centre
+                float rad = r * (4.2f * boost * 0.6f + 1.2f) * (float) Math.pow(1f - t, 1.5f) * (0.75f + 0.25f * grow) + r * 0.25f;
+                float th = baseAng + (1f - t) * (2.6f + 0.6f * boost) + 0.25f * Mth.sin(age * 0.2f + k);
+                float yy = tilt * rad * (1f - t) * 0.8f;
+                path.add(at.add(Mth.cos(th) * rad, yy, Mth.sin(th) * rad));
+            }
+            float wMax = r * (0.11f + 0.04f * boost) * grow;
+            int far = AuraOrb3D.mix(HOT, GOLD, 0.4f), near = AuraOrb3D.mix(GOLD, ORANGE, 0.6f);
+            Mesh3D.tube(mm, glow, path, t -> wMax * (float) Math.pow(Mth.sin(Mth.PI * Math.min(1f, t * 0.92f + 0.04f)), 0.8f) + r * 0.006f,
+                    k % 2 == 0 ? far : near, (0.35f + 0.4f * power) * (additive ? 0.9f : 1.1f), 5, false);
+        }
+
+        // 2. Centre rayonnant à deux couleurs dominantes : cœur jaune-blanc, halo et pointes orange
+        Mesh3D.sphere(mm, glow, at, r * (0.30f + 0.12f * peak) * pulse * grow, HOT, 0.65f + 0.3f * peak, 8, 12, null, false, false);
+        Mesh3D.sphere(mm, glow, at, r * 0.62f * pulse * grow, ORANGE, 0.35f + 0.15f * power, 10, 16, null, false, true);
+        int spikes = Math.round((9 + 7 * power) * (boost > 1.5f ? 1.5f : 1f));
+        for (int k = 0; k < spikes; k++) {
+            float a1 = k * 2.399f + age * 0.05f, a2 = (k * 0.97f) % 1.6f - 0.8f;
+            Vec3 d = new Vec3(Mth.cos(a1) * Mth.cos(a2), Mth.sin(a2), Mth.sin(a1) * Mth.cos(a2));
+            boolean longOne = k % 2 == 0;
+            float len = r * (longOne ? 1.15f : 0.8f) * grow * (0.85f + 0.15f * Mth.sin(age * 1.7f + k * 1.9f)) * (1f + 0.3f * peak);
+            Mesh3D.cone(mm, glow, at.add(d.scale(r * 0.3f)), at.add(d.scale(r * 0.3f + len)), r * 0.09f * grow,
+                    longOne ? ORANGE : GOLD, 0.85f, 4, false);
+        }
+
+        // 3. Contour du cercle avec de petits traits : ils s'allument un à un, c'est la jauge de la charge
+        Vec3 toCam = c.cam.subtract(at);
+        Vec3[] bs = Mesh3D.basis(toCam.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : toCam);
+        float ringR = r * (1.35f + 0.1f * boost);
+        int ticks = 28 + (boost > 1.5f ? 16 : 0);
+        int lit = Math.round(ticks * Math.min(1f, power + peak));
+        List<Vec3> circle = new ArrayList<>();
+        for (int k = 0; k <= 40; k++) {
+            float th = Mth.TWO_PI * k / 40f;
+            circle.add(at.add(bs[0].scale(Mth.cos(th) * ringR)).add(bs[1].scale(Mth.sin(th) * ringR)));
+        }
+        Mesh3D.tube(mm, glow, circle, r * 0.01f, r * 0.01f, GOLD, 0.3f, 3, false);
+        for (int k = 0; k < ticks; k++) {
+            float th = Mth.TWO_PI * k / ticks - Mth.HALF_PI;
+            Vec3 dir = bs[0].scale(Mth.cos(th)).add(bs[1].scale(Mth.sin(th)));
+            boolean on = k < lit;
+            float len = r * (k % 4 == 0 ? 0.3f : 0.17f);
+            Mesh3D.tube(mm, glow, List.of(at.add(dir.scale(ringR)), at.add(dir.scale(ringR + len))), r * 0.014f, r * 0.014f,
+                    on ? (k % 4 == 0 ? HOT : GOLD) : ORANGE, on ? 0.85f : 0.2f, 3, false);
+        }
+
+        // lignes radiales contrastées : claires et sombres (encre) qui foncent vers le poing
+        int rays = Math.round((8 + 10 * power + 16 * peak) * (1f + 0.5f * (boost - 1f)));
         for (int k = 0; k < rays; k++) {
             float sp = (0.2f + 0.15f * peak) * boost;
             float cyc = age * sp + k * 0.381f;
@@ -1613,17 +1665,17 @@ public final class NenFxClient {
             float ph = cyc - gen;
             float a1 = (k * 2.399f + gen * 1.7f), a2 = (k * 1.37f + gen * 0.93f) % 1.4f - 0.7f;
             Vec3 d = new Vec3(Mth.cos(a1) * Mth.cos(a2), Mth.sin(a2), Mth.sin(a1) * Mth.cos(a2));
-            float far = r * (3.4f * boost) * (1f - ph * ph) + r * 0.7f;
-            float near = Math.max(r * 0.6f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
+            float far = r * (3.4f * boost) * (1f - ph * ph) + r * 1.6f;
+            float near = Math.max(r * 1.5f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
             float fadeR = Mth.sin(Mth.PI * ph) * (0.4f + 0.6f * power);
             List<Vec3> seg = List.of(at.add(d.scale(far)), at.add(d.scale(near)));
             float wR = 0.0015f + r * (0.004f + 0.003f * peak);
-            if (k % 2 == 0) Mesh3D.tube(mm, glow, seg, wR, wR, k % 4 == 0 ? 0xFFF4D0 : AuraOrb3D.mix(rgb, 0xFFB030, 0.3f), 0.5f * fadeR, 3, false);
+            if (k % 2 == 0) Mesh3D.tube(mm, glow, seg, wR, wR, k % 4 == 0 ? 0xFFF4D0 : GOLD, 0.5f * fadeR, 3, false);
             else Mesh3D.tube(mm, ink, seg, wR * 1.3f, wR * 1.3f, 0x1A0C04, 0.75f * fadeR, 3, false);
         }
-        // micro-lignes verticales pulsées et petites étincelles dorées autour du poing (de plus en plus nombreuses)
-        int ticks = 6 + Math.round(10 * power);
-        for (int k = 0; k < ticks; k++) {
+        // micro-lignes verticales pulsées et étincelles dorées autour du poing
+        int mic = 6 + Math.round(10 * power);
+        for (int k = 0; k < mic; k++) {
             float cyc = age / (5f + 3f * hash(k, 21)) + hash(k, 22);
             int gen = (int) Math.floor(cyc);
             float ph = cyc - gen;
@@ -1633,22 +1685,6 @@ public final class NenFxClient {
             float a = Mth.sin(Mth.PI * ph);
             Mesh3D.tube(mm, glow, List.of(b0, b0.add(0, r * (0.5f + 0.5f * hash(k, 25)), 0)), r * 0.012f, r * 0.004f, 0xFFD870, 0.6f * a, 3, false);
             Mesh3D.sphere(mm, glow, b0.add(0, r * 0.9f * ph, 0), r * 0.025f, 0xFFE090, 0.8f * a, 4, 6, null, false, false);
-        }
-        int n = Math.round((12 + (int) (power * 14)) * (1f + 0.45f * (boost - 1f)));
-        for (int k = 0; k < n; k++) {
-            float ph = (age * (0.045f + 0.02f * power) * (0.9f + 0.4f * boost) + k * 0.618f) % 1f;       // 0 = loin, 1 = au poing
-            float y = Mth.sin(k * 1.7f) * 0.85f;
-            float cy = Mth.sqrt(Math.max(0f, 1f - y * y));
-            List<Vec3> path = new ArrayList<>();
-            for (int s = 4; s >= 0; s--) {
-                float pp = Math.max(0f, ph - s * 0.05f);
-                float th = k * 2.399f + pp * 2.4f + age * 0.02f;
-                float rad = r * (3.4f * (1f - pp) * (1f - pp) + 0.45f);
-                path.add(at.add(Mth.cos(th) * cy * rad, y * rad, Mth.sin(th) * cy * rad));
-            }
-            float fade = Math.min(1f, ph * 4f) * (0.7f + 0.3f * power);
-            int col = AuraOrb3D.mix(0xFF8A10, 0xFFC850, ph * ph);
-            Mesh3D.tube(mm, glow, path, r * 0.015f, r * 0.07f, col, 0.7f * fade, 5, false); // fins, sans pointe : plusieurs arcs ne saturent plus en blanc
         }
     }
 
