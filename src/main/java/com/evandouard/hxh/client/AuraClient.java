@@ -287,7 +287,7 @@ public final class AuraClient {
         float vis = Mth.clamp(look.bodyVisibility(), 0f, 1f);
         if (vis < 0.03f) return;
         Vec3 center = feet.add(0, h * 0.55f, 0);
-        float ax = w * 1.6f * (0.55f + 0.45f * vis), top = h * 1.05f * vis + h * 0.1f, bot = h * 0.62f;
+        float ax = w * 2.4f * (0.55f + 0.45f * vis), top = h * 1.05f * vis + h * 0.1f, bot = h * 0.62f;
         int gold = look.color();
         for (int layer = 0; layer < 3; layer++) {
             float k = layer == 0 ? 0.62f : layer == 1 ? 0.82f : 1f;
@@ -302,7 +302,7 @@ public final class AuraClient {
                 return rr * kk * j;
             };
             int rgb = layer == 0 ? mixWhite(gold, 0.7f) : layer == 1 ? gold : mixToward(gold, 0xFFB000, 0.4f);
-            float alpha = layer == 0 ? 0.28f : layer == 1 ? 0.2f : 0.3f;
+            float alpha = layer == 0 ? 0.34f : layer == 1 ? 0.3f : 0.42f;
             var vc = layer == 0 ? Mesh3D.glow(m) : Mesh3D.solid(m);
             Mesh3D.sphere(m, vc, center, 1f, rgb, alpha * vis, 22, 40, warp, false, layer == 2);
         }

@@ -1611,12 +1611,12 @@ public final class NenFxClient {
             int segs = 12;
             for (int sg = 0; sg <= segs; sg++) {
                 float t = sg / (float) segs;                       // 0 = loin, 1 = au centre
-                float rad = r * (4.2f * boost * 0.6f + 1.2f) * (float) Math.pow(1f - t, 1.5f) * (0.75f + 0.25f * grow) + r * 0.25f;
+                float rad = r * (2.6f * boost * 0.6f + 1.0f) * (float) Math.pow(1f - t, 1.5f) * (0.75f + 0.25f * grow) + r * 0.25f;
                 float th = baseAng + (1f - t) * (2.6f + 0.6f * boost) + 0.25f * Mth.sin(age * 0.2f + k);
                 float yy = tilt * rad * (1f - t) * 0.8f;
                 path.add(at.add(Mth.cos(th) * rad, yy, Mth.sin(th) * rad));
             }
-            float wMax = r * (0.11f + 0.04f * boost) * grow;
+            float wMax = r * (0.07f + 0.025f * boost) * grow;
             int far = AuraOrb3D.mix(HOT, GOLD, 0.4f), near = AuraOrb3D.mix(GOLD, ORANGE, 0.6f);
             Mesh3D.tube(mm, glow, path, t -> wMax * (float) Math.pow(Mth.sin(Mth.PI * Math.min(1f, t * 0.92f + 0.04f)), 0.8f) + r * 0.006f,
                     k % 2 == 0 ? far : near, (0.35f + 0.4f * power) * (additive ? 0.9f : 1.1f), 5, false);
