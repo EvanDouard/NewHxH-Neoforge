@@ -434,7 +434,7 @@ public final class CharacterMobTests {
     }
 
     /** Même portée pour les deux Pierres ; la classique ne fait qu'une petite cuvette, l'ultime un cratère bien plus grand. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", batch = "nenCrater", timeoutTicks = 120)
     public static void jajankenClassicMakesASmallDentAndTheUltimateACrater(GameTestHelper helper) {
         var level = helper.getLevel();
         level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
