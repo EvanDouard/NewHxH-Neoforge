@@ -1597,7 +1597,6 @@ public final class NenFxClient {
         Mesh3D.Ctx mm = mesh(c);
         // 3e personne : sur un ciel clair, la lumière additive sature en blanc ; on mélange en translucide pour garder l'orange
         VertexConsumer glow = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
-        VertexConsumer ink = Mesh3D.solid(mm);
         final int ORANGE = 0xFF7A10, GOLD = 0xFFD23C, HOT = 0xFFF2B8;
         float pulse = 1f + 0.07f * Mth.sin(age * 1.3f);
         float grow = 0.55f + 0.45f * power + 0.25f * peak;
@@ -1671,7 +1670,6 @@ public final class NenFxClient {
             List<Vec3> seg = List.of(at.add(d.scale(far)), at.add(d.scale(near)));
             float wR = 0.0015f + r * (0.004f + 0.003f * peak);
             if (k % 2 == 0) Mesh3D.tube(mm, glow, seg, wR, wR, k % 4 == 0 ? 0xFFF4D0 : GOLD, 0.5f * fadeR, 3, false);
-            else Mesh3D.tube(mm, ink, seg, wR * 1.3f, wR * 1.3f, 0x1A0C04, 0.75f * fadeR, 3, false);
         }
         // micro-lignes verticales pulsées et étincelles dorées autour du poing
         int mic = 6 + Math.round(10 * power);
@@ -1685,6 +1683,22 @@ public final class NenFxClient {
             float a = Mth.sin(Mth.PI * ph);
             Mesh3D.tube(mm, glow, List.of(b0, b0.add(0, r * (0.5f + 0.5f * hash(k, 25)), 0)), r * 0.012f, r * 0.004f, 0xFFD870, 0.6f * a, 3, false);
             Mesh3D.sphere(mm, glow, b0.add(0, r * 0.9f * ph, 0), r * 0.025f, 0xFFE090, 0.8f * a, 4, 6, null, false, false);
+        }
+        // lignes sombres (encre) en dernier : changer de tampon invalide les références précédentes
+        int rays = Math.round((8 + 10 * power + 16 * peak) * (1f + 0.5f * (boost - 1f)));
+        for (int k = 0; k < rays; k++) {
+            float sp = (0.2f + 0.15f * peak) * boost;
+            float cyc = age * sp + k * 0.381f;
+            int gen = (int) Math.floor(cyc);
+            float ph = cyc - gen;
+            float a1 = (k * 2.399f + gen * 1.7f), a2 = (k * 1.37f + gen * 0.93f) % 1.4f - 0.7f;
+            Vec3 d = new Vec3(Mth.cos(a1) * Mth.cos(a2), Mth.sin(a2), Mth.sin(a1) * Mth.cos(a2));
+            float far = r * (3.4f * boost) * (1f - ph * ph) + r * 1.6f;
+            float near = Math.max(r * 1.5f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
+            float fadeR = Mth.sin(Mth.PI * ph) * (0.4f + 0.6f * power);
+            List<Vec3> seg = List.of(at.add(d.scale(far)), at.add(d.scale(near)));
+            float wR = 0.0015f + r * (0.004f + 0.003f * peak);
+            if (k % 2 != 0) Mesh3D.tube(mm, Mesh3D.solid(mm), seg, wR * 1.3f, wR * 1.3f, 0x1A0C04, 0.75f * fadeR, 3, false);
         }
     }
 
