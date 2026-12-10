@@ -811,13 +811,17 @@ camera first
 wait 3
 clearchat
 shot 99zzzz2c_classique_charge_1re_fin
+cmd tick rate 2
 release key.hxh.cast
 wait 1
 clearchat
 shot 99zzzz4a_classique_poing_1re
 camera back
 wait 1
-shot 99zzzz4b_classique_poing_impact_3e
+shot 99zzzz4b_classique_poing_vol_3e
+wait 1
+shot 99zzzz4c_classique_poing_impact_3e
+cmd tick rate 20
 wait 30
 camera first
 cmd hunter nen refill
@@ -841,12 +845,16 @@ camera first
 wait 3
 clearchat
 shot 99zzzz3d_ultime_charge_1re_tardive
+cmd tick rate 2
 release key.hxh.cast
 camera back
 wait 1
 clearchat
-shot 99zzzz5a_ultime_poing_3e
+shot 99zzzz5a_ultime_poing_vol_3e
 wait 1
-shot 99zzzz5b_ultime_poing_impact_3e
+shot 99zzzz5b_ultime_poing_vol2_3e
+wait 1
+shot 99zzzz5c_ultime_poing_impact_3e
+cmd tick rate 20
 wait 20
 quit
