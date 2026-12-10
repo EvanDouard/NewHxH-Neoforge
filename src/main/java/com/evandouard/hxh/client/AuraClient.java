@@ -155,6 +155,7 @@ public final class AuraClient {
         if (e.isInvisible() || !e.hasData(ModAttachments.HUNTER)) return null;
         HunterData d = e.getData(ModAttachments.HUNTER);
         if (!d.nenUnlocked() || d.mode() == NenMode.ZETSU) return null;
+        if (NenFxClient.chargingFist(e)) return null; // Jajanken en charge : aucune aura sur le corps, tout est dans le poing
         if (d.aura() <= 0.05f) return null; // plus une goutte d'aura : plus rien autour du corps
         int viewerGyo = SensesClient.localGyoLevel();
         if (d.mode() == NenMode.IN && viewerGyo < com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN) return null;
@@ -274,7 +275,7 @@ public final class AuraClient {
         int gold = look.color();
         // pas de disque au sol : l'aura naît au pied et monte (les lignes et les flammes partent du sol)
         // fines lignes verticales (corps et au-dessus de la tête), longueurs et phases différentes
-        int n = 44;
+        int n = 72;
         for (int i = 0; i < n; i++) {
             // chaque trait vit 5 à 9 ticks puis réapparaît ailleurs : ça crépite au lieu de rester planté
             float cyc = 5f + 4f * hash(i + 5);
@@ -283,7 +284,7 @@ public final class AuraClient {
             float rad = w * (0.5f + 0.7f * hash(i + gen * 13 + 91));
             float ph = (time / cyc) % 1f;
             float len = h * (0.2f + 0.45f * hash(i + gen * 5 + 41));
-            float y0 = (float) feet.y() + h * (0.9f * hash(i + gen * 3 + 7)) + h * 0.25f * ph;
+            float y0 = (float) feet.y() + h * (1.1f * hash(i + gen * 3 + 7)) + h * 0.25f * ph; // du sol jusqu'au-dessus de la tête
             float a = Mth.sin(Mth.PI * ph) * (0.6f + 0.4f * Mth.sin(time * 0.9f + i));
             if (a < 0.08f) continue;
             Vec3 b = new Vec3(feet.x() + Mth.cos(ang) * rad, y0, feet.z() + Mth.sin(ang) * rad);

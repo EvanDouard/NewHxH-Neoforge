@@ -630,3 +630,9 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Orbe plus grosse dans la main (classique ×1,7, ultime ×1,9), lignes de vitesse fines et uniformes (plus d'épines), arcs en spirale plus épais orange chaud → or, ultime : arcs ×2,4 et 4 anneaux au lieu de 2.
 - Captures décalées : `99zzzz2*` (classique) et `99zzzz3*` (ultime), avant le départ du coup, plus une vue de face.
 - Constaté en CI : à ~80 ticks le coup classique est déjà parti ; l'impact contre un mur proche remplit l'écran de grands rayons jaune pâle (à traiter à l'étape impact).
+
+## Jajanken : aucune aura sur le corps pendant la charge ; plus d'anneaux « atome » ; impact sans rayons géants (10 déc.)
+- Dès que la boule est dans le poing (classique ou ultime), l'aura du corps (flammes, lueur, vapeur) disparaît pour le lanceur, y compris les autres joueurs qui le regardent ; elle revient au départ du coup.
+- Charge : plus d'anneaux orbitaux ni d'anneau de changement de palier ; uniquement noyau, arcs en spirale (plus nombreux) et lignes de tension fines.
+- Impact : pointes plafonnées (longueur ≤ 2,2 + 0,5×taille blocs, largeur ≤ 0,14) au lieu de rayons de la taille de l'écran.
+- Ren : 72 micro-lignes verticales, du sol jusqu'au-dessus de la tête.

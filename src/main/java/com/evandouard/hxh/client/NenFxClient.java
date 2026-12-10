@@ -742,8 +742,8 @@ public final class NenFxClient {
             Vec3 d = new Vec3(hash(seed, i * 3 + 5) - 0.5, hash(seed, i * 3 + 6) - 0.5, hash(seed, i * 3 + 7) - 0.5);
             if (d.lengthSqr() < 1e-4) continue;
             d = d.normalize();
-            float len = half * (0.9f + 0.8f * hash(seed, i + 40)) * s;
-            Mesh3D.cone(m, g, at.add(d.scale(half * 0.15f)), at.add(d.scale(len)), half * 0.13f, i % 2 == 0 ? light : rgb, alpha, 5, false);
+            float len = Math.min(half * (0.9f + 0.8f * hash(seed, i + 40)) * s, 2.2f + 0.5f * size);
+            Mesh3D.cone(m, g, at.add(d.scale(Math.min(half * 0.15f, 0.4f))), at.add(d.scale(len)), Math.min(half * 0.13f, 0.14f), i % 2 == 0 ? light : rgb, alpha, 5, false);
         }
         Mesh3D.sphere(m, g, at, half * (0.5f + 0.9f * t), rgb, alpha * 0.7f, 8, 12, null, false, true);
         Mesh3D.sphere(m, g, at, half * 0.3f * (1f - t), light, alpha * 0.85f, 6, 8, null, false, false);
@@ -1481,6 +1481,12 @@ public final class NenFxClient {
      *         minuscule et aveuglante (ceux qui la regardent sont éblouis).</li>
      * </ul>
      */
+    /** Le lanceur charge un Jajanken (la boule est dans son poing) : toute son aura est dans le poing, plus rien sur le corps. */
+    static boolean chargingFist(LivingEntity e) {
+        for (Fx f : ACTIVE) if (f.kind == NenFx.Kind.CHARGE_ORB && f.size <= 2.5f && f.source == e.getId()) return true;
+        return false;
+    }
+
     private static void chargeOrb(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
         if (src == null) return;
@@ -1539,13 +1545,7 @@ public final class NenFxClient {
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self);
-        if (flash > 0) {
-            // Changement de palier : une onde de couleur qui jaillit du poing (pas un flash blanc)
-            Mesh3D.Ctx mm = mesh(c);
-            Vec3 axis = at.subtract(c.cam);
-            axis = axis.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : axis.normalize();
-            Mesh3D.torus(mm, Mesh3D.glow(mm), at, axis, half * (1.3f + 2.4f * (1f - flash)), half * 0.07f, color & 0xFFFFFF, 0.8f * flash, 32, 6, false);
-        }
+    }
     }
 
     /**
@@ -1578,12 +1578,7 @@ public final class NenFxClient {
             Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0.0015f + r * 0.004f, 0.0015f + r * 0.004f,
                     AuraOrb3D.mix(rgb, 0xFFB030, 0.3f), 0.4f * fadeR, 3, false);
         }
-        // sphère dense : deux anneaux d'énergie qui tournent serré autour du noyau
-        for (int q = 0; q < (boost > 1.5f ? 4 : 2); q++) {
-            Vec3 axq = new Vec3(Mth.sin(age * (0.18f + 0.07f * q) + q * 2f), 0.6f + 0.4f * q, Mth.cos(age * (0.15f + 0.09f * q)));
-            Mesh3D.torus(mm, glow, at, axq.normalize(), r * (0.55f + 0.1f * q), r * 0.05f, AuraOrb3D.mix(rgb, 0xFF8A00, 0.4f), 0.6f, 24, 5, false);
-        }
-        int n = Math.round((8 + (int) (power * 10)) * (1f + 0.45f * (boost - 1f)));
+        int n = Math.round((12 + (int) (power * 14)) * (1f + 0.45f * (boost - 1f)));
         for (int k = 0; k < n; k++) {
             float ph = (age * (0.045f + 0.02f * power) * (0.9f + 0.4f * boost) + k * 0.618f) % 1f;       // 0 = loin, 1 = au poing
             float y = Mth.sin(k * 1.7f) * 0.85f;
@@ -1599,8 +1594,6 @@ public final class NenFxClient {
             int col = AuraOrb3D.mix(0xFF8A10, 0xFFC850, ph * ph);
             Mesh3D.tube(mm, glow, path, r * 0.01f, r * 0.045f, col, 0.45f * fade, 5, false); // fins, sans pointe : plusieurs arcs ne saturent plus en blanc
         }
-        Vec3 ax = new Vec3(Mth.sin(age * 0.05f), 1, Mth.cos(age * 0.05f)).normalize();
-        Mesh3D.torus(mm, glow, at, ax, r * (1.2f + 0.1f * Mth.sin(age * 0.2f)), r * 0.03f, rgb, 0.45f * power + 0.15f, 28, 6, false);
     }
 
     /** Grosse masse d'aura élastique devant la poitrine, entre les mains ; elle respire sans clignoter. */
