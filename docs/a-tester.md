@@ -620,3 +620,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 ## Ren : génération d'aura dès le niveau 50 (10 déc.)
 - À partir du niveau 50 de maîtrise du Ren, le Ren régénère de l'aura : ×1,2 de sa consommation au niveau 50, +0,02 par niveau (×2,2 au niveau 100), donc le bilan devient positif. Avant le niveau 50, rien ne change.
 - À tester : `/hunter` pour mettre Ren à 50 puis 100, passer en Ren et regarder la jauge d'aura monter ; à 49, elle doit descendre.
+
+## Ren / Jajanken : retouches d'après la revue vidéo (10 déc.)
+- **Ren** : plus de disque au sol. Flammes plus nombreuses, plus fines et qui ondulent davantage ; 44 fines lignes verticales dorées qui vivent 5-9 ticks puis réapparaissent ailleurs (crépitement) ; silhouette dorée un peu plus lumineuse.
+- **Jajanken** : lignes de vitesse fines et courtes qui foncent vers le poing puis réapparaissent dans une autre direction (plus de bâtons plantés) ; deux anneaux d'énergie qui tournent serré autour du noyau ; débris de bloc projetés à l'impact (classique 35, ultime 90) en plus de la poussière.
+- Non touché : la pose de charge/frappe (animation existante) et le zoom/FOV (le mod n'en change pas ; les changements vus dans la vidéo viennent probablement du scénario de capture ou de l'image d'impact manga).

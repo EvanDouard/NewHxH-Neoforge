@@ -1562,17 +1562,25 @@ public final class NenFxClient {
         Mesh3D.sphere(mm, glow, at, r * 0.2f * pulse, 0xFFF2B8, 0.55f, 6, 10, null, false, false); // cœur blanc-jaune
         Mesh3D.sphere(mm, glow, at, r * 0.8f * pulse, rgb, 0.22f + 0.1f * power, 12, 18,
                 d -> 1f + 0.1f * Mth.sin((float) (d.y * 6 + age * 0.5f)), false, true);
-        // lignes radiales dynamiques : traits courts qui filent vers le poing, plus denses et plus rapides en ultime
-        int rays = Math.round((6 + 8 * power) * boost);
+        // lignes de vitesse : traits fins et courts qui foncent vers le poing, puis réapparaissent ailleurs
+        int rays = Math.round((8 + 10 * power) * boost);
         for (int k = 0; k < rays; k++) {
-            float ph = (age * (0.11f * boost) + k * 0.381f) % 1f;
-            float a1 = k * 2.399f, a2 = k * 1.37f + 0.6f;
+            float sp = 0.2f * boost;
+            float cyc = age * sp + k * 0.381f;
+            int gen = (int) Math.floor(cyc);
+            float ph = cyc - gen;
+            float a1 = (k * 2.399f + gen * 1.7f), a2 = (k * 1.37f + gen * 0.93f) % 1.4f - 0.7f;
             Vec3 d = new Vec3(Mth.cos(a1) * Mth.cos(a2), Mth.sin(a2), Mth.sin(a1) * Mth.cos(a2));
-            float far = r * (3.2f * boost) * (1f - ph) + r * 0.6f;
-            float near = Math.max(r * 0.5f, far - r * (0.9f + 0.5f * boost));
-            float fadeR = Math.min(1f, ph * 5f) * (0.35f + 0.65f * power);
-            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0.004f + r * 0.012f, 0f,
-                    AuraOrb3D.mix(rgb, 0xFFFFFF, 0.4f), 0.6f * fadeR, 4, false);
+            float far = r * (3.4f * boost) * (1f - ph * ph) + r * 0.7f;
+            float near = Math.max(r * 0.6f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
+            float fadeR = Mth.sin(Mth.PI * ph) * (0.4f + 0.6f * power);
+            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0f, 0.003f + r * 0.007f,
+                    AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 0.7f * fadeR, 4, false);
+        }
+        // sphère dense : deux anneaux d'énergie qui tournent serré autour du noyau
+        for (int q = 0; q < 2; q++) {
+            Vec3 axq = new Vec3(Mth.sin(age * (0.18f + 0.07f * q) + q * 2f), 0.6f + 0.4f * q, Mth.cos(age * (0.15f + 0.09f * q)));
+            Mesh3D.torus(mm, glow, at, axq.normalize(), r * (0.55f + 0.1f * q), r * 0.05f, AuraOrb3D.mix(rgb, 0xFF8A00, 0.4f), 0.6f, 24, 5, false);
         }
         int n = Math.round((8 + (int) (power * 10)) * boost);
         for (int k = 0; k < n; k++) {

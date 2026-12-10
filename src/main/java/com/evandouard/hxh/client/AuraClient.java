@@ -228,7 +228,7 @@ public final class AuraClient {
     private static void flames(PoseStack pose, MultiBufferSource buffers, Vec3 cam, LivingEntity e, Vec3 feet,
                                Look look, float time) {
         float h = e.getBbHeight(), w = e.getBbWidth();
-        int n = Math.round(8 + 22 * look.strength());
+        int n = Math.round(8 + (look.strength() >= REN_STRENGTH ? 34 : 22) * look.strength());
         float life = 14f - 4f * look.strength();
         float maxTongue = h * (0.25f + 0.55f * look.strength());
         float alphaBody = look.fists() ? 0.1f : 1f;
@@ -243,7 +243,7 @@ public final class AuraClient {
             float flick = 1f + 0.18f * Mth.sin(time * 1.3f + i * 2.1f);
             Vec3 base = new Vec3(feet.x() + Mth.cos(ang) * rad, y, feet.z() + Mth.sin(ang) * rad);
             float a = alphaBody * Math.min(1f, (1f - phase) * 2.5f) * front(cam, feet, ang);
-            tongue3d(m, base, size * 0.3f, size * flick, look.color(), a, time, i, false);
+            tongue3d(m, base, size * (look.strength() >= REN_STRENGTH ? 0.2f : 0.3f), size * flick, look.color(), a, time, i, false);
         }
         if (look.strength() >= REN_STRENGTH) renExtras(m, e, feet, look, time);
         // cœur blanc-jaune additif (Ren surtout)
@@ -272,24 +272,23 @@ public final class AuraClient {
     private static void renExtras(Mesh3D.Ctx m, LivingEntity e, Vec3 feet, Look look, float time) {
         float h = e.getBbHeight(), w = e.getBbWidth();
         int gold = look.color();
-        // lueur au sol : disque doux de deux anneaux concentriques qui palpitent
-        float pulse = 0.85f + 0.15f * Mth.sin(time * 0.35f);
-        Vec3 ground = feet.add(0, 0.03, 0);
-        Mesh3D.torus(m, Mesh3D.glow(m), ground, new Vec3(0, 1, 0), w * 1.1f * pulse, w * 0.5f, dim(gold, 0.5f), 0.5f, 28, 5, false);
-        Mesh3D.torus(m, Mesh3D.glow(m), ground, new Vec3(0, 1, 0), w * 0.55f, w * 0.4f, dim(mixWhite(gold, 0.5f), 0.55f), 0.55f, 24, 5, false);
+        // pas de disque au sol : l'aura naît au pied et monte (les lignes et les flammes partent du sol)
         // fines lignes verticales (corps et au-dessus de la tête), longueurs et phases différentes
-        int n = 22;
+        int n = 44;
         for (int i = 0; i < n; i++) {
-            float ang = i * 2.39996f;
-            float rad = w * (0.55f + 0.55f * hash(i + 91));
-            float ph = ((time / (9f + 5f * hash(i + 5))) + hash(i + 3)) % 1f;
-            float len = h * (0.35f + 0.5f * hash(i + 41));
-            float y0 = (float) feet.y() + h * (-0.05f + 0.85f * ph) - len * 0.2f;
+            // chaque trait vit 5 à 9 ticks puis réapparaît ailleurs : ça crépite au lieu de rester planté
+            float cyc = 5f + 4f * hash(i + 5);
+            int gen = (int) (time / cyc);
+            float ang = (i + gen * 7) * 2.39996f;
+            float rad = w * (0.5f + 0.7f * hash(i + gen * 13 + 91));
+            float ph = (time / cyc) % 1f;
+            float len = h * (0.2f + 0.45f * hash(i + gen * 5 + 41));
+            float y0 = (float) feet.y() + h * (0.9f * hash(i + gen * 3 + 7)) + h * 0.25f * ph;
             float a = Mth.sin(Mth.PI * ph) * (0.6f + 0.4f * Mth.sin(time * 0.9f + i));
             if (a < 0.08f) continue;
             Vec3 b = new Vec3(feet.x() + Mth.cos(ang) * rad, y0, feet.z() + Mth.sin(ang) * rad);
-            Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(b, b.add(0, len, 0)), 0.012f, 0.002f,
-                    dim(mixWhite(gold, 0.35f), a), a, 4, false);
+            Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(b, b.add(0, len, 0)), 0.016f, 0.003f,
+                    dim(mixWhite(gold, 0.5f), a), a, 4, false);
         }
     }
 
@@ -442,11 +441,11 @@ public final class AuraClient {
         if (alpha < 0.02f || height < 0.04f) return;
         float dirA = seed * 2.39996f;
         Vec3 sway = new Vec3(Mth.cos(dirA), 0, Mth.sin(dirA));
-        List<Vec3> path = new ArrayList<>(6);
+        List<Vec3> path = new ArrayList<>(9);
         Vec3 b = base.subtract(0, height * 0.08, 0);
-        for (int k = 0; k <= 5; k++) {
-            float t = k / 5f;
-            float wob = Mth.sin(time * 0.45f + seed * 1.3f + t * 3.2f) * halfW * 1.1f * t;
+        for (int k = 0; k <= 8; k++) {
+            float t = k / 8f;
+            float wob = (Mth.sin(time * 0.7f + seed * 1.3f + t * 5.0f) + 0.6f * Mth.sin(time * 1.3f + seed * 2.1f + t * 8f)) * halfW * 1.9f * t;
             path.add(b.add(0, height * t, 0).add(sway.scale(wob)));
         }
         Mesh3D.Profile prof = t -> halfW * (t < 0.25f ? Mth.lerp(t / 0.25f, 0.5f, 1f)

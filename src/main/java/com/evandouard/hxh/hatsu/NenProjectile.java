@@ -476,6 +476,10 @@ public class NenProjectile extends Entity {
             NenFx.shockwaveAt(level, c.add(0, -0.5, 0), blast * 1.5f, col);
         }
         // poussière : nuage bas qui roule autour du point d'impact (plus large et plus dense pour l'ultime)
+        BlockPos hit = BlockPos.containing(c);
+        BlockState hs = level.getBlockState(hit).isAir() ? level.getBlockState(hit.below()) : level.getBlockState(hit);
+        if (!hs.isAir()) level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, hs),
+                c.x, c.y, c.z, epic ? 90 : 35, 0.5, 0.4, 0.5, 0.25); // débris projetés par l'impact
         int dust = epic ? 70 : 24;
         double spread = Math.min(6.0, blast * (epic ? 0.9 : 0.6));
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, c.x, c.y + 0.2, c.z, dust, spread, 0.25, spread, 0.06);
