@@ -625,3 +625,8 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - **Ren** : plus de disque au sol. Flammes plus nombreuses, plus fines et qui ondulent davantage ; 44 fines lignes verticales dorées qui vivent 5-9 ticks puis réapparaissent ailleurs (crépitement) ; silhouette dorée un peu plus lumineuse.
 - **Jajanken** : lignes de vitesse fines et courtes qui foncent vers le poing puis réapparaissent dans une autre direction (plus de bâtons plantés) ; deux anneaux d'énergie qui tournent serré autour du noyau ; débris de bloc projetés à l'impact (classique 35, ultime 90) en plus de la poussière.
 - Non touché : la pose de charge/frappe (animation existante) et le zoom/FOV (le mod n'en change pas ; les changements vus dans la vidéo viennent probablement du scénario de capture ou de l'image d'impact manga).
+
+## Charge du Jajanken en 1re personne — passe 1 (10 déc.)
+- Orbe plus grosse dans la main (classique ×1,7, ultime ×1,9), lignes de vitesse fines et uniformes (plus d'épines), arcs en spirale plus épais orange chaud → or, ultime : arcs ×2,4 et 4 anneaux au lieu de 2.
+- Captures décalées : `99zzzz2*` (classique) et `99zzzz3*` (ultime), avant le départ du coup, plus une vue de face.
+- Constaté en CI : à ~80 ticks le coup classique est déjà parti ; l'impact contre un mur proche remplit l'écran de grands rayons jaune pâle (à traiter à l'étape impact).

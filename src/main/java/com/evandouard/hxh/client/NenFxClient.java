@@ -1533,12 +1533,12 @@ public final class NenFxClient {
             // Dans la main, là où on la voit à l'écran (même repère que les chaînes) : toujours devant le bras, même en
             // regardant le sol (avant, point fixe à 6 blocs dans le regard : il passait sous le terrain et disparaissait)
             at = handOnScreen(c, 0.56, -0.32);
-            half *= (epic ? 0.14f : 0.26f) * handScale(c);
+            half *= (epic ? 0.26f : 0.45f) * handScale(c);
         } else {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
-        gatherAura(c, at, half, color, age, power, epic ? 1.8f : 1f);
+        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f);
         if (flash > 0) {
             // Changement de palier : une onde de couleur qui jaillit du poing (pas un flash blanc)
             Mesh3D.Ctx mm = mesh(c);
@@ -1574,11 +1574,11 @@ public final class NenFxClient {
             float far = r * (3.4f * boost) * (1f - ph * ph) + r * 0.7f;
             float near = Math.max(r * 0.6f, far - r * (0.5f + 0.4f * boost) * (1f - ph * 0.5f));
             float fadeR = Mth.sin(Mth.PI * ph) * (0.4f + 0.6f * power);
-            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0f, 0.003f + r * 0.007f,
-                    AuraOrb3D.mix(rgb, 0xFFFFFF, 0.3f), 0.7f * fadeR, 4, false);
+            Mesh3D.tube(mm, glow, List.of(at.add(d.scale(far)), at.add(d.scale(near))), 0.0015f + r * 0.004f, 0.0015f + r * 0.004f,
+                    AuraOrb3D.mix(rgb, 0xFFD070, 0.3f), 0.55f * fadeR, 3, false);
         }
         // sphère dense : deux anneaux d'énergie qui tournent serré autour du noyau
-        for (int q = 0; q < 2; q++) {
+        for (int q = 0; q < (boost > 1.5f ? 4 : 2); q++) {
             Vec3 axq = new Vec3(Mth.sin(age * (0.18f + 0.07f * q) + q * 2f), 0.6f + 0.4f * q, Mth.cos(age * (0.15f + 0.09f * q)));
             Mesh3D.torus(mm, glow, at, axq.normalize(), r * (0.55f + 0.1f * q), r * 0.05f, AuraOrb3D.mix(rgb, 0xFF8A00, 0.4f), 0.6f, 24, 5, false);
         }
@@ -1595,8 +1595,8 @@ public final class NenFxClient {
                 path.add(at.add(Mth.cos(th) * cy * rad, y * rad, Mth.sin(th) * cy * rad));
             }
             float fade = Math.min(1f, ph * 4f) * (0.5f + 0.5f * power);
-            int col = AuraOrb3D.mix(rgb, 0xFFFFFF, 0.2f + 0.3f * ph);
-            Mesh3D.tube(mm, glow, path, 0f, r * 0.05f, col, 0.65f * fade, 5, false);
+            int col = AuraOrb3D.mix(0xFF9A18, 0xFFE9A0, ph * ph);
+            Mesh3D.tube(mm, glow, path, 0f, r * (0.07f + 0.02f * boost), col, 0.8f * fade, 5, false);
         }
         Vec3 ax = new Vec3(Mth.sin(age * 0.05f), 1, Mth.cos(age * 0.05f)).normalize();
         Mesh3D.torus(mm, glow, at, ax, r * (1.2f + 0.1f * Mth.sin(age * 0.2f)), r * 0.03f, rgb, 0.45f * power + 0.15f, 28, 6, false);
