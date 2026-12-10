@@ -210,7 +210,7 @@ public final class Hatsu {
         // corps de Pitou animé par Terpsichora : plus aucun Hatsu
         if (entity.getPersistentData().getBoolean(Characters.POST_MORTEM)) return "message.hxh.pitou_no_hatsu";
         long now = entity.level().getGameTime();
-        if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity)
+        if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity) || JajankenRock.isHolding(entity)
                 || LingeringNen.isHoldingDoll(entity) || com.evandouard.hxh.combat.Combat.isCharging(entity)) return null; // déjà en charge
         if (!technique.needsNoNen() && com.evandouard.hxh.nen.NenLearning.refusal(entity, com.evandouard.hxh.nen.NenLearning.Ability.HATSU) != null) {
             return com.evandouard.hxh.nen.NenLearning.refusal(entity, com.evandouard.hxh.nen.NenLearning.Ability.HATSU);
@@ -272,6 +272,7 @@ public final class Hatsu {
         NenCharge.release(entity);
         ThunderHold.release(entity);
         HeldStrike.release(entity);
+        JajankenRock.release(entity);
         LingeringNen.releaseDoll(entity);
         // Frappe chargée (coup de base) : la recharge part au relâchement
         if (com.evandouard.hxh.combat.Combat.releaseChargedTechnique(entity)) {

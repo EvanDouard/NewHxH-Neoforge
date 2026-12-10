@@ -58,6 +58,7 @@ public final class HxHMod {
         com.evandouard.hxh.combat.AreaScaling.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.Vows.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.NenCharge.registerEvents(NeoForge.EVENT_BUS);
+        com.evandouard.hxh.hatsu.JajankenRock.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.TimeSlow.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.LoadedFist.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.nen.Exorcism.registerEvents(NeoForge.EVENT_BUS);
@@ -81,6 +82,7 @@ public final class HxHMod {
                     com.evandouard.hxh.hatsu.NenCharge.tickAll();
                     com.evandouard.hxh.hatsu.ThunderHold.tickAll();
                     com.evandouard.hxh.hatsu.HeldStrike.tickAll();
+                    com.evandouard.hxh.hatsu.JajankenRock.tickAll();
                 });
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,
                 e -> com.evandouard.hxh.combat.Impacts.tickAll());

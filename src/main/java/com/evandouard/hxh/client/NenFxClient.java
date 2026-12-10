@@ -106,9 +106,9 @@ public final class NenFxClient {
             boolean all = p.size() > 1.5f;
             Vec3 where = new Vec3(p.x(), p.y(), p.z());
             ACTIVE.removeIf(f -> (f.source == p.source()
-                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL
+                    && (all ? attachedToBody(f.kind) || f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.JAJANKEN_CHARGE || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL
                     || f.kind == NenFx.Kind.SPRITE
-                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL))
+                    : f.kind == NenFx.Kind.CHARGE_ORB || f.kind == NenFx.Kind.JAJANKEN_CHARGE || f.kind == NenFx.Kind.SHIDORI || f.kind == NenFx.Kind.GUM_LINK || f.kind == NenFx.Kind.DOLL))
                     // changement de kit : les images posées au sol par ce personnage (démons, soldats…) partent aussi
                     || (all && f.kind == NenFx.Kind.SPRITE && f.source < 0 && f.at.distanceToSqr(where) < 30 * 30));
             return;
@@ -122,6 +122,7 @@ public final class NenFxClient {
             ACTIVE.removeIf(f -> f.kind == NenFx.Kind.MARK && f.target == p.target());
             PENDING.removeIf(f -> f.kind == NenFx.Kind.MARK && f.target == p.target());
         }
+        if (p.kindEnum() == NenFx.Kind.JAJANKEN_STRIKE) JajankenFx.onStrike(p);
         ACTIVE.add(new Fx(p, fxNow(mc)));
     }
 
@@ -211,7 +212,11 @@ public final class NenFxClient {
             c.projX = handProjX;
             c.projY = handProjY;
             c.eventProj = new Matrix4f(handProj);
-            for (Object[] e : HAND_PASS) chargeOrb(c, (Fx) e[0], (Float) e[1]);
+            for (Object[] e : HAND_PASS) {
+                Fx hf = (Fx) e[0];
+                if (hf.kind == NenFx.Kind.JAJANKEN_CHARGE) JajankenFx.charge(c, hf, (Float) e[1]);
+                else chargeOrb(c, hf, (Float) e[1]);
+            }
             c.buffers.endBatch();
         } catch (RuntimeException ex) {
             HxHMod.LOGGER.warn("[HxH] Boule en main ignorée", ex);
@@ -315,6 +320,11 @@ public final class NenFxClient {
             case HOLY_CHAIN -> holyChain(c, f, age);
             case NEEDLE -> needle(c, f, age);
             case FLARE -> flare(c, f, t);
+            case JAJANKEN_CHARGE -> {
+                if (c.deferHand && firstPerson(entity(f.source))) HAND_PASS.add(new Object[]{f, age});
+                else JajankenFx.charge(c, f, age);
+            }
+            case JAJANKEN_STRIKE -> JajankenFx.strike(c, f, age);
             case CHARGE_ORB -> {
                 if (c.deferHand && firstPerson(entity(f.source))) HAND_PASS.add(new Object[]{f, age});
                 else chargeOrb(c, f, age);
@@ -1488,7 +1498,7 @@ public final class NenFxClient {
     static float chargeAge(LivingEntity e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return -1f;
-        for (Fx f : ACTIVE) if (f.kind == NenFx.Kind.CHARGE_ORB && f.size <= 2.5f && f.source == e.getId()) return fxNow(mc) - f.start;
+        for (Fx f : ACTIVE) if (((f.kind == NenFx.Kind.CHARGE_ORB && f.size <= 2.5f) || f.kind == NenFx.Kind.JAJANKEN_CHARGE) && f.source == e.getId()) return fxNow(mc) - f.start;
         return -1f;
     }
 

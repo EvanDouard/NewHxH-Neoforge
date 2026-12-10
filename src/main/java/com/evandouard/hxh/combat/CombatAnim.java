@@ -46,6 +46,10 @@ public enum CombatAnim {
     KITE_HAMMER(32),
     /** Bazooka : visée sur l'épaule, tir, puis recul du buste. */
     KITE_BAZOOKA(30),
+    /** Jajanken Pierre (nouvelle version) : garde basse, poing serré armé devant le buste, tenue tant que la touche est maintenue. */
+    JAJANKEN_READY(400),
+    /** Jajanken Pierre (nouvelle version) : le poing part droit devant, fente, puis retour à la garde. */
+    JAJANKEN_STRIKE(14),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

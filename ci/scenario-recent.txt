@@ -836,4 +836,67 @@ clearchat
 shot 99zzzz3d_ultime_charge_1re_tardive
 release key.hxh.cast
 wait 20
+wait 30
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock_new
+look 0 0
+camera first
+hold key.hxh.cast
+wait 6
+clearchat
+shot 99zzzzA1_nouv_classique_charge_1re_debut
+wait 8
+clearchat
+shot 99zzzzA2_nouv_classique_charge_1re_cercle
+camera front
+wait 1
+clearchat
+shot 99zzzzA3_nouv_classique_charge_face
+camera back
+wait 1
+clearchat
+shot 99zzzzA4_nouv_classique_charge_dos
+camera first
+release key.hxh.cast
+shot 99zzzzA5_nouv_classique_frappe_1re
+camera back
+wait 1
+shot 99zzzzA6_nouv_classique_frappe_3e
+wait 30
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock_new_epic
+look 0 0
+camera first
+hold key.hxh.cast
+wait 10
+clearchat
+shot 99zzzzB1_nouv_ultime_charge_1re_debut
+wait 30
+clearchat
+shot 99zzzzB2_nouv_ultime_charge_1re_milieu
+camera front
+wait 1
+clearchat
+shot 99zzzzB3_nouv_ultime_charge_face_milieu
+camera first
+wait 50
+clearchat
+shot 99zzzzB4_nouv_ultime_charge_1re_pleine
+camera front
+wait 1
+clearchat
+shot 99zzzzB5_nouv_ultime_charge_face_pleine
+camera first
+release key.hxh.cast
+shot 99zzzzB6_nouv_ultime_frappe_1re
+wait 1
+shot 99zzzzB7_nouv_ultime_frappe_plan_camera
+wait 2
+shot 99zzzzB8_nouv_ultime_frappe_suite
+wait 8
+shot 99zzzzB9_nouv_ultime_creusement
+camera back
+wait 20
+shot 99zzzzBa_nouv_ultime_apres_3e
+wait 10
 quit

@@ -75,6 +75,17 @@ public final class Techniques {
      */
     public static final Technique GON_ROCK_EPIC = register(new ChargedOrb("gon_rock_epic", NenType.ENHANCER, 40, 400,
             1.5f, 160, 30f, 10f, 0.25f, NenFx.ENHANCER).epic(1.6f)).requiresNenLevel(60);
+    /**
+     * Jajanken : Pierre (nouvelle version), classique. Corps à corps sans projectile : on charge en garde (l'aura du
+     * corps descend dans le poing, la protection avec), puis le poing frappe à 2 blocs, d'autant plus fort que la
+     * charge a duré (2,5 s au maximum). Ne détruit rien.
+     */
+    public static final Technique GON_ROCK_NEW = register(new JajankenRock.Tech("gon_rock_new", false, 15, 140, 50, 5f, 20f));
+    /**
+     * Jajanken : Pierre (nouvelle version), ultime. Charge plus longue (6,5 s) : la sphère du poing devient blanche et
+     * éblouissante. La frappe creuse le sol et tout ce qu'il y a derrière en un long coin, avec ou sans ennemi.
+     */
+    public static final Technique GON_ROCK_NEW_EPIC = register(new JajankenRock.Tech("gon_rock_new_epic", true, 45, 400, 130, 16f, 80f)).requiresNenLevel(60);
     /** Jajanken : Ciseaux. Lame d'aura qui file tout droit (14 blocs) jusqu'à toucher un bloc ou une cible. */
     public static final Technique GON_SCISSORS = register(new Blade("gon_scissors", NenType.TRANSMUTER, 25, 100,
             7f, NenFx.TRANSMUTER)).requiresNenLevel(5);

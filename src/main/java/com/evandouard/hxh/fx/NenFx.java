@@ -91,7 +91,11 @@ public final class NenFx {
         /** Poing électrique de Killua : une boule de foudre crépitante dans la main (façon Chidori), arcs jaillissant vers l'avant. */
         SHIDORI,
         /** Jajanken ultime : sphère blanche éblouissante qui s'étend très vite jusqu'au rayon de l'explosion puis disparaît. Taille = rayon. */
-        BLAST_SPHERE
+        BLAST_SPHERE,
+        /** Jajanken Pierre (nouvelle version), charge : l'aura quitte le corps pour un petit cercle dans le poing. Taille 1 = classique, 2 = ultime. */
+        JAJANKEN_CHARGE,
+        /** Jajanken Pierre (nouvelle version), frappe : éclat au point touché, ondes, lignes du creusement. Taille : charge (0-1), +2 pour l'ultime. */
+        JAJANKEN_STRIKE
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */

@@ -18,6 +18,7 @@ public final class HxHClient {
         MinimapClient.register(modEventBus);
         PoseEditor.register(modEventBus);
         LevelTagRenderer.register();
+        JajankenFx.register();
         DisguiseClient.register();
         DamageNumberRenderer.register();
         CombatAnimClient.register();
