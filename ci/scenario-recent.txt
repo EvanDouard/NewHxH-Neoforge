@@ -813,9 +813,9 @@ clearchat
 shot 99zzzz2c_classique_charge_1re_fin
 cmd tick rate 2
 release key.hxh.cast
-wait 1
-clearchat
 shot 99zzzz4a_classique_poing_1re
+wait 1
+shot 99zzzz4a2_classique_poing_1re_suite
 camera back
 wait 1
 shot 99zzzz4b_classique_poing_vol_3e

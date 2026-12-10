@@ -222,7 +222,10 @@ public final class NenFxClient {
             c.projX = handProjX;
             c.projY = handProjY;
             c.eventProj = new Matrix4f(handProj);
-            for (Object[] e : HAND_PASS) chargeOrb(c, (Fx) e[0], (Float) e[1]);
+            for (Object[] e : HAND_PASS) {
+                if (e[0] instanceof Fx fx) chargeOrb(c, fx, (Float) e[1]);
+                else punchHand(c, (Float) e[1], (Boolean) e[2]);
+            }
             c.buffers.endBatch();
         } catch (RuntimeException ex) {
             HxHMod.LOGGER.warn("[HxH] Boule en main ignorée", ex);
@@ -298,8 +301,12 @@ public final class NenFxClient {
             float age = mc.level.getGameTime() - en.getValue()[0] + c.pt;
             Entity src = mc.level.getEntity(en.getKey());
             if (src == null || age > 12f) { it.remove(); continue; }
-            if (firstPerson(src) || src.isInvisible()) continue;
             boolean epic = en.getValue()[1] == 1;
+            if (firstPerson(src)) {
+                if (c.deferHand) HAND_PASS.add(new Object[]{null, age, epic});
+                continue;
+            }
+            if (src.isInvisible()) continue;
             float k = Mth.clamp(age / 3f, 0f, 1f); // le bras part
             float fade = 1f - Mth.clamp((age - 5f) / 7f, 0f, 1f);
             Vec3 look = src.getViewVector(c.pt);
@@ -317,6 +324,24 @@ public final class NenFxClient {
             Mesh3D.sphere(mm, glow, fist, w * (epic ? 2.6f : 2.0f), 0xFFE9A8, 0.7f * fade, 8, 14, null, false, false);
             Mesh3D.sphere(mm, glow, fist, w * (epic ? 4.2f : 3.2f), 0xFFA020, 0.35f * fade, 10, 18, null, false, true);
         }
+    }
+
+    /** Vue subjective : le poing d'aura file de la main vers le centre de l'écran, le bras enveloppé d'une gaine dorée. */
+    private static void punchHand(Ctx c, float age, boolean epic) {
+        float k = Mth.clamp(age / 3f, 0f, 1f);
+        float fade = 1f - Mth.clamp((age - 5f) / 7f, 0f, 1f);
+        float sc = handScale(c) * (epic ? 1.6f : 1f);
+        Vec3 from = handOnScreen(c, 0.75, -0.85);
+        Vec3 fist = handOnScreen(c, 0.56 - 0.45 * k, -0.32 + 0.3 * k);
+        Mesh3D.Ctx mm = mesh(c);
+        List<Vec3> path = new ArrayList<>();
+        for (int i = 0; i <= 6; i++) path.add(from.lerp(fist, i / 6f));
+        float w = 0.09f * sc;
+        Mesh3D.tube(mm, Mesh3D.solid(mm), path, t -> w * (0.8f + 0.8f * t) * (1f + 0.1f * Mth.sin(t * 11f + c.pt * 3f)),
+                epic ? 0xFFC030 : 0xFFA020, 0.5f * fade, 8, false, true);
+        VertexConsumer glow = Mesh3D.glow(mm);
+        Mesh3D.sphere(mm, glow, fist, w * 1.5f, 0xFFE9A8, 0.7f * fade, 8, 14, null, false, false);
+        Mesh3D.sphere(mm, glow, fist, w * 2.6f, 0xFFA020, 0.35f * fade, 10, 18, null, false, true);
     }
 
     /** Contexte de dessin d'une image. */
