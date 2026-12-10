@@ -778,6 +778,24 @@ cmd hunter hatsu select gon_rock
 cmd hunter nen refill
 camera first
 look 0 0
+key key.hxh.ren
+wait 30
+camera front
+hold key.hxh.cast
+wait 2
+clearchat
+shot 99zzzz1c_transfert_aura_debut
+wait 3
+clearchat
+shot 99zzzz1d_transfert_aura_milieu
+wait 6
+clearchat
+shot 99zzzz1e_transfert_aura_fin
+release key.hxh.cast
+wait 30
+key key.hxh.ren
+camera first
+cmd hunter nen refill
 hold key.hxh.cast
 wait 8
 clearchat
