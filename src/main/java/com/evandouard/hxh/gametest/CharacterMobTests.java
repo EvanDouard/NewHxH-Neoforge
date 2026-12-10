@@ -433,20 +433,6 @@ public final class CharacterMobTests {
         });
     }
 
-    /** Même portée pour les deux Pierres ; la classique ne fait qu'une petite cuvette, l'ultime un cratère bien plus grand. */
-    @GameTest(template = "empty")
-    public static void jajankenClassicMakesASmallDentAndTheUltimateACrater(GameTestHelper helper) {
-        float blast = com.evandouard.hxh.hatsu.NenProjectile.blastRadius(400f);
-        float classic = com.evandouard.hxh.hatsu.NenProjectile.craterRadius(false, true, blast);
-        float epic = com.evandouard.hxh.hatsu.NenProjectile.craterRadius(true, true, blast);
-        helper.assertTrue(classic <= 1.6f && classic > 0f, "classique : petite cuvette (" + classic + ")");
-        helper.assertTrue(epic > classic * 2f, "ultime : cratère bien plus grand (" + epic + " contre " + classic + ")");
-        helper.assertTrue(com.evandouard.hxh.hatsu.NenProjectile.craterRadius(true, false, blast) == 0f
-                && com.evandouard.hxh.hatsu.NenProjectile.craterRadius(false, false, blast) == 0f, "règle coupée : aucun bloc détruit");
-        helper.assertTrue(com.evandouard.hxh.hatsu.NenProjectile.orbRange() == 8, "portée de 8 blocs pour les deux");
-        helper.succeed();
-    }
-
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void twoEqualJajankenOrbsAnnihilateEachOther(GameTestHelper helper) {
         Zombie gon = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);

@@ -42,7 +42,7 @@ public class NenProjectile extends Entity {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.INT);
 
     /** Vitesse (blocs par tick) et portée (blocs). */
-    static final double ORB_SPEED = 1.2, ORB_RANGE = 8, BLADE_SPEED = 1.3, BLADE_RANGE = 14, CARD_RANGE = 18;
+    static final double ORB_SPEED = 0.9, ORB_RANGE = 20, BLADE_SPEED = 1.3, BLADE_RANGE = 14, CARD_RANGE = 18;
     /** Temps pendant lequel la boule emporte sa cible avant d'exploser. */
     static final int CARRY_TICKS = 20;
 
@@ -429,17 +429,6 @@ public class NenProjectile extends Entity {
     }
 
     /** Bouquet final : dégâts et projection selon l'aura chargée, cratère si la règle est active. */
-    /** Rayon du cratère : l'ultime creuse tout son rayon d'explosion, la classique une petite cuvette, rien si la destruction est coupée. */
-    public static float craterRadius(boolean epic, boolean canDestroy, float blast) {
-        if (!canDestroy) return 0f;
-        return epic ? blast : Math.min(blast, 1.6f);
-    }
-
-    /** Portée (blocs) d'un poing de Jajanken, la même pour la classique et l'ultime. */
-    public static double orbRange() {
-        return ORB_RANGE;
-    }
-
     private void explode(ServerLevel level, @Nullable LivingEntity caster) {
         float power = power();
         // Rayon plafonné : au-delà, l'aura en plus ne fait qu'ajouter des dégâts (sinon des millions de blocs : lag)
@@ -455,17 +444,15 @@ public class NenProjectile extends Entity {
             e.setDeltaMovement(e.getDeltaMovement().add(0, Math.min(1.5, 0.3 + power / 200f), 0));
             e.hurtMarked = true;
         }
-        // Cratère : l'ultime creuse tout le rayon de l'explosion ; la Pierre classique ne fait qu'une petite cuvette
-        float craterR = craterRadius(epic, HxHGameRules.canDestroy(level), blast);
-        if (craterR > 0f) {
-            int ir = (int) Math.ceil(craterR);
+        if (destructive(level)) {
+            int ir = (int) Math.ceil(blast);
             BlockPos b = BlockPos.containing(c);
             java.util.List<BlockPos> doomed = new java.util.ArrayList<>();
             for (BlockPos p : BlockPos.betweenClosed(b.offset(-ir, -ir, -ir), b.offset(ir, ir, ir))) {
                 double d = Math.sqrt(p.distToCenterSqr(c));
-                if (d > craterR) continue;
+                if (d > blast) continue;
                 // Tout disparaît dans le rayon ; seule la dernière couronne est irrégulière
-                if (d > craterR - 1 && level.random.nextFloat() < 0.4f) continue;
+                if (d > blast - 1 && level.random.nextFloat() < 0.4f) continue;
                 BlockState s = level.getBlockState(p);
                 if (!s.isAir() && breakable(level, p, s)) doomed.add(p.immutable());
             }
@@ -473,7 +460,7 @@ public class NenProjectile extends Entity {
             doomed.sort(java.util.Comparator.comparingDouble(p -> p.distToCenterSqr(c)));
             clearBlocks(level, doomed, 0);
         }
-        // Pierre classique : en plus de sa cuvette, les blocs autour sautent mais restent en place
+        // Pierre classique : les blocs autour sautent mais restent en place
         if (!destructive(level)) NenFx.quake(level, c, blast);
         float impactSize = Math.min(24f, 2.5f + power / 25f);
         int col = color();
