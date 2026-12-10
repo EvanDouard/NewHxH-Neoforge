@@ -210,7 +210,7 @@ public final class Hatsu {
         // corps de Pitou animé par Terpsichora : plus aucun Hatsu
         if (entity.getPersistentData().getBoolean(Characters.POST_MORTEM)) return "message.hxh.pitou_no_hatsu";
         long now = entity.level().getGameTime();
-        if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity) || JajankenRock.isHolding(entity)
+        if (NenCharge.isCharging(entity) || ThunderHold.isHolding(entity) || HeldStrike.isHolding(entity) || JajankenRock.isHolding(entity) || KickJajanken.isActive(entity)
                 || LingeringNen.isHoldingDoll(entity) || com.evandouard.hxh.combat.Combat.isCharging(entity)) return null; // déjà en charge
         if (!technique.needsNoNen() && com.evandouard.hxh.nen.NenLearning.refusal(entity, com.evandouard.hxh.nen.NenLearning.Ability.HATSU) != null) {
             return com.evandouard.hxh.nen.NenLearning.refusal(entity, com.evandouard.hxh.nen.NenLearning.Ability.HATSU);

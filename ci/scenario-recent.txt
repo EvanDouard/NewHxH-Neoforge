@@ -916,5 +916,37 @@ shot 99zzzzB9_nouv_ultime_creusement
 camera back
 wait 20
 shot 99zzzzBa_nouv_ultime_apres_3e
+# --- Kick & Jajanken (cinématique) : cadrages A (action), B (projection), C (charge), D (impact puis suivi) ---
+cmd kill @e[type=minecraft:villager]
+cmd hunter nen refill
+cmd hunter hatsu select gon_kick_jajanken
+cmd summon minecraft:villager ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
+look 0 0
+camera first
+wait 10
+cmd hunter hatsu cast
+wait 3
+clearchat
+shot 99zzzzK1_kick_cadrage_action
+wait 6
+shot 99zzzzK2_kick_projection_debut
+wait 6
+shot 99zzzzK3_kick_projection_haut
+wait 10
+shot 99zzzzK4_kick_charge_coupe
+wait 10
+shot 99zzzzK5_kick_charge_milieu
+wait 8
+shot 99zzzzK6_kick_charge_rafale
+wait 6
+shot 99zzzzK7_kick_impact
+wait 3
+shot 99zzzzK8_kick_impact_suite
+wait 6
+shot 99zzzzK9_kick_suivi_cible
+wait 12
+shot 99zzzzKa_kick_chute
+wait 30
+shot 99zzzzKb_kick_retour_camera
 wait 10
 quit

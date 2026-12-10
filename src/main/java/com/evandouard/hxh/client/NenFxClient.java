@@ -123,6 +123,10 @@ public final class NenFxClient {
             PENDING.removeIf(f -> f.kind == NenFx.Kind.MARK && f.target == p.target());
         }
         if (p.kindEnum() == NenFx.Kind.JAJANKEN_STRIKE) JajankenFx.onStrike(p);
+        if (p.kindEnum() == NenFx.Kind.KICK_STAGE) { // pas d'image : seulement la caméra du lanceur
+            KickJajankenClient.onStage(p);
+            return;
+        }
         ACTIVE.add(new Fx(p, fxNow(mc)));
     }
 

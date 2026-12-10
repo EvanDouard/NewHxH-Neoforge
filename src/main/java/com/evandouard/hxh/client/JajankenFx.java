@@ -73,7 +73,8 @@ final class JajankenFx {
         boolean self = NenFxClient.firstPerson(src);
         float total = Math.max(1f, f.duration - 40f);
         float cg = Mth.clamp(age / total, 0f, 1f);
-        float gate = smooth((age - 12f) / 12f); // le cercle apparaît quand l'aura est déjà partie du corps
+        boolean kick = f.size >= 2.5f; // Kick & Jajanken : l'aura est là tout de suite
+        float gate = kick ? smooth(age / 4f) : smooth((age - 12f) / 12f); // le cercle apparaît quand l'aura est déjà partie du corps
         float height = src.getBbHeight();
         Vec3 at;
         float r;
@@ -311,8 +312,10 @@ final class JajankenFx {
 
     /** Dessine la frappe au point touché : éclat, onde au sol, traits, et en ultime les lignes du creusement. */
     static void strike(NenFxClient.Ctx c, NenFxClient.Fx f, float age) {
-        boolean epic = f.size >= 2f;
-        float ch = Mth.clamp(epic ? f.size - 2f : f.size, 0f, 1f);
+        boolean kick = f.size >= 10f; // Kick & Jajanken : coup de pied (petit) ou poing final, jamais de creusement
+        float sz = kick ? f.size - 10f : f.size;
+        boolean epic = sz >= 2f;
+        float ch = Mth.clamp(epic ? sz - 2f : sz, 0f, 1f);
         float big = epic ? 1.8f : 1f;
         Entity src = entity(f.source);
         Vec3 at = f.at;
@@ -359,7 +362,7 @@ final class JajankenFx {
         // creusement (ultime) : les deux lignes du profil du coin, qui filent devant
         if (epic && src != null) {
             fistAura(mm, glow, at, flatLook(src, 1f), age, ch);
-            wedgeLines(mm, glow, src, ch, age, f.duration);
+            if (!kick) wedgeLines(mm, glow, src, ch, age, f.duration);
         }
     }
 
@@ -391,7 +394,7 @@ final class JajankenFx {
 
     private static long camStart = -1;
     private static int camDur;
-    private static boolean camEpic;
+    private static boolean camEpic, camQuiet;
     private static CameraType savedCamera;
     private static boolean slowOwned;
 
@@ -407,14 +410,16 @@ final class JajankenFx {
         if (mc.level == null || mc.player == null) return;
         Vec3 at = new Vec3(p.x(), p.y(), p.z());
         if (mc.player.position().distanceTo(at) > 24) return;
-        boolean epic = p.size() >= 2f;
-        ImpactFrameClient.trigger(at, epic ? 7 : 3);
+        boolean kick = p.size() >= 10f;
+        boolean epic = (kick ? p.size() - 10f : p.size()) >= 2f;
+        if (!kick || epic) ImpactFrameClient.trigger(at, epic ? 7 : 3);
         impactParticles(mc, at, epic);
+        camQuiet = kick; // la cinématique règle elle-même la caméra : ici seulement l'image d'impact et le ralenti
         camStart = mc.level.getGameTime();
         camEpic = epic;
         camDur = epic ? 22 : 8;
         // celui qui frappe voit la scène de dehors un instant (ultime seulement)
-        if (epic && p.source() == mc.player.getId() && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
+        if (!kick && epic && p.source() == mc.player.getId() && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
             savedCamera = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         }
@@ -471,7 +476,7 @@ final class JajankenFx {
     /** Zoom : le champ de vision se resserre d'un coup sur l'impact, puis revient. */
     private static void onFov(ViewportEvent.ComputeFov event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || camStart < 0) return;
+        if (mc.level == null || camStart < 0 || camQuiet) return;
         float age = mc.level.getGameTime() - camStart + (float) event.getPartialTick();
         float in = camEpic ? 3f : 2f, hold = camEpic ? 9f : 2f, out = camEpic ? 13f : 6f;
         float k = age < in ? smooth(age / in) : age < in + hold ? 1f : 1f - smooth((age - in - hold) / out);
@@ -482,7 +487,7 @@ final class JajankenFx {
     /** Léger roulis qui s'éteint : le coup secoue l'image. */
     private static void onAngles(ViewportEvent.ComputeCameraAngles event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || camStart < 0) return;
+        if (mc.level == null || camStart < 0 || camQuiet) return;
         float age = mc.level.getGameTime() - camStart + (float) event.getPartialTick();
         float decay = Math.max(0f, 1f - age / (camEpic ? 18f : 7f));
         event.setRoll(event.getRoll() + Mth.sin(age * 2.6f) * (camEpic ? 3.5f : 1.2f) * decay);

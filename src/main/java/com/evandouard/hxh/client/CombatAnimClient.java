@@ -211,6 +211,42 @@ public final class CombatAnimClient {
             key(12f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
+    // ---- Kick & Jajanken : coup de pied (bassin, torse, épaules, jambes), retour au sol, puis garde de Jajanken ----
+    /** Jambe armée sur le côté, hanches pivotées, buste en contrepoids. */
+    private static CombatPose kickChambered() {
+        return guard().body(-0.35f, -0.15f).rLeg(-1.3f, 0.8f, 0.5f).lLeg(0.05f, 0f, -0.08f)
+                .rArm(0.3f, 0f, 0.35f).lArm(-1.3f, 0.4f, 0f).move(-0.03f, 0f)
+                .elbows(-0.3f, -1.3f).knees(1.6f, 0.15f);
+    }
+
+    /** Jambe tendue, hanches qui claquent vers l'avant, tout le buste suit. */
+    private static CombatPose kickExtended() {
+        return guard().body(0.65f, -0.22f).roll(-0.1f).rLeg(-1.5f, -0.35f, 0.2f).lLeg(0.1f, 0f, -0.1f)
+                .rArm(0.6f, 0f, 0.5f).lArm(-1.0f, 0.6f, -0.2f).move(-0.02f, 0.12f)
+                .elbows(-0.2f, -1.1f).knees(0.05f, 0.2f);
+    }
+
+    private static final CombatPose.Key[] KICK_JAJANKEN_START = {
+            key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
+            key(4f, kickChambered(), CombatPose.Ease.SMOOTH),
+            key(8f, kickChambered().move(-0.05f, -0.02f), CombatPose.Ease.LINEAR),
+    };
+    private static final CombatPose.Key[] KICK_JAJANKEN_HIT = {
+            key(0f, kickChambered(), CombatPose.Ease.LINEAR),
+            key(2f, kickExtended(), CombatPose.Ease.SNAP),
+            key(6f, kickExtended(), CombatPose.Ease.LINEAR),
+    };
+    private static final CombatPose.Key[] KICK_JAJANKEN_RECOVER = {
+            key(0f, kickExtended(), CombatPose.Ease.LINEAR),
+            key(3f, guard().body(0.2f, -0.08f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.1f, 0f, -0.1f).rArm(0.2f, 0f, 0.2f).lArm(-0.6f, 0.3f, 0f)
+                    .knees(0.4f, 0.3f), CombatPose.Ease.SMOOTH),
+            key(8f, jajanken(), CombatPose.Ease.SMOOTH),
+    };
+    private static final CombatPose.Key[] KICK_JAJANKEN_CHARGE = {
+            key(0f, jajanken(), CombatPose.Ease.LINEAR),
+            key(40f, jajanken(), CombatPose.Ease.LINEAR),
+    };
+
     /** Lancer : le bras se lève derrière l'épaule puis fouette devant, poignet détendu. */
     private static final CombatPose.Key[] THROW = {
             key(0f, guard().weight(0f), CombatPose.Ease.LINEAR),
@@ -470,7 +506,11 @@ public final class CombatAnimClient {
             case CHARGE -> CombatPose.sample(CHARGE, t);
             case CHARGED_PUNCH -> CombatPose.sample(CHARGED, t);
             case JAJANKEN_READY -> CombatPose.sample(JAJANKEN_READY, t);
-            case JAJANKEN_STRIKE -> CombatPose.sample(JAJANKEN_STRIKE, t);
+            case JAJANKEN_STRIKE, KICK_JAJANKEN_PUNCH -> CombatPose.sample(JAJANKEN_STRIKE, t);
+            case KICK_JAJANKEN_START -> CombatPose.sample(KICK_JAJANKEN_START, t);
+            case KICK_JAJANKEN_HIT -> CombatPose.sample(KICK_JAJANKEN_HIT, t);
+            case KICK_JAJANKEN_RECOVER -> CombatPose.sample(KICK_JAJANKEN_RECOVER, t);
+            case KICK_JAJANKEN_CHARGE -> CombatPose.sample(KICK_JAJANKEN_CHARGE, t);
             case KICK -> CombatPose.sample(KICK, t);
             case THROW -> CombatPose.sample(THROW, t);
             case POUNCE -> CombatPose.sample(POUNCE, t);
@@ -507,7 +547,7 @@ public final class CombatAnimClient {
         } else {
             float t = time(p, entity, ageInTicks);
             pose = evaluate(p, entity, t);
-            if ((p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) || (p.anim() == CombatAnim.JAJANKEN_READY && t > 8f)) {
+            if ((p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) || ((p.anim() == CombatAnim.JAJANKEN_READY || p.anim() == CombatAnim.KICK_JAJANKEN_CHARGE) && t > 8f)) {
                 // armé et tendu : le corps tremble sous l'aura contenue
                 pose = pose.copy();
                 pose.twist += Mth.sin(ageInTicks * 2.3f) * 0.02f;
@@ -592,7 +632,7 @@ public final class CombatAnimClient {
         } else {
             float t = entity.level().getGameTime() - p.start() + partialTick;
             pose = evaluate(p, entity, t);
-            if ((p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) || (p.anim() == CombatAnim.JAJANKEN_READY && t > 8f)) {
+            if ((p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) || ((p.anim() == CombatAnim.JAJANKEN_READY || p.anim() == CombatAnim.KICK_JAJANKEN_CHARGE) && t > 8f)) {
                 pose = pose.copy();
                 float age = entity.tickCount + partialTick;
                 pose.twist += Mth.sin(age * 2.3f) * 0.02f;

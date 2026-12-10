@@ -83,6 +83,7 @@ public final class HxHMod {
                     com.evandouard.hxh.hatsu.ThunderHold.tickAll();
                     com.evandouard.hxh.hatsu.HeldStrike.tickAll();
                     com.evandouard.hxh.hatsu.JajankenRock.tickAll();
+                    com.evandouard.hxh.hatsu.KickJajanken.tickAll();
                 });
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,
                 e -> com.evandouard.hxh.combat.Impacts.tickAll());

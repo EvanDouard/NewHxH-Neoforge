@@ -50,6 +50,17 @@ public enum CombatAnim {
     JAJANKEN_READY(400),
     /** Jajanken Pierre (nouvelle version) : le poing part droit devant, fente, puis retour à la garde. */
     JAJANKEN_STRIKE(14),
+    // ---- Kick & Jajanken (Gon adulte) : les cinq temps de la séquence ----
+    /** Préparation : pivot du corps et levée de la jambe. */
+    KICK_JAJANKEN_START(8),
+    /** Extension de la jambe et impact. */
+    KICK_JAJANKEN_HIT(6),
+    /** Retour du pied au sol et passage à la posture de Jajanken. */
+    KICK_JAJANKEN_RECOVER(8),
+    /** Fermeture du poing et concentration. */
+    KICK_JAJANKEN_CHARGE(40),
+    /** Extension du bras et coup final (torse et épaule compris). */
+    KICK_JAJANKEN_PUNCH(14),
     /** Arrête l'animation en cours (frappe ratée). */
     STOP(0);
 

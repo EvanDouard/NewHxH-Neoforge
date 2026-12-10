@@ -95,7 +95,9 @@ public final class NenFx {
         /** Jajanken Pierre (nouvelle version), charge : l'aura quitte le corps pour un petit cercle dans le poing. Taille 1 = classique, 2 = ultime. */
         JAJANKEN_CHARGE,
         /** Jajanken Pierre (nouvelle version), frappe : éclat au point touché, ondes, lignes du creusement. Taille : charge (0-1), +2 pour l'ultime. */
-        JAJANKEN_STRIKE
+        JAJANKEN_STRIKE,
+        /** Kick & Jajanken : étape de la cinématique (taille = numéro d'étape, voir KickJajanken.Stage) ; la caméra du lanceur la suit. */
+        KICK_STAGE
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */

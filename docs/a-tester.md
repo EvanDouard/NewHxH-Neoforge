@@ -672,3 +672,14 @@ Techniques `gon_rock_new` (classique) et `gon_rock_new_epic` (ultime, niveau de 
 - [ ] Coup : l'aura reste serrée autour du poing, courte traînée derrière lui ; ce n'est pas un projectile.
 - [ ] Impact : flash blanc-jaune bosselé, rayons très courts et intenses, onde de choc irrégulière, nombreuses particules (débris du bloc touché, étincelles dorées, poussière).
 - Captures CI : 99zzzzB3a à B3f (rafales vues de face).
+
+## Kick & Jajanken : cinématique de Gon adulte (10 déc., nuit) — `gon_kick_jajanken`
+Une seule attaque d'environ 4,4 s (coup de pied → cible en l'air → charge du Jajanken → poing → chute). Il faut une cible à moins de 4 blocs devant soi, sinon « Aucune cible » et rien ne part. Coût 60, recharge 25 s, niveau de Nen 60.
+- [ ] Coup de pied : pivot, jambe qui monte puis claque ; petit choc (pas de grosse aura) ; la cible est projetée vers le haut.
+- [ ] Caméra A (action, trois quarts) puis B (monte avec la cible) ; coupe nette sur Gon pour C (bas, de côté, qui se rapproche du poing) pendant la charge ; la cible redescend devant lui.
+- [ ] Charge : poing serré, aura dorée compacte, une seule explosion très brève (flash presque blanc, filaments, rayons), puis retour compact.
+- [ ] Poing : torse et épaule suivent ; la cible est touchée physiquement (pas de projectile) ; flash blanc-jaune, rayons courts, onde de choc, particules dorées ; caméra D de côté puis qui file derrière la cible.
+- [ ] Chute : poussière et débris à la collision avec le terrain, la caméra revient normale ; le joueur récupère le contrôle.
+- [ ] Annulation : si Gon meurt ou se déconnecte, la caméra revient et la cible retombe (gravité rétablie).
+- Réglages à ajuster après test : durées (constantes de `KickJajanken`), distances de caméra (`KickJajankenClient`), dégâts (coup de pied 6, poing 60).
+- Limites connues : la caméra ne suit que le lanceur ; les autres joueurs voient les poses et effets sans changement de caméra ; les chunks lointains peuvent être pas encore dessinés quand la cible est projetée loin.
