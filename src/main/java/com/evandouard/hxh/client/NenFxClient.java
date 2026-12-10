@@ -1541,7 +1541,7 @@ public final class NenFxClient {
             // Dans la main, là où on la voit à l'écran (même repère que les chaînes) : toujours devant le bras, même en
             // regardant le sol (avant, point fixe à 6 blocs dans le regard : il passait sous le terrain et disparaissait)
             at = handOnScreen(c, 0.56, -0.32);
-            half *= (epic ? 0.26f : 0.45f) * handScale(c);
+            half *= (epic ? 0.15f : 0.4f) * handScale(c);
         } else {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
@@ -1616,9 +1616,9 @@ public final class NenFxClient {
                 path.add(at.add(Mth.cos(th) * rad, yy, Mth.sin(th) * rad));
             }
             float wMax = r * (0.07f + 0.025f * boost) * grow;
-            int far = AuraOrb3D.mix(HOT, GOLD, 0.4f), near = AuraOrb3D.mix(GOLD, ORANGE, 0.6f);
+            int far = additive ? GOLD : AuraOrb3D.mix(HOT, GOLD, 0.4f), near = additive ? AuraOrb3D.mix(GOLD, ORANGE, 0.7f) : AuraOrb3D.mix(GOLD, ORANGE, 0.6f);
             Mesh3D.tube(mm, glow, path, t -> wMax * (float) Math.pow(Mth.sin(Mth.PI * Math.min(1f, t * 0.92f + 0.04f)), 0.8f) + r * 0.006f,
-                    k % 2 == 0 ? far : near, (0.35f + 0.4f * power) * (additive ? 0.9f : 1.1f), 5, false);
+                    k % 2 == 0 ? far : near, (0.35f + 0.4f * power) * (additive ? 0.5f : 1.1f), 5, false);
         }
 
         // 2. Centre rayonnant à deux couleurs dominantes : cœur jaune-blanc, halo et pointes orange
