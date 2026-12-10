@@ -32,8 +32,8 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
                     .subtract(e.getPosition(pt).add(0, e.getBbHeight() / 2, 0));
             Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
             boolean white = (color & 0xFFFFFF) == 0xFFFFFF;
-            if (white) comet(e, pt, ctx, r * 1.15f, 0xFFD060, age); // ultime : même comète dorée, plus grosse
-            else comet(e, pt, ctx, r, color, age);
+            if (white) fist(e, ctx, r * 1.15f, 0xFFD060, age, true); // ultime : poing d'aura massif, doré
+            else fist(e, ctx, r, color, age, false);
         } else if (e.kind() == NenProjectile.CARD) {
             // Carte à jouer qui tournoie à plat, avec une traînée rose
             pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
@@ -180,6 +180,42 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
         java.util.List<net.minecraft.world.phys.Vec3> tail = new java.util.ArrayList<>();
         for (int sgm = 0; sgm <= 8; sgm++) tail.add(back.scale(r * 4.2f * sgm / 8f));
         Mesh3D.tube(ctx, glow, tail, t -> r * 0.8f * (1f - t), rgb, 0.35f, 8, false, true);
+    }
+
+    /**
+     * Poing d'aura : une masse dense en forme de poing lancé (avant arrondi, arrière effilé), au contour d'aura
+     * dentelé comme l'enveloppe du Ren, avec quelques traits de vitesse très courts. Pas de comète ni de rayons permanents.
+     */
+    private static void fist(NenProjectile e, Mesh3D.Ctx ctx, float r, int color, float age, boolean epic) {
+        net.minecraft.world.phys.Vec3 v = e.position().subtract(new net.minecraft.world.phys.Vec3(e.xo, e.yo, e.zo));
+        if (v.lengthSqr() < 1e-6) v = e.getDeltaMovement();
+        if (v.lengthSqr() < 1e-6) v = net.minecraft.world.phys.Vec3.directionFromRotation(e.getXRot(), e.getYRot());
+        final net.minecraft.world.phys.Vec3 fwd = v.normalize();
+        net.minecraft.world.phys.Vec3 back = fwd.scale(-1);
+        int rgb = color & 0xFFFFFF;
+        int hot = AuraOrb3D.mix(rgb, 0xFFE9A8, 0.55f);
+        VertexConsumer glow = Mesh3D.glow(ctx);
+        // noyau chaud, légèrement allongé vers l'avant
+        Mesh3D.sphere(ctx, glow, net.minecraft.world.phys.Vec3.ZERO, r * 0.55f, hot, 0.8f, 8, 14,
+                d -> 1f + 0.25f * (float) Math.max(0, d.dot(fwd)), false, false);
+        // enveloppe : avant bombé, arrière qui s'effile, contour dentelé
+        Mesh3D.sphere(ctx, glow, net.minecraft.world.phys.Vec3.ZERO, r, rgb, epic ? 0.5f : 0.42f, 14, 24, d -> {
+            float k = (float) d.dot(fwd);
+            float shape = k > 0 ? 1f + 0.18f * k : 1f + 0.35f * k; // arrière effilé
+            float jag = 1f + 0.11f * Mth.sin((float) (Math.atan2(d.z, d.x) * 9 + d.y * 7 - age * 2.2f));
+            return Math.max(0.35f, shape) * jag;
+        }, false, true);
+        // courts traits de vitesse vers l'arrière, autour du poing
+        net.minecraft.world.phys.Vec3[] bs = Mesh3D.basis(back);
+        int n = epic ? 14 : 9;
+        for (int k = 0; k < n; k++) {
+            float ang = k * 6.2832f / n + age * 0.2f;
+            float len = r * (1.6f + 1.4f * ((k * 37) % 10) / 10f) * (epic ? 1.3f : 1f);
+            net.minecraft.world.phys.Vec3 off = bs[0].scale(Mth.cos(ang) * r * 0.7f).add(bs[1].scale(Mth.sin(ang) * r * 0.7f));
+            java.util.List<net.minecraft.world.phys.Vec3> path = new java.util.ArrayList<>();
+            for (int sgm = 0; sgm <= 4; sgm++) path.add(off.scale(1f - 0.5f * sgm / 4f).add(back.scale(len * sgm / 4f)));
+            Mesh3D.tube(ctx, glow, path, t -> r * 0.09f * (1f - t), AuraOrb3D.mix(rgb, 0xFFE9A8, 0.3f), 0.5f, 4, false);
+        }
     }
 
     @Override

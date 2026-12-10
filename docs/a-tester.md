@@ -660,3 +660,7 @@ archéologue, Hunter gourmet (boutique), commissaire-priseur (enchères).
 - Portée **8 blocs pour les deux** (avant : 20), vitesse 1,2 bloc/tick (~0,3 s : rapide mais pas instantané).
 - Classique : petite cuvette (rayon ≤ 1,6) + blocs qui sautent autour ; dégâts de base 4. Ultime : cratère sur tout le rayon d'explosion (jusqu'à 16) ; dégâts de base 10, explosion et traînée ×1,6.
 - GameTest `jajankenClassicMakesASmallDentAndTheUltimateACrater`. À tester en jeu : frapper un mur à 3, 6 et 9 blocs (le 9e ne doit pas être atteint), comparer les deux creux.
+
+## Jajanken : le coup part comme un poing d'aura (10 déc., soir)
+- La comète est remplacée par un **poing d'aura** : masse dense au noyau chaud, avant bombé, arrière effilé, contour dentelé comme l'enveloppe du Ren, quelques traits de vitesse courts (plus nombreux et plus longs pour l'ultime). Plus de longue traînée ni de rayons permanents.
+- À regarder (captures `99zzzz4*` classique, `99zzzz5*` ultime) : le poing se lit-il comme un coup physique ? Pas encore fait : aura qui enveloppe le bras pendant la frappe, ajustement de l'animation du bras.

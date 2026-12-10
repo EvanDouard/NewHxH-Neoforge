@@ -812,7 +812,14 @@ wait 3
 clearchat
 shot 99zzzz2c_classique_charge_1re_fin
 release key.hxh.cast
-wait 40
+wait 1
+clearchat
+shot 99zzzz4a_classique_poing_1re
+camera back
+wait 1
+shot 99zzzz4b_classique_poing_impact_3e
+wait 30
+camera first
 cmd hunter nen refill
 cmd hunter hatsu select gon_rock_epic
 look 0 0
@@ -835,5 +842,11 @@ wait 3
 clearchat
 shot 99zzzz3d_ultime_charge_1re_tardive
 release key.hxh.cast
+camera back
+wait 1
+clearchat
+shot 99zzzz5a_ultime_poing_3e
+wait 1
+shot 99zzzz5b_ultime_poing_impact_3e
 wait 20
 quit
