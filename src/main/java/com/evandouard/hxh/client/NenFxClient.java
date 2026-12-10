@@ -1538,7 +1538,7 @@ public final class NenFxClient {
             at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.3)).add(0, half * 0.5, 0);
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
-        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f);
+        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self);
         if (flash > 0) {
             // Changement de palier : une onde de couleur qui jaillit du poing (pas un flash blanc)
             Mesh3D.Ctx mm = mesh(c);
@@ -1553,9 +1553,10 @@ public final class NenFxClient {
      * de plus en plus. Un noyau chaud et une enveloppe très translucide (jamais une boule blanche opaque), des traînées
      * qui aspirent vers le centre, plus nombreuses et plus vives à mesure que la charge monte.
      */
-    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power, float boost) {
+    private static void gatherAura(Ctx c, Vec3 at, float r, int color, float age, float power, float boost, boolean additive) {
         Mesh3D.Ctx mm = mesh(c);
-        VertexConsumer glow = Mesh3D.glow(mm);
+        // 3e personne : sur un ciel clair, la lumière additive sature en blanc ; on mélange en translucide pour garder l'orange
+        VertexConsumer glow = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
         int rgb = color & 0xFFFFFF;
         float pulse = 1f + 0.08f * Mth.sin(age * 1.3f);
         Mesh3D.sphere(mm, glow, at, r * 0.34f * pulse, AuraOrb3D.mix(rgb, 0xFFD060, 0.3f), 0.45f, 8, 12, null, false, false);
