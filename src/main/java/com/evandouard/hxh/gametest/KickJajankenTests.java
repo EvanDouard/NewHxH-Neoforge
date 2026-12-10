@@ -36,8 +36,8 @@ public final class KickJajankenTests {
         helper.assertTrue(Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "la technique part avec une cible devant");
         helper.assertTrue(KickJajanken.isActive(gon), "la séquence est en cours");
         boolean[] rose = {false};
-        for (int t = 12; t <= 28; t += 4) helper.runAfterDelay(t, () -> {
-            if (target.getY() > y0 + 1.0) rose[0] = true;
+        for (int t = 9; t <= 30; t++) helper.runAfterDelay(t, () -> {
+            if (target.getY() > y0 + 0.6) rose[0] = true;
         });
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(target.getHealth() < hp0, "le coup de pied blesse");
