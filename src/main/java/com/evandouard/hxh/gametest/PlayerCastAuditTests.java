@@ -66,6 +66,7 @@ public final class PlayerCastAuditTests {
                 target.addTag(TAG);
                 var result = "?";
                 try {
+                    if (d.auraMax() < 400) d.setAuraMax(400); // les plus grosses techniques (Kick & Jajanken : 1 400 affichés) dépassent l'aura de base
                     d.setAura(d.auraMax());
                     for (var bar : KitBars.of(kit.id())) d.setKitValue(bar.key(), bar.max());
                     d.setReadyAt(id, 0);

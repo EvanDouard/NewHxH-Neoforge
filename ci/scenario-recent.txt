@@ -919,6 +919,7 @@ shot 99zzzzBa_nouv_ultime_apres_3e
 # --- Kick & Jajanken (une seule technique, version ultime) : coup de pied, montée, charge, chute (caméra sur la cible), poing, projection ---
 cmd kill @e[type=minecraft:villager]
 cmd hunter nen level 60
+cmd hunter stat willpower set 60
 cmd hunter nen refill
 cmd hunter hatsu select gon_kick_jajanken
 cmd summon minecraft:villager ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
