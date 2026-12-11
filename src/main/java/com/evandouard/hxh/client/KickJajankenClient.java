@@ -297,9 +297,17 @@ final class KickJajankenClient {
 
     /** Traits de vitesse : 6 ticks pile au contact, centre vide pour ne pas masquer la collision. */
     private static void onGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
-        if (!active || stage != KickJajanken.Stage.IMPACT) return;
+        if (!active) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (System.getProperty("hxh.ci.scenario") != null) { // diagnostic des captures de la CI : étape et positions à l'écran
+            Entity gg = mc.level.getEntity(casterId), tt = mc.level.getEntity(targetId);
+            String txt = "KJ " + stage + " st=" + (mc.level.getGameTime() - stageStart) + " cam=" + (camPos == null ? "-" : String.format("%.1f,%.1f,%.1f", camPos.x, camPos.y, camPos.z))
+                    + " gon=" + (gg == null ? "-" : String.format("%.1f,%.1f,%.1f", gg.getX(), gg.getY(), gg.getZ()))
+                    + " cible=" + (tt == null ? "-" : String.format("%.1f,%.1f,%.1f", tt.getX(), tt.getY(), tt.getZ()));
+            event.getGuiGraphics().drawString(mc.font, txt, 4, 4, 0xFFFFFF00, true);
+        }
+        if (stage != KickJajanken.Stage.IMPACT) return;
         float st = mc.level.getGameTime() - stageStart + event.getPartialTick().getGameTimeDeltaPartialTick(false);
         if (st < 0 || st > 6) return;
         var g = event.getGuiGraphics();
