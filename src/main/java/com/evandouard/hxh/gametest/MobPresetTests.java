@@ -84,6 +84,31 @@ public class MobPresetTests {
         });
     }
 
+    /** Dummy2 : jamais de marche ni de riposte (même si un but lui est redonné), mais un coup le recule. */
+    @GameTest(template = "empty")
+    public static void movableDummyNeverWalksButIsKnockedBack(GameTestHelper helper) {
+        LivingEntity dummy = spawn(helper, "dummy2", 3);
+        net.minecraft.world.entity.monster.Zombie attacker = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 3);
+        Mob m = (Mob) dummy;
+        m.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(
+                (net.minecraft.world.entity.PathfinderMob) m, 1.0));   // un autre système lui redonne un but
+        m.setTarget(attacker);
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(m.goalSelector.getAvailableGoals().isEmpty(), "Le but redonné est retiré");
+            helper.assertTrue(m.getTarget() == null, "Aucune cible");
+            net.minecraft.world.phys.Vec3 p0 = dummy.position();
+            dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
+            helper.assertTrue(dummy.getDeltaMovement().horizontalDistance() > 0.05, "Le coup le recule");
+            helper.assertTrue(dummy.isAlive(), "Il reste en vie");
+            helper.runAfterDelay(30, () -> {
+                helper.assertTrue(dummy.position().distanceTo(p0) > 0.2, "Il a glissé sous le coup");
+                dummy.discard();
+                attacker.discard();
+                helper.succeed();
+            });
+        });
+    }
+
     @GameTest(template = "empty")
     public static void dummyNeverDiesButKillCommandWorks(GameTestHelper helper) {
         LivingEntity dummy = spawn(helper, "mannequin", 1);

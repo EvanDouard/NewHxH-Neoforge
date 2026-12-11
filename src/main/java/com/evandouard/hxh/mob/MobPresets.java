@@ -41,6 +41,12 @@ public final class MobPresets extends SimpleJsonResourceReloadListener {
             if (e.getEntity() instanceof net.minecraft.world.entity.Mob m && !e.getLevel().isClientSide()
                     && m.getTags().contains(MobPreset.STATIONARY_TAG)) MobPreset.clearGoals(m);
         });
+        // Mobs « immobiles » : même si un autre système leur redonne un but (Nen, riposte…) ou une consigne de marche,
+        // ils ne se déplacent jamais d'eux-mêmes. Seule la physique agit (poussée, recul, chute).
+        bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre.class, e -> {
+            if (e.getEntity() instanceof net.minecraft.world.entity.Mob m && !m.level().isClientSide()
+                    && m.getTags().contains(MobPreset.STATIONARY_TAG)) MobPreset.keepStill(m);
+        });
         // Très forte régénération : 10 % de sa vie par seconde
         bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, e -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.LivingEntity l && !l.level().isClientSide()

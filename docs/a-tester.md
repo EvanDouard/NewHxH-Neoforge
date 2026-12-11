@@ -684,6 +684,12 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - Réglages à ajuster : hauteur (`RISE_HEIGHT`), durées (`FALL_TICKS`, `CHARGE_AT`, `PUNCH_REACH`), distances de caméra (`KickJajankenClient`), dégâts et temps de charge (enregistrement dans `Techniques`).
 - Limites : la caméra ne suit que le lanceur ; les autres joueurs voient poses, effets et la rotation de la cible. Un joueur pris pour cible est repositionné chaque tick par le serveur (non testé en vrai multijoueur).
 
+## Dummy2 : ne bouge jamais seul, mais recule quand on le frappe (11 déc.)
+À chaque tick, `dummy2` (et tout mob « stationary ») n'a ni but, ni cible, ni consigne de marche/saut, même si un autre système lui redonne un but (riposte, Nen). La vitesse acquise (recul, poussée, chute) n'est pas touchée. Il reste un mannequin : il encaisse (dégâts visibles) mais ne meurt pas et se régénère.
+- [ ] `/hunter spawn dummy2` : il ne marche pas, ne se tourne pas vers toi et ne riposte pas, même frappé de nombreuses fois.
+- [ ] Un coup / un Jajanken / un Kick le projette comme un autre mob.
+- [x] CI : `movableDummyNeverWalksButIsKnockedBack`.
+
 ## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
 - **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
 - **Couleurs (classique)** : cœur presque blanc, couche dorée, bords ambrés qui crépitent (petits arcs brisés), étincelles blanches vers le centre. Le flash blanc 1-2 images à la frappe est l'image d'impact existante.

@@ -171,6 +171,20 @@ public record MobPreset(ResourceLocation id, ResourceLocation entity, Map<Stat, 
         mob.getNavigation().stop();
     }
 
+    /**
+     * À chaque tick : aucun but, aucune cible, aucune consigne de marche, de saut ou de nage. La vitesse acquise
+     * (recul d'un coup, poussée) n'est pas touchée : le mob glisse et retombe normalement.
+     */
+    public static void keepStill(Mob mob) {
+        if (!mob.goalSelector.getAvailableGoals().isEmpty() || !mob.targetSelector.getAvailableGoals().isEmpty()) clearGoals(mob);
+        if (mob.getTarget() != null) mob.setTarget(null);
+        mob.setZza(0f);
+        mob.setXxa(0f);
+        mob.setYya(0f);
+        mob.setSpeed(0f);
+        mob.setJumping(false);
+    }
+
     /** Fait apparaître le mob à cette position, regard tourné vers {@code yaw}. */
     @Nullable
     public LivingEntity spawn(ServerLevel level, Vec3 pos, float yaw) {
