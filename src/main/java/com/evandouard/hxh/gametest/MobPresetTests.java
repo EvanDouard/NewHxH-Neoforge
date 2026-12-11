@@ -99,12 +99,20 @@ public class MobPresetTests {
             net.minecraft.world.phys.Vec3 p0 = dummy.position();
             // référence : un husk ordinaire frappé de la même façon (le recul en test dépend du contexte du serveur de test)
             net.minecraft.world.entity.monster.Husk plain = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 5, 1, 3);
+            var seen = new java.util.ArrayList<String>();
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent> spy = ev ->
+                    seen.add(ev.getEntity().getName().getString() + " force=" + ev.getStrength() + " annule=" + ev.isCanceled());
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent.class, spy);
             float hp0 = dummy.getHealth();
             boolean hit = dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
             plain.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
             double kb = dummy.getDeltaMovement().horizontalDistance(), kbPlain = plain.getDeltaMovement().horizontalDistance();
             com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] recul dummy2={} husk ordinaire={} touche={} PV {}->{}", kb, kbPlain, hit, hp0, dummy.getHealth());
             plain.discard();
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
+            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] evenements de recul vus : {} ; resistance dummy2={}", seen,
+                    dummy.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
             helper.assertTrue(kb > 0.05 || kbPlain <= 0.05, "Le coup le recule comme un mob ordinaire (dummy2=" + kb + ", ordinaire=" + kbPlain
                     + ", touché=" + hit + ", PV " + hp0 + "->" + dummy.getHealth() + ")");
             helper.assertTrue(dummy.isAlive(), "Il reste en vie");
