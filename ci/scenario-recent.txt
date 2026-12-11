@@ -916,8 +916,9 @@ shot 99zzzzB9_nouv_ultime_creusement
 camera back
 wait 20
 shot 99zzzzBa_nouv_ultime_apres_3e
-# --- Kick & Jajanken (cinématique) : A action, B projection, C charge, F descente en tournant, E fin de charge, D impact, suivi ---
+# --- Kick & Jajanken (une seule technique, version ultime) : coup de pied, montée, charge, chute (caméra sur la cible), poing, projection ---
 cmd kill @e[type=minecraft:villager]
+cmd hunter nen level 60
 cmd hunter nen refill
 cmd hunter hatsu select gon_kick_jajanken
 cmd summon minecraft:villager ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
@@ -927,14 +928,15 @@ wait 10
 cmd hunter hatsu cast
 wait 3
 clearchat
-shot 99zzzzK01_kick_plan_01
-wait 3
-shot 99zzzzK02_kick_plan_02
-wait 3
-shot 99zzzzK03_kick_plan_03
-wait 3
-shot 99zzzzK04_kick_plan_04
-wait 3
+shot 99zzzzK01_kick_debut_01
+wait 5
+shot 99zzzzK02_kick_debut_02
+wait 5
+shot 99zzzzK03_kick_debut_03
+wait 5
+shot 99zzzzK04_kick_debut_04
+wait 5
+wait 60
 shot 99zzzzK05_kick_plan_05
 wait 3
 shot 99zzzzK06_kick_plan_06
@@ -975,68 +977,38 @@ shot 99zzzzK23_kick_plan_23
 wait 3
 shot 99zzzzK24_kick_plan_24
 wait 3
+shot 99zzzzK25_kick_plan_25
+wait 3
+shot 99zzzzK26_kick_plan_26
+wait 3
+shot 99zzzzK27_kick_plan_27
+wait 3
+shot 99zzzzK28_kick_plan_28
+wait 3
+shot 99zzzzK29_kick_plan_29
+wait 3
+shot 99zzzzK30_kick_plan_30
+wait 3
+shot 99zzzzK31_kick_plan_31
+wait 3
+shot 99zzzzK32_kick_plan_32
+wait 3
+shot 99zzzzK33_kick_plan_33
+wait 3
+shot 99zzzzK34_kick_plan_34
+wait 3
+shot 99zzzzK35_kick_plan_35
+wait 3
+shot 99zzzzK36_kick_plan_36
+wait 3
+wait 40
+shot 99zzzzKy_kick_vol_1
+wait 20
+shot 99zzzzKx_kick_vol_2
 wait 40
 shot 99zzzzKz_kick_retour_camera
-wait 10
-# --- Kick & Jajanken ultime : montée/descente sans palier, creusement du Jajanken ultime, projection rasante, gros cratère ---
-cmd kill @e[type=minecraft:villager]
-cmd hunter nen refill
-cmd hunter hatsu select gon_kick_jajanken_epic
-cmd summon minecraft:villager ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
-look 0 0
-camera first
-wait 10
-cmd hunter hatsu cast
-wait 3
-clearchat
-shot 99zzzzL01_kick_ultime_01
-wait 10
-shot 99zzzzL02_kick_ultime_02
-wait 10
-shot 99zzzzL03_kick_ultime_03
-wait 10
-shot 99zzzzL04_kick_ultime_04
-wait 10
-shot 99zzzzL05_kick_ultime_05
-wait 10
-shot 99zzzzL06_kick_ultime_06
-wait 10
-shot 99zzzzL07_kick_ultime_07
-wait 10
-shot 99zzzzL08_kick_ultime_08
-wait 10
-shot 99zzzzL09_kick_ultime_09
-wait 10
-shot 99zzzzL10_kick_ultime_10
-wait 10
-shot 99zzzzL11_kick_ultime_11
-wait 10
-shot 99zzzzL12_kick_ultime_12
-wait 10
-shot 99zzzzL13_kick_ultime_13
-wait 10
-shot 99zzzzL14_kick_ultime_14
-wait 10
-shot 99zzzzL15_kick_ultime_15
-wait 10
-shot 99zzzzL16_kick_ultime_16
-wait 10
-shot 99zzzzL17_kick_ultime_17
-wait 10
-shot 99zzzzL18_kick_ultime_18
-wait 10
-shot 99zzzzL19_kick_ultime_19
-wait 10
-shot 99zzzzL20_kick_ultime_20
-wait 10
-shot 99zzzzL21_kick_ultime_21
-wait 10
-shot 99zzzzL22_kick_ultime_22
-wait 10
-wait 40
-shot 99zzzzLz_kick_ultime_retour_camera
 camera back
 wait 5
-shot 99zzzzLy_kick_ultime_cratere_3e
+shot 99zzzzKw_kick_cratere_3e
 wait 10
 quit

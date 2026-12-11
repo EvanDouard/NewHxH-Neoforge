@@ -87,12 +87,11 @@ public final class Techniques {
      */
     public static final Technique GON_ROCK_NEW_EPIC = register(new JajankenRock.Tech("gon_rock_new_epic", true, 45, 400, 130, 16f, 80f)).requiresNenLevel(60);
     /**
-     * Kick &amp; Jajanken : Gon adulte donne un coup de pied qui envoie sa cible en l'air, charge son Jajanken, puis la
-     * frappe à pleine puissance pour la projeter contre le terrain. Une seule attaque cinématique (~4,4 s).
+     * Kick &amp; Jajanken : Gon adulte envoie sa cible en l'air d'un coup de pied, charge le Jajanken ultime pendant tout
+     * son temps de charge, puis la frappe quand elle retombe devant lui : elle est projetée très loin en ligne droite et
+     * le décor derrière elle est détruit. Une seule technique (version ultime), cinématique et caméra comprises.
      */
-    public static final Technique GON_KICK_JAJANKEN = register(new KickJajanken.Tech("gon_kick_jajanken", false, 60, 400, 50, 6f, 20f));
-    /** Version ultime : la charge dure le vrai temps du Jajanken ultime, le poing est bien plus puissant. */
-    public static final Technique GON_KICK_JAJANKEN_EPIC = register(new KickJajanken.Tech("gon_kick_jajanken_epic", true, 140, 600, 130, 8f, 80f)).requiresNenLevel(60);
+    public static final Technique GON_KICK_JAJANKEN = register(new KickJajanken.Tech("gon_kick_jajanken", true, 140, 600, 130, 8f, 80f)).requiresNenLevel(60);
     /** Jajanken : Ciseaux. Lame d'aura qui file tout droit (14 blocs) jusqu'à toucher un bloc ou une cible. */
     public static final Technique GON_SCISSORS = register(new Blade("gon_scissors", NenType.TRANSMUTER, 25, 100,
             7f, NenFx.TRANSMUTER)).requiresNenLevel(5);

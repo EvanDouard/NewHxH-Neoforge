@@ -41,7 +41,7 @@ final class KickJajankenClient {
     private static CameraType saved;
     private static Vec3 camPos, lookPos;
     private static boolean snap;
-    private static long lastFrame;
+    private static long lastFrame, lastLog = -1;
     // rotation de la cible pendant la descente (jouée chez tous les clients qui reçoivent l'étape)
     private static int spinId = -1, flyId = -1;
     private static long spinStart;
@@ -166,13 +166,12 @@ final class KickJajankenClient {
                 look[0] = fist;
                 return g.add(side.scale(Mth.lerp(e, 3.2f, 1.7f))).add(dir.scale(Mth.lerp(e, 0.2f, 0.6f))).add(0, Mth.lerp(e, 0.5f, 0.85f), 0);
             }
-            case FALL -> { // F : on ne voit plus Gon, seulement la cible qui retombe en tournoyant, vue d'en bas, de l'autre côté
-                float h = (float) Math.max(6.0, tp.y - g.y);
-                float dist = Math.min(20f, 4f + 0.55f * h);
-                Vec3 landing = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE));
-                // la visée est un peu plus bas que la cible (elle reste dans la moitié haute du cadre) ; Gon est derrière, hors champ
-                look[0] = new Vec3(tp.x, g.y + 0.55 * (tp.y - g.y) + 0.4, tp.z);
-                return landing.add(dir.scale(dist)).add(side.scale(2.0f)).add(0, 0.8f, 0);
+            case FALL -> { // F : on ne voit que la cible qui retombe en tournoyant : la caméra, devant elle, descend avec elle
+                // (toujours à ~9 blocs de la cible, un peu plus bas qu'elle : contre-plongée qui s'aplatit à mesure qu'elle tombe)
+                look[0] = tp;
+                Vec3 flat = new Vec3(tp.x, 0, tp.z);
+                float camY = (float) Math.max(g.y + 1.0, tp.y - 5.0);
+                return new Vec3(flat.x + dir.x * 9.0 + side.x * 2.0, camY, flat.z + dir.z * 9.0 + side.z * 2.0);
             }
             case CHARGE_END -> { // E : plan serré sur le poing jusqu'au coup, qui se resserre encore
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
@@ -208,7 +207,7 @@ final class KickJajankenClient {
         if (dist > 1e-4) {
             HitResult hit = mc.level.clip(new ClipContext(focus, want, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
             if (hit.getType() != HitResult.Type.MISS) {
-                double d = Math.max(0.4, hit.getLocation().distanceTo(focus) - 0.3);
+                double d = Math.max(stage == KickJajanken.Stage.FALL ? 3.5 : 0.4, hit.getLocation().distanceTo(focus) - 0.3);
                 want = focus.add(dirTo.normalize().scale(d));
             }
         }
@@ -221,9 +220,15 @@ final class KickJajankenClient {
             lookPos = look[0];
             snap = false;
         } else {
-            float kf = 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FOLLOW ? 6f : 9f));
+            float kf = 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FOLLOW ? 6f : stage == KickJajanken.Stage.FALL ? 30f : 9f));
             camPos = camPos.lerp(want, kf);
-            lookPos = lookPos.lerp(look[0], 1f - (float) Math.exp(-dt * 12f));
+            lookPos = lookPos.lerp(look[0], 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FALL ? 40f : 12f)));
+        }
+        if (stage == KickJajanken.Stage.FALL && mc.level.getGameTime() % 4 == 0 && mc.level.getGameTime() != lastLog) {
+            lastLog = mc.level.getGameTime();
+            Entity tt = mc.level.getEntity(targetId);
+            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] caméra chute : t={} cible={} pos cible={} caméra={} visée={}", String.format("%.1f", st),
+                    tt == null ? "ABSENTE" : tt.getName().getString(), tt == null ? "-" : tt.position(), camPos, lookPos);
         }
         Camera cam = event.getCamera();
         cam.setPosition(camPos);
@@ -245,8 +250,9 @@ final class KickJajankenClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (flyId >= 0 && event.getEntity().getId() == flyId) { // éjectée : le corps se renverse vers l'arrière tant qu'elle file vite
-            var dm = event.getEntity().getDeltaMovement();
-            float sp = (float) Math.sqrt(dm.x * dm.x + dm.z * dm.z);
+            var en = event.getEntity(); // vitesse lue sur le déplacement réel (la cible est menée par position : sa vitesse propre est nulle)
+            double ddx = en.getX() - en.xo, ddz = en.getZ() - en.zo;
+            float sp = (float) Math.sqrt(ddx * ddx + ddz * ddz);
             if (sp > 0.6f) {
                 float mid = event.getEntity().getBbHeight() * 0.5f;
                 var ps = event.getPoseStack();

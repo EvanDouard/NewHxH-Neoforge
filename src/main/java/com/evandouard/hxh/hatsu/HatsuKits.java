@@ -38,7 +38,7 @@ public final class HatsuKits {
     // ---------- Premier lot jouable ----------
     public static final HatsuKit GON = playable("gon", ENHANCER, List.of(Passives.GON_WILD_INSTINCT),
             Techniques.GON_ROCK, Techniques.GON_SCISSORS, Techniques.GON_PAPER, Techniques.GON_ROCK_EPIC,
-            Techniques.GON_ROCK_NEW, Techniques.GON_ROCK_NEW_EPIC, Techniques.GON_KICK_JAJANKEN, Techniques.GON_KICK_JAJANKEN_EPIC);
+            Techniques.GON_ROCK_NEW, Techniques.GON_ROCK_NEW_EPIC, Techniques.GON_KICK_JAJANKEN);
     public static final HatsuKit KILLUA = playable("killua", TRANSMUTER, List.of(Passives.ZOLDYCK_BODY, Characters.KILLUA_ELECTRIC_BODY),
             Techniques.KILLUA_THUNDERBOLT, Techniques.KILLUA_GODSPEED, Techniques.KILLUA_FASTER,
             Characters.KILLUA_YOYO, Characters.KILLUA_ELECTRIC_FIST, Characters.KILLUA_TASER);

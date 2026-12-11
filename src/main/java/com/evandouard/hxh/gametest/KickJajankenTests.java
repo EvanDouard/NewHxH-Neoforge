@@ -22,15 +22,14 @@ public final class KickJajankenTests {
     public static void kickJajankenIsInGonsKitAndNeedsATarget(GameTestHelper helper) {
         helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_KICK_JAJANKEN.id()), "dans le kit de Gon");
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
-        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_KICK_JAJANKEN_EPIC.id()), "version ultime dans le kit");
-        helper.assertTrue(((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN).chargeTicks() == 50
-                && ((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN_EPIC).chargeTicks() == 130, "charge = vrai temps du Jajanken (classique / ultime)");
+        helper.assertTrue(HatsuKits.GON.techniques().stream().noneMatch(id -> id.endsWith("_epic") && id.contains("kick")), "plus de version « ultime » séparée");
+        helper.assertTrue(((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN).chargeTicks() == 130, "charge = vrai temps du Jajanken ultime");
         helper.assertTrue(!Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "sans cible, la technique ne part pas");
         helper.assertTrue(!KickJajanken.isActive(gon), "et rien ne démarre");
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 260)
+    @GameTest(template = "empty", timeoutTicks = 340)
     public static void kickJajankenKicksUpThenPunchesTheTarget(GameTestHelper helper) {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
         Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
@@ -59,9 +58,10 @@ public final class KickJajankenTests {
         });
         helper.runAfterDelay(48, () -> helper.assertTrue(target.getY() > yMid[0] + 0.05, "elle monte encore (pas de palier immobile en l'air)"));
         double[] yTop = {0};
-        helper.runAfterDelay(53, () -> yTop[0] = target.getY());
-        helper.runAfterDelay(66, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
-        helper.runAfterDelay(235, () -> {
+        // fallStart = 34 + 130 - 30 (descente) : sommet à 134, redescente ensuite
+        helper.runAfterDelay(133, () -> yTop[0] = target.getY());
+        helper.runAfterDelay(150, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
+        helper.runAfterDelay(300, () -> {
             helper.assertTrue(!target.isAlive() || target.getHealth() < hp0 * 0.25f, "le poing final la frappe très fort");
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
             helper.assertTrue(!target.isNoGravity(), "la gravité de la cible est rétablie");
@@ -77,7 +77,7 @@ public final class KickJajankenTests {
         for (int x = 0; x <= 8; x++) for (int y = 1; y <= 4; y++) for (int z = 7; z <= 9; z++)
             helper.setBlock(x, y, z, net.minecraft.world.level.block.Blocks.STONE);
         double z0 = target.getZ();
-        helper.assertTrue(Techniques.GON_KICK_JAJANKEN_EPIC.perform(gon, 1f), "la version ultime part");
+        helper.assertTrue(Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "la version ultime part");
         helper.assertTrue(helper.getBlockState(new net.minecraft.core.BlockPos(4, 2, 8)).is(net.minecraft.world.level.block.Blocks.STONE), "le mur est là au départ");
         helper.runAfterDelay(260, () -> {
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
@@ -97,9 +97,9 @@ public final class KickJajankenTests {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
         Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
         double z0 = target.getZ();
-        helper.assertTrue(Techniques.GON_KICK_JAJANKEN_EPIC.perform(gon, 1f), "la version ultime part");
+        helper.assertTrue(Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "la version ultime part");
         // le contact du poing : l'image d'impact du jeu fige les deux
-        long hitAt = 34 + ((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN_EPIC).chargeTicks() + KickJajanken.PUNCH_REACH;
+        long hitAt = 34 + ((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN).chargeTicks() + KickJajanken.PUNCH_REACH;
         helper.runAfterDelay(hitAt + 1, () -> com.evandouard.hxh.combat.Impacts.land(gon, target,
                 com.evandouard.hxh.combat.Impacts.Tier.DEVASTATING, () -> {}));
         helper.runAfterDelay(hitAt + 20, () -> helper.assertTrue(target.getZ() > z0 + 8 || !target.isAlive(),

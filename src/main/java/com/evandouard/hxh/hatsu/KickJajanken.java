@@ -419,10 +419,10 @@ public final class KickJajanken {
             return;
         }
         if (s.tech.epic) {
-            // ultime : la cible file en rasant le sol (le serveur la mène) ; la gravité revient, l'IA reste coupée jusqu'à la fin
-            target.setNoGravity(s.hadNoGravity);
+            // ultime : le serveur mène la cible position par position (la physique, le recul et les règles de stats ne comptent plus)
             s.flightFrom = target.position();
-            target.setDeltaMovement(s.dir.x * 3.6, -0.03, s.dir.z * 3.6);
+            s.blockedTicks = 0;
+            HxHMod.LOGGER.info("[HxH] Kick & Jajanken : éjection de {} depuis {} vers {}", target.getName().getString(), s.flightFrom, s.dir);
         } else {
             release(s);
             target.setDeltaMovement(s.dir.x * 2.8, 0.45, s.dir.z * 2.8);
@@ -452,45 +452,43 @@ public final class KickJajanken {
 
     /**
      * Version ultime : la cible file droit devant en rasant le sol, comme une météorite qui s'écrase presque à
-     * l'horizontale. Chaque tick, le serveur fixe sa vitesse (qui retombe peu à peu), perce les blocs sur son chemin
-     * (conduit à hauteur du corps) et creuse un sillon sous elle (de plus en plus large, sur 3,5 blocs de profondeur
-     * au plus) ; au bout, un gros cratère.
+     * l'horizontale. Elle est menée position par position (comme pendant la montée et la chute) : ni friction, ni recul
+     * annulé par une règle, ni gel ne peuvent la retenir. Devant elle, le conduit est creusé (blocs détruits à hauteur du
+     * corps, de plus en plus large) ; un obstacle qui résiste l'arrête. Au bout, un gros cratère.
      */
     private static void epicFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity t = s.target;
         long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
         if (Impacts.isFrozen(t)) Impacts.cancelFreeze(t); // jamais figée pendant le vol
         t.fallDistance = 0;
-        double traveled = t.position().subtract(s.flightFrom).dot(s.dir);
-        // un obstacle incassable arrête le vol, mais pas un simple frottement : il faut être bloqué plusieurs ticks de suite
-        s.blockedTicks = t.horizontalCollision ? s.blockedTicks + 1 : 0;
-        boolean blocked = since >= 6 && s.blockedTicks >= 3;
-        if (traveled >= FLIGHT_DISTANCE || blocked || since >= MAX_EPIC_FLIGHT) {
+        Vec3 pos = t.position();
+        double traveled = pos.subtract(s.flightFrom).dot(s.dir);
+        double p = Math.max(0, Math.min(1, traveled / FLIGHT_DISTANCE));
+        double v = 3.6 - 1.8 * p; // elle ralentit en frottant
+        Vec3 step = s.dir.scale(v);
+        if (HxHGameRules.canDestroy(level)) {
+            Vec3 body = pos.add(0, t.getBbHeight() * 0.5, 0);
+            float r = (float) (1.5 + 0.7 * p);
+            for (double d = 0; d <= v + 1.5; d += 1.0) Impacts.crater(level, body.add(s.dir.scale(d)), r, caster);
+        }
+        boolean free = level.noCollision(t, t.getBoundingBox().move(step));
+        s.blockedTicks = free ? 0 : s.blockedTicks + 1;
+        if (since % 3 == 0) {
+            HxHMod.LOGGER.info("[HxH] Kick & Jajanken : vol +{} pos={} parcouru={} libre={} bloqué={}", since, pos, String.format("%.1f", traveled), free, s.blockedTicks);
+        }
+        // un obstacle qui résiste (ou une destruction interdite) arrête le vol ; un obstacle en cours de destruction, non
+        if (traveled >= FLIGHT_DISTANCE || s.blockedTicks >= 5 || since >= MAX_EPIC_FLIGHT) {
             s.crashAt = s.t;
             // gros cratère seulement loin de Gon : jamais sous ses pieds
-            if (HxHGameRules.canDestroy(level) && t.position().distanceTo(caster.position()) > 12) {
-                Vec3 feet = t.position();
-                Impacts.bowl(level, feet, BIG_BOWL, caster);
-                Impacts.crater(level, feet.add(0, t.getBbHeight() * 0.5 + 0.5, 0), BIG_OPEN, caster);
+            if (HxHGameRules.canDestroy(level) && pos.distanceTo(caster.position()) > 12) {
+                Impacts.bowl(level, pos, BIG_BOWL, caster);
+                Impacts.crater(level, pos.add(0, t.getBbHeight() * 0.5 + 0.5, 0), BIG_OPEN, caster);
             }
             crashEffects(level, t, s, 2.5f);
             return;
         }
-        double p = Math.max(0, Math.min(1, traveled / FLIGHT_DISTANCE));
-        double v = 3.6 - 1.8 * p; // elle ralentit en frottant
-        // propulsée, pas enfouie : l'altitude est tenue au niveau du départ (elle vole au-dessus de la tranchée creusée par le poing)
-        double vy = Math.max(-0.5, Math.min(0.4, (s.flightFrom.y - t.getY()) * 0.6));
-        t.setDeltaMovement(s.dir.x * v, vy, s.dir.z * v);
-        t.hurtMarked = true;
-        if (!HxHGameRules.canDestroy(level)) return;
-        Vec3 body = t.position().add(0, t.getBbHeight() * 0.5, 0);
-        float r = (float) (1.5 + 0.7 * p);
-        for (double d = 0; d <= v + 1.5; d += 1.0) {
-            Vec3 c = body.add(s.dir.scale(d));
-            Impacts.crater(level, c, r, caster); // le conduit : tout ce qui est sur le chemin du corps
-        }
-        BlockPos below = t.blockPosition().below();
-        BlockState st = level.getBlockState(below);
+        if (free) holdAt(s, new Vec3(pos.x + step.x, s.flightFrom.y, pos.z + step.z), s.yaw + 180f);
+        BlockState st = level.getBlockState(t.blockPosition().below());
         if (!st.isAir()) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), t.getX(), t.getY() + 0.2, t.getZ(), 14, 0.8, 0.3, 0.8, 0.25);
             level.sendParticles(ParticleTypes.POOF, t.getX(), t.getY() + 0.3, t.getZ(), 3, 0.6, 0.2, 0.6, 0.05);

@@ -673,7 +673,7 @@ Techniques `gon_rock_new` (classique) et `gon_rock_new_epic` (ultime, niveau de 
 - [ ] Impact : flash blanc-jaune bosselé, rayons très courts et intenses, onde de choc irrégulière, nombreuses particules (débris du bloc touché, étincelles dorées, poussière).
 - Captures CI : 99zzzzB3a à B3f (rafales vues de face).
 
-## Kick & Jajanken : cinématique de Gon adulte — `gon_kick_jajanken` (classique) et `gon_kick_jajanken_epic` (ultime) (11 déc.)
+## Kick & Jajanken : cinématique de Gon adulte — une seule technique `gon_kick_jajanken` (12 déc.)
 Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de la version (50 ticks pour la classique, 130 pour l'ultime) et la cible revient devant Gon pile quand elle se termine. Cible à moins de 4 blocs devant soi, sinon « Aucune cible » et rien ne part. Classique : coût 60, recharge 20 s, poing 20 ; ultime : coût 140, recharge 30 s, niveau de Nen 60, poing 80.
 - [ ] Coup de pied : la cible est lancée très haut (jusqu'à 13 blocs, moins sous un plafond) puis reste totalement figée : plus aucune IA ni gravité, elle ne bouge pas d'un pouce et ne peut ni attaquer ni lancer de technique.
 - [ ] Aucune chute pendant la séquence ne crée de crevasse ou ne casse de blocs (ni pour Gon ni pour la cible), ni dans la minute qui suit.
@@ -729,6 +729,14 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 ## Kick & Jajanken ultime : plan de la chute sans Gon (11 déc., nuit)
 - Plan de la descente : la caméra est de l'autre côté de la cible (devant elle, à 4 + 0,55 × hauteur blocs de son point d'arrivée), à hauteur d'homme, visée dans la moitié haute du cadre. Gon est derrière la caméra par rapport à la cible, donc hors champ ; il n'apparaît qu'en bas du cadre, au tout dernier moment.
 - [ ] On ne voit que la cible qui tourne et tombe ; la coupe suivante revient sur Gon qui finit sa charge.
+
+## Kick & Jajanken : une seule technique (version ultime), vol mené par le serveur, caméra de chute (12 déc.)
+- **Une seule technique** : « Kick & Jajanken » = l'ancienne version ultime (charge de 130 ticks, poing ultime, projection rasante, décor détruit, gros cratère). La version classique et la version « sans retenue » séparée n'existent plus (le kit de Gon passe de 12 à 11 techniques, la numérotation du cycle est décalée d'un cran).
+- **Projection** : la cible n'est plus poussée par la physique (friction, règles de recul des mobs à stats, gel d'impact pouvaient la retenir). Le serveur la déplace position par position, comme pendant la montée et la chute : 3,6 puis 1,8 bloc/tick sur ~46 blocs, à altitude constante, en perçant ce qui est devant elle. Un obstacle qui résiste 5 ticks de suite l'arrête.
+- **Caméra de la chute** : refaite relative à la cible : à ~9 blocs devant elle, un peu plus bas, elle descend avec elle (contre-plongée qui s'aplatit), toujours centrée sur la cible, jamais à moins de 3,5 blocs d'elle même si un bloc gêne. Journaux « [HxH] caméra chute » (client) et « [HxH] Kick & Jajanken : vol » (serveur) pour diagnostiquer.
+- [ ] La cible part très loin en ligne droite après l'arrêt sur image (aussi sur le Dummy2 « mobile »).
+- [ ] On voit la cible tomber en tournoyant, de son sommet jusqu'à Gon, sans Gon à l'écran.
+- [ ] Enchaînement : coup de pied, montée, charge, chute, retour sur le poing, impact, projection, décor détruit.
 
 ## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
 - **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
