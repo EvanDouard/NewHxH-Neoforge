@@ -117,6 +117,38 @@ public class MobPresetTests {
         });
     }
 
+    /** Diagnostic : qui, parmi les réglages de dummy2, supprime le recul ? (journal seulement) */
+    @GameTest(template = "empty")
+    public static void diagKnockbackCauses(GameTestHelper helper) {
+        var atk = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var plain = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 3, 1, 1);
+        var tagged = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 5, 1, 1);
+        tagged.addTag(MobPreset.DUMMY_TAG);
+        var statted = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 7, 1, 1);
+        com.evandouard.hxh.stats.HunterStats.setLevel(statted, com.evandouard.hxh.data.Stat.VITALITY, 40);
+        var still = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 9, 1, 1);
+        still.addTag(MobPreset.STATIONARY_TAG);
+        MobPreset.clearGoals(still);
+        var dummy2 = spawn(helper, "dummy2", 11);
+        var mann = spawn(helper, "mannequin", 13);
+        helper.runAfterDelay(3, () -> {
+            var src = helper.getLevel().damageSources().mobAttack(atk);
+            StringBuilder sb = new StringBuilder("[HxH][test] DIAG recul :");
+            for (var e : new LivingEntity[]{plain, tagged, statted, still, dummy2, mann}) {
+                float hp = e.getHealth();
+                e.hurt(src, 2f);
+                sb.append(' ').append(e.getName().getString()).append(e.getTags()).append('=')
+                        .append(String.format("%.2f", e.getDeltaMovement().horizontalDistance())).append("(PV ").append(hp).append("->").append(e.getHealth()).append(')');
+            }
+            var d = (LivingEntity) dummy2;
+            d.setDeltaMovement(0, 0, 0);
+            d.knockback(0.4, 1, 0);
+            sb.append(" | knockback() direct dummy2=").append(String.format("%.2f", d.getDeltaMovement().horizontalDistance()));
+            com.evandouard.hxh.HxHMod.LOGGER.info(sb.toString());
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void dummyNeverDiesButKillCommandWorks(GameTestHelper helper) {
         LivingEntity dummy = spawn(helper, "mannequin", 1);
