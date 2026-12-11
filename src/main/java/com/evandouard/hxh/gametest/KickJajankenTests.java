@@ -47,19 +47,42 @@ public final class KickJajankenTests {
             helper.assertTrue(target.getHealth() < hp0, "le coup de pied blesse");
             helper.assertTrue(rose[0], "le coup de pied envoie la cible vers le haut");
         });
-        // immobilisée : en plein milieu de la charge, la cible est figée, sans IA, et ne peut pas blesser le lanceur
+        // immobilisée : en pleine montée, la cible est tenue (sans IA ni gravité), continue de monter sans palier, et ne peut pas blesser le lanceur
+        double[] yMid = {0};
         helper.runAfterDelay(50, () -> {
             helper.assertTrue(KickJajanken.isHeld(target), "la cible est tenue");
             helper.assertTrue(target.isNoGravity() && target instanceof net.minecraft.world.entity.Mob m && m.isNoAi(), "plus d'IA ni de gravité");
-            double y = target.getY();
-            helper.runAfterDelay(3, () -> helper.assertTrue(Math.abs(target.getY() - y) < 1e-6, "figée tout en haut"));
+            yMid[0] = target.getY();
             float g0 = gon.getHealth();
             gon.hurt(helper.getLevel().damageSources().mobAttack(target), 5f);
             helper.assertTrue(gon.getHealth() == g0, "la cible tenue ne peut pas attaquer");
         });
+        helper.runAfterDelay(55, () -> helper.assertTrue(target.getY() > yMid[0] + 0.05, "elle monte encore (pas de palier immobile en l'air)"));
+        double[] yTop = {0};
+        helper.runAfterDelay(61, () -> yTop[0] = target.getY());
+        helper.runAfterDelay(73, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
         helper.runAfterDelay(235, () -> {
             helper.assertTrue(!target.isAlive() || target.getHealth() < hp0 * 0.25f, "le poing final la frappe très fort");
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
+            helper.assertTrue(!target.isNoGravity(), "la gravité de la cible est rétablie");
+            helper.succeed();
+        });
+    }
+
+    /** Version ultime : même creusement que le Jajanken ultime (le mur sur la trajectoire part), cible projetée loin. */
+    @GameTest(template = "empty", timeoutTicks = 320)
+    public static void unleashedKickCarvesTheWallAndSendsTheTargetFar(GameTestHelper helper) {
+        Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        for (int x = 0; x <= 8; x++) for (int y = 1; y <= 4; y++) for (int z = 7; z <= 9; z++)
+            helper.setBlock(x, y, z, net.minecraft.world.level.block.Blocks.STONE);
+        double z0 = target.getZ();
+        helper.assertTrue(Techniques.GON_KICK_JAJANKEN_EPIC.perform(gon, 1f), "la version ultime part");
+        helper.assertTrue(helper.getBlockState(new net.minecraft.core.BlockPos(4, 2, 8)).is(net.minecraft.world.level.block.Blocks.STONE), "le mur est là au départ");
+        helper.runAfterDelay(260, () -> {
+            helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
+            helper.assertTrue(helper.getBlockState(new net.minecraft.core.BlockPos(4, 2, 8)).isAir(), "le mur sur la trajectoire est creusé");
+            helper.assertTrue(!target.isAlive() || target.getZ() > z0 + 6, "la cible est partie loin (z " + z0 + " -> " + target.getZ() + ")");
             helper.assertTrue(!target.isNoGravity(), "la gravité de la cible est rétablie");
             helper.succeed();
         });

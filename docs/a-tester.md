@@ -690,6 +690,16 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - [ ] Un coup / un Jajanken / un Kick le projette comme un autre mob.
 - [x] CI : `movableDummyNeverWalksButIsKnockedBack`.
 
+## Kick & Jajanken ultime : même creusement que le Jajanken ultime, vol rasant et gros cratère (11 déc.)
+- **Montée/descente** (les deux versions) : la cible monte en ralentissant, sans jamais s'immobiliser en l'air ; son sommet est l'instant où elle commence à redescendre, toujours pile devant Gon à la fin de la charge. Hauteur : 13 blocs (classique), 18 (ultime).
+- **Ultime, au poing** : même creusement que le Jajanken ultime (coin dans le sol et les murs, mêmes lignes du cône côté client).
+- **Ultime, la cible** : elle file droit devant en rasant le sol sur ~46 blocs (vitesse 3,6 → 1,8 b/tick), perce tout ce qui est sur son chemin (conduit qui s'élargit), creuse un sillon sous elle (3,5 blocs de profondeur max) et s'écrase dans un gros cratère (cuvette de 5 blocs + sphère ouverte de 3,2). Rien n'est cassé si la règle de destruction est désactivée (elle s'arrête au premier mur).
+- [ ] Ultime contre une plaine : sillon qui s'enfonce en pente douce, gros cratère à environ 46 blocs.
+- [ ] Ultime contre une colline ou un mur : le chemin est percé, pas de rebond ni de blocage.
+- [ ] Classique : inchangé côté projection (pas de destruction).
+- Non vérifié : joueur pris pour cible (position imposée chaque tick), nombre de blocs cassés par tick sur de gros serveurs.
+- [x] CI : `unleashedKickCarvesTheWallAndSendsTheTargetFar`, montée sans palier dans `kickJajankenKicksUpThenPunchesTheTarget`.
+
 ## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
 - **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
 - **Couleurs (classique)** : cœur presque blanc, couche dorée, bords ambrés qui crépitent (petits arcs brisés), étincelles blanches vers le centre. Le flash blanc 1-2 images à la frappe est l'image d'impact existante.

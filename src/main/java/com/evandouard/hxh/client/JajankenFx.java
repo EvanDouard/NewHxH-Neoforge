@@ -411,7 +411,7 @@ final class JajankenFx {
         // creusement (ultime) : les deux lignes du profil du coin, qui filent devant
         if (epic && src != null) {
             fistAura(mm, glow, at, flatLook(src, 1f), age, ch);
-            if (!kick) wedgeLines(mm, glow, src, at, ch, age, f.duration);
+            wedgeLines(mm, glow, src, at, ch, age, f.duration); // même cône de destruction pour le Jajanken ultime et le Kick & Jajanken ultime
         }
     }
 

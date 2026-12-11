@@ -1,6 +1,8 @@
 package com.evandouard.hxh.hatsu;
 
+import com.evandouard.hxh.HxHGameRules;
 import com.evandouard.hxh.HxHMod;
+import com.evandouard.hxh.combat.Impacts;
 import com.evandouard.hxh.combat.CombatAnim;
 import com.evandouard.hxh.combat.CombatAnimations;
 import com.evandouard.hxh.data.NenType;
@@ -39,9 +41,12 @@ import java.util.WeakHashMap;
  *  t=6/8      extension de la jambe (HIT) ; contact : petit choc, la cible est lancée très haut
  *  t=8…30     la cible monte, entièrement tenue par le serveur (plus aucune IA, aucune action, aucune chute)
  *  t=34       coupe sur Gon : la charge du Jajanken commence, durée = vrai temps de charge de la version
- *  …          la cible reste figée tout en haut ; elle redescend en tournant pour arriver devant Gon pile à la fin de la charge
+ *  …          la cible monte en ralentissant, sans palier : son sommet est l'instant où elle commence à redescendre ;
+ *             elle redescend en tournant pour arriver devant Gon pile à la fin de la charge
  *  fin charge le poing part (PUNCH), contact quelques ticks plus tard : flash, onde de choc, cible projetée au loin
- *  ensuite    la cible file jusqu'au terrain : poussière et débris, puis fin de la cinématique
+ *  ensuite    classique : la cible file jusqu'au terrain (poussière, débris). Ultime : même creusement que le Jajanken
+ *             ultime, et la cible file en rasant le sol sur ~46 blocs en perçant ce qui est sur son chemin, avec un
+ *             sillon qui s'élargit, jusqu'à un gros cratère
  * </pre>
  * Pendant toute la séquence (et un court instant après), le lanceur et la cible n'écrasent ni ne cassent le terrain
  * par une chute, et la cible ne peut ni attaquer ni lancer de technique.
@@ -50,7 +55,7 @@ public final class KickJajanken {
     /** Étapes envoyées au client (taille du {@link NenFx.Kind#KICK_STAGE}). */
     public enum Stage { ACTION, PROJECTION, CHARGE, FALL, CHARGE_END, IMPACT, FOLLOW, END }
 
-    static final int KICK_CONTACT = 8, RISE_TICKS = 22, RECOVER_AT = 26, CHARGE_AT = 34;
+    static final int KICK_CONTACT = 8, RECOVER_AT = 26, CHARGE_AT = 34;
     /** Descente de la cible (ticks), pile avant la fin de la charge. */
     public static final int FALL_TICKS = 22;
     /** Dernier plan de la charge : les ticks avant le coup de poing. */
@@ -59,7 +64,13 @@ public final class KickJajanken {
     static final int PUNCH_REACH = 3;
     static final int MAX_FLIGHT = 50, END_HOLD = 14, GRACE_TICKS = 60;
     public static final double CONTACT_DISTANCE = 2.0;
-    static final double RISE_HEIGHT = 13.0;
+    /** Hauteur du lancer (classique / ultime : la charge de l'ultime est plus longue, la cible monte plus haut). */
+    static final double RISE_HEIGHT = 13.0, RISE_HEIGHT_EPIC = 18.0;
+    /** Version ultime : distance de projection (blocs), durée max du vol (ticks), profondeur max du sillon sous le point de départ. */
+    static final double FLIGHT_DISTANCE = 46.0, MAX_GROOVE = 3.5;
+    static final int MAX_EPIC_FLIGHT = 40;
+    /** Gros cratère final (rayon de la cuvette, de la sphère ouverte au-dessus). */
+    static final float BIG_BOWL = 5.0f, BIG_OPEN = 3.2f;
 
     private static final ResourceLocation ROOT_SPEED = HxHMod.id("kick_jajanken_root_speed");
     private static final ResourceLocation ROOT_JUMP = HxHMod.id("kick_jajanken_root_jump");
@@ -77,6 +88,7 @@ public final class KickJajanken {
         long crashAt = -1;
         boolean hit, held;
         Vec3 hang, apex, contact; // point où la cible est lancée, sommet, point de contact du poing
+        Vec3 flightFrom;          // version ultime : où la projection rasante commence
 
         Seq(LivingEntity caster, Tech tech, LivingEntity target, float power) {
             this.tech = tech;
@@ -317,7 +329,10 @@ public final class KickJajanken {
 
         if (s.held && t > KICK_CONTACT && t < hitAt) controlTarget(caster, s, t);
         if (t == hitAt) punchContact(caster, s, level);
-        if (s.hit && s.crashAt < 0) trackFlight(caster, s, level);
+        if (s.hit && s.crashAt < 0) {
+            if (tech.epic) epicFlight(caster, s, level);
+            else trackFlight(caster, s, level);
+        }
     }
 
     /** Coup de pied : petit choc, dégâts modestes, la cible est saisie et lancée très haut. */
@@ -327,9 +342,10 @@ public final class KickJajanken {
         grab(caster, s);
         s.hang = target.position();
         // sommet : très haut, sans traverser un plafond
-        double top = s.hang.y + RISE_HEIGHT;
+        double rise = s.tech.epic ? RISE_HEIGHT_EPIC : RISE_HEIGHT;
+        double top = s.hang.y + rise;
         var hit = level.clip(new net.minecraft.world.level.ClipContext(s.hang.add(0, target.getBbHeight(), 0),
-                s.hang.add(0, target.getBbHeight() + RISE_HEIGHT, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                s.hang.add(0, target.getBbHeight() + rise, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, target));
         if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) top = Math.max(s.hang.y + 0.8, hit.getLocation().y - target.getBbHeight() - 0.3);
         s.apex = new Vec3(s.hang.x, top, s.hang.z);
@@ -343,15 +359,15 @@ public final class KickJajanken {
     }
 
     /**
-     * Cible entièrement tenue : elle monte très haut (ralentie vers le sommet), reste figée, puis redescend en tournant
-     * pour arriver devant Gon pile à la fin de la charge. Aucune autre force ne s'exerce sur elle.
+     * Cible entièrement tenue : elle monte très haut, ralentie sans jamais s'arrêter (comme un objet lancé), atteint son
+     * sommet à l'instant où la descente commence, puis redescend en tournant pour arriver devant Gon pile à la fin de la
+     * charge. Aucun palier en l'air, aucune autre force ne s'exerce sur elle.
      */
     private static void controlTarget(LivingEntity caster, Seq s, long t) {
-        if (t < KICK_CONTACT + RISE_TICKS) { // montée : vive au départ, ralentie vers le sommet
-            double k = ease3((t - KICK_CONTACT + 1) / (double) RISE_TICKS);
+        if (t < s.fallStart) { // montée : décélération continue, vitesse nulle au sommet
+            double u = (t - KICK_CONTACT + 1) / (double) (s.fallStart - KICK_CONTACT);
+            double k = 1 - (1 - u) * (1 - u);
             holdAt(s, s.hang.lerp(s.apex, k), s.yaw + 180f);
-        } else if (t < s.fallStart) { // figée tout en haut, face à Gon
-            holdAt(s, s.apex, s.yaw + 180f);
         } else { // redescente accélérée, en tournant, jusqu'au point de contact
             double f = (t - s.fallStart + 1) / (double) FALL_TICKS;
             double y = s.apex.y + (s.contact.y - s.apex.y) * f * f;
@@ -368,10 +384,17 @@ public final class KickJajanken {
         LivingEntity target = s.target;
         // le poing touche physiquement : la cible est déjà pile à portée (fin de la descente)
         holdAt(s, s.contact, s.yaw + 180f);
-        release(s);
         Kinds.hurt(caster, target, s.tech.punchDamage * s.power);
-        double speed = s.tech.epic ? 3.6 : 2.8;
-        target.setDeltaMovement(s.dir.x * speed, 0.22, s.dir.z * speed);
+        if (s.tech.epic) {
+            // ultime : même creusement que le Jajanken ultime ; la cible, elle, file en rasant le sol (le serveur la mène)
+            target.setNoGravity(s.hadNoGravity); // la gravité revient, l'IA et les actions restent coupées jusqu'à la fin
+            s.flightFrom = target.position();
+            target.setDeltaMovement(s.dir.x * 3.6, -0.03, s.dir.z * 3.6);
+            if (HxHGameRules.canDestroy(level)) JajankenRock.carve(level, caster, s.dir, 1f);
+        } else {
+            release(s);
+            target.setDeltaMovement(s.dir.x * 2.8, 0.22, s.dir.z * 2.8);
+        }
         target.hurtMarked = true;
         s.hit = true;
         Vec3 at = target.getBoundingBox().getCenter();
@@ -392,16 +415,64 @@ public final class KickJajanken {
         boolean crashed = since >= 3 && (target.horizontalCollision || target.onGround() || target.verticalCollision);
         if (!crashed && since < MAX_FLIGHT) return;
         s.crashAt = s.t;
+        crashEffects(level, target, s, 1f);
+    }
+
+    /**
+     * Version ultime : la cible file droit devant en rasant le sol, comme une météorite qui s'écrase presque à
+     * l'horizontale. Chaque tick, le serveur fixe sa vitesse (qui retombe peu à peu), perce les blocs sur son chemin
+     * (conduit à hauteur du corps) et creuse un sillon sous elle (de plus en plus large, sur 3,5 blocs de profondeur
+     * au plus) ; au bout, un gros cratère.
+     */
+    private static void epicFlight(LivingEntity caster, Seq s, ServerLevel level) {
+        LivingEntity t = s.target;
+        long since = s.t - (s.punchAt + PUNCH_REACH);
+        t.fallDistance = 0;
+        double traveled = t.position().subtract(s.flightFrom).dot(s.dir);
+        boolean blocked = since >= 2 && t.horizontalCollision;
+        if (traveled >= FLIGHT_DISTANCE || blocked || since >= MAX_EPIC_FLIGHT) {
+            s.crashAt = s.t;
+            if (HxHGameRules.canDestroy(level)) {
+                Vec3 feet = t.position();
+                Impacts.bowl(level, feet, BIG_BOWL, caster);
+                Impacts.crater(level, feet.add(0, t.getBbHeight() * 0.5 + 0.5, 0), BIG_OPEN, caster);
+            }
+            crashEffects(level, t, s, 2.5f);
+            return;
+        }
+        double p = Math.max(0, Math.min(1, traveled / FLIGHT_DISTANCE));
+        double v = 3.6 - 1.8 * p; // elle ralentit en frottant
+        t.setDeltaMovement(s.dir.x * v, Math.max(-0.6, Math.min(t.getDeltaMovement().y, -0.03)), s.dir.z * v);
+        t.hurtMarked = true;
+        if (!HxHGameRules.canDestroy(level)) return;
+        Vec3 body = t.position().add(0, t.getBbHeight() * 0.5, 0);
+        float r = (float) (1.5 + 0.7 * p);
+        boolean groove = t.getY() > s.flightFrom.y - MAX_GROOVE;
+        for (double d = 0; d <= v + 1.5; d += 1.0) {
+            Vec3 c = body.add(s.dir.scale(d));
+            Impacts.crater(level, c, r, caster); // le conduit : tout ce qui est sur le chemin du corps
+            if (groove) Impacts.crater(level, c.add(0, -t.getBbHeight() * 0.5 - 0.3, 0), (float) (1.3 + 0.6 * p), caster);
+        }
+        BlockPos below = t.blockPosition().below();
+        BlockState st = level.getBlockState(below);
+        if (!st.isAir()) {
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), t.getX(), t.getY() + 0.2, t.getZ(), 14, 0.8, 0.3, 0.8, 0.25);
+            level.sendParticles(ParticleTypes.POOF, t.getX(), t.getY() + 0.3, t.getZ(), 3, 0.6, 0.2, 0.6, 0.05);
+        }
+    }
+
+    /** Poussière, débris, sons et cloche du point d'écrasement ({@code scale} : 1 = normal, plus = cratère plus gros). */
+    private static void crashEffects(ServerLevel level, LivingEntity target, Seq s, float scale) {
         Vec3 at = target.position().add(0, target.getBbHeight() * 0.4, 0);
         BlockPos pos = BlockPos.containing(target.getX() + s.dir.x * 0.8, target.getY() + target.getBbHeight() * 0.4, target.getZ() + s.dir.z * 0.8);
         BlockState st = level.getBlockState(pos);
         if (st.isAir()) st = level.getBlockState(target.blockPosition().below());
         if (st.isAir()) st = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
         int color = st.getMapColor(level, pos).col;
-        NenFx.send(level, NenFx.Kind.DEBRIS, null, null, at, 60f, 0xFF000000 | color, 30);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, 120, 1.2, 0.8, 1.2, 0.35);
-        level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 50, 1.0, 0.5, 1.0, 0.25);
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 40, 1.4, 0.6, 1.4, 0.15);
+        NenFx.send(level, NenFx.Kind.DEBRIS, null, null, at, 60f * scale, 0xFF000000 | color, 30);
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, (int) (120 * scale), 1.2 * scale, 0.8 * scale, 1.2 * scale, 0.35);
+        level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, (int) (50 * scale), 1.0 * scale, 0.5, 1.0 * scale, 0.25);
+        level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, (int) (40 * scale), 1.4 * scale, 0.6, 1.4 * scale, 0.15);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 2f, 0.6f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1f, 0.5f);
         target.setDeltaMovement(Vec3.ZERO);
