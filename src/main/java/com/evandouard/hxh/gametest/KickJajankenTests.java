@@ -82,7 +82,7 @@ public final class KickJajankenTests {
         helper.runAfterDelay(260, () -> {
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
             helper.assertTrue(helper.getBlockState(new net.minecraft.core.BlockPos(4, 2, 8)).isAir(), "le mur sur la trajectoire est creusé");
-            helper.assertTrue(!target.isAlive() || target.getZ() > z0 + 6, "la cible est partie loin (z " + z0 + " -> " + target.getZ() + ")");
+            helper.assertTrue(!target.isAlive() || target.getZ() > z0 + 12, "la cible est partie loin (z " + z0 + " -> " + target.getZ() + ")");
             helper.assertTrue(!target.isNoGravity(), "la gravité de la cible est rétablie");
             helper.succeed();
         });

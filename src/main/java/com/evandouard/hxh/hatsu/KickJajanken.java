@@ -92,6 +92,7 @@ public final class KickJajanken {
         long crashAt = -1;
         boolean hit, held;
         Vec3 hang, apex, contact; // point où la cible est lancée, sommet, point de contact du poing
+        int blockedTicks;
         Vec3 flightFrom;          // version ultime : où la projection rasante commence
 
         Seq(LivingEntity caster, Tech tech, LivingEntity target, float power) {
@@ -457,10 +458,13 @@ public final class KickJajanken {
         long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
         t.fallDistance = 0;
         double traveled = t.position().subtract(s.flightFrom).dot(s.dir);
-        boolean blocked = since >= 2 && t.horizontalCollision;
+        // un obstacle incassable arrête le vol, mais pas un simple frottement : il faut être bloqué plusieurs ticks de suite
+        s.blockedTicks = t.horizontalCollision ? s.blockedTicks + 1 : 0;
+        boolean blocked = since >= 6 && s.blockedTicks >= 3;
         if (traveled >= FLIGHT_DISTANCE || blocked || since >= MAX_EPIC_FLIGHT) {
             s.crashAt = s.t;
-            if (HxHGameRules.canDestroy(level)) {
+            // gros cratère seulement loin de Gon : jamais sous ses pieds
+            if (HxHGameRules.canDestroy(level) && t.position().distanceTo(caster.position()) > 12) {
                 Vec3 feet = t.position();
                 Impacts.bowl(level, feet, BIG_BOWL, caster);
                 Impacts.crater(level, feet.add(0, t.getBbHeight() * 0.5 + 0.5, 0), BIG_OPEN, caster);
@@ -470,18 +474,16 @@ public final class KickJajanken {
         }
         double p = Math.max(0, Math.min(1, traveled / FLIGHT_DISTANCE));
         double v = 3.6 - 1.8 * p; // elle ralentit en frottant
-        // propulsée, pas enfouie : jamais plus d'un bloc sous son point de départ (le sillon est un frottement, pas un puits)
-        double vy = t.getY() < s.flightFrom.y - MAX_GROOVE ? 0.15 : Math.max(-0.2, Math.min(t.getDeltaMovement().y, 0.05));
+        // propulsée, pas enfouie : l'altitude est tenue au niveau du départ (elle vole au-dessus de la tranchée creusée par le poing)
+        double vy = Math.max(-0.5, Math.min(0.4, (s.flightFrom.y - t.getY()) * 0.6));
         t.setDeltaMovement(s.dir.x * v, vy, s.dir.z * v);
         t.hurtMarked = true;
         if (!HxHGameRules.canDestroy(level)) return;
         Vec3 body = t.position().add(0, t.getBbHeight() * 0.5, 0);
         float r = (float) (1.5 + 0.7 * p);
-        boolean groove = t.getY() > s.flightFrom.y - MAX_GROOVE + 0.3;
         for (double d = 0; d <= v + 1.5; d += 1.0) {
             Vec3 c = body.add(s.dir.scale(d));
             Impacts.crater(level, c, r, caster); // le conduit : tout ce qui est sur le chemin du corps
-            if (groove) Impacts.crater(level, c.add(0, -t.getBbHeight() * 0.5 - 0.3, 0), (float) (1.0 + 0.3 * p), caster);
         }
         BlockPos below = t.blockPosition().below();
         BlockState st = level.getBlockState(below);
