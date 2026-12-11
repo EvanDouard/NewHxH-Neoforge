@@ -133,7 +133,7 @@ public final class JajankenRock {
         if (HOLDING.containsKey(entity)) return;
         HOLDING.put(entity, new Hold(tech, power, entity.level().getGameTime()));
         root(entity, true);
-        CombatAnimations.play(entity, CombatAnim.JAJANKEN_READY);
+        CombatAnimations.play(entity, tech.epic ? CombatAnim.JAJANKEN_READY_EPIC : CombatAnim.JAJANKEN_READY);
         if (entity.level() instanceof ServerLevel level) {
             NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, entity, null, entity.position(), tech.epic ? 2f : 1f, tech.epic ? 0xFFFFFFFF : NenFx.ENHANCER,
                     tech.chargeTicks + 40);
@@ -235,7 +235,7 @@ public final class JajankenRock {
     public static void strike(LivingEntity caster, Tech t, float power, float charge) {
         if (!(caster.level() instanceof ServerLevel level)) return;
         Vec3 d = flatLook(caster);
-        CombatAnimations.play(caster, CombatAnim.JAJANKEN_STRIKE);
+        CombatAnimations.play(caster, t.epic ? CombatAnim.JAJANKEN_STRIKE_EPIC : CombatAnim.JAJANKEN_STRIKE);
         float dmg = damage(t, charge) * power;
         AABB box = caster.getBoundingBox().expandTowards(d.scale(REACH)).inflate(0.55, 0.2, 0.55);
         Vec3 impact = caster.position().add(d.scale(REACH)).add(0, caster.getBbHeight() * 0.55, 0);

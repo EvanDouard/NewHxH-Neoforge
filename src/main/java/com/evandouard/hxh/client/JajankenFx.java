@@ -79,14 +79,17 @@ final class JajankenFx {
         Vec3 at;
         float r;
         if (self) {
-            at = NenFxClient.handOnScreen(c, 0.36, -0.27);
+            // ancré dans le coin du poing, petit : la cible (le centre de l'écran) reste lisible juste avant la frappe
+            at = NenFxClient.handOnScreen(c, 0.42, -0.31);
             float hs = NenFxClient.handScale(c);
-            r = (epic ? 0.025f + 0.11f * (float) Math.pow(cg, 1.4) : 0.022f + 0.035f * cg) * hs * gate;
+            r = (epic ? 0.02f + 0.07f * (float) Math.pow(cg, 1.4) : 0.02f + 0.028f * cg) * hs * gate;
         } else {
             at = fistPoint(src, c.pt);
             float body = Math.max(0.8f, height / 1.8f);
             r = (epic ? 0.07f + 0.5f * (float) Math.pow(cg, 1.5) : 0.06f + 0.1f * cg) * body * gate;
         }
+        // le coup part : tout se resserre d'un coup sur le poing (avant l'éclat de la frappe)
+        r *= 1f - 0.5f * smooth((age - (total - 3f)) / 3f);
         Mesh3D.Ctx mm = NenFxClient.mesh(c);
         if (epic) {
             // ultime : masse irrégulière + rafales d'aura très brèves (rien de lisse, rien de permanent)
@@ -98,25 +101,33 @@ final class JajankenFx {
             }
             return;
         }
-        float white = 0f;
-        int coreRgb = epic ? 0xFFFFFF : mix(0xFFE9A8, 0xFFFFFF, 0.3f * cg);
-        int haloRgb = epic ? mix(0xFFB020, 0xFFFFFF, white) : mix(0xFF8A10, 0xFFC040, cg);
-        float pulse = 1f + (epic ? 0.07f : 0.04f) * Mth.sin(age * (epic ? 2.4f : 1.5f));
+        int coreRgb = mix(0xFFF6C8, 0xFFFFFF, 0.4f + 0.4f * cg);   // cœur : presque blanc, jaune très pâle
+        int midRgb = mix(0xFFD24A, 0xFFE680, cg);                  // couche dorée
+        int haloRgb = mix(0xFF8A10, 0xFFA830, cg);                 // bords ambrés / orangés
+        float pulse = 1f + 0.04f * Mth.sin(age * 1.5f);
         // 1) tout ce qui brille (additif) d'abord : on ne reprend pas un tampon après en avoir demandé un autre
         VertexConsumer glow = Mesh3D.glow(mm);
         if (!self && age < 38f) absorb(mm, glow, src, at, age, haloRgb);
         if (gate > 0.01f && r > 0.002f) {
-            Mesh3D.sphere(mm, glow, at, r * 0.55f * pulse, coreRgb, 0.85f, 8, 14, null, false, false);
-            if (self || epic) Mesh3D.sphere(mm, glow, at, r * pulse, haloRgb, epic ? 0.3f + 0.3f * white : 0.4f, 12, 20, null, false, true);
-            // le cercle : un anneau fin qui fait face à la caméra
+            Mesh3D.sphere(mm, glow, at, r * 0.5f * pulse, coreRgb, 0.95f, 8, 14, null, false, false);
+            Mesh3D.sphere(mm, glow, at, r * 0.78f * pulse, midRgb, 0.5f, 10, 16, null, false, false);
+            Mesh3D.sphere(mm, glow, at, r * pulse, haloRgb, 0.4f, 12, 20, null, false, true);
             Vec3 axis = c.cam.subtract(at);
             ring(mm, glow, at, axis, r * 1.65f * pulse, r * 0.055f, mix(haloRgb, 0xFFFFFF, 0.35f), 0.7f * gate);
-            if (epic && cg > 0.6f) ring(mm, glow, at, axis, r * (2.1f + 0.25f * Mth.sin(age * 0.9f)), r * 0.035f, 0xFFFFFF, 0.5f * smooth((cg - 0.6f) / 0.4f));
-            sparks(mm, glow, at, r, age, epic ? 12 : 6, haloRgb, gate);
+            // anneaux concentriques qui convergent vers le poing, dans le plan du coup (face à l'écran en vue subjective)
+            Vec3 ringAxis = self ? axis : flatLook(src, c.pt);
+            for (int k = 0; k < 3; k++) {
+                float cyc = age * 0.07f + k / 3f;
+                float ph = cyc - (float) Math.floor(cyc);
+                float rad = r * (1.0f + 3.4f * (1f - ph) * (1f - ph));
+                ring(mm, glow, at, ringAxis, rad, r * (0.03f + 0.03f * ph), mix(midRgb, 0xFFFFFF, 0.5f * ph), 0.8f * Mth.sin(Mth.PI * ph) * gate);
+            }
+            crackle(mm, glow, at, r, age, 7, haloRgb, gate);
+            sparks(mm, glow, at, r, age, 8, 0xFFFFFF, gate); // étincelles presque blanches vers le centre
         }
         // 2) puis l'enveloppe translucide de la version classique en vue extérieure (tampon neuf)
         if (!self && !epic && gate > 0.01f && r > 0.002f) {
-            Mesh3D.sphere(mm, Mesh3D.solid(mm), at, r * pulse, haloRgb, 0.38f, 12, 20, null, false, true);
+            Mesh3D.sphere(mm, Mesh3D.solid(mm), at, r * pulse, haloRgb, 0.3f, 12, 20, null, false, true);
         }
     }
 
@@ -148,7 +159,7 @@ final class JajankenFx {
         float seg = length / (pts - 1);
         path.add(p);
         for (int i = 1; i < pts; i++) {
-            d = d.add(randDir(seed * 7 + i).scale(0.55f)).normalize();
+            d = d.add(randDir(seed * 7 + i).scale(1.1f)).normalize(); // virages secs : arcs brisés, anguleux
             p = p.add(d.scale(seg));
             path.add(p);
         }
@@ -196,6 +207,19 @@ final class JajankenFx {
         Mesh3D.sphere(mm, glow, at, R * 0.8f, 0xFF8A1A, 0.4f * vis, 8, 14, lumpy(0.22f, age * 1.2f, seed + 3), false, false);
         Mesh3D.sphere(mm, glow, at, R, 0xFFC040, 0.34f * vis, 10, 16, lumpy(0.3f, age * 0.8f, seed + 7), false, true);
         if (flash > 0.01f) Mesh3D.sphere(mm, glow, at, R * (0.9f + 0.45f * flash), 0xFFFFFF, 0.8f * flash, 8, 14, lumpy(0.2f, age * 2f, seed + 1), false, false);
+
+        // juste avant l'explosion finale : des arcs brisés convergent vers le centre
+        float cv = (age - (total - 28f)) / 16f;
+        if (cv > 0f && cv < 1f && age < total - 12f) {
+            float e = easeOut(cv);
+            for (int k = 0; k < 14; k++) {
+                Vec3 dir = randDir(k + 500 + (int) (age * 0.3f) * 3);
+                Vec3 a = at.add(dir.scale(R * (4.8f - 3.6f * e)));
+                Vec3 m = a.add(dir.scale(-R * 0.9f)).add(randDir(k + 520).scale(R * 0.35f));
+                Vec3 z = m.add(dir.scale(-R * 0.9f)).add(randDir(k + 540).scale(R * -0.3f));
+                Mesh3D.tube(mm, glow, List.of(a, m, z), R * 0.05f, R * 0.01f, k % 2 == 0 ? 0xFFFFFF : 0xFFD060, 0.85f * Mth.sin(Mth.PI * cv), 4, false);
+            }
+        }
 
         // traînées internes qui tournent autour du poing
         for (int k = 0; k < 7; k++) {
@@ -255,6 +279,25 @@ final class JajankenFx {
             Vec3 a = at.add(off);
             Mesh3D.tube(mm, glow, List.of(a, a.subtract(look.scale(tl * 0.5f)).add(off.scale(0.5f)), a.subtract(look.scale(tl))),
                     R * 0.22f, R * 0.01f, k == 0 ? 0xFFFFFF : 0xFFC040, 0.7f * fade, 4, false);
+        }
+    }
+
+    /** Petits arcs anguleux (lignes brisées) qui crépitent à la surface de l'aura et changent toutes les 2 images. */
+    private static void crackle(Mesh3D.Ctx mm, VertexConsumer vc, Vec3 at, float r, float age, int n, int rgb, float gate) {
+        int frame = (int) (age * 0.5f);
+        for (int k = 0; k < n; k++) {
+            int sd = frame * 31 + k * 17;
+            Vec3 dir = randDir(sd);
+            Vec3 p = at.add(dir.scale(r * 0.9f));
+            List<Vec3> path = new ArrayList<>();
+            path.add(p);
+            Vec3 d = dir;
+            for (int i = 1; i <= 3; i++) {
+                d = d.add(randDir(sd * 5 + i).scale(1.2f)).normalize();
+                p = p.add(d.scale(r * (0.25f + 0.3f * h(sd + i))));
+                path.add(p);
+            }
+            Mesh3D.tube(mm, vc, path, r * 0.04f, r * 0.008f, k % 3 == 0 ? 0xFFFFFF : mix(rgb, 0xFFE060, 0.4f), 0.8f * gate, 4, false);
         }
     }
 
@@ -346,6 +389,12 @@ final class JajankenFx {
                 Mesh3D.tube(mm, glow, List.of(a, e), wd, 0.004f, col, 0.9f * sf, 4, false);
             }
         }
+        // onde frontale nette : un cercle qui s'ouvre face au coup, depuis le point d'impact
+        if (src != null && !kick) {
+            float we = Mth.clamp(age / 5f, 0f, 1f);
+            float wr = (0.3f + (1.6f + 1.6f * ch) * big) * (1f - (1f - we) * (1f - we));
+            ring(mm, glow, at, flatLook(src, 1f), wr, 0.06f * big * (1f - we * 0.7f), epic ? 0xFFFFFF : 0xFFE9A8, 0.9f * (1f - we));
+        }
         // onde au sol
         float t = Mth.clamp(age / (f.duration * 0.8f), 0f, 1f);
         if (t < 1f) {
@@ -362,28 +411,40 @@ final class JajankenFx {
         // creusement (ultime) : les deux lignes du profil du coin, qui filent devant
         if (epic && src != null) {
             fistAura(mm, glow, at, flatLook(src, 1f), age, ch);
-            if (!kick) wedgeLines(mm, glow, src, ch, age, f.duration);
+            if (!kick) wedgeLines(mm, glow, src, at, ch, age, f.duration);
         }
     }
 
-    /** Les deux lignes du croquis : le sol qui plonge, et l'arc au-dessus. */
-    private static void wedgeLines(Mesh3D.Ctx mm, VertexConsumer glow, Entity src, float ch, float age, int duration) {
+    /**
+     * Cône de destruction : quatre arêtes irrégulières qui partent du point d'impact précis et s'évasent peu à peu
+     * (haut, bas, gauche, droite), au rythme de la frappe.
+     */
+    private static void wedgeLines(Mesh3D.Ctx mm, VertexConsumer glow, Entity src, Vec3 at, float ch, float age, int duration) {
         Vec3 d = flatLook(src, 1f);
-        Vec3 origin = new Vec3(src.getX() + d.x * 2.0, src.getY(), src.getZ() + d.z * 2.0);
+        Vec3 right = NenFxClient.horizontalRight(src, 1f);
         float length = 14f + 10f * ch;
-        float visible = Math.min(length, age * 3f);
+        float visible = Math.min(length, age * 3.2f);
         float fade = 1f - Mth.clamp((age - 8f) / Math.max(1f, duration - 8f), 0f, 1f);
         if (visible < 0.5f || fade <= 0.01f) return;
-        List<Vec3> low = new ArrayList<>(), high = new ArrayList<>();
-        int steps = Math.max(2, (int) (visible / 0.75f));
-        for (int i = 0; i <= steps; i++) {
-            float s = visible * i / steps;
-            Vec3 p = origin.add(d.scale(s));
-            low.add(new Vec3(p.x, src.getY() - (1.0f + 0.4f * s), p.z));
-            high.add(new Vec3(p.x, src.getY() + (1.5f + 0.3f * s), p.z));
+        int steps = Math.max(3, (int) (visible / 0.7f));
+        for (int edge = 0; edge < 4; edge++) {
+            List<Vec3> path = new ArrayList<>();
+            for (int i = 0; i <= steps; i++) {
+                float s = visible * i / steps;
+                float spread = 0.12f + 0.3f * s;                       // part d'un point, puis s'évase
+                float jag = 1f + 0.22f * Mth.sin(s * 2.7f + edge * 1.9f) + 0.12f * Mth.sin(s * 6.1f + edge); // bords irréguliers
+                float off = spread * jag * (edge == 1 ? 1.15f : 1f);
+                Vec3 p = at.add(d.scale(s));
+                switch (edge) {
+                    case 0 -> p = p.add(0, off, 0);
+                    case 1 -> p = p.add(0, -off, 0);
+                    case 2 -> p = p.add(right.scale(off));
+                    default -> p = p.add(right.scale(-off));
+                }
+                path.add(p);
+            }
+            Mesh3D.tube(mm, glow, path, t -> 0.08f * (0.3f + 0.7f * t), edge < 2 ? 0xFFFFFF : 0xFFE9A8, (edge < 2 ? 0.5f : 0.35f) * fade, 5, false);
         }
-        Mesh3D.tube(mm, glow, low, t -> 0.09f * (0.4f + 0.6f * t), 0xFFFFFF, 0.5f * fade, 5, false);
-        Mesh3D.tube(mm, glow, high, t -> 0.07f * (0.4f + 0.6f * t), 0xFFE9A8, 0.4f * fade, 5, false);
     }
 
     private static int mix(int a, int b, float k) {

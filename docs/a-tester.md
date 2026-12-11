@@ -684,6 +684,16 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - Réglages à ajuster : hauteur (`RISE_HEIGHT`), durées (`FALL_TICKS`, `CHARGE_AT`, `PUNCH_REACH`), distances de caméra (`KickJajankenClient`), dégâts et temps de charge (enregistrement dans `Techniques`).
 - Limites : la caméra ne suit que le lanceur ; les autres joueurs voient poses, effets et la rotation de la cible. Un joueur pris pour cible est repositionné chaque tick par le serveur (non testé en vrai multijoueur).
 
+## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
+- **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
+- **Couleurs (classique)** : cœur presque blanc, couche dorée, bords ambrés qui crépitent (petits arcs brisés), étincelles blanches vers le centre. Le flash blanc 1-2 images à la frappe est l'image d'impact existante.
+- **1re personne** : sphère plus petite et ancrée dans le coin du poing (la cible reste lisible), tout se resserre sur le poing dans les 3 derniers ticks de charge.
+- **Formes** : classique = anneaux concentriques qui convergent vers le poing + onde frontale nette face au coup ; ultime = arcs plus brisés/anguleux qui convergent vers le centre juste avant l'éclat final, et cône de destruction à 4 arêtes irrégulières qui part du point d'impact et s'évase.
+- [ ] Classique en 3e personne : anneaux qui convergent, corps penché, onde frontale au contact.
+- [ ] Ultime en 3e personne : garde nettement plus basse que la classique, arcs convergents avant l'éclat, cône qui part bien de la cible.
+- [ ] 1re personne : la cible n'est plus cachée par la sphère juste avant la frappe.
+- Limites : bras invisible en 1re personne toujours non résolu ; débris en vraies entités (blocs projetés) non faits, ce sont des particules de blocs.
+
 ## Coup de pied fort : la cible qui retombe ne creuse plus de puits (11 déc.)
 Avant : après un Kick fort, la cible lancée loin puis retombant creusait un puits sans fond (le tunnel continuait vers le bas) et faisait en plus un cratère de chute. Maintenant : le tunnel ne vaut que pour une course à peu près horizontale (il s'arrête dès que la cible pique vers le bas), et une cible projetée n'a qu'un seul effet au sol (cuvette d'écrasement ou trou de mur), jamais le cratère de chute par-dessus.
 - [ ] Kick fort vers le haut / à plat sur une grande plaine : la cible retombe loin et fait une seule cuvette, pas de puits.
