@@ -104,6 +104,8 @@ public class MobPresetTests {
                     seen.add(ev.getEntity().getName().getString() + " force=" + ev.getStrength() + " annule=" + ev.isCanceled());
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
                     net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent.class, spy);
+            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] avant le coup : dummy2 invulnerableTime={} hurtTime={} PV={}/{} ; ordinaire invulnerableTime={}",
+                    dummy.invulnerableTime, dummy.hurtTime, dummy.getHealth(), dummy.getMaxHealth(), plain.invulnerableTime);
             float hp0 = dummy.getHealth();
             boolean hit = dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
             plain.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
