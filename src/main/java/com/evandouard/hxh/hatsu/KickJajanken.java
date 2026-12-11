@@ -63,7 +63,7 @@ public final class KickJajanken {
     /** Le poing touche quelques ticks après le début de l'animation (bras tendu). */
     static final int PUNCH_REACH = 3;
     /** Arrêt sur image au contact du poing : la cible reste figée dans le poing avant d'être éjectée. */
-    static final int HITSTOP = 4;
+    public static final int HITSTOP = 4;
     /** Traînée de fumée et d'étincelles derrière la cible éjectée. */
     static final int TRAIL_TICKS = 20;
     static final int MAX_FLIGHT = 50, END_HOLD = 14, GRACE_TICKS = 60;
