@@ -47,6 +47,15 @@ public final class MobPresets extends SimpleJsonResourceReloadListener {
             if (e.getEntity() instanceof net.minecraft.world.entity.Mob m && !m.level().isClientSide()
                     && m.getTags().contains(MobPreset.STATIONARY_TAG)) MobPreset.keepStill(m);
         });
+        // Mobs « immobiles » : le recul d'un coup doit toujours agir (la règle « pas de dégâts, pas de recul » des mobs à stats
+        // ne s'applique pas à eux : un coup très amorti les pousse quand même). Passe en dernier pour avoir le dernier mot.
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent.class, e -> {
+            if (e.isCanceled() && !e.getEntity().level().isClientSide() && e.getEntity().getTags().contains(MobPreset.STATIONARY_TAG)) {
+                HxHMod.LOGGER.info("[HxH] recul d'un mob immobile annulé par une règle : rétabli");
+                e.setCanceled(false);
+            }
+        });
         // Très forte régénération : 10 % de sa vie par seconde
         bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, e -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.LivingEntity l && !l.level().isClientSide()
