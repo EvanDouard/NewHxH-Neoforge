@@ -41,6 +41,8 @@ public final class FallImpact {
         if (e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)) {
             event.setDamageMultiplier(event.getDamageMultiplier() * damageFactor(HunterStats.get(e).level(Stat.WILLPOWER)));
         }
+        // Projetée par un coup (tunnel, mur, cuvette d'écrasement) : l'effet de projection fait déjà le sol, pas de second cratère
+        if (Impacts.fallCraterSuppressed(e)) return;
         impact(level, e, distance);
     }
 

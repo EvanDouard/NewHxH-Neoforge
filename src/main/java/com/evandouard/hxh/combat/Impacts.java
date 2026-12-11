@@ -157,12 +157,45 @@ public final class Impacts {
         return (float) (TUNNEL_RADIUS + TUNNEL_FUNNEL * funnel);
     }
 
+    /** Pente (composante verticale de la direction) au-delà de laquelle la cible ne creuse plus de tunnel : elle tombe. */
+    public static final double TUNNEL_MAX_DOWN = -0.5;
+
+    /**
+     * Le tunnel est un effet de projection horizontale : une cible qui retombe (vitesse très inclinée vers le bas) ne
+     * perce plus rien devant elle. Sinon elle creuserait un puits sans fin sous elle, en plus du cratère d'atterrissage.
+     */
+    public static boolean canTunnel(Vec3 velocity) {
+        double sp = velocity.length();
+        return sp >= 0.4 && velocity.y / sp > TUNNEL_MAX_DOWN;
+    }
+
+    /** Entités qui viennent de s'écraser par un effet de projection (cuvette, chambre du tunnel) : pas de second cratère de chute. */
+    private static final java.util.Map<LivingEntity, Long> LANDED = new java.util.WeakHashMap<>();
+    public static final int LANDED_GRACE_TICKS = 40;
+
+    private static void markLanded(LivingEntity t) {
+        LANDED.put(t, t.level().getGameTime() + LANDED_GRACE_TICKS);
+    }
+
+    /** Vrai si la chute de {@code e} est déjà prise en charge par une projection (surveillée ou déjà écrasée) : la chute ne creuse pas. */
+    public static boolean fallCraterSuppressed(LivingEntity e) {
+        long now = e.level().getGameTime();
+        Long until = LANDED.get(e);
+        if (until != null) {
+            if (now <= until) return true;
+            LANDED.remove(e);
+        }
+        for (Flying f : FLYING) if (f.target == e && f.until >= now) return true;
+        for (Flying f : PENDING) if (f.target == e) return true;
+        return false;
+    }
+
     /** Perce le chemin que la cible va prendre ce tick. Renvoie le nombre de blocs cassés. */
     private static void tunnelStep(ServerLevel level, Flying f) {
         LivingEntity t = f.target;
         Vec3 v = t.getDeltaMovement();
         double sp = v.length();
-        if (sp < 0.4) { f.tunnel = 0; return; } // freinée : la course est finie
+        if (!canTunnel(v)) { f.tunnel = 0; return; } // freinée, ou en train de retomber : la course est finie
         Vec3 dir = v.scale(1 / sp);
         Vec3 from = t.getBoundingBox().getCenter();
         double reach = sp + 1.2;
@@ -466,6 +499,7 @@ public final class Impacts {
 
     /** La cible s'écrase au sol après avoir été projetée vers le bas : éclats, onde de choc, cuvette (règle hxhNenDestruction). */
     public static void floorHit(ServerLevel level, LivingEntity t, double speed) {
+        markLanded(t);
         BlockPos ground = groundUnder(level, t);
         Vec3 surface = new Vec3(t.getX(), ground.getY() + 1.0, t.getZ());
         float r = floorRadius(speed);
@@ -484,6 +518,7 @@ public final class Impacts {
      * d'impact, onde de choc, son d'explosion sourd, et dégâts de choc.
      */
     public static void wallHit(ServerLevel level, LivingEntity t, Vec3 dir, float radius) {
+        markLanded(t);
         Vec3 at = t.getBoundingBox().getCenter().add(dir.scale(0.6));
         BlockPos wall = BlockPos.containing(t.getBoundingBox().getCenter().add(dir.scale(1.0)));
         BlockState s = level.getBlockState(wall);

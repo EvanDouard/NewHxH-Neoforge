@@ -118,4 +118,23 @@ public final class ImpactTests {
         helper.assertTrue(!level.getBlockState(helper.absolutePos(new net.minecraft.core.BlockPos(7, 2, 4))).isAir(), "Le bord du fond reste (forme ronde, pas une boîte)");
         helper.succeed();
     }
+
+    /** Une cible qui retombe ne creuse pas de puits : le tunnel du coup de pied ne vaut que pour une course à peu près horizontale. */
+    @net.minecraft.gametest.framework.GameTest(template = "empty")
+    public static void fallingKickTargetDoesNotDigAShaft(net.minecraft.gametest.framework.GameTestHelper helper) {
+        var up = new net.minecraft.world.phys.Vec3(0.2, 1.5, 0);
+        var flat = new net.minecraft.world.phys.Vec3(3.0, 0.2, 0);
+        var diving = new net.minecraft.world.phys.Vec3(0.5, -2.5, 0);
+        var slow = new net.minecraft.world.phys.Vec3(0.1, 0.0, 0);
+        helper.assertTrue(Impacts.canTunnel(flat), "course horizontale : tunnel possible");
+        helper.assertTrue(Impacts.canTunnel(up), "montée : pas de blocage");
+        helper.assertTrue(!Impacts.canTunnel(diving), "chute en piqué : plus de tunnel");
+        helper.assertTrue(!Impacts.canTunnel(slow), "freinée : plus de tunnel");
+        // une cible projetée est surveillée : sa chute ne refait pas de cratère par-dessus
+        var husk = husk(helper, 2, true);
+        helper.assertTrue(!Impacts.fallCraterSuppressed(husk), "avant projection : la chute creuse normalement");
+        Impacts.watchWallHits(husk, Impacts.KICK_DIG_RADIUS, Impacts.KICK_DIGS, Impacts.KICK_WATCH_TICKS);
+        helper.assertTrue(Impacts.fallCraterSuppressed(husk), "projetée : la projection fait le sol, pas la chute");
+        helper.succeed();
+    }
 }

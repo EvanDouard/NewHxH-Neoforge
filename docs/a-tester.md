@@ -684,6 +684,13 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - Réglages à ajuster : hauteur (`RISE_HEIGHT`), durées (`FALL_TICKS`, `CHARGE_AT`, `PUNCH_REACH`), distances de caméra (`KickJajankenClient`), dégâts et temps de charge (enregistrement dans `Techniques`).
 - Limites : la caméra ne suit que le lanceur ; les autres joueurs voient poses, effets et la rotation de la cible. Un joueur pris pour cible est repositionné chaque tick par le serveur (non testé en vrai multijoueur).
 
+## Coup de pied fort : la cible qui retombe ne creuse plus de puits (11 déc.)
+Avant : après un Kick fort, la cible lancée loin puis retombant creusait un puits sans fond (le tunnel continuait vers le bas) et faisait en plus un cratère de chute. Maintenant : le tunnel ne vaut que pour une course à peu près horizontale (il s'arrête dès que la cible pique vers le bas), et une cible projetée n'a qu'un seul effet au sol (cuvette d'écrasement ou trou de mur), jamais le cratère de chute par-dessus.
+- [ ] Kick fort vers le haut / à plat sur une grande plaine : la cible retombe loin et fait une seule cuvette, pas de puits.
+- [ ] Kick fort contre une montagne : le tunnel horizontal se perce toujours.
+- [ ] Une chute normale de très haut (sans coup) creuse toujours son cratère.
+- [x] CI : `fallingKickTargetDoesNotDigAShaft`.
+
 ## Mannequin mobile : `/hunter spawn dummy2` (11 déc.)
 Comme le mannequin d'entraînement (encaisse sans mourir, se soigne vite, accroupi + clic droit pour le ranger) mais sans IA coupée : il ne bouge jamais de lui-même (aucun but, ne vise ni n'attaque), et il est poussé par les coups, la gravité et les projections. Aucune résistance au recul.
 - [ ] `/hunter spawn dummy2` : il apparaît, reste immobile.
