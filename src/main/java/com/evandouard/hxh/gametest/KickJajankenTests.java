@@ -49,7 +49,7 @@ public final class KickJajankenTests {
         });
         // immobilisée : en pleine montée, la cible est tenue (sans IA ni gravité), continue de monter sans palier, et ne peut pas blesser le lanceur
         double[] yMid = {0};
-        helper.runAfterDelay(50, () -> {
+        helper.runAfterDelay(40, () -> {
             helper.assertTrue(KickJajanken.isHeld(target), "la cible est tenue");
             helper.assertTrue(target.isNoGravity() && target instanceof net.minecraft.world.entity.Mob m && m.isNoAi(), "plus d'IA ni de gravité");
             yMid[0] = target.getY();
@@ -57,10 +57,10 @@ public final class KickJajankenTests {
             gon.hurt(helper.getLevel().damageSources().mobAttack(target), 5f);
             helper.assertTrue(gon.getHealth() == g0, "la cible tenue ne peut pas attaquer");
         });
-        helper.runAfterDelay(55, () -> helper.assertTrue(target.getY() > yMid[0] + 0.05, "elle monte encore (pas de palier immobile en l'air)"));
+        helper.runAfterDelay(48, () -> helper.assertTrue(target.getY() > yMid[0] + 0.05, "elle monte encore (pas de palier immobile en l'air)"));
         double[] yTop = {0};
-        helper.runAfterDelay(57, () -> yTop[0] = target.getY());
-        helper.runAfterDelay(70, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
+        helper.runAfterDelay(53, () -> yTop[0] = target.getY());
+        helper.runAfterDelay(66, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
         helper.runAfterDelay(235, () -> {
             helper.assertTrue(!target.isAlive() || target.getHealth() < hp0 * 0.25f, "le poing final la frappe très fort");
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");

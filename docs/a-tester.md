@@ -711,6 +711,15 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - Non appliqué : charge ramenée à 45 ticks (reste le vrai temps du Jajanken : 50 classique, 130 ultime), ralentissement de Gon (il est déjà planté), orbe (déjà refait).
 - Non vérifié : fumée d'étincelles « dorées » faite avec l'effet de cire (WAX_ON), à juger à l'écran.
 
+## Kick & Jajanken : caméra sur la chute + aura moins envahissante (11 déc., d'après ta vidéo)
+- Constat sur la vidéo : pendant la charge (5 s en unleashed) on ne voit que Gon ; la cible n'apparaît qu'un instant en haut du cadre, et la coupe sur elle est trop près (bras de Gon énorme au premier plan). De grosses bulles blanches translucides enveloppaient Gon à chaque éclat de la charge.
+- Montée : contre-plongée depuis le sol, la caméra recule au fil de la montée.
+- Descente (1,5 s) : plan large à 6 + 0,7 × hauteur blocs de côté (≈ 18 blocs en unleashed), à hauteur d'homme, visée entre la cible et Gon : on voit toute la hauteur de la chute, la cible tombe vers Gon en bas du cadre. FOV +8 %.
+- Aura de charge : les éclats gonflent l'orbe de +80 % au lieu de +170 %, et la bulle blanche est plus petite et nettement plus transparente.
+- [ ] La cible reste dans le cadre de son sommet jusqu'au contact (ajuster la distance sinon).
+- [ ] Plus de bulle blanche qui masque Gon pendant la charge.
+- Non traité : la charge reste longue (130 ticks) avec seulement Gon à l'écran ; une coupe supplémentaire sur la cible en plein milieu est possible.
+
 ## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
 - **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
 - **Couleurs (classique)** : cœur presque blanc, couche dorée, bords ambrés qui crépitent (petits arcs brisés), étincelles blanches vers le centre. Le flash blanc 1-2 images à la frappe est l'image d'impact existante.

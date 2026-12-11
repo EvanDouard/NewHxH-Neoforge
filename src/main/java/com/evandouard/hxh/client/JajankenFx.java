@@ -197,7 +197,7 @@ final class JajankenFx {
             flash = smooth(u / 0.12f) * (1f - smooth((u - 0.4f) / 0.18f));
         }
         float vis = 0.45f + 0.55f * smooth(cg * 3f); // au début le poing reste identifiable
-        float S = 1f + inten * 1.7f * grow;
+        float S = 1f + inten * 0.8f * grow; // l'éclat gonfle l'orbe sans jamais envelopper Gon
         float R = r * S;
         int seed = n * 11;
 
@@ -206,7 +206,7 @@ final class JajankenFx {
         Mesh3D.sphere(mm, glow, at, R * 0.5f, coreRgb, (0.5f + 0.4f * flash) * vis + 0.1f * flash, 8, 14, lumpy(0.12f, age, seed), false, false);
         Mesh3D.sphere(mm, glow, at, R * 0.8f, 0xFF8A1A, 0.4f * vis, 8, 14, lumpy(0.22f, age * 1.2f, seed + 3), false, false);
         Mesh3D.sphere(mm, glow, at, R, 0xFFC040, 0.34f * vis, 10, 16, lumpy(0.3f, age * 0.8f, seed + 7), false, true);
-        if (flash > 0.01f) Mesh3D.sphere(mm, glow, at, R * (0.9f + 0.45f * flash), 0xFFFFFF, 0.8f * flash, 8, 14, lumpy(0.2f, age * 2f, seed + 1), false, false);
+        if (flash > 0.01f) Mesh3D.sphere(mm, glow, at, R * (0.9f + 0.2f * flash), 0xFFFFFF, 0.45f * flash, 8, 14, lumpy(0.2f, age * 2f, seed + 1), false, false);
 
         // juste avant l'explosion finale : des arcs brisés convergent vers le centre
         float cv = (age - (total - 28f)) / 16f;

@@ -57,7 +57,7 @@ public final class KickJajanken {
 
     static final int KICK_CONTACT = 8, RECOVER_AT = 26, CHARGE_AT = 34;
     /** Descente de la cible (ticks), pile avant la fin de la charge. */
-    public static final int FALL_TICKS = 26; // plan de coupe sur la cible en apesanteur : ~1,3 s
+    public static final int FALL_TICKS = 30; // plan de coupe sur la cible en apesanteur : 1,5 s
     /** Dernier plan de la charge : les ticks avant le coup de poing. */
     public static final int CHARGE_END_TICKS = 10;
     /** Le poing touche quelques ticks après le début de l'animation (bras tendu). */

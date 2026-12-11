@@ -20,9 +20,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * ({@link KickJajanken.Stage}) ; la caméra se cale dessus en suivant les vraies positions de Gon et de la cible :
  * <ol>
  *   <li>A, action : Gon et sa cible de trois quarts pendant le coup de pied ;</li>
- *   <li>B, projection : la caméra monte avec la cible, très haut ;</li>
+ *   <li>B, projection : contre-plongée depuis le sol qui recule, la cible monte dans le ciel ;</li>
  *   <li>C, charge : coupe sur Gon, cadrage bas et de côté, qui se rapproche du poing ;</li>
- *   <li>F, descente : plan bas sur la cible qui retombe en tournant sur elle-même (la rotation est jouée pour tout le monde) ;</li>
+ *   <li>F, descente : plan large de loin qui montre toute la hauteur de la chute, la cible retombe en tournant (rotation jouée pour tout le monde) ;</li>
  *   <li>E, fin de charge : plan serré sur le poing, jusqu'au coup ;</li>
  *   <li>D, impact : vue de côté sur le contact, puis G : la caméra file derrière la cible propulsée au loin.</li>
  * </ol>
@@ -154,9 +154,10 @@ final class KickJajankenClient {
                 look[0] = mid;
                 return mid.add(side.scale(4.6f * Mth.cos(a))).add(dir.scale(-3.2f * Mth.sin(a))).add(0, 1.0, 0);
             }
-            case PROJECTION -> { // B : la caméra monte avec la cible, en retrait
+            case PROJECTION -> { // B : contre-plongée depuis le sol, qui recule peu à peu pour suivre la cible dans le ciel
                 look[0] = tp;
-                return tp.add(side.scale(4.6f)).add(dir.scale(-3.2f)).add(0, -0.5f + Math.min(2.2f, 0.12f * st), 0);
+                float back = 5.0f + 0.5f * Math.min(st, 16f);
+                return g.add(side.scale(back)).add(dir.scale(-2.0f)).add(0, 1.2f, 0);
             }
             case CHARGE -> { // C : bas, de côté, qui se rapproche du poing
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
@@ -165,10 +166,13 @@ final class KickJajankenClient {
                 look[0] = fist;
                 return g.add(side.scale(Mth.lerp(e, 3.2f, 1.7f))).add(dir.scale(Mth.lerp(e, 0.2f, 0.6f))).add(0, Mth.lerp(e, 0.5f, 0.85f), 0);
             }
-            case FALL -> { // F : plan bas, de côté, sur la cible qui retombe en tournant
-                look[0] = tp;
-                Vec3 ground = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE));
-                return ground.add(side.scale(5.2f)).add(dir.scale(-1.8f)).add(0, 0.9f, 0);
+            case FALL -> { // F : plan large depuis le sol, loin de côté : on voit toute la hauteur de la chute, Gon en bas du cadre
+                float h = (float) Math.max(6.0, tp.y - g.y);
+                float dist = Math.min(22f, 6f + 0.7f * h);
+                Vec3 ground = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE * 0.5));
+                // la visée reste sur la cible mais descend vers Gon pour garder les deux dans le champ
+                look[0] = tp.lerp(g.add(0, 1.3, 0), 0.3);
+                return ground.add(side.scale(dist)).add(dir.scale(-2.0f)).add(0, 1.4f, 0);
             }
             case CHARGE_END -> { // E : plan serré sur le poing jusqu'au coup, qui se resserre encore
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
@@ -279,6 +283,7 @@ final class KickJajankenClient {
                 if (st < KickJajanken.HITSTOP + 1) yield Mth.lerp(Mth.clamp(st / 2f, 0f, 1f), 0.85f, open);
                 yield Mth.lerp(Mth.clamp((st - KickJajanken.HITSTOP - 1) / 8f, 0f, 1f), open, 1f);
             }
+            case FALL -> 1.08f; // un peu plus large pour embrasser la chute
             default -> 1f;
         };
         event.setFOV(event.getFOV() * k);
