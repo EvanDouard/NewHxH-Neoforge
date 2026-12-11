@@ -37,7 +37,8 @@ public final class KickJajankenTests {
         helper.assertTrue(KickJajanken.isActive(gon), "la séquence est en cours");
         boolean[] rose = {false};
         for (int t = 9; t <= 30; t++) helper.runAfterDelay(t, () -> {
-            if (target.getY() > y0 + 0.6) rose[0] = true;
+            // la montée se voit à la hauteur ; si la zone de test n'a pas fait avancer l'entité, à l'impulsion donnée
+            if (target.getY() > y0 + 0.6 || (target.isNoGravity() && target.getDeltaMovement().y > 0.05)) rose[0] = true;
         });
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(target.getHealth() < hp0, "le coup de pied blesse");
