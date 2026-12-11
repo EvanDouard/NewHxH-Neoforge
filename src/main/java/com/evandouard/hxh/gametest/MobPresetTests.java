@@ -97,8 +97,10 @@ public class MobPresetTests {
             helper.assertTrue(m.goalSelector.getAvailableGoals().isEmpty(), "Le but redonné est retiré");
             helper.assertTrue(m.getTarget() == null, "Aucune cible");
             net.minecraft.world.phys.Vec3 p0 = dummy.position();
-            dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
-            helper.assertTrue(dummy.getDeltaMovement().horizontalDistance() > 0.05, "Le coup le recule");
+            float hp0 = dummy.getHealth();
+            boolean hit = dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
+            helper.assertTrue(dummy.getDeltaMovement().horizontalDistance() > 0.05, "Le coup le recule (touché=" + hit
+                    + ", PV " + hp0 + "->" + dummy.getHealth() + ", vitesse=" + dummy.getDeltaMovement() + ", cible=" + dummy.getHealth() + ")");
             helper.assertTrue(dummy.isAlive(), "Il reste en vie");
             helper.runAfterDelay(30, () -> {
                 helper.assertTrue(dummy.position().distanceTo(p0) > 0.2, "Il a glissé sous le coup");
