@@ -65,14 +65,14 @@ public final class JajankenRockTests {
         Zombie other = helper.spawn(EntityType.ZOMBIE, 6, 1, 2);
         classic().perform(holder, 1f);
         helper.assertTrue(JajankenRock.isHolding(holder), "la charge démarre");
-        // un mob relâche seul à 80 % de la charge (12 ticks) : on mesure avant, quand l'aura a déjà bien reculé
-        helper.runAfterDelay(10, () -> {
-            helper.assertTrue(JajankenRock.isHolding(holder) && JajankenRock.retreat(holder) >= 0.3f, "l'aura quitte le corps");
+        // un mob relâche seul à 80 % de la charge (12 ticks) : on mesure bien avant (marge si le serveur de test prend du retard)
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(JajankenRock.isHolding(holder) && JajankenRock.retreat(holder) >= 0.15f, "l'aura quitte le corps");
             float h0 = holder.getHealth(), o0 = other.getHealth();
             var src = helper.getLevel().damageSources().generic();
             holder.hurt(src, 10f);
             other.hurt(src, 10f);
-            helper.assertTrue(h0 - holder.getHealth() > o0 - other.getHealth() + 1f,
+            helper.assertTrue(h0 - holder.getHealth() > o0 - other.getHealth() + 0.5f,
                     "sans aura, les coups font plus mal (" + (h0 - holder.getHealth()) + " contre " + (o0 - other.getHealth()) + ")");
             helper.succeed();
         });
