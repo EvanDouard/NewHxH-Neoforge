@@ -411,7 +411,10 @@ public final class KickJajanken {
     /** Fin du hitstop : la cible est éjectée (vitesse posée directement, hurt() seul serait écrasé par la friction). */
     private static void launch(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
-        if (!target.isAlive()) return;
+        if (!target.isAlive()) { // morte pendant le hitstop : rien à éjecter, la séquence se termine
+            s.crashAt = s.t;
+            return;
+        }
         if (s.tech.epic) {
             // ultime : la cible file en rasant le sol (le serveur la mène) ; la gravité revient, l'IA reste coupée jusqu'à la fin
             target.setNoGravity(s.hadNoGravity);
