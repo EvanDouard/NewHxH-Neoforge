@@ -61,8 +61,9 @@ public final class JajankenRockTests {
 
     @GameTest(template = "empty")
     public static void chargingJajankenRockLowersProtection(GameTestHelper helper) {
-        Zombie holder = helper.spawn(EntityType.ZOMBIE, 2, 1, 2);
-        Zombie other = helper.spawn(EntityType.ZOMBIE, 6, 1, 2);
+        // des husks : un zombie brûle au soleil, et les dégâts de feu interrompent la charge au hasard
+        var holder = helper.spawn(EntityType.HUSK, 2, 1, 2);
+        var other = helper.spawn(EntityType.HUSK, 6, 1, 2);
         classic().perform(holder, 1f);
         helper.assertTrue(JajankenRock.isHolding(holder), "la charge démarre");
         // un mob relâche seul à 80 % de la charge (12 ticks) : on mesure bien avant (marge si le serveur de test prend du retard)
