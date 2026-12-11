@@ -693,7 +693,7 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 ## Kick & Jajanken ultime : même creusement que le Jajanken ultime, vol rasant et gros cratère (11 déc.)
 - **Montée/descente** (les deux versions) : la cible monte en ralentissant, sans jamais s'immobiliser en l'air ; son sommet est l'instant où elle commence à redescendre, toujours pile devant Gon à la fin de la charge. Hauteur : 13 blocs (classique), 18 (ultime).
 - **Ultime, au poing** : même creusement que le Jajanken ultime (coin dans le sol et les murs, mêmes lignes du cône côté client).
-- **Ultime, la cible** : elle file droit devant en rasant le sol sur ~46 blocs (vitesse 3,6 → 1,8 b/tick), perce tout ce qui est sur son chemin (conduit qui s'élargit), creuse un sillon sous elle (3,5 blocs de profondeur max) et s'écrase dans un gros cratère (cuvette de 5 blocs + sphère ouverte de 3,2). Rien n'est cassé si la règle de destruction est désactivée (elle s'arrête au premier mur).
+- **Ultime, la cible** : elle file droit devant en rasant le sol sur ~46 blocs (vitesse 3,6 → 1,8 b/tick), perce tout ce qui est sur son chemin (conduit qui s'élargit), creuse un sillon sous elle (1 bloc de profondeur max : la cible est propulsée, pas enfouie) et s'écrase dans un gros cratère (cuvette de 5 blocs + sphère ouverte de 3,2). Rien n'est cassé si la règle de destruction est désactivée (elle s'arrête au premier mur).
 - [ ] Ultime contre une plaine : sillon qui s'enfonce en pente douce, gros cratère à environ 46 blocs.
 - [ ] Ultime contre une colline ou un mur : le chemin est percé, pas de rebond ni de blocage.
 - [ ] Classique : inchangé côté projection (pas de destruction).

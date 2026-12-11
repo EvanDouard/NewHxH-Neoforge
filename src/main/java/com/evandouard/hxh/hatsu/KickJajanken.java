@@ -71,7 +71,7 @@ public final class KickJajanken {
     /** Hauteur du lancer (classique / ultime : la charge de l'ultime est plus longue, la cible monte plus haut). */
     static final double RISE_HEIGHT = 13.0, RISE_HEIGHT_EPIC = 18.0;
     /** Version ultime : distance de projection (blocs), durée max du vol (ticks), profondeur max du sillon sous le point de départ. */
-    static final double FLIGHT_DISTANCE = 46.0, MAX_GROOVE = 3.5;
+    static final double FLIGHT_DISTANCE = 46.0, MAX_GROOVE = 1.0;
     static final int MAX_EPIC_FLIGHT = 40;
     /** Gros cratère final (rayon de la cuvette, de la sphère ouverte au-dessus). */
     static final float BIG_BOWL = 5.0f, BIG_OPEN = 3.2f;
@@ -470,16 +470,18 @@ public final class KickJajanken {
         }
         double p = Math.max(0, Math.min(1, traveled / FLIGHT_DISTANCE));
         double v = 3.6 - 1.8 * p; // elle ralentit en frottant
-        t.setDeltaMovement(s.dir.x * v, Math.max(-0.6, Math.min(t.getDeltaMovement().y, -0.03)), s.dir.z * v);
+        // propulsée, pas enfouie : jamais plus d'un bloc sous son point de départ (le sillon est un frottement, pas un puits)
+        double vy = t.getY() < s.flightFrom.y - MAX_GROOVE ? 0.15 : Math.max(-0.2, Math.min(t.getDeltaMovement().y, 0.05));
+        t.setDeltaMovement(s.dir.x * v, vy, s.dir.z * v);
         t.hurtMarked = true;
         if (!HxHGameRules.canDestroy(level)) return;
         Vec3 body = t.position().add(0, t.getBbHeight() * 0.5, 0);
         float r = (float) (1.5 + 0.7 * p);
-        boolean groove = t.getY() > s.flightFrom.y - MAX_GROOVE;
+        boolean groove = t.getY() > s.flightFrom.y - MAX_GROOVE + 0.3;
         for (double d = 0; d <= v + 1.5; d += 1.0) {
             Vec3 c = body.add(s.dir.scale(d));
             Impacts.crater(level, c, r, caster); // le conduit : tout ce qui est sur le chemin du corps
-            if (groove) Impacts.crater(level, c.add(0, -t.getBbHeight() * 0.5 - 0.3, 0), (float) (1.3 + 0.6 * p), caster);
+            if (groove) Impacts.crater(level, c.add(0, -t.getBbHeight() * 0.5 - 0.3, 0), (float) (1.0 + 0.3 * p), caster);
         }
         BlockPos below = t.blockPosition().below();
         BlockState st = level.getBlockState(below);
