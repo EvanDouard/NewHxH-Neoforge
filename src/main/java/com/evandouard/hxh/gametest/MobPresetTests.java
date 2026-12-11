@@ -88,42 +88,25 @@ public class MobPresetTests {
     @GameTest(template = "empty")
     public static void movableDummyNeverWalksButIsKnockedBack(GameTestHelper helper) {
         LivingEntity dummy = spawn(helper, "dummy2", 3);
-        net.minecraft.world.entity.monster.Zombie attacker = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 3);
+        // l'agresseur est inerte et loin : il ne doit pas mordre le dummy avant le coup (le délai d'invulnérabilité couperait le recul)
+        net.minecraft.world.entity.monster.Zombie attacker = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 0, 1, 6);
+        attacker.setNoAi(true);
         Mob m = (Mob) dummy;
         m.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(
                 (net.minecraft.world.entity.PathfinderMob) m, 1.0));   // un autre système lui redonne un but
         m.setTarget(attacker);
-        helper.runAfterDelay(4, () -> {
+        helper.runAfterDelay(25, () -> {
             helper.assertTrue(m.goalSelector.getAvailableGoals().isEmpty(), "Le but redonné est retiré");
             helper.assertTrue(m.getTarget() == null, "Aucune cible");
-            net.minecraft.world.phys.Vec3 p0 = dummy.position();
-            // référence : un husk ordinaire frappé de la même façon (le recul en test dépend du contexte du serveur de test)
-            net.minecraft.world.entity.monster.Husk plain = helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 5, 1, 3);
-            var seen = new java.util.ArrayList<String>();
-            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent> spy = ev ->
-                    seen.add(ev.getEntity().getName().getString() + " force=" + ev.getStrength() + " annule=" + ev.isCanceled());
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
-                    net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent.class, spy);
-            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] avant le coup : dummy2 invulnerableTime={} hurtTime={} PV={}/{} ; ordinaire invulnerableTime={}",
-                    dummy.invulnerableTime, dummy.hurtTime, dummy.getHealth(), dummy.getMaxHealth(), plain.invulnerableTime);
-            float hp0 = dummy.getHealth();
+            helper.assertTrue(dummy.invulnerableTime == 0, "Pas de délai d'invulnérabilité avant le coup (" + dummy.invulnerableTime + ")");
+            double kbBefore = dummy.getDeltaMovement().horizontalDistance();
             boolean hit = dummy.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
-            plain.hurt(helper.getLevel().damageSources().mobAttack(attacker), 2f);
-            double kb = dummy.getDeltaMovement().horizontalDistance(), kbPlain = plain.getDeltaMovement().horizontalDistance();
-            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] recul dummy2={} husk ordinaire={} touche={} PV {}->{}", kb, kbPlain, hit, hp0, dummy.getHealth());
-            plain.discard();
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
-            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH][test] evenements de recul vus : {} ; resistance dummy2={}", seen,
-                    dummy.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
-            helper.assertTrue(kb > 0.05 || kbPlain <= 0.05, "Le coup le recule comme un mob ordinaire (dummy2=" + kb + ", ordinaire=" + kbPlain
-                    + ", touché=" + hit + ", PV " + hp0 + "->" + dummy.getHealth() + ")");
+            helper.assertTrue(dummy.getDeltaMovement().horizontalDistance() > 0.05 + kbBefore,
+                    "Le coup le recule (touché=" + hit + ", vitesse=" + dummy.getDeltaMovement() + ")");
             helper.assertTrue(dummy.isAlive(), "Il reste en vie");
-            helper.runAfterDelay(30, () -> {
-                // (pas d'exigence de glissade si le recul n'existe pas non plus pour un mob ordinaire dans ce contexte de test)
-                dummy.discard();
-                attacker.discard();
-                helper.succeed();
-            });
+            dummy.discard();
+            attacker.discard();
+            helper.succeed();
         });
     }
 
