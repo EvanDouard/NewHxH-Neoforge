@@ -1,0 +1,9 @@
+{
+  "entity": "minecraft:husk",
+  "stats": {
+    "all": 0,
+    "vitality": 40
+  },
+  "stationary": true,
+  "dummy": true
+}

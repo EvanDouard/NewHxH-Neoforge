@@ -68,6 +68,23 @@ public class MobPresetTests {
     }
 
     @GameTest(template = "empty")
+    public static void movableDummyStaysPutButCanBePushed(GameTestHelper helper) {
+        LivingEntity dummy = spawn(helper, "dummy2", 3);
+        helper.assertTrue(dummy instanceof Mob m && !m.isNoAi(), "Dummy2 a la physique (pas d'IA coupée)");
+        helper.assertTrue(dummy instanceof Mob m && m.goalSelector.getAvailableGoals().isEmpty()
+                && m.targetSelector.getAvailableGoals().isEmpty(), "Dummy2 n'a aucun but : il ne bouge pas de lui-même");
+        helper.assertTrue(dummy.getTags().contains(com.evandouard.hxh.mob.MobPreset.DUMMY_TAG), "Dummy2 ne meurt pas");
+        double x0 = dummy.getX();
+        dummy.setDeltaMovement(1.2, 0.2, 0);
+        dummy.hurtMarked = true;
+        helper.runAfterDelay(15, () -> {
+            helper.assertTrue(Math.abs(dummy.getX() - x0) > 1.0, "Dummy2 est poussé, il n'est pas cloué au sol");
+            dummy.discard();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void dummyNeverDiesButKillCommandWorks(GameTestHelper helper) {
         LivingEntity dummy = spawn(helper, "mannequin", 1);
         dummy.hurt(helper.getLevel().damageSources().generic(), 10000f);

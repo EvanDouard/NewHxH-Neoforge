@@ -56,10 +56,12 @@ public record MobPreset(ResourceLocation id, ResourceLocation entity, Map<Stat, 
                         int nenLevel, @Nullable String kit, @Nullable NenType nenType, int mastery,
                         @Nullable NenMode mode, Map<EquipmentSlot, ResourceLocation> equipment,
                         boolean noAi, double knockbackResistance, boolean persistent, boolean dummy,
-                        boolean wildAura, float naturalChance, int bounty) {
+                        boolean wildAura, float naturalChance, int bounty, boolean stationary) {
 
     /** Étiquette des mannequins : ils encaissent (on voit les dégâts) mais ne meurent pas. */
     public static final String DUMMY_TAG = "hxh_dummy";
+    /** Étiquette des mobs qui ne bougent pas d'eux-mêmes (aucun but d'IA) mais restent poussables par la physique. */
+    public static final String STATIONARY_TAG = "hxh_stationary";
 
     public String nameKey() {
         return "mob_preset." + id.getNamespace() + "." + id.getPath();
@@ -107,7 +109,8 @@ public record MobPreset(ResourceLocation id, ResourceLocation entity, Map<Stat, 
                 GsonHelper.getAsBoolean(json, "persistent", true),
                 GsonHelper.getAsBoolean(json, "dummy", false), wild,
                 json.has("natural") ? GsonHelper.getAsFloat(json.getAsJsonObject("natural"), "chance", 0f) : 0f,
-                json.has("natural") ? GsonHelper.getAsInt(json.getAsJsonObject("natural"), "bounty", 0) : 0);
+                json.has("natural") ? GsonHelper.getAsInt(json.getAsJsonObject("natural"), "bounty", 0) : 0,
+                GsonHelper.getAsBoolean(json, "stationary", false));
     }
 
     private static int clamp(int level) {
@@ -149,12 +152,23 @@ public record MobPreset(ResourceLocation id, ResourceLocation entity, Map<Stat, 
                 mob.setDropChance(slot, 0f);
             }
             if (noAi) mob.setNoAi(true);
+            if (stationary) {
+                mob.addTag(STATIONARY_TAG);
+                clearGoals(mob);
+            }
             if (persistent && !natural) mob.setPersistenceRequired();
         }
         living.setHealth(living.getMaxHealth());
         if (dummy) living.addTag(DUMMY_TAG);
         living.setCustomName(Component.translatable(nameKey()));
         living.setCustomNameVisible(true);
+    }
+
+    /** Retire tous les buts d'IA : le mob ne marche, ne vise et n'attaque plus, mais la physique (poussée, chute) agit toujours. */
+    public static void clearGoals(Mob mob) {
+        mob.goalSelector.removeAllGoals(g -> true);
+        mob.targetSelector.removeAllGoals(g -> true);
+        mob.getNavigation().stop();
     }
 
     /** Fait apparaître le mob à cette position, regard tourné vers {@code yaw}. */

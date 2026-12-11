@@ -36,6 +36,11 @@ public final class MobPresets extends SimpleJsonResourceReloadListener {
                 l.setHealth(l.getMaxHealth());
             }
         });
+        // Mobs « immobiles » : les buts sont recréés au chargement, on les retire à chaque arrivée dans le monde
+        bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {
+            if (e.getEntity() instanceof net.minecraft.world.entity.Mob m && !e.getLevel().isClientSide()
+                    && m.getTags().contains(MobPreset.STATIONARY_TAG)) MobPreset.clearGoals(m);
+        });
         // Très forte régénération : 10 % de sa vie par seconde
         bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, e -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.LivingEntity l && !l.level().isClientSide()

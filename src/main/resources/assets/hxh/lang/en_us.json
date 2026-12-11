@@ -806,6 +806,7 @@
   "mob_preset.hxh.zombie_rapide": "Fast zombie",
   "mob_preset.hxh.squelette_archer": "Skeleton archer",
   "mob_preset.hxh.mannequin": "Training dummy",
+  "mob_preset.hxh.dummy2": "Movable dummy",
   "mob_preset.hxh.zombie_renforceur": "Enhancer zombie (Nen)",
   "mob_preset.hxh.vindicateur_transmuteur": "Transmuter vindicator (Nen)",
   "mob_preset.hxh.cochon_emetteur": "Emitter pig (Nen)",

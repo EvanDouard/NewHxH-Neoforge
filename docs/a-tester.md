@@ -683,3 +683,9 @@ Une seule attaque d'environ 4,4 s (coup de pied → cible en l'air → charge du
 - [ ] Annulation : si Gon meurt ou se déconnecte, la caméra revient et la cible retombe (gravité rétablie).
 - Réglages à ajuster après test : durées (constantes de `KickJajanken`), distances de caméra (`KickJajankenClient`), dégâts (coup de pied 6, poing 60).
 - Limites connues : la caméra ne suit que le lanceur ; les autres joueurs voient les poses et effets sans changement de caméra ; les chunks lointains peuvent être pas encore dessinés quand la cible est projetée loin.
+
+## Mannequin mobile : `/hunter spawn dummy2` (11 déc.)
+Comme le mannequin d'entraînement (encaisse sans mourir, se soigne vite, accroupi + clic droit pour le ranger) mais sans IA coupée : il ne bouge jamais de lui-même (aucun but, ne vise ni n'attaque), et il est poussé par les coups, la gravité et les projections. Aucune résistance au recul.
+- [ ] `/hunter spawn dummy2` : il apparaît, reste immobile.
+- [ ] Un coup / un Jajanken le repousse, et il reste là où il atterrit.
+- [ ] Après avoir quitté puis rechargé le monde, il ne se met pas à marcher.
