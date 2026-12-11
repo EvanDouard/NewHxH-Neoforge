@@ -166,13 +166,13 @@ final class KickJajankenClient {
                 look[0] = fist;
                 return g.add(side.scale(Mth.lerp(e, 3.2f, 1.7f))).add(dir.scale(Mth.lerp(e, 0.2f, 0.6f))).add(0, Mth.lerp(e, 0.5f, 0.85f), 0);
             }
-            case FALL -> { // F : plan large depuis le sol, loin de côté : on voit toute la hauteur de la chute, Gon en bas du cadre
+            case FALL -> { // F : on ne voit plus Gon, seulement la cible qui retombe en tournoyant, vue d'en bas, de l'autre côté
                 float h = (float) Math.max(6.0, tp.y - g.y);
-                float dist = Math.min(22f, 6f + 0.7f * h);
-                Vec3 ground = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE * 0.5));
-                // la visée reste sur la cible mais descend vers Gon pour garder les deux dans le champ
-                look[0] = tp.lerp(g.add(0, 1.3, 0), 0.3);
-                return ground.add(side.scale(dist)).add(dir.scale(-2.0f)).add(0, 1.4f, 0);
+                float dist = Math.min(20f, 4f + 0.55f * h);
+                Vec3 landing = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE));
+                // la visée est un peu plus bas que la cible (elle reste dans la moitié haute du cadre) ; Gon est derrière, hors champ
+                look[0] = new Vec3(tp.x, g.y + 0.55 * (tp.y - g.y) + 0.4, tp.z);
+                return landing.add(dir.scale(dist)).add(side.scale(2.0f)).add(0, 0.8f, 0);
             }
             case CHARGE_END -> { // E : plan serré sur le poing jusqu'au coup, qui se resserre encore
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
