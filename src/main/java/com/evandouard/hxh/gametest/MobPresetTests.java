@@ -95,7 +95,8 @@ public class MobPresetTests {
         m.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(
                 (net.minecraft.world.entity.PathfinderMob) m, 1.0));   // un autre système lui redonne un but
         m.setTarget(attacker);
-        helper.runAfterDelay(25, () -> {
+        // on attend l'atterrissage (le gabarit vide est en hauteur : la chute inflige un dégât et un délai d'invulnérabilité)
+        helper.runAfterDelay(60, () -> {
             helper.assertTrue(m.goalSelector.getAvailableGoals().isEmpty(), "Le but redonné est retiré");
             helper.assertTrue(m.getTarget() == null, "Aucune cible");
             helper.assertTrue(dummy.invulnerableTime == 0, "Pas de délai d'invulnérabilité avant le coup (" + dummy.invulnerableTime + ")");
