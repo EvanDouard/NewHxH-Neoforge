@@ -43,13 +43,14 @@ final class KickJajankenClient {
     private static boolean snap;
     private static long lastFrame;
     // rotation de la cible pendant la descente (jouée chez tous les clients qui reçoivent l'étape)
-    private static int spinId = -1;
+    private static int spinId = -1, flyId = -1;
     private static long spinStart;
     private static Vec3 spinAxis = new Vec3(1, 0, 0);
 
     static void register() {
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeCameraAngles.class, KickJajankenClient::onAngles);
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeFov.class, KickJajankenClient::onFov);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderGuiEvent.Post.class, KickJajankenClient::onGui);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, KickJajankenClient::onRenderLiving);
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> stop());
@@ -77,6 +78,17 @@ final class KickJajankenClient {
         } else if (st == KickJajanken.Stage.IMPACT || st == KickJajanken.Stage.END) {
             spinId = -1;
         }
+        if (st == KickJajanken.Stage.IMPACT) {
+            flyId = p.target();
+            Entity c = mc.level.getEntity(p.source()), t = mc.level.getEntity(p.target());
+            if (c != null && t != null) {
+                Vec3 d = t.position().subtract(c.position());
+                d = new Vec3(d.x, 0, d.z);
+                if (d.lengthSqr() > 1e-6) d = d.normalize();
+                else d = new Vec3(0, 0, 1);
+                spinAxis = new Vec3(-d.z, 0, d.x);
+            }
+        } else if (st == KickJajanken.Stage.END) flyId = -1;
         if (p.source() != mc.player.getId()) return;
         if (st == KickJajanken.Stage.END) {
             stop();
@@ -118,6 +130,7 @@ final class KickJajankenClient {
         camPos = null;
         lookPos = null;
         spinId = -1;
+        flyId = -1;
     }
 
     private static void tick() {
@@ -163,10 +176,10 @@ final class KickJajankenClient {
                 look[0] = fist;
                 return g.add(side.scale(Mth.lerp(k, 1.7f, 1.25f))).add(dir.scale(Mth.lerp(k, 1.0f, 0.5f))).add(0, Mth.lerp(k, 0.9f, 1.0f), 0);
             }
-            case IMPACT -> { // D : de côté, trois-quarts, sur le point de contact
+            case IMPACT -> { // D : plan large (~5 blocs) de côté, sur le point de contact
                 Vec3 contact = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE)).add(0, 1.1, 0);
                 look[0] = contact;
-                return contact.add(side.scale(3.4f)).add(dir.scale(-1.6f)).add(0, 0.5f, 0);
+                return contact.add(side.scale(5.0f)).add(dir.scale(-1.2f)).add(0, 0.6f, 0); // plan large de trois quarts : poing et cible dans le champ
             }
             default -> { // D : la caméra file derrière la cible projetée
                 look[0] = tp;
@@ -215,14 +228,31 @@ final class KickJajankenClient {
         event.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
         event.setPitch((float) -Math.toDegrees(Math.atan2(v.y, h)));
         // petit roulis sur l'impact, comme un coup de caméra
-        if (stage == KickJajanken.Stage.IMPACT) event.setRoll(Mth.sin(st * 2.8f) * 2.2f * Math.max(0f, 1f - st / 8f));
+        // hitstop : image immobile ; puis secousse décroissante sur 8 ticks (2° au départ)
+        if (stage == KickJajanken.Stage.IMPACT && st > KickJajanken.HITSTOP) {
+            float a = Math.max(0f, 1f - (st - KickJajanken.HITSTOP) / 8f);
+            event.setRoll(Mth.sin(st * 3.1f) * 2.0f * a);
+            event.setPitch(event.getPitch() + Mth.cos(st * 2.3f) * 1.0f * a);
+        }
     }
 
     /** Culbute de la cible pendant sa descente : deux tours autour du centre du corps, qui s'achèvent debout. */
     private static void onRenderLiving(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
-        if (spinId < 0 || event.getEntity().getId() != spinId) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (flyId >= 0 && event.getEntity().getId() == flyId) { // éjectée : le corps se renverse vers l'arrière tant qu'elle file vite
+            var dm = event.getEntity().getDeltaMovement();
+            float sp = (float) Math.sqrt(dm.x * dm.x + dm.z * dm.z);
+            if (sp > 0.6f) {
+                float mid = event.getEntity().getBbHeight() * 0.5f;
+                var ps = event.getPoseStack();
+                ps.translate(0, mid, 0);
+                ps.mulPose(new org.joml.Quaternionf().rotationAxis((float) Math.toRadians(70f * Mth.clamp((sp - 0.6f) / 0.6f, 0f, 1f)), (float) spinAxis.x, 0f, (float) spinAxis.z));
+                ps.translate(0, -mid, 0);
+            }
+            return;
+        }
+        if (spinId < 0 || event.getEntity().getId() != spinId) return;
         float f = Mth.clamp((mc.level.getGameTime() - spinStart + event.getPartialTick()) / (float) KickJajanken.FALL_TICKS, 0f, 1f);
         float ang = 720f * f * f * (3f - 2f * f);
         float mid = event.getEntity().getBbHeight() * 0.5f;
@@ -232,18 +262,51 @@ final class KickJajankenClient {
         ps.translate(0, -mid, 0);
     }
 
-    /** Zoom : léger resserrement pendant la charge, plus net à l'impact. */
+    /**
+     * Zoom modéré (jamais d'effet tunnel) : -12 % au plus pendant la charge, puis -15 % au plus sur le poing. À l'impact,
+     * pas de zoom avant mais au contraire un FOV ouvert (+14 %, environ +10°) pendant le hitstop, qui revient en douceur.
+     */
     private static void onFov(ViewportEvent.ComputeFov event) {
         if (!active) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float st = mc.level.getGameTime() - stageStart + (float) event.getPartialTick();
         float k = switch (stage) {
-            case CHARGE -> 1f - 0.2f * Mth.clamp(st / (float) stageLen, 0f, 1f);
-            case CHARGE_END -> 0.8f - 0.15f * Mth.clamp(st / (float) stageLen, 0f, 1f);
-            case IMPACT -> 0.7f + 0.3f * Mth.clamp(st / 10f, 0f, 1f);
+            case CHARGE -> 1f - 0.12f * Mth.clamp(st / (float) stageLen, 0f, 1f);
+            case CHARGE_END -> 0.88f - 0.03f * Mth.clamp(st / (float) stageLen, 0f, 1f);
+            case IMPACT -> {
+                float open = 1.14f;
+                if (st < KickJajanken.HITSTOP + 1) yield Mth.lerp(Mth.clamp(st / 2f, 0f, 1f), 0.85f, open);
+                yield Mth.lerp(Mth.clamp((st - KickJajanken.HITSTOP - 1) / 8f, 0f, 1f), open, 1f);
+            }
             default -> 1f;
         };
         event.setFOV(event.getFOV() * k);
+    }
+
+    /** Traits de vitesse : 6 ticks pile au contact, centre vide pour ne pas masquer la collision. */
+    private static void onGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
+        if (!active || stage != KickJajanken.Stage.IMPACT) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        float st = mc.level.getGameTime() - stageStart + event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        if (st < 0 || st > 6) return;
+        var g = event.getGuiGraphics();
+        int w = g.guiWidth(), h = g.guiHeight();
+        float alpha = 1f - st / 6f;
+        int col = ((int) (alpha * 150) << 24) | 0xFFFFFF;
+        float cx = w / 2f, cy = h / 2f, diag = (float) Math.sqrt(cx * cx + cy * cy);
+        java.util.Random rnd = new java.util.Random(7);
+        for (int i = 0; i < 46; i++) {
+            float ang = rnd.nextFloat() * Mth.TWO_PI;
+            float r0 = diag * (0.42f + 0.3f * rnd.nextFloat()), len = diag * (0.15f + 0.3f * rnd.nextFloat());
+            if (r0 + len > diag * 1.05f) len = diag * 1.05f - r0;
+            var ps = g.pose();
+            ps.pushPose();
+            ps.translate(cx, cy, 0);
+            ps.mulPose(com.mojang.math.Axis.ZP.rotation(ang));
+            g.fill((int) r0, 0, (int) (r0 + len), 1 + (i % 3 == 0 ? 1 : 0), col);
+            ps.popPose();
+        }
     }
 }

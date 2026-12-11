@@ -59,8 +59,8 @@ public final class KickJajankenTests {
         });
         helper.runAfterDelay(55, () -> helper.assertTrue(target.getY() > yMid[0] + 0.05, "elle monte encore (pas de palier immobile en l'air)"));
         double[] yTop = {0};
-        helper.runAfterDelay(61, () -> yTop[0] = target.getY());
-        helper.runAfterDelay(73, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
+        helper.runAfterDelay(57, () -> yTop[0] = target.getY());
+        helper.runAfterDelay(70, () -> helper.assertTrue(target.getY() < yTop[0] - 1.0, "dès le sommet, elle redescend"));
         helper.runAfterDelay(235, () -> {
             helper.assertTrue(!target.isAlive() || target.getHealth() < hp0 * 0.25f, "le poing final la frappe très fort");
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");

@@ -60,7 +60,7 @@ public enum CombatAnim {
     /** Fermeture du poing et concentration. */
     KICK_JAJANKEN_CHARGE(220),
     /** Extension du bras et coup final (torse et épaule compris). */
-    KICK_JAJANKEN_PUNCH(14),
+    KICK_JAJANKEN_PUNCH(24),
     /** Jajanken Pierre ultime (esprit Gon vs Pitou) : garde plus basse, plus lourde, appui ancré, bras libre en contrepoids. */
     JAJANKEN_READY_EPIC(400),
     /** Jajanken Pierre ultime : le poids du corps pousse dans l'axe du coup, plus bas et plus long que la version classique. */

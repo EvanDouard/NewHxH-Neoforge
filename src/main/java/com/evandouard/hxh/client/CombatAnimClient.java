@@ -223,7 +223,10 @@ public final class CombatAnimClient {
             key(5.5f, new CombatPose().body(0.85f, 0.36f).nod(0.12f)
                     .rArm(-HP - 0.1f, -0.07f, 0f).aim(1f, 0f).lArm(0.85f, 0.25f, -0.45f)
                     .rLeg(1.02f, 0f, 0.1f).lLeg(-0.82f, 0f, -0.1f).move(0.2f, 0.78f).elbows(0f, -0.5f).knees(0.05f, 0.95f), CombatPose.Ease.LINEAR),
-            key(14f, guard().weight(0f), CombatPose.Ease.RECOVER),
+            key(17f, new CombatPose().body(0.8f, 0.27f).nod(0.1f)
+                    .rArm(-HP - 0.1f, -0.07f, 0f).aim(1f, 0f).lArm(0.75f, 0.2f, -0.4f)
+                    .rLeg(0.92f, 0f, 0.1f).lLeg(-0.78f, 0f, -0.1f).move(0.18f, 0.64f).elbows(0f, -0.5f).knees(0.05f, 0.9f), CombatPose.Ease.LINEAR), // follow-through tenu
+            key(24f, guard().weight(0f), CombatPose.Ease.RECOVER),
     };
 
     /** Frappe ultime : tout le poids dans l'axe, très bas, appui avant écrasé, bras libre rejeté en arrière, long maintien. */

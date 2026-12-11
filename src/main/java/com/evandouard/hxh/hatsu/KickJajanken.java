@@ -57,11 +57,15 @@ public final class KickJajanken {
 
     static final int KICK_CONTACT = 8, RECOVER_AT = 26, CHARGE_AT = 34;
     /** Descente de la cible (ticks), pile avant la fin de la charge. */
-    public static final int FALL_TICKS = 22;
+    public static final int FALL_TICKS = 26; // plan de coupe sur la cible en apesanteur : ~1,3 s
     /** Dernier plan de la charge : les ticks avant le coup de poing. */
     public static final int CHARGE_END_TICKS = 10;
     /** Le poing touche quelques ticks après le début de l'animation (bras tendu). */
     static final int PUNCH_REACH = 3;
+    /** Arrêt sur image au contact du poing : la cible reste figée dans le poing avant d'être éjectée. */
+    static final int HITSTOP = 4;
+    /** Traînée de fumée et d'étincelles derrière la cible éjectée. */
+    static final int TRAIL_TICKS = 20;
     static final int MAX_FLIGHT = 50, END_HOLD = 14, GRACE_TICKS = 60;
     public static final double CONTACT_DISTANCE = 2.0;
     /** Hauteur du lancer (classique / ultime : la charge de l'ultime est plus longue, la cible monte plus haut). */
@@ -327,9 +331,16 @@ public final class KickJajanken {
             CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_PUNCH);
         }
 
+        long launchAt = hitAt + HITSTOP;
         if (s.held && t > KICK_CONTACT && t < hitAt) controlTarget(caster, s, t);
+        else if (s.held && t >= hitAt && t < launchAt) { // hitstop : tout est figé au contact
+            holdAt(s, s.contact, s.yaw + 180f);
+            s.target.setDeltaMovement(Vec3.ZERO);
+        }
         if (t == hitAt) punchContact(caster, s, level);
-        if (s.hit && s.crashAt < 0) {
+        if (t == launchAt) launch(caster, s, level);
+        if (s.hit && t >= launchAt && t - launchAt < TRAIL_TICKS && s.crashAt < 0) trail(level, s.target);
+        if (s.hit && t >= launchAt && s.crashAt < 0) {
             if (tech.epic) epicFlight(caster, s, level);
             else trackFlight(caster, s, level);
         }
@@ -385,17 +396,7 @@ public final class KickJajanken {
         // le poing touche physiquement : la cible est déjà pile à portée (fin de la descente)
         holdAt(s, s.contact, s.yaw + 180f);
         Kinds.hurt(caster, target, s.tech.punchDamage * s.power);
-        if (s.tech.epic) {
-            // ultime : même creusement que le Jajanken ultime ; la cible, elle, file en rasant le sol (le serveur la mène)
-            target.setNoGravity(s.hadNoGravity); // la gravité revient, l'IA et les actions restent coupées jusqu'à la fin
-            s.flightFrom = target.position();
-            target.setDeltaMovement(s.dir.x * 3.6, -0.03, s.dir.z * 3.6);
-            if (HxHGameRules.canDestroy(level)) JajankenRock.carve(level, caster, s.dir, 1f);
-        } else {
-            release(s);
-            target.setDeltaMovement(s.dir.x * 2.8, 0.22, s.dir.z * 2.8);
-        }
-        target.hurtMarked = true;
+        if (s.tech.epic && HxHGameRules.canDestroy(level)) JajankenRock.carve(level, caster, s.dir, 1f); // même creusement que le Jajanken ultime
         s.hit = true;
         Vec3 at = target.getBoundingBox().getCenter();
         NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, s.tech.epic ? 13f : 11f, 0xFFFFFFFF, 26); // flash, rayons courts, onde, particules
@@ -407,10 +408,34 @@ public final class KickJajanken {
         });
     }
 
+    /** Fin du hitstop : la cible est éjectée (vitesse posée directement, hurt() seul serait écrasé par la friction). */
+    private static void launch(LivingEntity caster, Seq s, ServerLevel level) {
+        LivingEntity target = s.target;
+        if (!target.isAlive()) return;
+        if (s.tech.epic) {
+            // ultime : la cible file en rasant le sol (le serveur la mène) ; la gravité revient, l'IA reste coupée jusqu'à la fin
+            target.setNoGravity(s.hadNoGravity);
+            s.flightFrom = target.position();
+            target.setDeltaMovement(s.dir.x * 3.6, -0.03, s.dir.z * 3.6);
+        } else {
+            release(s);
+            target.setDeltaMovement(s.dir.x * 2.8, 0.45, s.dir.z * 2.8);
+        }
+        target.hurtMarked = true;
+    }
+
+    /** Traînée de la cible éjectée : fumée blanche et étincelles dorées (sans elle, la cible disparaît trop vite de l'écran). */
+    private static void trail(ServerLevel level, LivingEntity target) {
+        Vec3 c = target.position().add(0, target.getBbHeight() * 0.5, 0);
+        level.sendParticles(ParticleTypes.CLOUD, c.x, c.y, c.z, 5, 0.25, 0.3, 0.25, 0.02);
+        level.sendParticles(ParticleTypes.POOF, c.x, c.y, c.z, 2, 0.2, 0.2, 0.2, 0.01);
+        level.sendParticles(ParticleTypes.WAX_ON, c.x, c.y, c.z, 6, 0.35, 0.35, 0.35, 0.4);
+    }
+
     /** Suit la cible projetée jusqu'à sa collision avec le terrain, puis poussière et débris (une seule fois). */
     private static void trackFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
-        long since = s.t - (s.punchAt + PUNCH_REACH);
+        long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
         target.fallDistance = 0;
         boolean crashed = since >= 3 && (target.horizontalCollision || target.onGround() || target.verticalCollision);
         if (!crashed && since < MAX_FLIGHT) return;
@@ -426,7 +451,7 @@ public final class KickJajanken {
      */
     private static void epicFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity t = s.target;
-        long since = s.t - (s.punchAt + PUNCH_REACH);
+        long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
         t.fallDistance = 0;
         double traveled = t.position().subtract(s.flightFrom).dot(s.dir);
         boolean blocked = since >= 2 && t.horizontalCollision;
