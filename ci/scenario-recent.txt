@@ -916,7 +916,7 @@ shot 99zzzzB9_nouv_ultime_creusement
 camera back
 wait 20
 shot 99zzzzBa_nouv_ultime_apres_3e
-# --- Kick & Jajanken (cinématique) : cadrages A (action), B (projection), C (charge), D (impact puis suivi) ---
+# --- Kick & Jajanken (cinématique) : A action, B projection, C charge, F descente en tournant, E fin de charge, D impact, suivi ---
 cmd kill @e[type=minecraft:villager]
 cmd hunter nen refill
 cmd hunter hatsu select gon_kick_jajanken
@@ -927,26 +927,55 @@ wait 10
 cmd hunter hatsu cast
 wait 3
 clearchat
-shot 99zzzzK1_kick_cadrage_action
-wait 6
-shot 99zzzzK2_kick_projection_debut
-wait 6
-shot 99zzzzK3_kick_projection_haut
-wait 10
-shot 99zzzzK4_kick_charge_coupe
-wait 10
-shot 99zzzzK5_kick_charge_milieu
-wait 8
-shot 99zzzzK6_kick_charge_rafale
-wait 6
-shot 99zzzzK7_kick_impact
+shot 99zzzzK01_kick_plan_01
 wait 3
-shot 99zzzzK8_kick_impact_suite
-wait 6
-shot 99zzzzK9_kick_suivi_cible
-wait 12
-shot 99zzzzKa_kick_chute
-wait 30
-shot 99zzzzKb_kick_retour_camera
+shot 99zzzzK02_kick_plan_02
+wait 3
+shot 99zzzzK03_kick_plan_03
+wait 3
+shot 99zzzzK04_kick_plan_04
+wait 3
+shot 99zzzzK05_kick_plan_05
+wait 3
+shot 99zzzzK06_kick_plan_06
+wait 3
+shot 99zzzzK07_kick_plan_07
+wait 3
+shot 99zzzzK08_kick_plan_08
+wait 3
+shot 99zzzzK09_kick_plan_09
+wait 3
+shot 99zzzzK10_kick_plan_10
+wait 3
+shot 99zzzzK11_kick_plan_11
+wait 3
+shot 99zzzzK12_kick_plan_12
+wait 3
+shot 99zzzzK13_kick_plan_13
+wait 3
+shot 99zzzzK14_kick_plan_14
+wait 3
+shot 99zzzzK15_kick_plan_15
+wait 3
+shot 99zzzzK16_kick_plan_16
+wait 3
+shot 99zzzzK17_kick_plan_17
+wait 3
+shot 99zzzzK18_kick_plan_18
+wait 3
+shot 99zzzzK19_kick_plan_19
+wait 3
+shot 99zzzzK20_kick_plan_20
+wait 3
+shot 99zzzzK21_kick_plan_21
+wait 3
+shot 99zzzzK22_kick_plan_22
+wait 3
+shot 99zzzzK23_kick_plan_23
+wait 3
+shot 99zzzzK24_kick_plan_24
+wait 3
+wait 40
+shot 99zzzzKz_kick_retour_camera
 wait 10
 quit

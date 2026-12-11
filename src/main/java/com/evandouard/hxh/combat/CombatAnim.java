@@ -58,7 +58,7 @@ public enum CombatAnim {
     /** Retour du pied au sol et passage à la posture de Jajanken. */
     KICK_JAJANKEN_RECOVER(8),
     /** Fermeture du poing et concentration. */
-    KICK_JAJANKEN_CHARGE(40),
+    KICK_JAJANKEN_CHARGE(220),
     /** Extension du bras et coup final (torse et épaule compris). */
     KICK_JAJANKEN_PUNCH(14),
     /** Arrête l'animation en cours (frappe ratée). */

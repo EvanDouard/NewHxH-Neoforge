@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,56 +30,74 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Kick &amp; Jajanken (Gon adulte contre Pitou, épisode 131) : une seule attaque cinématique.
+ * Kick &amp; Jajanken (Gon adulte contre Pitou, épisode 131) : une seule attaque cinématique, en deux versions
+ * (classique et ultime) qui diffèrent par la durée de charge, la puissance et l'aura.
  * <p>Le serveur mène toute la séquence (cible, dégâts, déplacements, validation) ; le client ne fait que jouer les
  * poses, les effets et la caméra, calés sur les étapes {@link Stage} que le serveur lui envoie.</p>
  * <pre>
- *  t=0   Gon se tourne vers la cible, coup de pied qui se prépare (KICK_JAJANKEN_START)
- *  t=6   extension de la jambe (KICK_JAJANKEN_HIT) ; t=8 contact : petit choc, cible projetée vers le haut
- *  t=8…  la cible monte, ralentie et tenue en l'air (caméra qui la suit) ; t=26 pied reposé (RECOVER)
- *  t=34  coupe sur Gon : garde, charge du poing (CHARGE), la cible redescend devant lui, aura qui explose très bref
- *  t=62  poing (PUNCH) ; t=63 contact : flash, onde de choc, cible projetée à l'horizontale
- *  t=63… la cible file jusqu'au terrain : poussière et débris, puis fin de la cinématique
+ *  t=0        Gon se tourne vers la cible, coup de pied qui se prépare (KICK_JAJANKEN_START)
+ *  t=6/8      extension de la jambe (HIT) ; contact : petit choc, la cible est lancée très haut
+ *  t=8…30     la cible monte, entièrement tenue par le serveur (plus aucune IA, aucune action, aucune chute)
+ *  t=34       coupe sur Gon : la charge du Jajanken commence, durée = vrai temps de charge de la version
+ *  …          la cible reste figée tout en haut ; elle redescend en tournant pour arriver devant Gon pile à la fin de la charge
+ *  fin charge le poing part (PUNCH), contact quelques ticks plus tard : flash, onde de choc, cible projetée au loin
+ *  ensuite    la cible file jusqu'au terrain : poussière et débris, puis fin de la cinématique
  * </pre>
+ * Pendant toute la séquence (et un court instant après), le lanceur et la cible n'écrasent ni ne cassent le terrain
+ * par une chute, et la cible ne peut ni attaquer ni lancer de technique.
  */
 public final class KickJajanken {
     /** Étapes envoyées au client (taille du {@link NenFx.Kind#KICK_STAGE}). */
-    public enum Stage { ACTION, PROJECTION, CHARGE, IMPACT, FOLLOW, END }
+    public enum Stage { ACTION, PROJECTION, CHARGE, FALL, CHARGE_END, IMPACT, FOLLOW, END }
 
-    static final int KICK_CONTACT = 8, RECOVER_AT = 26, CHARGE_AT = 34, PUNCH_AT = 62, HIT_AT = 63;
-    /** Durée de la charge visible (ticks) : l'aura explose très bref vers la fin. */
-    public static final int CHARGE_TICKS = PUNCH_AT - CHARGE_AT;
-    static final int MAX_FLIGHT = 50, END_HOLD = 14;
+    static final int KICK_CONTACT = 8, RISE_TICKS = 22, RECOVER_AT = 26, CHARGE_AT = 34;
+    /** Descente de la cible (ticks), pile avant la fin de la charge. */
+    public static final int FALL_TICKS = 22;
+    /** Dernier plan de la charge : les ticks avant le coup de poing. */
+    public static final int CHARGE_END_TICKS = 10;
+    /** Le poing touche quelques ticks après le début de l'animation (bras tendu). */
+    static final int PUNCH_REACH = 3;
+    static final int MAX_FLIGHT = 50, END_HOLD = 14, GRACE_TICKS = 60;
     public static final double CONTACT_DISTANCE = 2.0;
-    static final float KICK_DAMAGE = 6f, PUNCH_DAMAGE = 60f;
+    static final double RISE_HEIGHT = 13.0;
 
     private static final ResourceLocation ROOT_SPEED = HxHMod.id("kick_jajanken_root_speed");
     private static final ResourceLocation ROOT_JUMP = HxHMod.id("kick_jajanken_root_jump");
 
     /** Séquence en cours pour un lanceur. */
     private static final class Seq {
+        final Tech tech;
         final LivingEntity target;
         final Vec3 dir;          // direction horizontale du coup, figée au départ
         final float yaw;
         final float power;
-        final boolean targetHadNoGravity;
+        final boolean hadNoGravity, hadNoAi;
+        final int punchAt, fallStart;
         long t = 0;
         long crashAt = -1;
-        boolean hit;
-        Vec3 start;
+        boolean hit, held;
+        Vec3 hang, apex, contact; // point où la cible est lancée, sommet, point de contact du poing
 
-        Seq(LivingEntity caster, LivingEntity target, float power) {
+        Seq(LivingEntity caster, Tech tech, LivingEntity target, float power) {
+            this.tech = tech;
             this.target = target;
             this.power = power;
             Vec3 d = target.position().subtract(caster.position());
             d = new Vec3(d.x, 0, d.z);
             this.dir = d.lengthSqr() < 1e-6 ? JajankenRock.flatLook(caster) : d.normalize();
             this.yaw = (float) (Math.toDegrees(Math.atan2(-dir.x, dir.z)));
-            this.targetHadNoGravity = target.isNoGravity();
+            this.hadNoGravity = target.isNoGravity();
+            this.hadNoAi = target instanceof Mob m && m.isNoAi();
+            this.punchAt = CHARGE_AT + tech.chargeTicks;
+            this.fallStart = punchAt - FALL_TICKS;
         }
     }
 
     private static final Map<LivingEntity, Seq> ACTIVE = new WeakHashMap<>();
+    /** Cibles tenues par une séquence (cible → lanceur). */
+    private static final Map<LivingEntity, LivingEntity> HELD = new WeakHashMap<>();
+    /** Entités encore protégées des chutes destructrices un moment après la fin (heure de jeu de fin de protection). */
+    private static final Map<LivingEntity, Long> GRACE = new WeakHashMap<>();
 
     private KickJajanken() {}
 
@@ -86,15 +105,46 @@ public final class KickJajanken {
         return ACTIVE.containsKey(entity);
     }
 
-    /** La technique : refuse de partir sans cible valide devant le lanceur. */
+    /** La cible est tenue en l'air : plus d'IA, d'attaque ni de technique. */
+    public static boolean isHeld(LivingEntity entity) {
+        return HELD.containsKey(entity);
+    }
+
+    /** Lanceur ou cible de la cinématique (jusqu'à un moment après) : ni chute destructrice ni crevasse d'impact. */
+    public static boolean shielded(LivingEntity entity) {
+        if (ACTIVE.containsKey(entity) || HELD.containsKey(entity)) return true;
+        Long until = GRACE.get(entity);
+        return until != null && entity.level().getGameTime() <= until;
+    }
+
+    public static void registerEvents(net.neoforged.bus.api.IEventBus bus) {
+        // la cible tenue ne peut rien faire : aucun coup donné pendant la mise en scène
+        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, e -> {
+            if (e.getSource().getEntity() instanceof LivingEntity src && isHeld(src)) e.setCanceled(true);
+        });
+    }
+
+    /** La technique (deux versions) : refuse de partir sans cible valide devant le lanceur. */
     public static final class Tech extends Technique {
-        Tech(String id, int cost, int cooldown) {
+        final boolean epic;
+        final int chargeTicks;
+        final float kickDamage, punchDamage;
+
+        Tech(String id, boolean epic, int cost, int cooldown, int chargeTicks, float kickDamage, float punchDamage) {
             super(id, NenType.ENHANCER, cost, cooldown);
+            this.epic = epic;
+            this.chargeTicks = chargeTicks;
+            this.kickDamage = kickDamage;
+            this.punchDamage = punchDamage;
         }
 
-        @Override
-        public boolean isUltimate() {
-            return true;
+        /** Durée de la charge du Jajanken (ticks), la même que la technique seule de cette version. */
+        public int chargeTicks() {
+            return chargeTicks;
+        }
+
+        public boolean isEpic() {
+            return epic;
         }
 
         @Override
@@ -109,13 +159,13 @@ public final class KickJajanken {
 
         @Override
         public boolean perform(LivingEntity caster, float power) {
-            if (isActive(caster) || !(caster.level() instanceof ServerLevel)) return false;
+            if (isActive(caster) || isHeld(caster) || !(caster.level() instanceof ServerLevel)) return false;
             LivingEntity target = findTarget(caster);
             if (target == null) {
                 if (caster instanceof ServerPlayer p) p.displayClientMessage(Component.translatable("message.hxh.hatsu_no_target"), true);
                 return false;
             }
-            start(caster, target, power);
+            start(caster, this, target, power);
             HunterStats.get(caster).setReadyAt(id(), caster.level().getGameTime() + cooldownTicks());
             com.evandouard.hxh.nen.NenProgress.addNenXp(caster, Math.max(1, auraCost() / 4));
             return true;
@@ -125,18 +175,17 @@ public final class KickJajanken {
     /** Cible valide : ennemi vivant, pas un allié ni un PNJ, devant le lanceur à moins de 4 blocs. */
     static LivingEntity findTarget(LivingEntity caster) {
         LivingEntity t = Targeting.inFront(caster, 4.0, 0.55);
-        if (t == null || Kinds.isAlly(caster, t) || t instanceof com.evandouard.hxh.npc.NpcEntity || isActive(t)) return null;
+        if (t == null || Kinds.isAlly(caster, t) || t instanceof com.evandouard.hxh.npc.NpcEntity || isActive(t) || isHeld(t)) return null;
         return t;
     }
 
-    private static void start(LivingEntity caster, LivingEntity target, float power) {
-        Seq s = new Seq(caster, target, power);
-        s.start = caster.position();
+    private static void start(LivingEntity caster, Tech tech, LivingEntity target, float power) {
+        Seq s = new Seq(caster, tech, target, power);
         ACTIVE.put(caster, s);
         root(caster, true);
         face(caster, s);
         CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_START);
-        stage(caster, s, Stage.ACTION);
+        stage(caster, s, Stage.ACTION, 0);
         caster.level().playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8f, 0.8f);
     }
 
@@ -164,10 +213,57 @@ public final class KickJajanken {
         }
     }
 
-    private static void stage(LivingEntity caster, Seq s, Stage st) {
+    private static void stage(LivingEntity caster, Seq s, Stage st, int duration) {
         if (caster.level() instanceof ServerLevel level) {
-            NenFx.send(level, NenFx.Kind.KICK_STAGE, caster, s.target, s.target.position().add(caster.position()).scale(0.5), st.ordinal(), 0xFFFFFFFF, 4);
+            NenFx.send(level, NenFx.Kind.KICK_STAGE, caster, s.target, s.target.position().add(caster.position()).scale(0.5), st.ordinal(), 0xFFFFFFFF, duration);
         }
+    }
+
+    /** Met la cible exactement à cet endroit, immobile (le serveur est seul maître de sa position). */
+    private static void holdAt(Seq s, Vec3 pos, float yaw) {
+        LivingEntity t = s.target;
+        t.fallDistance = 0;
+        t.setDeltaMovement(Vec3.ZERO);
+        t.setYRot(yaw);
+        t.setYHeadRot(yaw);
+        t.yBodyRot = yaw;
+        if (t instanceof ServerPlayer p && p.connection != null) {
+            p.connection.teleport(pos.x, pos.y, pos.z, yaw, 0f);
+        } else {
+            t.setPos(pos.x, pos.y, pos.z);
+            t.hurtMarked = true;
+        }
+    }
+
+    private static void grab(LivingEntity caster, Seq s) {
+        LivingEntity t = s.target;
+        s.held = true;
+        HELD.put(t, caster);
+        t.setNoGravity(true);
+        if (t instanceof Mob m) {
+            m.setNoAi(true);
+            m.getNavigation().stop();
+            m.setTarget(null);
+        }
+    }
+
+    private static void release(Seq s) {
+        LivingEntity t = s.target;
+        if (!s.held) return;
+        s.held = false;
+        HELD.remove(t);
+        t.setNoGravity(s.hadNoGravity);
+        if (t instanceof Mob m) m.setNoAi(s.hadNoAi);
+    }
+
+    private static double ease3(double x) {
+        x = Math.max(0, Math.min(1, x));
+        return 1 - (1 - x) * (1 - x) * (1 - x);
+    }
+
+    private static double smooth(double x) {
+        x = Math.max(0, Math.min(1, x));
+        return x * x * (3 - 2 * x);
     }
 
     // ---------- Séquence (chaque tick, serveur) ----------
@@ -185,7 +281,7 @@ public final class KickJajanken {
                 continue;
             }
             step(caster, s);
-            if (s.t > HIT_AT && s.crashAt >= 0 && s.t >= s.crashAt + END_HOLD) done.add(caster);
+            if (s.crashAt >= 0 && s.t >= s.crashAt + END_HOLD) done.add(caster);
             s.t++;
         }
         for (LivingEntity c : done) finish(c);
@@ -193,103 +289,108 @@ public final class KickJajanken {
 
     private static void step(LivingEntity caster, Seq s) {
         ServerLevel level = (ServerLevel) caster.level();
-        LivingEntity target = s.target;
         long t = s.t;
+        Tech tech = s.tech;
+        long hitAt = s.punchAt + PUNCH_REACH;
         // Gon reste planté au sol
         caster.setDeltaMovement(0, Math.min(0, caster.getDeltaMovement().y), 0);
+        caster.fallDistance = 0;
 
         if (t == 6) CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_HIT);
         if (t == KICK_CONTACT) kickContact(caster, s, level);
-        if (t == KICK_CONTACT + 1) stage(caster, s, Stage.PROJECTION);
+        if (t == KICK_CONTACT + 1) stage(caster, s, Stage.PROJECTION, 0);
         if (t == RECOVER_AT) CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_RECOVER);
-        if (t == CHARGE_AT) { // coupe : retour sur Gon, garde, charge
+        if (t == CHARGE_AT) { // coupe : retour sur Gon, garde, charge complète du Jajanken
             face(caster, s);
             CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_CHARGE);
-            stage(caster, s, Stage.CHARGE);
-            NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, caster, null, caster.position(), 3f, 0xFFFFFFFF, CHARGE_TICKS + 40);
+            stage(caster, s, Stage.CHARGE, tech.chargeTicks - FALL_TICKS);
+            NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, caster, null, caster.position(), tech.epic ? 3f : 1f, 0xFFFFFFFF, tech.chargeTicks + 40);
             level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 0.8f);
         }
-        if (t == PUNCH_AT) {
+        if (t == s.fallStart) stage(caster, s, Stage.FALL, FALL_TICKS);
+        if (t == s.punchAt - CHARGE_END_TICKS) stage(caster, s, Stage.CHARGE_END, CHARGE_END_TICKS + PUNCH_REACH);
+        if (t == s.punchAt) {
             NenFx.clearFx(caster);
+            face(caster, s);
             CombatAnimations.play(caster, CombatAnim.KICK_JAJANKEN_PUNCH);
-            stage(caster, s, Stage.IMPACT);
         }
 
-        if (t > KICK_CONTACT && t < HIT_AT) controlTarget(caster, s, t);
-        if (t == HIT_AT) punchContact(caster, s, level);
+        if (s.held && t > KICK_CONTACT && t < hitAt) controlTarget(caster, s, t);
+        if (t == hitAt) punchContact(caster, s, level);
         if (s.hit && s.crashAt < 0) trackFlight(caster, s, level);
     }
 
-    /** Coup de pied : petit choc, dégâts modestes, la cible est projetée vers le haut. */
+    /** Coup de pied : petit choc, dégâts modestes, la cible est saisie et lancée très haut. */
     private static void kickContact(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
-        Kinds.hurt(caster, target, KICK_DAMAGE * s.power);
-        target.setNoGravity(true);
-        target.setDeltaMovement(s.dir.x * 0.15, 0.75, s.dir.z * 0.15);
-        target.hurtMarked = true;
+        Kinds.hurt(caster, target, s.tech.kickDamage * s.power);
+        grab(caster, s);
+        s.hang = target.position();
+        // sommet : très haut, sans traverser un plafond
+        double top = s.hang.y + RISE_HEIGHT;
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(s.hang.add(0, target.getBbHeight(), 0),
+                s.hang.add(0, target.getBbHeight() + RISE_HEIGHT, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, target));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) top = Math.max(s.hang.y + 0.8, hit.getLocation().y - target.getBbHeight() - 0.3);
+        s.apex = new Vec3(s.hang.x, top, s.hang.z);
+        // point de contact du poing : devant Gon, le milieu du corps de la cible à hauteur du poing
+        Vec3 g = caster.position();
+        double feet = g.y + 1.1 - target.getBbHeight() * 0.5;
+        s.contact = new Vec3(g.x + s.dir.x * CONTACT_DISTANCE, feet, g.z + s.dir.z * CONTACT_DISTANCE);
         Vec3 at = target.getBoundingBox().getCenter();
         NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, 10f, NenFx.ENHANCER, 10); // petit contact, pas de grosse aura
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.2f, 0.7f);
     }
 
     /**
-     * Cible tenue pour la mise en scène : elle monte en ralentissant, flotte, puis redescend en glissant jusqu'à portée de
-     * poing devant Gon (milieu du buste à hauteur du poing).
+     * Cible entièrement tenue : elle monte très haut (ralentie vers le sommet), reste figée, puis redescend en tournant
+     * pour arriver devant Gon pile à la fin de la charge. Aucune autre force ne s'exerce sur elle.
      */
     private static void controlTarget(LivingEntity caster, Seq s, long t) {
-        LivingEntity target = s.target;
-        target.fallDistance = 0;
-        if (t < RECOVER_AT) { // montée : la vitesse décroît jusqu'à presque zéro
-            double k = 1.0 - (t - KICK_CONTACT) / (double) (RECOVER_AT - KICK_CONTACT);
-            target.setDeltaMovement(target.getDeltaMovement().x * 0.8, 0.02 + 0.55 * k * k, target.getDeltaMovement().z * 0.8);
-        } else { // redescente vers le point de contact, devant Gon
-            Vec3 p = caster.position().add(s.dir.scale(CONTACT_DISTANCE));
-            Vec3 to = p.subtract(target.position());
-            double ease = Math.min(1.0, 0.18 + 0.05 * (t - RECOVER_AT));
-            Vec3 v = to.scale(ease * 0.4);
-            double max = 1.2;
-            if (v.length() > max) v = v.normalize().scale(max);
-            target.setDeltaMovement(v);
+        if (t < KICK_CONTACT + RISE_TICKS) { // montée : vive au départ, ralentie vers le sommet
+            double k = ease3((t - KICK_CONTACT + 1) / (double) RISE_TICKS);
+            holdAt(s, s.hang.lerp(s.apex, k), s.yaw + 180f);
+        } else if (t < s.fallStart) { // figée tout en haut, face à Gon
+            holdAt(s, s.apex, s.yaw + 180f);
+        } else { // redescente accélérée, en tournant, jusqu'au point de contact
+            double f = (t - s.fallStart + 1) / (double) FALL_TICKS;
+            double y = s.apex.y + (s.contact.y - s.apex.y) * f * f;
+            double h = smooth(f * 1.15);
+            double x = s.apex.x + (s.contact.x - s.apex.x) * h;
+            double z = s.apex.z + (s.contact.z - s.apex.z) * h;
+            float turn = (float) (720.0 * (1.0 - smooth(f)));
+            holdAt(s, new Vec3(x, y, z), s.yaw + 180f - turn);
         }
-        target.hurtMarked = true;
     }
 
     /** Le poing touche : dégâts, flash, onde de choc, cible projetée à l'horizontale. */
     private static void punchContact(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
-        // le poing touche physiquement : on ramène la cible pile à portée si la mise en scène l'a laissée à côté
-        Vec3 p = caster.position().add(s.dir.scale(CONTACT_DISTANCE));
-        if (target.position().distanceTo(p) > 0.8) {
-            Vec3 delta = p.subtract(target.position());
-            if (level.noCollision(target, target.getBoundingBox().move(delta))) target.teleportTo(p.x, p.y, p.z);
-        }
-        target.setNoGravity(s.targetHadNoGravity);
-        Kinds.hurt(caster, target, PUNCH_DAMAGE * s.power);
-        target.setDeltaMovement(s.dir.x * 3.4, 0.22, s.dir.z * 3.4);
+        // le poing touche physiquement : la cible est déjà pile à portée (fin de la descente)
+        holdAt(s, s.contact, s.yaw + 180f);
+        release(s);
+        Kinds.hurt(caster, target, s.tech.punchDamage * s.power);
+        double speed = s.tech.epic ? 3.6 : 2.8;
+        target.setDeltaMovement(s.dir.x * speed, 0.22, s.dir.z * speed);
         target.hurtMarked = true;
         s.hit = true;
         Vec3 at = target.getBoundingBox().getCenter();
-        NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, 13f, 0xFFFFFFFF, 26); // flash, rayons courts, onde, particules
+        NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, s.tech.epic ? 13f : 11f, 0xFFFFFFFF, 26); // flash, rayons courts, onde, particules
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.4f, 0.55f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6f, 0.7f);
-        NenFx.send(level, NenFx.Kind.KICK_STAGE, caster, target, at, Stage.FOLLOW.ordinal(), 0xFFFFFFFF, 4);
+        stage(caster, s, Stage.IMPACT, 0);
+        NenTasks.later(10, () -> {
+            if (ACTIVE.get(caster) == s) stage(caster, s, Stage.FOLLOW, 0);
+        });
     }
 
     /** Suit la cible projetée jusqu'à sa collision avec le terrain, puis poussière et débris (une seule fois). */
     private static void trackFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
-        long since = s.t - HIT_AT;
+        long since = s.t - (s.punchAt + PUNCH_REACH);
         target.fallDistance = 0;
         boolean crashed = since >= 3 && (target.horizontalCollision || target.onGround() || target.verticalCollision);
-        if (!crashed && since < MAX_FLIGHT) {
-            // la vitesse initiale s'amortit à peine : la cible file droit vers le terrain
-            Vec3 v = target.getDeltaMovement();
-            if (since > 0 && since < 14) {
-                target.setDeltaMovement(v.x * 1.0, v.y - 0.01, v.z * 1.0);
-                target.hurtMarked = true;
-            }
-            return;
-        }
+        if (!crashed && since < MAX_FLIGHT) return;
         s.crashAt = s.t;
         Vec3 at = target.position().add(0, target.getBbHeight() * 0.4, 0);
         BlockPos pos = BlockPos.containing(target.getX() + s.dir.x * 0.8, target.getY() + target.getBbHeight() * 0.4, target.getZ() + s.dir.z * 0.8);
@@ -312,11 +413,15 @@ public final class KickJajanken {
         Seq s = ACTIVE.remove(caster);
         if (s == null) return;
         root(caster, false);
-        s.target.setNoGravity(s.targetHadNoGravity);
+        release(s);
+        s.target.fallDistance = 0;
+        long until = caster.level().getGameTime() + GRACE_TICKS;
+        GRACE.put(caster, until);
+        GRACE.put(s.target, until);
         NenFx.clearFx(caster);
         if (caster.isAlive()) CombatAnimations.play(caster, CombatAnim.STOP);
         if (caster.level() instanceof ServerLevel level) {
-            NenFx.send(level, NenFx.Kind.KICK_STAGE, caster, s.target, caster.position(), Stage.END.ordinal(), 0xFFFFFFFF, 4);
+            NenFx.send(level, NenFx.Kind.KICK_STAGE, caster, s.target, caster.position(), Stage.END.ordinal(), 0xFFFFFFFF, 0);
         }
     }
 

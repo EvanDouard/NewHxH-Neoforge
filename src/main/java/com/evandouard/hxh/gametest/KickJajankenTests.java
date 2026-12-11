@@ -22,12 +22,15 @@ public final class KickJajankenTests {
     public static void kickJajankenIsInGonsKitAndNeedsATarget(GameTestHelper helper) {
         helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_KICK_JAJANKEN.id()), "dans le kit de Gon");
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_KICK_JAJANKEN_EPIC.id()), "version ultime dans le kit");
+        helper.assertTrue(((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN).chargeTicks() == 50
+                && ((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN_EPIC).chargeTicks() == 130, "charge = vrai temps du Jajanken (classique / ultime)");
         helper.assertTrue(!Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "sans cible, la technique ne part pas");
         helper.assertTrue(!KickJajanken.isActive(gon), "et rien ne démarre");
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 220)
+    @GameTest(template = "empty", timeoutTicks = 260)
     public static void kickJajankenKicksUpThenPunchesTheTarget(GameTestHelper helper) {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
         Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
@@ -38,13 +41,23 @@ public final class KickJajankenTests {
         boolean[] rose = {false};
         for (int t = 9; t <= 30; t++) helper.runAfterDelay(t, () -> {
             // la montée se voit à la hauteur ; si la zone de test n'a pas fait avancer l'entité, à l'impulsion donnée
-            if (target.getY() > y0 + 0.6 || (target.isNoGravity() && target.getDeltaMovement().y > 0.05)) rose[0] = true;
+            if (target.getY() > y0 + 0.5) rose[0] = true;
         });
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(target.getHealth() < hp0, "le coup de pied blesse");
             helper.assertTrue(rose[0], "le coup de pied envoie la cible vers le haut");
         });
-        helper.runAfterDelay(200, () -> {
+        // immobilisée : en plein milieu de la charge, la cible est figée, sans IA, et ne peut pas blesser le lanceur
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(KickJajanken.isHeld(target), "la cible est tenue");
+            helper.assertTrue(target.isNoGravity() && target instanceof net.minecraft.world.entity.Mob m && m.isNoAi(), "plus d'IA ni de gravité");
+            double y = target.getY();
+            helper.runAfterDelay(3, () -> helper.assertTrue(Math.abs(target.getY() - y) < 1e-6, "figée tout en haut"));
+            float g0 = gon.getHealth();
+            gon.hurt(helper.getLevel().damageSources().mobAttack(target), 5f);
+            helper.assertTrue(gon.getHealth() == g0, "la cible tenue ne peut pas attaquer");
+        });
+        helper.runAfterDelay(235, () -> {
             helper.assertTrue(!target.isAlive() || target.getHealth() < hp0 * 0.25f, "le poing final la frappe très fort");
             helper.assertTrue(!KickJajanken.isActive(gon), "la cinématique est terminée");
             helper.assertTrue(!target.isNoGravity(), "la gravité de la cible est rétablie");

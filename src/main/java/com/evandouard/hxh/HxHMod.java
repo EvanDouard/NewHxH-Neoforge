@@ -59,6 +59,7 @@ public final class HxHMod {
         com.evandouard.hxh.hatsu.Vows.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.NenCharge.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.JajankenRock.registerEvents(NeoForge.EVENT_BUS);
+        com.evandouard.hxh.hatsu.KickJajanken.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.TimeSlow.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.hatsu.LoadedFist.registerEvents(NeoForge.EVENT_BUS);
         com.evandouard.hxh.nen.Exorcism.registerEvents(NeoForge.EVENT_BUS);

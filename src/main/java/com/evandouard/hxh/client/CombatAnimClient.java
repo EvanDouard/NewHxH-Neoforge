@@ -244,7 +244,7 @@ public final class CombatAnimClient {
     };
     private static final CombatPose.Key[] KICK_JAJANKEN_CHARGE = {
             key(0f, jajanken(), CombatPose.Ease.LINEAR),
-            key(40f, jajanken(), CombatPose.Ease.LINEAR),
+            key(220f, jajanken(), CombatPose.Ease.LINEAR),
     };
 
     /** Lancer : le bras se lève derrière l'épaule puis fouette devant, poignet détendu. */

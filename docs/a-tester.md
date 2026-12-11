@@ -673,16 +673,16 @@ Techniques `gon_rock_new` (classique) et `gon_rock_new_epic` (ultime, niveau de 
 - [ ] Impact : flash blanc-jaune bosselé, rayons très courts et intenses, onde de choc irrégulière, nombreuses particules (débris du bloc touché, étincelles dorées, poussière).
 - Captures CI : 99zzzzB3a à B3f (rafales vues de face).
 
-## Kick & Jajanken : cinématique de Gon adulte (10 déc., nuit) — `gon_kick_jajanken`
-Une seule attaque d'environ 4,4 s (coup de pied → cible en l'air → charge du Jajanken → poing → chute). Il faut une cible à moins de 4 blocs devant soi, sinon « Aucune cible » et rien ne part. Coût 60, recharge 25 s, niveau de Nen 60.
-- [ ] Coup de pied : pivot, jambe qui monte puis claque ; petit choc (pas de grosse aura) ; la cible est projetée vers le haut.
-- [ ] Caméra A (action, trois quarts) puis B (monte avec la cible) ; coupe nette sur Gon pour C (bas, de côté, qui se rapproche du poing) pendant la charge ; la cible redescend devant lui.
-- [ ] Charge : poing serré, aura dorée compacte, une seule explosion très brève (flash presque blanc, filaments, rayons), puis retour compact.
-- [ ] Poing : torse et épaule suivent ; la cible est touchée physiquement (pas de projectile) ; flash blanc-jaune, rayons courts, onde de choc, particules dorées ; caméra D de côté puis qui file derrière la cible.
-- [ ] Chute : poussière et débris à la collision avec le terrain, la caméra revient normale ; le joueur récupère le contrôle.
-- [ ] Annulation : si Gon meurt ou se déconnecte, la caméra revient et la cible retombe (gravité rétablie).
-- Réglages à ajuster après test : durées (constantes de `KickJajanken`), distances de caméra (`KickJajankenClient`), dégâts (coup de pied 6, poing 60).
-- Limites connues : la caméra ne suit que le lanceur ; les autres joueurs voient les poses et effets sans changement de caméra ; les chunks lointains peuvent être pas encore dessinés quand la cible est projetée loin.
+## Kick & Jajanken : cinématique de Gon adulte — `gon_kick_jajanken` (classique) et `gon_kick_jajanken_epic` (ultime) (11 déc.)
+Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de la version (50 ticks pour la classique, 130 pour l'ultime) et la cible revient devant Gon pile quand elle se termine. Cible à moins de 4 blocs devant soi, sinon « Aucune cible » et rien ne part. Classique : coût 60, recharge 20 s, poing 20 ; ultime : coût 140, recharge 30 s, niveau de Nen 60, poing 80.
+- [ ] Coup de pied : la cible est lancée très haut (jusqu'à 13 blocs, moins sous un plafond) puis reste totalement figée : plus aucune IA ni gravité, elle ne bouge pas d'un pouce et ne peut ni attaquer ni lancer de technique.
+- [ ] Aucune chute pendant la séquence ne crée de crevasse ou ne casse de blocs (ni pour Gon ni pour la cible), ni dans la minute qui suit.
+- [ ] Plans : A action → B la caméra monte avec la cible → C coupe sur Gon pendant la charge → F plan bas sur la cible qui retombe en tournant sur elle-même (deux tours, arrive debout) → E plan serré sur le poing à la fin de la charge et pendant le coup → D impact de côté → suivi de la cible propulsée au loin.
+- [ ] Charge : à la version ultime, rafales d'aura brèves (flash, filaments, rayons) puis retour compact ; explosion finale juste avant le coup.
+- [ ] Le poing touche physiquement (pas de projectile) : flash, rayons courts, onde de choc, particules ; chute de la cible : poussière et débris.
+- [ ] Annulation : si Gon meurt ou se déconnecte, la caméra revient et la cible est libérée (gravité et IA rétablies).
+- Réglages à ajuster : hauteur (`RISE_HEIGHT`), durées (`FALL_TICKS`, `CHARGE_AT`, `PUNCH_REACH`), distances de caméra (`KickJajankenClient`), dégâts et temps de charge (enregistrement dans `Techniques`).
+- Limites : la caméra ne suit que le lanceur ; les autres joueurs voient poses, effets et la rotation de la cible. Un joueur pris pour cible est repositionné chaque tick par le serveur (non testé en vrai multijoueur).
 
 ## Mannequin mobile : `/hunter spawn dummy2` (11 déc.)
 Comme le mannequin d'entraînement (encaisse sans mourir, se soigne vite, accroupi + clic droit pour le ranger) mais sans IA coupée : il ne bouge jamais de lui-même (aucun but, ne vise ni n'attaque), et il est poussé par les coups, la gravité et les projections. Aucune résistance au recul.

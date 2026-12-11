@@ -214,10 +214,12 @@ public final class HatsuTests {
         Hatsu.cycle(gon);
         helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_KICK_JAJANKEN, "7 : Kick & Jajanken");
         Hatsu.cycle(gon);
-        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.BASIC_ATTACK, "8 : attaque basique (coups de base à la suite)");
+        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_KICK_JAJANKEN_EPIC, "8 : Kick & Jajanken sans retenue");
+        Hatsu.cycle(gon);
+        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.BASIC_ATTACK, "9 : attaque basique (coups de base à la suite)");
         Hatsu.cycle(gon);
         Hatsu.cycle(gon);
-        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.BASIC_CHARGED, "10 : frappe chargée");
+        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.BASIC_CHARGED, "11 : frappe chargée");
         Hatsu.cycle(gon);
         helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_ROCK, "Retour à 1 : Pierre");
         helper.succeed();

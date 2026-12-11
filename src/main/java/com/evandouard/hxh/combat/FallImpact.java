@@ -31,6 +31,11 @@ public final class FallImpact {
     public static void onFall(LivingFallEvent event) {
         LivingEntity e = event.getEntity();
         if (!(e.level() instanceof ServerLevel level)) return;
+        if (com.evandouard.hxh.hatsu.KickJajanken.shielded(e)) { // cinématique : ni dégâts ni crevasse de chute
+            event.setDistance(0f);
+            event.setDamageMultiplier(0f);
+            return;
+        }
         float distance = event.getDistance();
         if (distance < 3f) return;
         if (e.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)) {
