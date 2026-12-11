@@ -61,7 +61,7 @@ public final class KickJajanken {
     /** Dernier plan de la charge : les ticks avant le coup de poing. */
     public static final int CHARGE_END_TICKS = 10;
     /** Le poing touche quelques ticks après le début de l'animation (bras tendu). */
-    static final int PUNCH_REACH = 3;
+    public static final int PUNCH_REACH = 3;
     /** Arrêt sur image au contact du poing : la cible reste figée dans le poing avant d'être éjectée. */
     public static final int HITSTOP = 4;
     /** Traînée de fumée et d'étincelles derrière la cible éjectée. */
@@ -412,6 +412,8 @@ public final class KickJajanken {
     /** Fin du hitstop : la cible est éjectée (vitesse posée directement, hurt() seul serait écrasé par la friction). */
     private static void launch(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
+        Impacts.cancelFreeze(target); // l'image d'impact du coup (palier dévastateur) clouerait la cible sur place
+        Impacts.cancelFreeze(caster);
         if (!target.isAlive()) { // morte pendant le hitstop : rien à éjecter, la séquence se termine
             s.crashAt = s.t;
             return;
@@ -440,6 +442,7 @@ public final class KickJajanken {
     private static void trackFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
         long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
+        if (Impacts.isFrozen(target)) Impacts.cancelFreeze(target);
         target.fallDistance = 0;
         boolean crashed = since >= 3 && (target.horizontalCollision || target.onGround() || target.verticalCollision);
         if (!crashed && since < MAX_FLIGHT) return;
@@ -456,6 +459,7 @@ public final class KickJajanken {
     private static void epicFlight(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity t = s.target;
         long since = s.t - (s.punchAt + PUNCH_REACH + HITSTOP);
+        if (Impacts.isFrozen(t)) Impacts.cancelFreeze(t); // jamais figée pendant le vol
         t.fallDistance = 0;
         double traveled = t.position().subtract(s.flightFrom).dot(s.dir);
         // un obstacle incassable arrête le vol, mais pas un simple frottement : il faut être bloqué plusieurs ticks de suite

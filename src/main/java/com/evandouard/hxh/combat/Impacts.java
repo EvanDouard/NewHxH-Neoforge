@@ -299,6 +299,14 @@ public final class Impacts {
         return tierFor(strengthRatio(attacker));
     }
 
+    /**
+     * Annule l'image d'impact en cours (la cible et l'attaquant ne sont plus figés, la poussée prévue ne part pas).
+     * Une cinématique qui mène elle-même la cible l'appelle : sinon l'image d'impact la clouerait sur place.
+     */
+    public static void cancelFreeze(LivingEntity e) {
+        FROZEN.removeIf(f -> f.target == e || f.attacker == e);
+    }
+
     public static boolean isFrozen(LivingEntity e) {
         for (Frozen f : FROZEN) if (f.attacker == e || f.target == e) return true;
         return false;

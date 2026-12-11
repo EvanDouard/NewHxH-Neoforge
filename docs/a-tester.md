@@ -720,6 +720,12 @@ Une seule attaque en deux versions : la charge du Jajanken dure le vrai temps de
 - [ ] Plus de bulle blanche qui masque Gon pendant la charge.
 - Non traité : la charge reste longue (130 ticks) avec seulement Gon à l'écran ; une coupe supplémentaire sur la cible en plein milieu est possible.
 
+## Kick & Jajanken ultime : la cible ne partait pas (11 déc., 3e correctif)
+- Cause probable : le coup déclenche l'« image d'impact » du jeu (palier dévastateur), qui fige la cible et Gon sur place pendant 16 ticks ; pendant ce temps la vitesse donnée à la cible était écrasée, puis le vol expirait près de Gon. Elle est maintenant annulée à l'éjection et à chaque tick du vol.
+- Test de régression : `unleashedKickIgnoresTheImpactFreeze` (fige volontairement les deux au contact, la cible doit filer à plus de 25 blocs).
+- [ ] En jeu : la cible part en ligne droite, très loin, dès la fin de l'arrêt sur image.
+- Non confirmé : je n'ai pas vu directement le gel dans ta vidéo, c'est la seule cause que j'ai trouvée dans le code qui colle à ce que tu décris.
+
 ## Jajanken Pierre : posture, couleurs, lisibilité et formes (retour « anime », 11 déc.)
 - **Posture** : deux gardes distinctes. Classique (esprit Gon vs Razor) : buste penché en avant, poing tiré en arrière, main gauche ouverte devant, frappe bondissante avec prolongement net. Ultime (Gon vs Pitou) : garde plus basse et plus large, buste très penché, bras gauche en contrepoids, frappe plus lourde et plus longue (nouvelles animations `JAJANKEN_READY_EPIC` / `JAJANKEN_STRIKE_EPIC`). Le coup final du Kick & Jajanken garde sa pose d'origine.
 - **Couleurs (classique)** : cœur presque blanc, couche dorée, bords ambrés qui crépitent (petits arcs brisés), étincelles blanches vers le centre. Le flash blanc 1-2 images à la frappe est l'image d'impact existante.

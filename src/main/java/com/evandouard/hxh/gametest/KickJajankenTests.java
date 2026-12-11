@@ -88,6 +88,28 @@ public final class KickJajankenTests {
         });
     }
 
+    /**
+     * Régression : un coup « dévastateur » déclenche l'image d'impact du jeu, qui fige la cible et l'attaquant ; la
+     * cinématique doit quand même éjecter la cible loin (elle restait clouée devant Gon).
+     */
+    @GameTest(template = "empty", timeoutTicks = 340)
+    public static void unleashedKickIgnoresTheImpactFreeze(GameTestHelper helper) {
+        Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        double z0 = target.getZ();
+        helper.assertTrue(Techniques.GON_KICK_JAJANKEN_EPIC.perform(gon, 1f), "la version ultime part");
+        // le contact du poing : l'image d'impact du jeu fige les deux
+        long hitAt = 34 + ((KickJajanken.Tech) Techniques.GON_KICK_JAJANKEN_EPIC).chargeTicks() + KickJajanken.PUNCH_REACH;
+        helper.runAfterDelay(hitAt + 1, () -> com.evandouard.hxh.combat.Impacts.land(gon, target,
+                com.evandouard.hxh.combat.Impacts.Tier.DEVASTATING, () -> {}));
+        helper.runAfterDelay(hitAt + 20, () -> helper.assertTrue(target.getZ() > z0 + 8 || !target.isAlive(),
+                "20 ticks après le contact la cible a déjà filé (z " + z0 + " -> " + target.getZ() + ")"));
+        helper.runAfterDelay(300, () -> {
+            helper.assertTrue(!target.isAlive() || target.getZ() > z0 + 25, "la cible est partie très loin (z " + z0 + " -> " + target.getZ() + ")");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 80)
     public static void kickJajankenCancelsCleanlyWhenTheCasterDies(GameTestHelper helper) {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
