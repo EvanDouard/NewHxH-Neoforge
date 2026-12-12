@@ -760,3 +760,10 @@ Comme le mannequin d'entraînement (encaisse sans mourir, se soigne vite, accrou
 - [ ] `/hunter spawn dummy2` : il apparaît, reste immobile.
 - [ ] Un coup / un Jajanken le repousse, et il reste là où il atterrit.
 - [ ] Après avoir quitté puis rechargé le monde, il ne se met pas à marcher.
+
+## Kick & Jajanken : vraie caméra de cinématique (12 déc.)
+Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'événement d'angles à l'intérieur de `Camera.setup`, qui replace ensuite la caméra à 4 blocs derrière Gon. Seuls les angles étaient donc appliqués, jamais la position : la caméra « sur la cible qui retombe » regardait dans la bonne direction mais depuis Gon. Un mixin (`CameraMixin`) impose maintenant la position en fin de `setup`.
+- [ ] Pendant la chute (≈ 20 ticks avant la fin de la charge) on voit la cible retomber en tournoyant, vue d'en dessous et de loin, **sans Gon à l'écran**.
+- [ ] Puis la caméra revient sur Gon qui finit de charger, la cible atterrit devant lui, image d'impact, et le poing l'envoie loin en ligne droite (la caméra de suite la regarde partir).
+- [ ] Cible « Movable dummy » (`/hunter spawn dummy2`) : elle est bien projetée (GameTest : plus de 25 blocs), reste en vie, et retombe normalement.
+- [ ] Vérifier les autres plans (contre-plongée du coup de pied, plan large de l'impact, suivi) : jusqu'ici ils n'avaient jamais eu la bonne position, leur cadrage est à valider/ajuster.

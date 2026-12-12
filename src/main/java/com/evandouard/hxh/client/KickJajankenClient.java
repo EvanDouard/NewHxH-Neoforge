@@ -191,7 +191,17 @@ final class KickJajankenClient {
         }
     }
 
+    private static Vec3 pendingPos;
+
+    /** Appelé en fin de {@code Camera.setup} (voir CameraMixin) : impose la position calculée pendant l'événement d'angles. */
+    public static void afterCameraSetup(Camera cam) {
+        Vec3 p = pendingPos;
+        pendingPos = null;
+        if (p != null && active) cam.setPosition(p);
+    }
+
     private static void onAngles(ViewportEvent.ComputeCameraAngles event) {
+        pendingPos = null;
         if (!active) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
@@ -230,8 +240,7 @@ final class KickJajankenClient {
             com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] caméra chute : t={} cible={} pos cible={} caméra={} visée={}", String.format("%.1f", st),
                     tt == null ? "ABSENTE" : tt.getName().getString(), tt == null ? "-" : tt.position(), camPos, lookPos);
         }
-        Camera cam = event.getCamera();
-        cam.setPosition(camPos);
+        pendingPos = camPos; // NeoForge appelle cet événement DANS Camera.setup, qui replace ensuite la caméra : la position est appliquée par un mixin en fin de setup
         Vec3 v = lookPos.subtract(camPos);
         double h = Math.sqrt(v.x * v.x + v.z * v.z);
         event.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
