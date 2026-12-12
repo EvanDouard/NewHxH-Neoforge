@@ -158,6 +158,9 @@ def build():
     m = Model('uvogin', density=4, tex_width=512)
     skeleton(m, BODY, arm_out=7, leg_out=3)
     head_box(m, BODY, head_paint, FACE_D, skin=SKIN)
+    _b = BODY                                                      # mâchoire plus ferme et arcades marquées
+    m.cube('head', [-_b.head[0] / 2 - 0.15, _b.head_y - 0.3, -_b.head[2] / 2 - 0.3], [_b.head[0] + 0.3, 2.2, 3.0], skin_mat(shade(SKIN, 0.97)))
+    m.cube('head', [-_b.head[0] / 2 - 0.1, _b.head_y + _b.head[1] * 0.62, -_b.head[2] / 2 - 0.35], [_b.head[0] + 0.2, 0.9, 1.0], skin_mat(shade(SKIN, 0.88)))
     build_hair(m)
     build_body(m)
     m.animations = humanoid_animations(arm_swing=14, leg_swing=20, breath=1.6)

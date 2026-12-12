@@ -111,7 +111,7 @@ def build_body(m):
     for sx in (-1, 1):
         m.cube('torso', [sx * (b.torso_w / 2) - (1.4 if sx > 0 else 0.2), y0 + 5.2, -d2 + 0.6], [1.6, 5.4, b.torso_d - 1.2],
                skin(0.9), pivot=[sx * b.torso_w / 2, y0 + 8, 0], rotation=[0, 0, sx * 8])               # dorsaux
-        m.cube('torso', [sx * 3.0 - 2.8, y1 - 5.8, -d2 - 0.9], [5.6, 4.0, 1.0], skin(1.06))           # pectoraux
+        m.cube('torso', [sx * 3.0 - 2.6, y1 - 5.8, -d2 - 0.9], [5.2, 3.8, 1.0], skin(1.06), pivot=[sx * 3.0, y1 - 4, -d2], rotation=[0, 0, -sx * 12])           # pectoraux inclinés (moins plaque)
         m.cube('torso', [sx * 3.0 - 2.6, y1 - 6.0, -d2 - 0.7], [5.2, 0.4, 0.8], skin(0.78))           # ombre sous le pec
         for k in range(3):
             m.cube('torso', [sx * 1.3 - 1.1, y0 + 0.6 + k * 1.75, -d2 + 0.0], [2.2, 1.5, 0.5], skin(1.04 - 0.02 * k))

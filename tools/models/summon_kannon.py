@@ -79,8 +79,10 @@ def build():
     # tête : visage, lobes, chignon, couronne
     m.cube('head', [-6, 34, -5.5], [12, 13, 11], face_paint)
     for sx in (-1, 1):
-        m.cube('head', [sx * 6.5 - 1, 35, -1.5], [2, 7, 3], gold(1.0))          # longs lobes
+        m.cube('head', [sx * 6.5 - 1, 35, -1.5], [2, 10, 3], gold(1.0))         # longs lobes plus étirés
         m.cube('head', [sx * 6.7 - 0.8, 34, -1.0], [1.6, 2, 2], flat(JEWEL, 0.9))
+    m.cube('head', [-2.2, 36.9, -6.3], [4.4, 0.9, 0.9], flat(rgb('#c0603a'), 0.95))   # lèvre supérieure
+    m.cube('head', [-1.8, 35.9, -6.2], [3.6, 1.1, 0.9], flat(rgb('#d0764a'), 0.95))   # lèvre inférieure charnue
     m.cube('head', [-6.5, 43, -5.5], [13, 5, 11.5], gold(0.75))                 # cheveux (or sombre)
     m.cube('head', [-7, 44.5, -6.2], [14, 2.5, 12.4], gold(1.15))              # couronne
     for k, x in enumerate((-5, 0, 5)):

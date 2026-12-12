@@ -267,16 +267,16 @@ def rifle():
     m.cube('gun', [-1.7, -2.0, -12.0], [3.4, 5.0, 31.0], steel(K, seed=1), density=8)
     m.cube('gun', [-2.0, 0.0, -4.0], [4.0, 2.8, 12.0], steel(K2, seed=2))                                               # boîtier de culasse
     m.cube('gun', [-1.2, 3.0, -16.0], [2.4, 0.9, 24.0], steel(K3, seed=3), pivot=[0, 3.4, -16], rotation=[-1.5, 0, 0])   # capot / rail
-    m.cube('gun', [-1.9, -2.2, -30.0], [3.8, 4.6, 19.0], steel(K2, seed=4))                                             # garde-main
+    m.cube('gun', [-1.6, -2.0, -30.0], [3.2, 4.0, 19.0], steel(K2, seed=4))      # fût affiné                                             # garde-main
     m.cube('gun', [-2.1, -0.6, -29.0], [4.2, 0.8, 15.0], steel(K3, seed=5))
     for k in range(2):
         m.cube('gun', [-2.2, 0.6 + k * 1.2, -27.0], [4.4, 0.4, 10.0], steel(K, seed=6))                                  # fentes de ventilation
     # canon : long, fin, parfaitement droit, bouche propre (frein à deux fentes)
-    m.cube('gun', [-0.7, 0.4, -62.0], [1.4, 1.4, 33.0], steel(K3, seed=7))
-    m.cube('gun', [-1.4, -0.2, -64.0], [2.8, 2.6, 5.0], steel(K, seed=8))
-    m.cube('gun', [-1.5, 0.8, -62.6], [3.0, 0.5, 1.0], mat(INK, 1.0))
-    m.cube('gun', [-1.5, 0.8, -60.6], [3.0, 0.5, 1.0], mat(INK, 1.0))
-    m.cube('gun', [-0.8, 0.3, -64.3], [1.6, 1.6, 0.5], mat(INK, 1.0))                                                    # bouche
+    m.cube('gun', [-0.6, 0.4, -70.0], [1.2, 1.2, 41.0], steel(K3, seed=7))                 # canon allongé et plus fin
+    m.cube('gun', [-1.8, -0.4, -73.0], [3.6, 3.0, 7.0], steel(K, seed=8))                  # frein de bouche plus marqué
+    for zz in (-71.6, -69.6, -67.6):
+        m.cube('gun', [-1.9, 0.9, zz], [3.8, 0.5, 1.0], mat(INK, 1.0))
+    m.cube('gun', [-0.8, 0.3, -73.3], [1.6, 1.6, 0.5], mat(INK, 1.0))                                                    # bouche
     m.cube('gun', [-0.5, 2.7, -48.0], [1.0, 1.0, 1.0], steel(K3))                                                         # guidon
     # pontet et poignée (c'est là que la main tient, près de la détente)
     m.cube('gun', [-0.5, -2.2, -3.4], [1.0, 0.5, 5.0], steel(K3))
