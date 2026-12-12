@@ -37,8 +37,8 @@ import java.util.UUID;
  *     <li>se libérer nettoie tout de suite la lenteur et la faiblesse de la chaîne ;</li>
  *     <li>mode maintenu : Kurapika accroupi tient la cible devant lui ; en se relevant il la projette (inertie,
  *     murs et sol défoncés à l'impact) ;</li>
- *     <li>cible à moins de 15 % d'aura : elle passe en Zetsu et la chaîne ne peut plus être brisée, sans limite de
- *     durée, jusqu'à ce que Kurapika la relâche.</li>
+ *     <li>cible pas libérée au bout de {@link #JAIL_AFTER_TICKS} ticks : prison, Zetsu forcé (aucune aura générée) et la
+ *     chaîne ne peut plus être brisée, jusqu'à ce que Kurapika la relâche.</li>
  * </ul>
  */
 public final class ChainGrip {
@@ -49,13 +49,15 @@ public final class ChainGrip {
     /** Distance devant Kurapika à laquelle la cible est tenue, force du lancer (blocs/tick) et durée minimale de port. */
     public static final double CARRY_DISTANCE = 3.5, THROW_SPEED = 2.2;
     public static final int CARRY_MIN_TICKS = 6;
-    public static final float ZETSU_BELOW = 0.15f, ZETSU_HP_BELOW = 0.10f;
+    /** Si la cible ne s'est pas libérée au bout de ce temps (10 s), la chaîne devient une prison : Zetsu forcé, plus d'évasion possible. */
+    public static final int JAIL_AFTER_TICKS = 200;
     public static final int JAIL_COLOR = 0xFFB35CFF;
     private static final long FOREVER = Long.MAX_VALUE / 4;
 
     public static final class Grip {
         public final UUID owner, target;
-        public final boolean jail;
+        public boolean jail;
+        public final long jailAt;
         public final long until;
         public final int needed;
         public int progress;
@@ -63,10 +65,10 @@ public final class ChainGrip {
         public boolean carrying;
         public int carriedTicks;
 
-        Grip(UUID owner, UUID target, boolean jail, long until, int needed) {
+        Grip(UUID owner, UUID target, long jailAt, long until, int needed) {
             this.owner = owner;
             this.target = target;
-            this.jail = jail;
+            this.jailAt = jailAt;
             this.until = until;
             this.needed = needed;
         }
@@ -146,25 +148,20 @@ public final class ChainGrip {
             release(level, old, false);
             if (old.target.equals(target.getUUID())) return true; // relancer la chaîne sur sa cible la retire
         }
-        HunterData td = HunterStats.get(target);
-        // prison : plus d'aura (sous 15 %), PV sous 10 % ou pas de Nen du tout (jamais débloqué)
-        boolean lowHp = target.getMaxHealth() > 0 && target.getHealth() / target.getMaxHealth() < ZETSU_HP_BELOW;
-        boolean jail = !td.nenUnlocked() || lowHp || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
         long now = level.getGameTime();
         int needed = target instanceof ServerPlayer ? pressesNeeded(owner, target)
                 : mobEscapeTicks(HunterStats.get(owner).level(Stat.WILLPOWER), HunterStats.get(target).level(Stat.STRENGTH));
-        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, FOREVER, needed);
+        Grip g = new Grip(owner.getUUID(), target.getUUID(), now + JAIL_AFTER_TICKS, FOREVER, needed);
         BY_OWNER.put(owner.getUUID(), g);
-        if (jail && td.nenUnlocked()) td.setMode(NenMode.ZETSU);
         HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
         applyEffects(target);
         com.evandouard.hxh.hatsu.FicheTechniques.offerJudgmentShortcut(owner, target);
-        showChain(owner, target, jail);
+        showChain(owner, target, false);
         if (target instanceof Mob m) stopFighting(m);
-        StruggleSync.bar(target, 0, jail ? 0 : g.needed);
+        StruggleSync.bar(target, 0, g.needed);
         if (target instanceof ServerPlayer p) {
-            p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);
-            sync(p, 0, jail ? 0 : g.needed);
+            p.displayClientMessage(Component.translatable("message.hxh.chain_grab", g.needed), true);
+            sync(p, 0, g.needed);
         }
         syncOwner(owner, g);
         return true;
@@ -217,6 +214,24 @@ public final class ChainGrip {
     private static void applyEffects(LivingEntity target) {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, false));
+    }
+
+    /**
+     * La cible n'a pas réussi à se libérer à temps : la chaîne devient une prison. Zetsu forcé (elle ne génère plus
+     * d'aura et ne peut plus quitter cet état) et plus aucune évasion possible, jusqu'à ce que Kurapika la relâche.
+     */
+    public static void enterJail(LivingEntity owner, LivingEntity target, Grip g) {
+        if (g.jail) return;
+        g.jail = true;
+        HunterData td = HunterStats.get(target);
+        if (td.nenUnlocked()) td.setMode(NenMode.ZETSU);
+        StruggleSync.bar(target, 0, 0);
+        if (target instanceof ServerPlayer p) {
+            p.displayClientMessage(Component.translatable("message.hxh.chain_jail"), true);
+            sync(p, 0, 0);
+        }
+        showChain(owner, target, true);
+        syncOwner(owner, g);
     }
 
     private static void clearEffects(LivingEntity target) {
@@ -320,6 +335,8 @@ public final class ChainGrip {
             }
             // un mob retenu ne combat plus : ni coups, ni flèches, ni dash
             if (target instanceof Mob held) stopFighting(held);
+            // pas libéré à temps : prison (Zetsu forcé, plus d'évasion)
+            if (!g.jail && now >= g.jailAt) enterJail(owner, target, g);
             // un mob se débat seul, même porté : en quelques secondes (voir mobEscapeTicks), puis la technique s'arrête net
             if (!g.jail && !(target instanceof ServerPlayer)) {
                 g.progress++;

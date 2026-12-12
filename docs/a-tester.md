@@ -832,3 +832,10 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Quand un joueur change de technique (touche de cycle ou choix dans le menu), tout ce qu'il contrôlait est aussi libéré. Les mobs qui contrôlent gardent leurs cibles, car ils changent seuls de technique en plein combat.
 - [ ] Illumi : une aiguille plantée, puis changement de technique : la cible est libre. Pareil avec Terpsichora de Pitou.
 - [ ] Tuer le contrôleur libère immédiatement la cible.
+
+## Chain Jail / Chaîne du jugement (12 déc.)
+- **Chaîne du jugement** : ne prend que sur un membre de la Brigade fantôme (joueur Troupe, ou mob d'un personnage de la Troupe). Ailleurs : message, rien n'est imposé, et le raccourci après Chain Jail ne s'ouvre pas.
+- **Chain Jail** : plus aucune condition sur l'aura ni la vie de la cible au moment de la prise. Toute prise est d'abord normale (évasion en martelant / seul pour un mob). Si la cible ne s'est pas libérée au bout de 10 s, la chaîne devient une prison : Zetsu forcé, plus d'évasion possible, jusqu'à ce que Kurapika la relâche.
+- **Zetsu forcé** : la cible emprisonnée ne génère plus aucune aura (la régénération est coupée).
+- [ ] Prise sur un joueur qui reste immobile 10 s : message « une chaîne te lie… », la barre disparaît, sa jauge d'aura ne remonte plus.
+- [ ] Chaîne du jugement sur un joueur hors Troupe : refusée ; sur un membre à 20 % de vie : prise.

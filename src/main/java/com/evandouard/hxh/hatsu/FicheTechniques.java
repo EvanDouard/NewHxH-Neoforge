@@ -64,6 +64,7 @@ public final class FicheTechniques {
      */
     public static boolean offerJudgmentShortcut(LivingEntity owner, LivingEntity target) {
         if (target.getHealth() > target.getMaxHealth() * JUDGMENT_HEALTH) return false;
+        if (!com.evandouard.hxh.org.Organizations.belongs(target, "ryodan")) return false;
         if (!Hatsu.techniqueIds(data(owner)).contains(KURAPIKA_JUDGMENT.id())) return false;
         owner.getPersistentData().putLong(JUDGMENT_SHORTCUT, owner.level().getGameTime() + JUDGMENT_SHORTCUT_TICKS);
         if (owner instanceof Player p) {
@@ -110,6 +111,11 @@ public final class FicheTechniques {
         public boolean perform(LivingEntity caster, float power) {
             LivingEntity t = Targeting.inFront(caster, 8, 0.92);
             if (t == null) return false;
+            // la Chaîne du jugement ne vise que la Brigade fantôme
+            if (!com.evandouard.hxh.org.Organizations.belongs(t, "ryodan")) {
+                say(caster, "message.hxh.judgment_only_ryodan");
+                return false;
+            }
             if (t.getHealth() > t.getMaxHealth() * JUDGMENT_HEALTH) {
                 NenFx.chain(caster, t, t.getBoundingBox().getCenter(), 0xFFB9C6D9, 22, NenFx.CHAIN_JUDGMENT); // la lame rebondit
 

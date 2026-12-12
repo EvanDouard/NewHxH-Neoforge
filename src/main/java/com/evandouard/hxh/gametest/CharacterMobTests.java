@@ -413,9 +413,9 @@ public final class CharacterMobTests {
         var victim = helper.makeMockServerPlayerInLevel();
         var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 4.5));
         victim.moveTo(at.x, at.y, at.z);
-        // une cible sans Nen débloqué est prise en prison tout de suite (irréversible)
+        // plus de condition sur l'aura ou la vie : toute prise est d'abord normale, la prison vient si la cible ne se libère pas
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "la chaîne attrape une cible sans Nen");
-        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "sans Nen : prison");
+        helper.assertTrue(!com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "d'abord une prise normale");
         com.evandouard.hxh.control.ChainGrip.end(kurapika);
         var nd = com.evandouard.hxh.stats.HunterStats.get(victim);
         nd.setNenUnlocked(true);
@@ -430,12 +430,14 @@ public final class CharacterMobTests {
         com.evandouard.hxh.control.ChainGrip.struggle(victim);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "libre après les pressions");
         helper.assertTrue(!victim.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "la lenteur est nettoyée");
-        // aura sous 15 % : Zetsu et chaîne incassable
+        // pas libérée à temps : prison, Zetsu et chaîne incassable (même avec une aura presque vide : plus aucune condition dessus)
         var vd = com.evandouard.hxh.stats.HunterStats.get(victim);
         vd.setNenUnlocked(true);
         vd.setAuraMax(100);
         vd.setAura(5);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "seconde prise");
+        helper.assertTrue(!com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "d'abord normale, quelle que soit l'aura");
+        com.evandouard.hxh.control.ChainGrip.enterJail(kurapika, victim, com.evandouard.hxh.control.ChainGrip.holding(kurapika));
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "prison");
         helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "la cible passe en Zetsu");
         helper.assertTrue("message.hxh.jailed_zetsu".equals(com.evandouard.hxh.nen.NenModes.trySetMode(victim, com.evandouard.hxh.data.NenMode.REN)),
@@ -465,11 +467,13 @@ public final class CharacterMobTests {
         // relancer sur la même cible la retire
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "relance");
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "relancer sur la cible retire la chaîne");
-        // PV sous 10 % : prison
-        victim.setHealth(victim.getMaxHealth() * 0.05f);
-        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise à l'agonie");
-        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika).jail, "PV sous 10 % : prison");
+        // la prison : Zetsu forcé, et aucune aura générée par la cible
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "nouvelle prise");
+        vd.setAura(10);
+        com.evandouard.hxh.control.ChainGrip.enterJail(kurapika, victim, com.evandouard.hxh.control.ChainGrip.holding(kurapika));
         helper.assertTrue(vd.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "Zetsu forcé");
+        for (int i = 0; i < 40; i++) com.evandouard.hxh.nen.NenModes.tick(victim);
+        helper.assertTrue(vd.aura() <= 10f, "en Zetsu forcé, aucune aura générée : " + vd.aura());
         com.evandouard.hxh.control.ChainGrip.end(kurapika);
         helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holdingTarget(victim) == null, "relâchée");
         helper.succeed();

@@ -146,6 +146,7 @@ public final class NenModes {
         if (NenLearning.applies(entity)) regen *= (float) NenCost.regenFactor(data.masteryLevel(com.evandouard.hxh.data.Mastery.REGEN));
         if (entity instanceof net.minecraft.server.level.ServerPlayer sp) sleepAndEmpty(sp, data);
         if (entity.hasEffect(com.evandouard.hxh.effect.ModEffects.NEN_CURSE)) regen *= 0.5f; // malédiction de Nen
+        if (jailed(entity)) regen = 0f; // Zetsu forcé par la Chain Jail : plus une goutte d'aura générée
 
         switch (data.mode()) {
             case NONE -> data.setAura(data.aura() + regen);

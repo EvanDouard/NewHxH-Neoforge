@@ -48,6 +48,7 @@ public final class FicheTechniquesTests {
         Mob kurapika = mob(helper, EntityType.VINDICATOR, 1, -90f);
         Mob target = mob(helper, EntityType.PILLAGER, 4, 90f);
         kit(kurapika, NenType.CONJURER, "kurapika");
+        kit(target, NenType.ENHANCER, "nobunaga"); // membre de la Brigade : seule cible possible du Jugement
         helper.assertTrue("message.hxh.needs_chain_jail".equals(FicheTechniques.KURAPIKA_JUDGMENT.entityRefusal(kurapika)),
                 "Jugement : Chain Jail d'abord");
         com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
@@ -64,6 +65,21 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
+    /** La Chaîne du jugement ne prend que sur un membre de la Brigade fantôme. */
+    @GameTest(template = "empty")
+    public static void judgmentChainOnlyTargetsTheTroupe(GameTestHelper helper) {
+        Mob kurapika = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        Mob stranger = mob(helper, EntityType.PILLAGER, 4, 90f);
+        kit(kurapika, NenType.CONJURER, "kurapika");
+        com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
+                com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f);
+        stranger.setHealth(stranger.getMaxHealth() * 0.1f);
+        helper.assertFalse(FicheTechniques.offerJudgmentShortcut(kurapika, stranger), "pas de raccourci sur un étranger");
+        helper.assertFalse(FicheTechniques.KURAPIKA_JUDGMENT.perform(kurapika, 1f), "la chaîne ne prend pas hors de la Brigade");
+        helper.assertFalse(stranger.getPersistentData().contains(FicheTechniques.JUDGED_UNTIL), "aucune règle imposée");
+        helper.succeed();
+    }
+
     /** Chain Jail sur une cible à l'agonie ouvre 4 s le raccourci vers le Jugement ; une cible vaillante non. */
     @GameTest(template = "empty")
     public static void chainJailOffersTheJudgmentShortcut(GameTestHelper helper) {
@@ -72,6 +88,7 @@ public final class FicheTechniquesTests {
         kit(kurapika, NenType.CONJURER, "kurapika");
         com.evandouard.hxh.stats.HunterStats.get(kurapika).setKitValue(
                 com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f);
+        kit(target, NenType.ENHANCER, "nobunaga");
         helper.assertFalse(FicheTechniques.offerJudgmentShortcut(kurapika, target), "Cible vaillante : pas de raccourci");
         target.setHealth(target.getMaxHealth() * 0.1f);
         helper.assertTrue(FicheTechniques.offerJudgmentShortcut(kurapika, target), "Cible à l'agonie : raccourci ouvert");
