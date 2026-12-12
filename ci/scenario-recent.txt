@@ -922,7 +922,8 @@ cmd hunter nen level 60
 cmd hunter stat willpower set 60
 cmd hunter nen refill
 cmd hunter hatsu select gon_kick_jajanken
-cmd summon minecraft:villager ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}
+cmd kill @e[type=minecraft:husk]
+cmd hunter spawn dummy2 ~ ~ ~3
 look 0 0
 camera first
 wait 10

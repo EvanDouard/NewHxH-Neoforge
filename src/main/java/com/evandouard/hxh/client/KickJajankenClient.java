@@ -306,6 +306,9 @@ final class KickJajankenClient {
                     + " gon=" + (gg == null ? "-" : String.format("%.1f,%.1f,%.1f", gg.getX(), gg.getY(), gg.getZ()))
                     + " cible=" + (tt == null ? "-" : String.format("%.1f,%.1f,%.1f", tt.getX(), tt.getY(), tt.getZ()));
             event.getGuiGraphics().drawString(mc.font, txt, 4, 4, 0xFFFFFF00, true);
+            Vec3 rp = mc.gameRenderer.getMainCamera().getPosition();
+            event.getGuiGraphics().drawString(mc.font, String.format("camera reelle %.1f,%.1f,%.1f yaw=%.0f pitch=%.0f", rp.x, rp.y, rp.z,
+                    mc.gameRenderer.getMainCamera().getYRot(), mc.gameRenderer.getMainCamera().getXRot()), 4, 16, 0xFF00FFFF, true);
         }
         if (stage != KickJajanken.Stage.IMPACT) return;
         float st = mc.level.getGameTime() - stageStart + event.getPartialTick().getGameTimeDeltaPartialTick(false);

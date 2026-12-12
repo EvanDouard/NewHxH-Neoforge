@@ -7,6 +7,7 @@ import com.evandouard.hxh.hatsu.Techniques;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -106,6 +107,27 @@ public final class KickJajankenTests {
                 "20 ticks après le contact la cible a déjà filé (z " + z0 + " -> " + target.getZ() + ")"));
         helper.runAfterDelay(300, () -> {
             helper.assertTrue(!target.isAlive() || target.getZ() > z0 + 25, "la cible est partie très loin (z " + z0 + " -> " + target.getZ() + ")");
+            helper.succeed();
+        });
+    }
+
+    /** Le mannequin mobile (« dummy2 », ne meurt jamais) : c'est la cible des essais en jeu ; il doit être éjecté loin et rester en vie. */
+    @GameTest(template = "empty", timeoutTicks = 340)
+    public static void unleashedKickSendsTheMovableDummyFar(GameTestHelper helper) {
+        Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        com.evandouard.hxh.mob.MobPreset preset = com.evandouard.hxh.mob.MobPresets.get("dummy2");
+        helper.assertTrue(preset != null, "dummy2 chargé");
+        LivingEntity target = preset.spawn(helper.getLevel(), helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 3.5)), 180f);
+        helper.assertTrue(target != null, "dummy2 apparaît");
+        double z0 = target.getZ();
+        double[] maxZ = {z0};
+        helper.assertTrue(Techniques.GON_KICK_JAJANKEN.perform(gon, 1f), "la technique part");
+        for (int t = 5; t < 300; t += 5) helper.runAfterDelay(t, () -> maxZ[0] = Math.max(maxZ[0], target.getZ()));
+        helper.runAfterDelay(300, () -> {
+            helper.assertTrue(target.isAlive(), "le mannequin reste en vie");
+            helper.assertTrue(maxZ[0] > z0 + 25, "le mannequin a été projeté loin (z max " + (maxZ[0] - z0) + " blocs devant)");
+            helper.assertTrue(!target.isNoGravity(), "la gravité du mannequin est rétablie");
+            target.discard();
             helper.succeed();
         });
     }
