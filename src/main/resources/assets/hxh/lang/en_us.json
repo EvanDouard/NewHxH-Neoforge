@@ -1737,6 +1737,7 @@
   "detail.hxh.eff.posture_free": "Holding the stance is free",
   "detail.hxh.eff.cond": "Requirement met for: %s",
   "detail.hxh.eff.in_zetsu": "Zetsu becomes possible",
+  "detail.hxh.eff.gyo_brightness": "Sees clearly even in the dark (brightness 100%)",
   "detail.hxh.eff.gyo_invisible": "Sees through ordinary invisibility",
   "detail.hxh.eff.gyo_type": "Sees others' Nen type",
   "detail.hxh.eff.gyo_nen_invisible": "Sees through Nen invisibility and the path of incoming shots",

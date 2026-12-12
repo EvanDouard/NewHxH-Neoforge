@@ -28,6 +28,8 @@ import net.minecraft.world.item.ItemStack;
 public final class NenSenses {
     /** Marques et pièges de Nen : portes de Knov, fil du Bungee Gum. */
     public static final int GYO_SEE_TRAPS = 5;
+    /** Gyo à partir duquel la luminosité de l'écran passe à 100 % tant que le Gyo est actif (voir GyoBrightness, côté client). */
+    public static final int GYO_FULL_BRIGHTNESS = 15;
     /** Invisibilité de Minecraft (potion). */
     public static final int GYO_SEE_INVISIBLE = 10;
     /** Le poing qui porte le Ryu de l'adversaire brille. */

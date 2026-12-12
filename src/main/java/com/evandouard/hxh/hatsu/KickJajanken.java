@@ -362,7 +362,8 @@ public final class KickJajanken {
         var hit = level.clip(new net.minecraft.world.level.ClipContext(s.hang.add(0, target.getBbHeight(), 0),
                 s.hang.add(0, target.getBbHeight() + rise, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, target));
-        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) top = Math.max(s.hang.y + 0.8, hit.getLocation().y - target.getBbHeight() - 0.3);
+        // si le monde est destructible, la cible perce les plafonds en montant ; sinon elle s'arrête sous le plafond
+        if (!HxHGameRules.canDestroy(level) && hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) top = Math.max(s.hang.y + 0.8, hit.getLocation().y - target.getBbHeight() - 0.3);
         s.apex = new Vec3(s.hang.x, top, s.hang.z);
         // point de contact du poing : devant Gon, le milieu du corps de la cible à hauteur du poing
         Vec3 g = caster.position();
@@ -382,7 +383,11 @@ public final class KickJajanken {
         if (t < s.fallStart) { // montée : décélération continue, vitesse nulle au sommet
             double u = (t - KICK_CONTACT + 1) / (double) (s.fallStart - KICK_CONTACT);
             double k = 1 - (1 - u) * (1 - u);
-            holdAt(s, s.hang.lerp(s.apex, k), s.yaw + 180f);
+            Vec3 at = s.hang.lerp(s.apex, k);
+            holdAt(s, at, s.yaw + 180f);
+            // la cible défonce ce qui se trouve au-dessus d'elle (plafonds, branches, toits) ; pas le sol de départ
+            if (caster.level() instanceof ServerLevel lv && HxHGameRules.canDestroy(lv) && at.y > s.hang.y + 1.5)
+                Impacts.crater(lv, at.add(0, s.target.getBbHeight() * 0.5, 0), 1.7f, caster);
         } else { // redescente accélérée, en tournant, jusqu'au point de contact
             double f = (t - s.fallStart + 1) / (double) FALL_TICKS;
             double y = s.apex.y + (s.contact.y - s.apex.y) * f * f;

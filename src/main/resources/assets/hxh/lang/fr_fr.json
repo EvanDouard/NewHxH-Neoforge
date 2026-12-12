@@ -1737,6 +1737,7 @@
   "detail.hxh.eff.posture_free": "Maintien de la posture gratuit",
   "detail.hxh.eff.cond": "Condition remplie pour : %s",
   "detail.hxh.eff.in_zetsu": "Le Zetsu devient possible",
+  "detail.hxh.eff.gyo_brightness": "Voit clair même dans le noir (luminosité à 100 %)",
   "detail.hxh.eff.gyo_invisible": "Perce les invisibles ordinaires",
   "detail.hxh.eff.gyo_type": "Voit le type de Nen des autres",
   "detail.hxh.eff.gyo_nen_invisible": "Perce l'invisibilité par le Nen et voit la trajectoire des tirs",

@@ -773,3 +773,11 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 - À la fin de la cinématique la caméra ne saute plus sur le joueur : elle glisse de sa dernière position vers la vue normale (≈ 1,4 s, ease in/out), en fondant aussi les angles.
 - [ ] Derrière Gon, le décor n'est plus creusé juste après le coup ; seule la trajectoire de la cible l'est.
 - [ ] Quand la cible s'écrase, retour sur le joueur sans saut ni à-coup (en 1re comme en 3e personne).
+
+## Gyo, Ren, Kick (13 déc.)
+- Gyo actif à partir du niveau 15 : la luminosité du jeu passe à 100 % en fondu, puis revient à ta valeur quand le Gyo s'arrête (restaurée aussi à la déconnexion). Ligne ajoutée dans la fiche du Gyo.
+- Ren : le léger assombrissement du décor qui accompagnait le Ren est supprimé ; quand le Ren s'arrête, l'enveloppe se résorbe en 1 s au lieu de disparaître d'un coup.
+- Kick & Jajanken : pendant la montée, la cible perce ce qui est au-dessus d'elle (plafonds, toits, arbres) quand le monde est destructible ; sans destruction elle s'arrête toujours sous le plafond.
+- [ ] Gyo ≥ 15 : écran en pleine luminosité dans une grotte, retour normal à la désactivation.
+- [ ] Kick sous un plafond/toit : le trou est percé sur la hauteur de la montée.
+- [ ] Fin de Ren : l'enveloppe dorée rétrécit en douceur.

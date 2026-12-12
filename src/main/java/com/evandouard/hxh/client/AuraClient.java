@@ -150,6 +150,8 @@ public final class AuraClient {
                 .setNormal(last, 0f, 1f, 0f);
     }
 
+    private static final java.util.Map<Integer, long[]> REN_FADE = new java.util.HashMap<>();
+
     /** null : pas d'aura visible (pas de Nen, Zetsu, In sans Gyo, invisible). */
     public static Look look(LivingEntity e) {
         if (e.isInvisible() || !e.hasData(ModAttachments.HUNTER)) return null;
@@ -179,6 +181,21 @@ public final class AuraClient {
                     / (float) (com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN_CLEAR - com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN), 0f, 1f);
             return new Look(false, 0.45f * (0.3f + 0.7f * k), color, body, false);
         }
+        long gt = e.level() == null ? 0 : e.level().getGameTime();
+        if (d.mode() == NenMode.REN) {
+            REN_FADE.put(e.getId(), new long[]{20, gt});
+        } else {
+            long[] st = REN_FADE.get(e.getId()); // fin du Ren : l'enveloppe se résorbe en une seconde au lieu de disparaître d'un coup
+            if (st != null) {
+                long left = Math.max(0, st[0] - (gt - st[1]));
+                if (left <= 0) REN_FADE.remove(e.getId());
+                else {
+                    float f = left / 20f;
+                    f = f * f * (3f - 2f * f);
+                    return new Look(true, 1.6f, mixToward(color, 0xFFC830, 0.6f), body * f, fists);
+                }
+            }
+        }
         return switch (d.mode()) {
             case REN -> new Look(true, 1.6f, mixToward(color, 0xFFC830, 0.6f), body, fists); // Ren : aura bien plus grosse et large
             case KEN -> new Look(true, 0.6f, color, body, fists);
@@ -199,11 +216,6 @@ public final class AuraClient {
         boolean drew = false;
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (!(entity instanceof LivingEntity e) || entity.distanceToSqr(cam) > 64 * 64) continue;
-            // Ren du joueur local : le décor s'assombrit un peu, l'aura ressort
-            if (e == mc.player) {
-                Look own = look(e);
-                if (own != null && own.strength() >= REN_STRENGTH) ImpactFrameClient.dim(0.2f);
-            }
             // Son propre corps en vue à la première personne : rien (ça boucherait la vue)
             if (NenFxClient.firstPerson(e)) continue;
             HunterData hd = e.hasData(ModAttachments.HUNTER) ? e.getData(ModAttachments.HUNTER) : null;

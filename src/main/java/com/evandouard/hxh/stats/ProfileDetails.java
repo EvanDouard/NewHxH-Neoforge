@@ -228,6 +228,7 @@ public final class ProfileDetails {
             case "gyo" -> {
                 e.add(line("!", "drain", NenCost.shownText(Math.max(0.2, HxHConfig.GYO_DRAIN_PER_SECOND.get() - level * 0.008) * NenCost.factor(level))));
                 e.add(line("!", "cost_mult", n(NenCost.factor(level))));
+                if (level >= NenSenses.GYO_FULL_BRIGHTNESS) e.add(line("", "gyo_brightness", ""));
                 if (level >= NenSenses.GYO_SEE_INVISIBLE) e.add(line("", "gyo_invisible", ""));
                 if (level >= NenSenses.GYO_SEE_TYPE) e.add(line("", "gyo_type", ""));
                 if (level >= NenSenses.GYO_SEE_NEN_INVISIBLE) e.add(line("", "gyo_nen_invisible", ""));
