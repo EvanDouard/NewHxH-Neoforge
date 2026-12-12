@@ -150,6 +150,7 @@ public final class AuraClient {
                 .setNormal(last, 0f, 1f, 0f);
     }
 
+    private static final java.util.Map<Integer, long[]> REN_IN = new java.util.HashMap<>();
     private static final java.util.Map<Integer, long[]> REN_FADE = new java.util.HashMap<>();
 
     /** null : pas d'aura visible (pas de Nen, Zetsu, In sans Gyo, invisible). */
@@ -183,8 +184,21 @@ public final class AuraClient {
         }
         long gt = e.level() == null ? 0 : e.level().getGameTime();
         if (d.mode() == NenMode.REN) {
+            long[] old = REN_FADE.get(e.getId());
+            float from = 0f; // départ de la montée : 0 à l'activation, ou ce qu'il restait de l'enveloppe si le Ren est relancé en plein fondu
+            long[] in = REN_IN.get(e.getId());
+            if (in == null) {
+                if (old != null) from = Math.max(0, old[0] - (gt - old[1])) / 20f;
+                in = new long[]{gt, Math.round(from * 1000)};
+                REN_IN.put(e.getId(), in);
+            }
             REN_FADE.put(e.getId(), new long[]{20, gt});
+            float k = Mth.clamp((gt - in[0]) / 10f, 0f, 1f); // montée en 10 ticks
+            k = k * k * (3f - 2f * k);
+            float f = Mth.lerp(k, in[1] / 1000f, 1f);
+            if (f < 0.999f) return new Look(true, 1.6f, mixToward(color, 0xFFC830, 0.6f), body * f, fists);
         } else {
+            REN_IN.remove(e.getId());
             long[] st = REN_FADE.get(e.getId()); // fin du Ren : l'enveloppe se résorbe en une seconde au lieu de disparaître d'un coup
             if (st != null) {
                 long left = Math.max(0, st[0] - (gt - st[1]));

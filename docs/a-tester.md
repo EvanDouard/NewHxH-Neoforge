@@ -781,3 +781,4 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 - [ ] Gyo ≥ 15 : écran en pleine luminosité dans une grotte, retour normal à la désactivation.
 - [ ] Kick sous un plafond/toit : le trou est percé sur la hauteur de la montée.
 - [ ] Fin de Ren : l'enveloppe dorée rétrécit en douceur.
+- [ ] Activation du Ren : l'enveloppe dorée grandit en ~0,5 s (au lieu d'apparaître d'un coup), comme elle se résorbe à la fin.
