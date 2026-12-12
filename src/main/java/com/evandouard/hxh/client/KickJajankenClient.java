@@ -214,8 +214,8 @@ public final class KickJajankenClient {
             }
             case PROJECTION -> { // B : contre-plongée depuis le sol, qui recule peu à peu pour suivre la cible dans le ciel
                 look[0] = tp;
-                float back = 5.0f + 0.5f * Math.min(st, 16f);
-                return g.add(side.scale(back)).add(dir.scale(-2.0f)).add(0, 1.2f, 0);
+                float back = 8.0f + 0.9f * Math.min(st, 16f); // large : la cible dans le ciel ET l'horizon / le sol restent dans le champ
+                return g.add(side.scale(back)).add(dir.scale(-3.0f)).add(0, 1.4f + 0.14f * Math.min(st, 16f), 0);
             }
             case CHARGE -> { // C : bas, de côté, qui se rapproche du poing
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);

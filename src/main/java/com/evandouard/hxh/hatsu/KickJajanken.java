@@ -343,7 +343,7 @@ public final class KickJajanken {
         }
         if (t == hitAt) punchContact(caster, s, level);
         if (t == launchAt) launch(caster, s, level);
-        if (s.hit && t >= launchAt && t - launchAt < TRAIL_TICKS && s.crashAt < 0) trail(level, s.target);
+        if (s.hit && t >= launchAt && (tech.epic || t - launchAt < TRAIL_TICKS) && s.crashAt < 0) trail(level, s.target); // traînée sur tout le vol
         if (s.hit && t >= launchAt && s.crashAt < 0) {
             if (tech.epic) epicFlight(caster, s, level);
             else trackFlight(caster, s, level);
@@ -495,7 +495,14 @@ public final class KickJajanken {
         if (HxHGameRules.canDestroy(level)) {
             Vec3 body = pos.add(0, t.getBbHeight() * 0.5, 0);
             float r = (float) (1.5 + 0.7 * p);
-            for (double d = 0; d <= v + 1.5; d += 1.0) Impacts.crater(level, body.add(s.dir.scale(d)), r, caster);
+            int broken = 0;
+            for (double d = 0; d <= v + 1.5; d += 1.0) broken += Impacts.crater(level, body.add(s.dir.scale(d)), r, caster);
+            if (broken >= 10 && since % 4 == 0) { // choc localisé : la cible vient d'enfoncer une paroi, un arbre, un toit
+                Vec3 hit = body.add(s.dir.scale(1.5));
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(BlockPos.containing(hit).below())), hit.x, hit.y, hit.z, 40, 1.0, 1.0, 1.0, 0.3);
+                level.sendParticles(ParticleTypes.POOF, hit.x, hit.y, hit.z, 14, 1.0, 1.0, 1.0, 0.1);
+                level.playSound(null, hit.x, hit.y, hit.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2f, 1.0f);
+            }
         }
         boolean free = level.noCollision(t, t.getBoundingBox().move(step));
         s.blockedTicks = free ? 0 : s.blockedTicks + 1;
@@ -505,12 +512,19 @@ public final class KickJajanken {
         // un obstacle qui résiste (ou une destruction interdite) arrête le vol ; un obstacle en cours de destruction, non
         if (traveled >= FLIGHT_DISTANCE || s.blockedTicks >= 5 || since >= MAX_EPIC_FLIGHT) {
             s.crashAt = s.t;
-            // gros cratère seulement loin de Gon : jamais sous ses pieds
-            if (HxHGameRules.canDestroy(level) && pos.distanceTo(caster.position()) > 12) {
+            // cratère seulement si la cible touche réellement le sol (ou une paroi qui résiste) ; en plein vol, au-dessus du vide
+            // ou de l'eau, rien n'est creusé : simple nuage de poussière. Jamais sous les pieds de Gon.
+            boolean ground = false;
+            for (int dy = 0; dy <= 3 && !ground; dy++) {
+                BlockState below = level.getBlockState(BlockPos.containing(pos.x, pos.y - dy - 0.1, pos.z));
+                ground = !below.isAir() && below.getFluidState().isEmpty();
+            }
+            boolean far = pos.distanceTo(caster.position()) > 12;
+            if (HxHGameRules.canDestroy(level) && far && ground) {
                 Impacts.bowl(level, pos, BIG_BOWL, caster);
                 Impacts.crater(level, pos.add(0, t.getBbHeight() * 0.5 + 0.5, 0), BIG_OPEN, caster);
             }
-            crashEffects(level, t, s, 2.5f);
+            crashEffects(level, t, s, ground ? 2.5f : s.blockedTicks >= 5 ? 1.8f : 1.0f);
             return;
         }
         if (free) holdAt(s, new Vec3(pos.x + step.x, s.flightFrom.y, pos.z + step.z), s.yaw + 180f);

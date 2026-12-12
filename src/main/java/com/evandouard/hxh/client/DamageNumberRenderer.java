@@ -96,10 +96,10 @@ public final class DamageNumberRenderer {
             float fade = age > LIFETIME - 10 ? (LIFETIME - age) / 10f : 1f;
             int alpha = Math.max(16, (int) (255 * fade));
             pose.pushPose();
-            pose.translate(n.offsetX, entity.getBbHeight() + 0.9 + age * 0.03, 0);
+            pose.translate(n.offsetX, entity.getBbHeight() + 0.5 + age * 0.03, 0); // plus près du point d'impact
             pose.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
             float total = n.amount + n.nen + n.passive;
-            float scale = 0.03f * (total >= 10 && !n.heal ? 1.3f : 1f);
+            float scale = 0.03f * (total >= 200 && !n.heal ? 1.7f : total >= 10 && !n.heal ? 1.3f : 1f);
             pose.scale(scale, -scale, scale);
             Matrix4f matrix = pose.last().pose();
             // rouge = Force, bleu = Nen, côte à côte ; vert = soin ; gris = encaissé par la défense
@@ -127,8 +127,8 @@ public final class DamageNumberRenderer {
             for (Component c : parts) width += font.width(c) + gap;
             float x = -width / 2f;
             for (int i = 0; i < parts.size(); i++) {
-                font.drawInBatch(parts.get(i), x, 0, (alpha << 24) | colors.get(i), true, matrix, buffers,
-                        Font.DisplayMode.SEE_THROUGH, 0, 0xF000F0);
+                // contour sombre : lisible aussi sur un ciel clair
+                font.drawInBatch8xOutline(parts.get(i).getVisualOrderText(), x, 0, (alpha << 24) | colors.get(i), (alpha << 24) | 0x101018, matrix, buffers, 0xF000F0);
                 x += font.width(parts.get(i)) + gap;
             }
             if (!n.heal && n.blocked >= 0.5f) {

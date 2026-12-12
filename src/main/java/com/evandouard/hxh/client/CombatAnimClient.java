@@ -772,7 +772,9 @@ public final class CombatAnimClient {
         float yaw = Mth.rotLerp(event.getPartialTick(), e.yBodyRotO, e.yBodyRot) * Mth.DEG_TO_RAD;
         float s = e.getScale() * w;
         event.getPoseStack().pushPose();
-        event.getPoseStack().translate(-Mth.sin(yaw) * pose.lunge * s, -pose.sink * s, Mth.cos(yaw) * pose.lunge * s);
+        // le modèle de Minecraft n'a pas de genoux : descendre tout le corps enfoncerait les pieds dans le sol, on plafonne
+        float sink = Math.min(pose.sink, 0.08f);
+        event.getPoseStack().translate(-Mth.sin(yaw) * pose.lunge * s, -sink * s, Mth.cos(yaw) * pose.lunge * s);
         PUSHED.put(e.getId(), true);
     }
 

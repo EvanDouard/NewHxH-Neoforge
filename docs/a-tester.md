@@ -800,3 +800,11 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Choc au sol : au contact du poing, couronne de poussière et débris du bloc sous le point d'impact (rien n'est détruit).
 - Déjà en place (non modifié) : flash + image d'impact + micro-pause de 4 ticks au contact.
 - [ ] La transition 1re → 3e personne au début est fluide ; le buste part vraiment vers l'avant ; le sol autour du coup se soulève (poussière + éclats).
+
+## Kick & Jajanken : 2e retour vidéo (13 déc.)
+- Cratère seulement à la réception : le gros cratère n'est creusé que si la cible touche réellement le sol à plus de 12 blocs de Gon ; en plein vol (vide, eau) : simple nuage de poussière. Quand elle enfonce une paroi, un arbre ou un toit en vol : éclats + son localisés à l'endroit du choc.
+- Traînée (nuage / poussière / étincelles) sur toute la durée du vol, pas seulement les 20 premiers ticks.
+- Pieds : le corps ne descend plus de plus de 0,08 bloc sur le modèle standard (il enfonçait les pieds dans le sol faute de genoux).
+- Caméra de la montée : plus large et plus haute, pour garder l'horizon / le sol dans le champ avec la cible.
+- Chiffre de dégâts : contour sombre, plus près de l'impact, plus gros au-delà de 200.
+- [ ] Cratère seulement au sol ; pas de cratère en plein vol ; pieds posés pendant la charge ; chiffre lisible sur ciel clair.
