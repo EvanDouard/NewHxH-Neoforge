@@ -74,7 +74,8 @@ public final class KickJajankenTests {
     @GameTest(template = "empty", timeoutTicks = 320)
     public static void unleashedKickCarvesTheWallAndSendsTheTargetFar(GameTestHelper helper) {
         Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
-        Husk target = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        LivingEntity target = com.evandouard.hxh.mob.MobPresets.get("dummy2").spawn(helper.getLevel(),
+                helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 3.5)), 180f); // ne meurt pas : le mur doit partir même ainsi
         for (int x = 0; x <= 8; x++) for (int y = 1; y <= 4; y++) for (int z = 7; z <= 9; z++)
             helper.setBlock(x, y, z, net.minecraft.world.level.block.Blocks.STONE);
         double z0 = target.getZ();

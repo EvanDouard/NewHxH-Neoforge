@@ -928,6 +928,9 @@ look 0 0
 camera first
 wait 10
 cmd hunter hatsu cast
+wait 2
+cmd hunter nen refill
+cmd hunter hatsu cast
 wait 3
 clearchat
 shot 99zzzzK01_kick_debut_01

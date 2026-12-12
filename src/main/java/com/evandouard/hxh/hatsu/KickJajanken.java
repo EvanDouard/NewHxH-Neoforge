@@ -179,6 +179,9 @@ public final class KickJajanken {
             if (isActive(caster) || isHeld(caster) || !(caster.level() instanceof ServerLevel)) return false;
             LivingEntity target = findTarget(caster);
             if (target == null) {
+                HxHMod.LOGGER.info("[HxH] Kick & Jajanken : aucune cible valide devant {} (pos {} regard {}) ; proches : {}", caster.getName().getString(), caster.position(),
+                        caster.getLookAngle(), caster.level().getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(6), e -> e != caster).stream()
+                                .map(e -> e.getName().getString() + "@" + e.position() + (Kinds.isAlly(caster, e) ? " allié" : "")).toList());
                 if (caster instanceof ServerPlayer p) p.displayClientMessage(Component.translatable("message.hxh.hatsu_no_target"), true);
                 return false;
             }
