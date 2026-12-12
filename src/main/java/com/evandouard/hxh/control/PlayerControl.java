@@ -58,6 +58,13 @@ public final class PlayerControl {
     public static void register(IEventBus bus) {
         bus.addListener(ServerTickEvent.Post.class, e -> tick(e.getServer()));
         bus.addListener(LivingDeathEvent.class, PlayerControl::onDeath);
+        // le contrôleur meurt : tout ce qu'il contrôlait est libéré sur-le-champ (un mob ne restait contrôlé « pour toujours » que si son maître disparaissait du monde)
+        bus.addListener(LivingDeathEvent.class, e -> {
+            if (e.getEntity().level().isClientSide() || e.getEntity() instanceof PlayerDoubleEntity) return;
+            // seuls ceux qui maîtrisent le Nen peuvent contrôler : on évite de balayer le monde à chaque mort de mob ordinaire
+            if (e.getEntity().hasData(com.evandouard.hxh.data.ModAttachments.HUNTER)
+                    && e.getEntity().getData(com.evandouard.hxh.data.ModAttachments.HUNTER).nenUnlocked()) ControlNeedles.releaseAll(e.getEntity());
+        });
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) release(sp, false);
         });
@@ -135,6 +142,16 @@ public final class PlayerControl {
     public static int progressOf(ServerPlayer player) {
         Hold h = HOLDS.get(player.getUUID());
         return h == null ? 0 : h.progress;
+    }
+
+    /** Rend à eux-mêmes tous les joueurs tenus par ce contrôleur. */
+    public static void releaseBy(UUID controller) {
+        for (Hold h : new ArrayList<>(HOLDS.values())) {
+            if (!h.controller.equals(controller)) continue;
+            var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (server != null && server.getPlayerList().getPlayer(h.player) instanceof ServerPlayer p) release(p, true);
+            else HOLDS.remove(h.player);
+        }
     }
 
     /** Rend le joueur à lui-même. {@code message} : prévenir le joueur. */

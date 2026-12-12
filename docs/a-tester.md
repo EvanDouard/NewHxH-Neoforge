@@ -826,3 +826,9 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Avec le Nen débloqué : Meruem, Kite, etc. ont une aura autour d'eux, sans Gyo (capture CI `99zzzzAu`).
 - [ ] Sans le Nen : aucune aura visible sur les autres (ni joueurs ni mobs).
 - [ ] Zetsu masque toujours l'aura ; l'In reste visible seulement avec le Gyo 25.
+
+## Contrôle levé à la mort ou au changement de technique (12 déc.)
+- Quand un contrôleur meurt, tout ce qu'il contrôlait est libéré sur-le-champ (aiguilles, Terpsichora, marionnettes, Voix noire, joueurs tenus). Avant, un mob dont le maître avait disparu du monde restait contrôlé pour toujours.
+- Quand un joueur change de technique (touche de cycle ou choix dans le menu), tout ce qu'il contrôlait est aussi libéré. Les mobs qui contrôlent gardent leurs cibles, car ils changent seuls de technique en plein combat.
+- [ ] Illumi : une aiguille plantée, puis changement de technique : la cible est libre. Pareil avec Terpsichora de Pitou.
+- [ ] Tuer le contrôleur libère immédiatement la cible.

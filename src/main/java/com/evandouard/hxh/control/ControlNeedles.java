@@ -93,6 +93,26 @@ public final class ControlNeedles {
         return caster.getPersistentData().getList(listKey, Tag.TAG_INT_ARRAY).size();
     }
 
+    /**
+     * Relâche TOUT ce que ce lanceur contrôle (aiguilles, Terpsichora, marionnettes, Voix noire, joueurs tenus) :
+     * à sa mort, ou quand il change de technique.
+     */
+    public static void releaseAll(LivingEntity caster) {
+        if (!(caster.level() instanceof ServerLevel level)) return;
+        for (String key : new String[] {LIST, com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_LIST, com.evandouard.hxh.hatsu.FicheTechniques.PUPPETS_LIST}) {
+            ListTag list = caster.getPersistentData().getList(key, Tag.TAG_INT_ARRAY);
+            for (int i = 0; i < list.size(); i++) release(level, NbtUtils.loadUUID(list.get(i)));
+            caster.getPersistentData().remove(key);
+        }
+        PlayerControl.releaseBy(caster.getUUID());
+        for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+            if (e instanceof Mob mob && mob != caster) {
+                var tag = mob.getPersistentData();
+                if (tag.hasUUID(Specials.CONTROLLED_BY) && tag.getUUID(Specials.CONTROLLED_BY).equals(caster.getUUID())) release(level, mob.getUUID());
+            }
+        }
+    }
+
     /** Relâche une cible (mob ou joueur). */
     public static void release(ServerLevel level, UUID id) {
         var e = level.getEntity(id);

@@ -133,7 +133,14 @@ public final class Hatsu {
     /** Passe à la technique suivante (boucle), sans délai. */
     public static void cycle(LivingEntity entity) {
         HunterData data = HunterStats.get(entity);
+        int before = data.selected();
         data.setSelected((data.selected() + 1) % techniqueIds(data).size());
+        if (data.selected() != before) releaseControlled(entity);
+    }
+
+    /** Changer de technique (joueur) rend la liberté à tout ce que l'on contrôlait. Les mobs choisissent seuls leurs techniques en plein combat : ils gardent leurs marionnettes. */
+    private static void releaseControlled(LivingEntity entity) {
+        if (entity instanceof net.minecraft.server.level.ServerPlayer) com.evandouard.hxh.control.ControlNeedles.releaseAll(entity);
     }
 
     /**
@@ -285,13 +292,16 @@ public final class Hatsu {
     /** Sélectionne une technique du menu par identifiant. @return false si absente du menu */
     public static boolean select(LivingEntity entity, String id) {
         HunterData data = HunterStats.get(entity);
+        int before = data.selected();
         if (id.matches("\\d+")) {
             data.setSelected(Integer.parseInt(id) % techniqueIds(data).size());
+            if (data.selected() != before) releaseControlled(entity);
             return true;
         }
         int i = techniqueIds(data).indexOf(id);
         if (i < 0) return false;
         data.setSelected(i);
+        if (i != before) releaseControlled(entity);
         return true;
     }
 

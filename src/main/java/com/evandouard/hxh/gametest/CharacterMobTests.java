@@ -195,6 +195,33 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void controlledMobsAreFreedWhenTheirControllerDies(GameTestHelper helper) {
+        var master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        com.evandouard.hxh.nen.NenModes.unlock(master);
+        var puppet = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 1);
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(master, puppet), "contrôle");
+        helper.assertTrue(puppet.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "contrôlé");
+        master.kill();
+        helper.assertTrue(!puppet.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "libéré à la mort du contrôleur");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void releaseAllFreesEverythingTheCasterControls(GameTestHelper helper) {
+        var master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var a = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 1);
+        var b = helper.spawn(net.minecraft.world.entity.EntityType.COW, 4, 1, 3);
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(master, a), "aiguille");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(master, b,
+                com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_LIST, com.evandouard.hxh.hatsu.Techniques.TERPSICHORA_MAX), "Terpsichora");
+        com.evandouard.hxh.control.ControlNeedles.releaseAll(master);
+        helper.assertTrue(!a.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY)
+                && !b.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "tout est libéré");
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.count(master) == 0, "liste vidée");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripCarriesThenThrowsTheTarget(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         kurapika.setNoAi(true);
