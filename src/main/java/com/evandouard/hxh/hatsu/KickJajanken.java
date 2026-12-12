@@ -350,6 +350,20 @@ public final class KickJajanken {
         }
     }
 
+    /** Lecture du choc au sol : couronne de poussière et débris du bloc sous le point de contact (aucun bloc n'est détruit). */
+    private static void groundImpact(ServerLevel level, LivingEntity caster, Seq s) {
+        Vec3 c = s.contact;
+        BlockPos below = BlockPos.containing(c.x, caster.getY() - 0.5, c.z);
+        BlockState st = level.getBlockState(below);
+        if (st.isAir()) return;
+        Vec3 at = new Vec3(c.x, below.getY() + 1.05, c.z);
+        int color = st.getMapColor(level, below).col;
+        NenFx.send(level, NenFx.Kind.DEBRIS, null, null, at, 28f, 0xFF000000 | color, 24);
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, 90, 1.4, 0.15, 1.4, 0.45);
+        level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.1, at.z, 40, 1.8, 0.05, 1.8, 0.12);
+        level.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.1, at.z, 30, 1.6, 0.1, 1.6, 0.08);
+    }
+
     /** Coup de pied : petit choc, dégâts modestes, la cible est saisie et lancée très haut. */
     private static void kickContact(LivingEntity caster, Seq s, ServerLevel level) {
         LivingEntity target = s.target;
@@ -414,6 +428,7 @@ public final class KickJajanken {
         NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, s.tech.epic ? 13f : 11f, 0xFFFFFFFF, 26); // flash, rayons courts, onde, particules
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.4f, 0.55f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6f, 0.7f);
+        groundImpact(level, caster, s);
         stage(caster, s, Stage.IMPACT, 0);
         NenTasks.later(10, () -> {
             if (ACTIVE.get(caster) == s) stage(caster, s, Stage.FOLLOW, 0);

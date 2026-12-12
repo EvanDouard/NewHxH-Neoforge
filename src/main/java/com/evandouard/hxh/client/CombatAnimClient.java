@@ -243,7 +243,7 @@ public final class CombatAnimClient {
 
     /** Coup final du Kick & Jajanken : départ de la garde de ce combo, même frappe que la première version du coup. */
     private static final CombatPose.Key[] KICK_STRIKE_POSE = {
-            key(0f, jajanken(), CombatPose.Ease.LINEAR),
+            key(0f, jajankenEpic(), CombatPose.Ease.LINEAR),
             key(1.6f, new CombatPose().body(0.75f, 0.25f).nod(0.1f)
                     .rArm(-HP - 0.05f, -0.05f, 0f).aim(1f, 0f).lArm(0.7f, 0.2f, -0.4f)
                     .rLeg(0.9f, 0f, 0.1f).lLeg(-0.75f, 0f, -0.1f).move(0.18f, 0.6f).elbows(0f, -0.5f).knees(0.05f, 0.9f), CombatPose.Ease.SNAP),
@@ -297,11 +297,11 @@ public final class CombatAnimClient {
             key(0f, kickExtended(), CombatPose.Ease.LINEAR),
             key(3f, guard().body(0.2f, -0.08f).rLeg(0.3f, 0f, 0.12f).lLeg(-0.1f, 0f, -0.1f).rArm(0.2f, 0f, 0.2f).lArm(-0.6f, 0.3f, 0f)
                     .knees(0.4f, 0.3f), CombatPose.Ease.SMOOTH),
-            key(8f, jajanken(), CombatPose.Ease.SMOOTH),
+            key(8f, jajankenEpic(), CombatPose.Ease.SMOOTH),
     };
     private static final CombatPose.Key[] KICK_JAJANKEN_CHARGE = {
-            key(0f, jajanken(), CombatPose.Ease.LINEAR),
-            key(220f, jajanken(), CombatPose.Ease.LINEAR),
+            key(0f, jajankenEpic(), CombatPose.Ease.LINEAR),
+            key(220f, jajankenEpic(), CombatPose.Ease.LINEAR),
     };
 
     /** Lancer : le bras se lève derrière l'épaule puis fouette devant, poignet détendu. */
@@ -566,7 +566,7 @@ public final class CombatAnimClient {
             case JAJANKEN_READY_EPIC -> CombatPose.sample(JAJANKEN_READY_EPIC, t);
             case JAJANKEN_STRIKE -> CombatPose.sample(JAJANKEN_STRIKE, t);
             case JAJANKEN_STRIKE_EPIC -> CombatPose.sample(JAJANKEN_STRIKE_EPIC, t);
-            case KICK_JAJANKEN_PUNCH -> CombatPose.sample(KICK_STRIKE_POSE, t);
+            case KICK_JAJANKEN_PUNCH -> CombatPose.sample(JAJANKEN_STRIKE_EPIC, t); // même frappe ultime : buste très penché, appui écrasé, épaule engagée
             case KICK_JAJANKEN_START -> CombatPose.sample(KICK_JAJANKEN_START, t);
             case KICK_JAJANKEN_HIT -> CombatPose.sample(KICK_JAJANKEN_HIT, t);
             case KICK_JAJANKEN_RECOVER -> CombatPose.sample(KICK_JAJANKEN_RECOVER, t);

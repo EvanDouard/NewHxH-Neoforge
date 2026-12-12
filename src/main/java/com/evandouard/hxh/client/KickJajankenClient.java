@@ -40,7 +40,7 @@ public final class KickJajankenClient {
     private static Vec3 dir = new Vec3(0, 0, 1);
     private static CameraType saved;
     private static Vec3 camPos, lookPos;
-    private static boolean snap;
+    private static boolean snap, blendIn;
     // retour en douceur vers la caméra du joueur après la fin de la cinématique
     private static boolean returning;
     private static long retStart;
@@ -123,8 +123,10 @@ public final class KickJajankenClient {
             active = true;
             saved = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); // le corps de Gon est dessiné
-            camPos = null;
-            lookPos = null;
+            // à la première personne, la caméra part des yeux du joueur et glisse vers le premier plan au lieu de sauter
+            camPos = saved.isFirstPerson() ? mc.player.getEyePosition() : null;
+            lookPos = saved.isFirstPerson() ? mc.player.getEyePosition().add(mc.player.getLookAngle().scale(6)) : null;
+            blendIn = saved.isFirstPerson();
         }
         if (st == KickJajanken.Stage.ACTION) {
             casterId = p.source();
@@ -137,8 +139,9 @@ public final class KickJajankenClient {
             }
         }
         // la coupe vers Gon (charge) et vers l'impact est volontaire : pas de glissement
-        snap = st == KickJajanken.Stage.CHARGE || st == KickJajanken.Stage.IMPACT || st == KickJajanken.Stage.ACTION
-                || st == KickJajanken.Stage.FALL || st == KickJajanken.Stage.CHARGE_END;
+        snap = !blendIn && (st == KickJajanken.Stage.CHARGE || st == KickJajanken.Stage.IMPACT || st == KickJajanken.Stage.ACTION
+                || st == KickJajanken.Stage.FALL || st == KickJajanken.Stage.CHARGE_END);
+        if (st != KickJajanken.Stage.ACTION && st != KickJajanken.Stage.PROJECTION) blendIn = false;
         stage = st;
         stageLen = Math.max(1, p.duration());
         stageStart = now;

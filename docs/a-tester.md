@@ -793,3 +793,10 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans nappes, tout vide creusé par les carvers de Minecraft sous le niveau de la mer (y 63) est rempli d'eau : sous l'île de la Baleine (relief bas), quasiment toutes les grottes l'étaient. Correction : aquifères activés (le niveau d'eau des nappes est réglé à « sec », donc les grottes sont vides ; l'océan lui-même ne change pas).
 - [ ] Dans une zone **jamais explorée** (les chunks déjà générés gardent leurs grottes inondées), les grottes sous l'île de la Baleine sont sèches (air), y compris sous y 63 ; l'océan est inchangé.
 - [ ] Pas de bord d'eau étrange à l'entrée des grottes qui débouchent sur la mer, ni de lave inattendue (la lave n'apparaît que sous y -54, comme avant).
+
+## Kick & Jajanken : retours sur la vidéo (13 déc.)
+- Caméra : en partant de la première personne, la vue glisse des yeux du joueur vers le premier plan au lieu de sauter (les passages par le menu pause ne dépendent pas du mod).
+- Posture : garde de charge et frappe reprennent celles du Jajanken ultime (buste très penché et tourné, appui écrasé, épaule engagée, jambes plus écartées).
+- Choc au sol : au contact du poing, couronne de poussière et débris du bloc sous le point d'impact (rien n'est détruit).
+- Déjà en place (non modifié) : flash + image d'impact + micro-pause de 4 ticks au contact.
+- [ ] La transition 1re → 3e personne au début est fluide ; le buste part vraiment vers l'avant ; le sol autour du coup se soulève (poussière + éclats).
