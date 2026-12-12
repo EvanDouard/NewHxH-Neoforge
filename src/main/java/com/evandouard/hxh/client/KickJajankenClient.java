@@ -162,22 +162,22 @@ public final class KickJajankenClient {
             case CHARGE -> { // C : bas, de côté, qui se rapproche du poing
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
                 float e = k * k * (3f - 2f * k);
-                Vec3 fist = g.add(dir.scale(0.5)).add(0, 1.05, 0);
+                Vec3 fist = g.add(dir.scale(0.35)).add(0, 1.05, 0); // la position est désormais réellement appliquée : cadrage large (Gon en pied puis buste)
                 look[0] = fist;
-                return g.add(side.scale(Mth.lerp(e, 3.2f, 1.7f))).add(dir.scale(Mth.lerp(e, 0.2f, 0.6f))).add(0, Mth.lerp(e, 0.5f, 0.85f), 0);
+                return g.add(side.scale(Mth.lerp(e, 4.6f, 3.1f))).add(dir.scale(Mth.lerp(e, -0.4f, 0.4f))).add(0, Mth.lerp(e, 0.6f, 1.1f), 0);
             }
             case FALL -> { // F : on ne voit que la cible qui retombe en tournoyant : la caméra, devant elle, descend avec elle
                 // (toujours à ~9 blocs de la cible, un peu plus bas qu'elle : contre-plongée qui s'aplatit à mesure qu'elle tombe)
                 look[0] = tp;
                 Vec3 flat = new Vec3(tp.x, 0, tp.z);
-                float camY = (float) Math.max(g.y + 1.0, tp.y - 5.0);
-                return new Vec3(flat.x + dir.x * 9.0 + side.x * 2.0, camY, flat.z + dir.z * 9.0 + side.z * 2.0);
+                float camY = (float) Math.max(g.y + 1.0, tp.y - 3.5);
+                return new Vec3(flat.x + dir.x * 6.5 + side.x * 1.6, camY, flat.z + dir.z * 6.5 + side.z * 1.6);
             }
             case CHARGE_END -> { // E : plan serré sur le poing jusqu'au coup, qui se resserre encore
                 float k = Mth.clamp(st / (float) stageLen, 0f, 1f);
                 Vec3 fist = g.add(dir.scale(0.55)).add(0, 1.1, 0);
                 look[0] = fist;
-                return g.add(side.scale(Mth.lerp(k, 1.7f, 1.25f))).add(dir.scale(Mth.lerp(k, 1.0f, 0.5f))).add(0, Mth.lerp(k, 0.9f, 1.0f), 0);
+                return g.add(side.scale(Mth.lerp(k, 3.0f, 2.3f))).add(dir.scale(Mth.lerp(k, 0.3f, 0.2f))).add(0, Mth.lerp(k, 1.0f, 1.1f), 0);
             }
             case IMPACT -> { // D : plan large (~5 blocs) de côté, sur le point de contact
                 Vec3 contact = g.add(dir.scale(KickJajanken.CONTACT_DISTANCE)).add(0, 1.1, 0);
@@ -230,7 +230,7 @@ public final class KickJajankenClient {
             lookPos = look[0];
             snap = false;
         } else {
-            float kf = 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FOLLOW ? 6f : stage == KickJajanken.Stage.FALL ? 30f : 9f));
+            float kf = 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FOLLOW ? 10f : stage == KickJajanken.Stage.FALL ? 30f : 9f));
             camPos = camPos.lerp(want, kf);
             lookPos = lookPos.lerp(look[0], 1f - (float) Math.exp(-dt * (stage == KickJajanken.Stage.FALL ? 40f : 12f)));
         }
