@@ -788,3 +788,8 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 - Trajectoire en arc : la cible est d'abord chassée jusqu'à ~1,6 bloc en arrière puis revient au-dessus du point de départ.
 - Le corps est cambré (≈ 60°) au décollage puis se redresse en quelques dixièmes de seconde, avec un léger balancement.
 - [ ] L'envol paraît naturel et plus beau (pas de montée linéaire), sans saut brutal au sommet quand la chute commence.
+
+## Grottes inondées sous les îles (13 déc.)
+Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans nappes, tout vide creusé par les carvers de Minecraft sous le niveau de la mer (y 63) est rempli d'eau : sous l'île de la Baleine (relief bas), quasiment toutes les grottes l'étaient. Correction : aquifères activés (le niveau d'eau des nappes est réglé à « sec », donc les grottes sont vides ; l'océan lui-même ne change pas).
+- [ ] Dans une zone **jamais explorée** (les chunks déjà générés gardent leurs grottes inondées), les grottes sous l'île de la Baleine sont sèches (air), y compris sous y 63 ; l'océan est inchangé.
+- [ ] Pas de bord d'eau étrange à l'entrée des grottes qui débouchent sur la mer, ni de lave inattendue (la lave n'apparaît que sous y -54, comme avant).

@@ -77,6 +77,8 @@ public final class WorldMapTests {
         var gen = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(source, settings);
         var rs = net.minecraft.world.level.levelgen.RandomState.create(settings.value(),
                 access.lookupOrThrow(net.minecraft.core.registries.Registries.NOISE), 0L);
+        // sans nappes (aquifères), tout vide creusé sous le niveau de la mer (grottes, ravins) était inondé : on veut des grottes sèches
+        helper.assertTrue(settings.value().aquifersEnabled(), "les aquifères sont activés (grottes sous le niveau de la mer non inondées)");
         AirshipDestination kukuroo = AirshipRegistry.get("hxh:kukuroo_mountain");
         int land = gen.getBaseHeight(kukuroo.x(), kukuroo.z(), Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), rs);
         helper.assertTrue(land >= 64, "Terre émergée à la montagne Kukuroo : " + land);
