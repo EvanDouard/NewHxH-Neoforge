@@ -400,7 +400,7 @@ public final class KickJajanken {
         // le poing touche physiquement : la cible est déjà pile à portée (fin de la descente)
         holdAt(s, s.contact, s.yaw + 180f);
         Kinds.hurt(caster, target, s.tech.punchDamage * s.power);
-        if (s.tech.epic && HxHGameRules.canDestroy(level)) JajankenRock.carve(level, caster, s.dir, 1f); // même creusement que le Jajanken ultime
+        // pas de creusement « classique » : la destruction vient uniquement de l'éjection (cratères le long de la trajectoire)
         s.hit = true;
         Vec3 at = target.getBoundingBox().getCenter();
         NenFx.send(level, NenFx.Kind.JAJANKEN_STRIKE, caster, target, at, s.tech.epic ? 13f : 11f, 0xFFFFFFFF, 26); // flash, rayons courts, onde, particules

@@ -767,3 +767,9 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 - [ ] Puis la caméra revient sur Gon qui finit de charger, la cible atterrit devant lui, image d'impact, et le poing l'envoie loin en ligne droite (la caméra de suite la regarde partir).
 - [ ] Cible « Movable dummy » (`/hunter spawn dummy2`) : elle est bien projetée (GameTest : plus de 25 blocs), reste en vie, et retombe normalement.
 - [ ] Vérifier les autres plans (contre-plongée du coup de pied, plan large de l'impact, suivi) : jusqu'ici ils n'avaient jamais eu la bonne position, leur cadrage est à valider/ajuster.
+
+## Kick & Jajanken : destruction par l'éjection seule + retour caméra en douceur (12 déc.)
+- Le creusement « classique » du Jajanken (coin de roche devant Gon) est retiré : seul ce que la cible détruit en volant (cratères le long de la trajectoire + gros cratère d'arrivée) casse des blocs.
+- À la fin de la cinématique la caméra ne saute plus sur le joueur : elle glisse de sa dernière position vers la vue normale (≈ 1,4 s, ease in/out), en fondant aussi les angles.
+- [ ] Derrière Gon, le décor n'est plus creusé juste après le coup ; seule la trajectoire de la cible l'est.
+- [ ] Quand la cible s'écrase, retour sur le joueur sans saut ni à-coup (en 1re comme en 3e personne).

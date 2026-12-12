@@ -41,6 +41,12 @@ public final class KickJajankenClient {
     private static CameraType saved;
     private static Vec3 camPos, lookPos;
     private static boolean snap;
+    // retour en douceur vers la caméra du joueur après la fin de la cinématique
+    private static boolean returning;
+    private static long retStart;
+    private static Vec3 retPos;
+    private static float retYaw, retPitch, lastPt;
+    private static final int RETURN_TICKS = 28;
     private static long lastFrame, lastLog = -1;
     // rotation de la cible pendant la descente (jouée chez tous les clients qui reçoivent l'étape)
     private static int spinId = -1, flyId = -1;
@@ -91,10 +97,16 @@ public final class KickJajankenClient {
         } else if (st == KickJajanken.Stage.END) flyId = -1;
         if (p.source() != mc.player.getId()) return;
         if (st == KickJajanken.Stage.END) {
-            stop();
+            endSmoothly();
             return;
         }
         long now = mc.level.getGameTime();
+        if (returning) { // nouveau lancer pendant le retour : on reprend la main sans perdre la vue d'origine
+            returning = false;
+            active = true;
+            camPos = null;
+            lookPos = null;
+        }
         if (!active) {
             active = true;
             saved = mc.options.getCameraType();
@@ -121,7 +133,36 @@ public final class KickJajankenClient {
         lastSignal = now;
     }
 
+    /** Fin normale : la caméra glisse de sa dernière position vers celle du joueur au lieu de sauter. */
+    private static void endSmoothly() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!active || camPos == null || lookPos == null || mc.level == null) {
+            stop();
+            return;
+        }
+        Vec3 v = lookPos.subtract(camPos);
+        retYaw = (float) Math.toDegrees(Math.atan2(-v.x, v.z));
+        retPitch = (float) -Math.toDegrees(Math.atan2(v.y, Math.sqrt(v.x * v.x + v.z * v.z)));
+        retPos = camPos;
+        retStart = mc.level.getGameTime();
+        returning = true;
+        active = false;
+        spinId = -1;
+        flyId = -1;
+    }
+
+    private static void finishReturn() {
+        returning = false;
+        Minecraft mc = Minecraft.getInstance();
+        if (saved != null) mc.options.setCameraType(saved);
+        saved = null;
+        retPos = null;
+        camPos = null;
+        lookPos = null;
+    }
+
     static void stop() {
+        if (returning) finishReturn();
         if (!active) return;
         active = false;
         Minecraft mc = Minecraft.getInstance();
@@ -198,10 +239,32 @@ public final class KickJajankenClient {
         Vec3 p = pendingPos;
         pendingPos = null;
         if (p != null && active) cam.setPosition(p);
+        else if (returning && retPos != null) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null) return;
+            float k = returnProgress(mc);
+            Vec3 target = saved != null && saved.isFirstPerson() ? mc.player.getEyePosition(lastPt) : cam.getPosition();
+            cam.setPosition(retPos.lerp(target, k));
+        }
+    }
+
+    private static float returnProgress(Minecraft mc) {
+        float t = Mth.clamp((mc.level.getGameTime() - retStart + lastPt) / (float) RETURN_TICKS, 0f, 1f);
+        return t * t * (3f - 2f * t);
     }
 
     private static void onAngles(ViewportEvent.ComputeCameraAngles event) {
         pendingPos = null;
+        lastPt = (float) event.getPartialTick();
+        if (returning) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null) { finishReturn(); return; }
+            if (mc.level.getGameTime() - retStart >= RETURN_TICKS) { finishReturn(); return; }
+            float k = returnProgress(mc);
+            event.setYaw(Mth.rotLerp(k, retYaw, event.getYaw()));
+            event.setPitch(Mth.lerp(k, retPitch, event.getPitch()));
+            return;
+        }
         if (!active) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
