@@ -84,6 +84,7 @@ def build_head(m):
     m.cube('hair', [-hx + 0.2, top - 0.3, -hz + 0.2], [b.head[0] - 0.4, 1.0, b.head[2] - 0.4], shell)
     m.cube('hair', [-hx + 1.0, top + 0.6, -hz + 1.0], [b.head[0] - 2.0, 0.6, b.head[2] - 1.6], shell)
     m.cube('hair', [-hx - 0.3, b.head_y + 0.8, hz - 0.6], [b.head[0] + 0.6, b.head[1] - 2.8, 1.0], shell)  # arrière
+    m.cube('hair', [-hx + 0.6, b.head_y - 1.0, hz - 0.5], [b.head[0] - 1.2, 2.2, 0.9], cloth(SHELL, SHELL_L, SHELL_D, folds=0, seed=132))   # transition casque/cou adoucie
     for sx in (-1, 1):                                            # côtés jusqu'aux tempes
         m.cube('hair', [sx * (hx + 0.15) - 0.3, b.head_y + 4.0, -hz + 1.6], [0.6, 2.6, b.head[2] - 1.4], shell)
     m.cube('hair', [-2.2, top - 2.6, -hz - 0.45], [4.4, 0.6, 0.4], cloth(SHELL_D, seed=131))        # arête frontale

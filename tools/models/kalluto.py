@@ -42,11 +42,11 @@ def build_hair(m):
     rr = R + 0.22
     # carré lisse : mèches du sommet qui suivent le crâne et tombent droit jusqu'au menton, coupe nette
     hx, hz = b.head[0] / 2, b.head[2] / 2
-    m.cube('hair', [-hx - 0.2, top - 0.9, -hz + 0.2], [b.head[0] + 0.4, 1.3, b.head[2] + 0.2], mk(0.2)(0.4))   # dessus plat arrondi
+    m.cube('hair', [-hx - 0.2, top - 0.9, -hz + 0.2], [b.head[0] + 0.3, 0.8, b.head[2] + 0.1], mk(0.2)(0.4))   # dessus plat arrondi
     for i, az in enumerate(range(0, 360, 30)):
         if 136 < az < 224:
             continue
-        crown_lock(m, f'k_m{i}', c, rr, az, 102, 9.6, 5.0, mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
+        crown_lock(m, f'k_m{i}', c, rr - 0.12, az, 108, 9.6, 5.0, mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
                    flat=0.3, turn=96, tip=0.9, segs=4, taper_pow=0.15)
     # bas du carré : rideau droit de l'équateur du crâne jusqu'au menton, coupe nette
     for i, az in enumerate(range(-126, 127, 18)):

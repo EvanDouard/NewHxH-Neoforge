@@ -860,3 +860,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Guide de revue v3 — 3e passe (13 déc.)
 - **Armes** : mini-visage de clown sur la garde de l'épée, la poignée de l'arc, la tête de frappe du marteau et près du viseur du bazooka. **Doctor Blythe** : cordon prolongé en zigzag. **Foxbear** : panache blanc plus volumineux. **Hisoka** : épaules un peu plus larges. **Uvogin** : torse plus large.
 - Toujours non faits : carabine #4, Kannon (lèvres/lobes), Gon adulte (colonne), Kalluto, Ging, Meruem (cou), Hisoka (taille), visages volume 6 (mâchoires/sourcils), Youpi (plaques).
+
+## Guide de revue v3 — 4e passe (13 déc.)
+- **Ging** : pointes dans des directions plus variées (moins symétriques que Gon). **Kalluto** : dessus plus plat, volume arrière réduit. **Meruem** : transition casque/cou adoucie à l'arrière.
+- Toujours non faits : carabine #4, Kannon (lèvres/lobes), Gon adulte (colonne), Hisoka (taille), visages volume 6, Youpi (plaques).

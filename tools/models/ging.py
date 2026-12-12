@@ -58,7 +58,7 @@ def build_hair(m):
             x, z = rad * math.sin(a), 0.4 + rad * math.cos(a)
             t = T + 6 * back
             lock(m, f'g_u{ring}{i}', [x, top - 0.4, z], L0 + 1.6 * back + rnd.uniform(-1.8, 1.8) + (2.0 if i % 3 == 0 else 0), 5.2 + rnd.uniform(-1.0, 1.0),
-                 t * math.cos(a) + 14, -t * math.sin(a), mk(0.12 + 0.08 * ring + 0.04 * (i % 2)), flat=0.6,
+                 t * math.cos(a) + 14 + rnd.uniform(-16, 16), -t * math.sin(a) + rnd.uniform(-18, 18), mk(0.12 + 0.08 * ring + 0.04 * (i % 2)), flat=0.6,
                  curve=(16, 0), segs=3, root=1.2, tip=0.06, taper_pow=0.6, ry=rnd.uniform(-15, 15),
                  skew=rnd.uniform(-0.14, 0.14))
     # turban : bandes de tissu enroulées, nœud et pans derrière
