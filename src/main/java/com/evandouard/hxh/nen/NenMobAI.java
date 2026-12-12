@@ -188,6 +188,7 @@ public final class NenMobAI {
 
         private boolean active() {
             if (!mob.hasData(ModAttachments.HUNTER) || !HunterStats.get(mob).nenUnlocked()) return false;
+            if (com.evandouard.hxh.control.ChainGrip.isHeld(mob)) return false; // enchaîné : ni coups, ni dash
             LivingEntity t = mob.getTarget();
             return t != null && t.isAlive() && !t.isSpectator();
         }
@@ -356,6 +357,7 @@ public final class NenMobAI {
 
     /** Dash : un bond rasant dans la direction donnée, avec des traits de vitesse là où il était. */
     public static void dash(Mob mob, Vec3 dir, double strength) {
+        if (com.evandouard.hxh.control.ChainGrip.isHeld(mob)) return;
         mob.setDeltaMovement(dir.x * strength, 0.25, dir.z * strength);
         mob.hurtMarked = true;
         mob.getNavigation().stop();

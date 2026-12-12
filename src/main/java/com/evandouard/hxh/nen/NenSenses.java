@@ -38,6 +38,8 @@ public final class NenSenses {
     public static final int GYO_SEE_IN = 25;
     public static final int GYO_SEE_IN_CLEAR = 50;
     /** Vie et armure de la cible affichées : Gyo à partir de ce niveau de maîtrise, ou En à partir de celui-ci. */
+    /** Niveau de Gyo / d'En à partir duquel on lit qui contrôle une entité (« Contrôlé X (Joueur/Personnage) »). */
+    public static final int GYO_SEE_CONTROL = 30, EN_SEE_CONTROL = 20;
     public static final int GYO_SEE_HEALTH = 40, EN_SEE_HEALTH = 30;
     /** Gyo à partir duquel on lit la durée restante des effets actifs d'une cible (fin de Godspeed, de la Peur…). */
     public static final int GYO_SEE_DURATIONS = 50;

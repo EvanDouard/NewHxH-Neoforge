@@ -80,6 +80,9 @@ public final class DamageNumberRenderer {
      * rendus GeckoLib (Gon, Mike, PNJ…) qui ne publient pas cet évènement : sans cela leurs soins et coups restaient invisibles.
      */
     public static void render(LivingEntity entity, PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, float partialTick) {
+        // barre d'évasion et nom du contrôleur : même point d'entrée (vanilla et GeckoLib) que les chiffres
+        StruggleBars.render(entity, pose, buffers, 0xF000F0);
+        ControlTagRenderer.render(entity, pose, buffers, 0xF000F0);
         List<Num> list = NUMBERS.get(entity.getId());
         if (list == null || list.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();

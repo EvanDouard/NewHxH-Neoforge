@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -75,6 +76,16 @@ public final class ChainGrip {
 
     public static void register(IEventBus bus) {
         bus.addListener(ServerTickEvent.Post.class, e -> tick(e.getServer()));
+        // retenu : aucun coup, aucune flèche (même celles déjà décochées par son arc ou lancées au même tick)
+        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, e -> {
+            if (BY_OWNER.isEmpty() || e.getEntity().level().isClientSide()) return;
+            if (e.getSource().getEntity() instanceof LivingEntity a && a != e.getEntity() && isHeld(a)) e.setCanceled(true);
+        });
+        bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {
+            if (BY_OWNER.isEmpty() || e.getLevel().isClientSide()) return;
+            if (e.getEntity() instanceof net.minecraft.world.entity.projectile.Projectile pr
+                    && pr.getOwner() instanceof LivingEntity o && isHeld(o)) e.setCanceled(true);
+        });
         bus.addListener(LivingDeathEvent.class, e -> {
             if (e.getEntity().level().isClientSide()) return;
             for (Grip g : new ArrayList<>(BY_OWNER.values()))
@@ -84,6 +95,19 @@ public final class ChainGrip {
 
     public static void reset() {
         BY_OWNER.clear();
+    }
+
+    /** Un mob enchaîné ne se bat plus : plus de cible, plus d'arc bandé, plus de déplacement voulu. */
+    static void stopFighting(Mob mob) {
+        mob.setTarget(null);
+        mob.setAggressive(false);
+        mob.getNavigation().stop();
+        if (mob.isUsingItem()) mob.stopUsingItem();
+    }
+
+    /** Cette entité est-elle retenue par une chaîne (donc incapable d'attaquer, de tirer ou de dasher) ? */
+    public static boolean isHeld(LivingEntity e) {
+        return holdingTarget(e) != null;
     }
 
     /** La prise en cours de ce Kurapika, ou null. */
@@ -103,6 +127,15 @@ public final class ChainGrip {
         return Mth.clamp(8 + (will - strength) / 2, 5, 40);
     }
 
+    /**
+     * Temps (ticks) qu'un mob met à se libérer : 3 s à Volonté égale, +0,2 s par niveau d'avance de Kurapika (5 s pour
+     * 10 niveaux d'écart), jamais moins de 1,5 s ni plus de 20 s.
+     */
+    public static int mobEscapeTicks(int will, int strength) {
+        double seconds = Mth.clamp(3.0 + (will - strength) * 0.2, 1.5, 20.0);
+        return (int) Math.round(seconds * 20);
+    }
+
     /** Lance la chaîne sur la cible en face. @return false si personne n'est à portée. */
     public static boolean grab(LivingEntity owner, float power) {
         if (!(owner.level() instanceof ServerLevel level)) return false;
@@ -118,14 +151,17 @@ public final class ChainGrip {
         boolean lowHp = target.getMaxHealth() > 0 && target.getHealth() / target.getMaxHealth() < ZETSU_HP_BELOW;
         boolean jail = !td.nenUnlocked() || lowHp || td.auraMax() > 0 && td.aura() / td.auraMax() < ZETSU_BELOW;
         long now = level.getGameTime();
-        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, FOREVER,
-                pressesNeeded(owner, target));
+        int needed = target instanceof ServerPlayer ? pressesNeeded(owner, target)
+                : mobEscapeTicks(HunterStats.get(owner).level(Stat.WILLPOWER), HunterStats.get(target).level(Stat.STRENGTH));
+        Grip g = new Grip(owner.getUUID(), target.getUUID(), jail, FOREVER, needed);
         BY_OWNER.put(owner.getUUID(), g);
         if (jail && td.nenUnlocked()) td.setMode(NenMode.ZETSU);
         HunterStats.get(owner).setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + Techniques.KURAPIKA_CHAIN_JAIL.id(), 1f);
         applyEffects(target);
         com.evandouard.hxh.hatsu.FicheTechniques.offerJudgmentShortcut(owner, target);
         showChain(owner, target, jail);
+        if (target instanceof Mob m) stopFighting(m);
+        StruggleSync.bar(target, 0, jail ? 0 : g.needed);
         if (target instanceof ServerPlayer p) {
             p.displayClientMessage(Component.translatable(jail ? "message.hxh.chain_jail" : "message.hxh.chain_grab", g.needed), true);
             sync(p, 0, jail ? 0 : g.needed);
@@ -197,6 +233,7 @@ public final class ChainGrip {
         if (g.progress >= g.needed) release(player.level(), g, true);
         else {
             sync(player, g.progress, g.needed);
+            StruggleSync.bar(player, g.progress, g.needed);
             if (player.level() instanceof ServerLevel sl && sl.getEntity(g.owner) instanceof LivingEntity o) syncOwner(o, g);
         }
         return true;
@@ -221,6 +258,7 @@ public final class ChainGrip {
                 od.setReadyAt(Techniques.KURAPIKA_CHAIN_JAIL.id(), sl.getGameTime() + Techniques.KURAPIKA_CHAIN_JAIL.cooldownFor(od));
             }
             if (target instanceof LivingEntity t) {
+                StruggleSync.bar(t, 0, 0);
                 clearEffects(t);
                 if (broken) g.carrying = true; // libérée : on coupe aussi tout port et toute inertie héritée
                 if (g.carrying) { // plus de port : aucune inertie héritée du port (ne s'envole pas)
@@ -280,11 +318,15 @@ public final class ChainGrip {
                     target.hurtMarked = true;
                 }
             }
-            // un mob se débat seul, même porté : s'il se libère, la technique s'arrête net
-            if (!g.jail && !(target instanceof ServerPlayer) && now % 10 == 0) {
-                int str = HunterStats.get(target).level(Stat.STRENGTH), will = HunterStats.get(owner).level(Stat.WILLPOWER);
-                if (target.getRandom().nextFloat() < (str + 1f) / (str + will + 6f) * 0.5f) g.progress++;
-                syncOwner(owner, g);
+            // un mob retenu ne combat plus : ni coups, ni flèches, ni dash
+            if (target instanceof Mob held) stopFighting(held);
+            // un mob se débat seul, même porté : en quelques secondes (voir mobEscapeTicks), puis la technique s'arrête net
+            if (!g.jail && !(target instanceof ServerPlayer)) {
+                g.progress++;
+                if (g.progress % 5 == 0) {
+                    syncOwner(owner, g);
+                    StruggleSync.bar(target, g.progress, g.needed);
+                }
                 if (g.progress >= g.needed) {
                     release(level, g, true);
                     continue;
@@ -314,6 +356,7 @@ public final class ChainGrip {
                 g.progress--;
                 sync(p, g.progress, g.needed);
                 syncOwner(owner, g);
+                StruggleSync.bar(p, g.progress, g.needed);
             }
         }
     }

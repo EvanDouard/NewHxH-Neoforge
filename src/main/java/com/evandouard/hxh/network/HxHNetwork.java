@@ -32,6 +32,8 @@ public final class HxHNetwork {
         registrar.playToServer(NenActionPayload.TYPE, NenActionPayload.STREAM_CODEC, NenActionPayload::handle);
         registrar.playToClient(CombatAnimPayload.TYPE, CombatAnimPayload.STREAM_CODEC, CombatAnimPayload::handle);
         registrar.playToClient(ControlStatePayload.TYPE, ControlStatePayload.STREAM_CODEC, ControlStatePayload::handle);
+        registrar.playToClient(StruggleBarPayload.TYPE, StruggleBarPayload.STREAM_CODEC, StruggleBarPayload::handle);
+        registrar.playToClient(ControlTagPayload.TYPE, ControlTagPayload.STREAM_CODEC, ControlTagPayload::handle);
         registrar.playToClient(DisguisePayload.TYPE, DisguisePayload.STREAM_CODEC, DisguisePayload::handle);
         registrar.playToClient(StatePayload.TYPE, StatePayload.STREAM_CODEC, StatePayload::handle);
         registrar.playToServer(ControlStrugglePayload.TYPE, ControlStrugglePayload.STREAM_CODEC, ControlStrugglePayload::handle);

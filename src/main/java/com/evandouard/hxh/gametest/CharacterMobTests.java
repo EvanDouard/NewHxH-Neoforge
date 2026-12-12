@@ -138,6 +138,63 @@ public final class CharacterMobTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainedMobEscapesInAboutFiveSecondsAtTenLevelsGap(GameTestHelper helper) {
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.mobEscapeTicks(100, 90) == 100, "100 contre 90 : 5 s");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.mobEscapeTicks(100, 100) == 60, "à égalité : 3 s");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.mobEscapeTicks(0, 100) == 30, "bien plus fort : 1,5 s au plus bas");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.mobEscapeTicks(100, 0) == 400, "bien plus faible : 20 s au plus haut");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void chainedMobBreaksFreeByItself(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setNoAi(true);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
+        var victim = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 1, 1, 4);
+        victim.setNoAi(true);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
+        int expected = com.evandouard.hxh.control.ChainGrip.holding(kurapika).needed;
+        helper.assertTrue(expected <= 400, "durée de libération bornée : " + expected);
+        helper.succeedWhen(() -> helper.assertTrue(com.evandouard.hxh.control.ChainGrip.holding(kurapika) == null, "libéré en " + expected + " ticks"));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void chainedMobCannotAttackNorShoot(GameTestHelper helper) {
+        Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        kurapika.setNoAi(true);
+        kurapika.setYRot(0f); kurapika.setXRot(0f); kurapika.setYHeadRot(0f);
+        var skeleton = helper.spawn(net.minecraft.world.entity.EntityType.SKELETON, 1, 1, 4);
+        skeleton.setNoAi(true);
+        var other = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 4, 1, 4);
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.grab(kurapika, 1f), "prise");
+        helper.assertTrue(com.evandouard.hxh.control.ChainGrip.isHeld(skeleton), "le squelette est retenu");
+        float before = other.getHealth();
+        other.hurt(skeleton.damageSources().mobAttack(skeleton), 5f);
+        helper.assertTrue(other.getHealth() == before, "un coup du retenu ne fait aucun dégât");
+        var arrow = new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), skeleton,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), null);
+        helper.assertTrue(!helper.getLevel().addFreshEntity(arrow), "sa flèche n'apparaît pas");
+        com.evandouard.hxh.nen.NenMobAI.dash(skeleton, new net.minecraft.world.phys.Vec3(1, 0, 0), 1.2);
+        helper.assertTrue(skeleton.getDeltaMovement().lengthSqr() < 1e-6, "ni dash");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void puppetDefendsItsMasterAgainstAnyOpponent(GameTestHelper helper) {
+        var master = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
+        var puppet = helper.spawn(net.minecraft.world.entity.EntityType.PIG, 4, 1, 1);
+        var gon = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 4, 1, 4);
+        helper.assertTrue(com.evandouard.hxh.control.ControlNeedles.plant(master, puppet), "contrôle");
+        master.tickCount = 100;
+        master.setLastHurtMob(gon);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.isMastersOpponent(master, gon), "son adversaire du moment");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.Specials.forbiddenTarget(puppet, gon), "la marionnette peut le combattre");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.forbiddenTarget(puppet, master), "jamais son maître");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
     public static void chainGripCarriesThenThrowsTheTarget(GameTestHelper helper) {
         Zombie kurapika = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 1, 1);
         kurapika.setNoAi(true);

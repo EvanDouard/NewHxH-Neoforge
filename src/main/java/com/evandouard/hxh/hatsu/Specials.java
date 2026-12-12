@@ -456,6 +456,8 @@ public final class Specials {
     public static void tickControlled(Mob mob) {
         var tag = mob.getPersistentData();
         if (!tag.hasUUID(CONTROLLED_BY) || mob.tickCount % 20 != 0 || !(mob.level() instanceof ServerLevel level)) return;
+        if (level.getEntity(tag.getUUID(CONTROLLED_BY)) instanceof LivingEntity boss && boss != mob
+                && tag.getLong(CONTROLLED_UNTIL) >= level.getGameTime()) com.evandouard.hxh.control.StruggleSync.tag(mob, boss);
         if (tag.getLong(CONTROLLED_UNTIL) < level.getGameTime()) {
             tag.remove(CONTROLLED_BY);
             tag.remove(CONTROLLED_UNTIL);
@@ -482,7 +484,14 @@ public final class Specials {
                 }
             }
         }
-        // 2) sinon l'ennemi hostile le plus proche (hors alliés et organisations du maître)
+        // 2) quiconque s'en prend à son maître (même un personnage neutre comme Gon) : la marionnette le défend
+        if (best == null && masterEntity != null) {
+            for (Mob e : level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(16),
+                    e -> e.isAlive() && e != mob && e.getTarget() == masterEntity)) {
+                if (!forbiddenTarget(mob, e)) { best = e; break; }
+            }
+        }
+        // 3) sinon l'ennemi hostile le plus proche (hors alliés et organisations du maître)
         double bd = 16 * 16;
         if (best == null) {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(16), e -> e.isAlive() && e != mob)) {
@@ -496,7 +505,7 @@ public final class Specials {
             }
         }
         mob.setTarget(best);
-        // 3) rien à combattre : il suit son maître (se rapproche au-delà de 6 blocs, le rejoint s'il est trop loin)
+        // 4) rien à combattre : il suit son maître (se rapproche au-delà de 6 blocs, le rejoint s'il est trop loin)
         if (best == null && masterEntity != null && masterEntity.level() == mob.level()) {
             switch (followAction(mob.distanceToSqr(masterEntity))) {
                 case TELEPORT -> {
@@ -539,6 +548,14 @@ public final class Specials {
         return ma == b || mb == a || (ma != null && ma == mb);
     }
 
+    /** {@code target} est en combat avec {@code master} : frappé ou frappeur récent (10 s), ou le vise. */
+    public static boolean isMastersOpponent(LivingEntity master, LivingEntity target) {
+        if (target == null || target == master) return false;
+        if (master.getLastHurtMob() == target && master.tickCount - master.getLastHurtMobTimestamp() < 200) return true;
+        if (master.getLastHurtByMob() == target && master.tickCount - master.getLastHurtByMobTimestamp() < 200) return true;
+        return target instanceof Mob m && m.getTarget() == master;
+    }
+
     /**
      * Un mob contrôlé ne prend jamais pour cible son maître, ses alliés ni les membres des organisations de son maître
      * (un clone d'Illumi de la Brigade n'attaque pas la Brigade).
@@ -549,6 +566,9 @@ public final class Specials {
         if (target.getUUID().equals(tag.getUUID(CONTROLLED_BY))) return true;
         var m = masterOf(mob);
         if (m == null) return false;
+        // l'adversaire du moment de son maître (qu'il vient de frapper, qui l'a frappé ou qui le vise) n'est jamais épargné,
+        // même s'ils partagent une organisation « automatique » (tous ceux qui maîtrisent le Nen)
+        if (!controlBond(mob, target) && isMastersOpponent(m, target)) return false;
         if (Kinds.isAlly(m, target) || controlBond(mob, target)) return true;
         return !java.util.Collections.disjoint(com.evandouard.hxh.org.Organizations.memberships(m),
                 com.evandouard.hxh.org.Organizations.memberships(target));

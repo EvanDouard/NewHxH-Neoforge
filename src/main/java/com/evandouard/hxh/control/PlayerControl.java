@@ -109,6 +109,7 @@ public final class PlayerControl {
         target.setCamera(body);
         target.displayClientMessage(Component.translatable("message.hxh.control_start", hold.needed), true);
         sync(target, 0, hold.needed);
+        StruggleSync.bar(body, 0, hold.needed);
         return true;
     }
 
@@ -125,7 +126,10 @@ public final class PlayerControl {
         if (h == null) return;
         h.progress++;
         if (h.progress >= h.needed) release(player, true);
-        else sync(player, h.progress, h.needed);
+        else {
+            sync(player, h.progress, h.needed);
+            barOnBody(player, h);
+        }
     }
 
     public static int progressOf(ServerPlayer player) {
@@ -143,12 +147,18 @@ public final class PlayerControl {
         player.setGameMode(h.gameMode);
         com.evandouard.hxh.fx.NenFx.clearFx(player); // fils de Terpsichora, etc.
         if (found instanceof LivingEntity body) {
+            StruggleSync.bar(body, 0, 0);
             player.teleportTo(level, body.getX(), body.getY(), body.getZ(), body.getYRot(), body.getXRot());
             player.setHealth(Math.max(1f, Math.min(player.getMaxHealth(), body.getHealth() / body.getMaxHealth() * player.getMaxHealth())));
             body.discard();
         }
         sync(player, 0, 0);
         if (message) player.displayClientMessage(Component.translatable("message.hxh.control_free"), true);
+    }
+
+    /** Les autres joueurs voient la barre d'évasion au-dessus du corps contrôlé. */
+    private static void barOnBody(ServerPlayer player, Hold h) {
+        if (player.serverLevel().getEntity(h.body) instanceof LivingEntity body) StruggleSync.bar(body, h.progress, h.needed);
     }
 
     /** Envoie au joueur sa progression d'évasion (needed = 0 : barre masquée). Sans connexion (test), rien n'est envoyé. */
@@ -180,6 +190,7 @@ public final class PlayerControl {
             if (player.tickCount % DECAY_EVERY == 0 && h.progress > 0) {
                 h.progress--;
                 sync(player, h.progress, h.needed);
+                barOnBody(player, h);
             }
             if (player.getCamera() != body) player.setCamera(body);
         }

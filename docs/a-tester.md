@@ -808,3 +808,14 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Caméra de la montée : plus large et plus haute, pour garder l'horizon / le sol dans le champ avec la cible.
 - Chiffre de dégâts : contour sombre, plus près de l'impact, plus gros au-delà de 200.
 - [ ] Cratère seulement au sol ; pas de cratère en plein vol ; pieds posés pendant la charge ; chiffre lisible sur ciel clair.
+
+## Kurapika / Pitou / Illumi : retour du 12 déc.
+- **Chain Jail** : un mob retenu ne combat plus du tout (plus de cible, plus d'arc, plus de coup, plus de dash, ses flèches n'apparaissent pas). Un joueur retenu ne peut plus tirer ni frapper non plus (les techniques étaient déjà refusées).
+- **Délai de libération des mobs** : 3 s à Volonté égale, +0,2 s par niveau d'avance de Kurapika (100 contre 90 = 5 s), de 1,5 s à 20 s. Les joueurs gardent le martelage de saut (inchangé).
+- **Barre d'évasion visible de tous** : au-dessus de la cible (Chain Jail, aiguille d'Illumi, fils de Terpsichora, antenne de Shalnark sur un joueur), les autres joueurs voient la barre monter ; elle blanchit près de la libération.
+- **Nom du contrôleur** (Gyo 30 ou En 20 dans l'En) : « Contrôlé Meruem (Pseudo/Illumi) » si le contrôleur est un joueur, « Contrôlé Meruem (Illumi) » si c'est une créature.
+- **Marionnette de Pitou (Kite) qui n'aidait pas** : cause probable, l'organisation « tous ceux qui maîtrisent le Nen » la rendait amie de Gon (même organisation que son maître) ; l'adversaire du moment du maître (frappé, frappeur, ou qui le vise) n'est plus jamais épargné.
+- [ ] Chain Jail sur un squelette : plus de flèches ni de dash ; Meruem 90 libéré en ~5 s par un niveau 100.
+- [ ] À deux joueurs : l'un enchaîné / sous aiguille / sous Terpsichora, l'autre voit la barre au-dessus de lui.
+- [ ] Avec Gyo 30 : le nom « Contrôlé … » s'affiche (les deux formats).
+- [ ] Marionnette de Kite : elle attaque Gon quand tu le frappes ou qu'il te vise.
