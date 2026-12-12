@@ -29,7 +29,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * La caméra ne traverse pas les blocs (lancer de rayon), les transitions sont adoucies sauf la coupe A/B → C, et tout
  * s'arrête proprement (étape de fin, déconnexion, lanceur mort, plus d'étape reçue depuis 10 s).
  */
-final class KickJajankenClient {
+public final class KickJajankenClient {
     private KickJajankenClient() {}
 
     private static boolean active;
