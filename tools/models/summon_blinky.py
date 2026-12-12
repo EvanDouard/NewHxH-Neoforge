@@ -34,6 +34,7 @@ def face_paint(ctx):
         f.rect(x0, 8, x0 + 20, 13, shade(BODY, 0.8))
     f.poly((10, 38, 56, 38, 50, 54, 16, 54), LIP)                      # bouche aux lèvres épaisses
     f.poly((16, 41, 50, 41, 46, 51, 20, 51), INK)
+    f.poly((30, 49, 42, 49, 40, 58, 32, 58), rgb('#f07a9a'))          # petite langue rose qui dépasse
 
 
 def build():
@@ -51,7 +52,7 @@ def build():
             m.cube('tank', [sx * 5.0 - 0.8, 0, z - 1.4], [1.6, 2.8, 2.8], flat(INK, 0.9))
     # tuyau annelé qui serpente vers l'arrière-haut, puis manche et embout
     m.bone('hose', [0, 7, 4.5], 'tank')
-    pts = [(0, 7, 5), (0.6, 8.4, 7), (1.4, 10.2, 8.4), (2.0, 12.4, 9.2), (2.4, 14.6, 9.4), (2.6, 16.8, 9.0)]
+    pts = [(0, 7, 5), (-1.0, 8.4, 7), (-1.2, 10.2, 8.6), (0.4, 12.4, 9.6), (2.2, 14.6, 9.0), (2.8, 16.8, 8.6)]
     for k, (x, y, z) in enumerate(pts):
         m.cube('hose', [x - 1.1, y - 1.1, z - 1.1], [2.2, 2.2, 2.2], flat(shade(METAL, 0.7 if k % 2 else 0.85), 0.9))
     m.cube('hose', [2.0, 17, 8.4], [1.2, 6, 1.2], flat(METAL, 0.95))

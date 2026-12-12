@@ -68,12 +68,12 @@ def build():
     m.bone('body', [0, 34, 0], 'root')
 
     # --- tronc de lévrier : poitrail très profond, taille creusée, dos arqué ---
-    m.cube('body', [-6.5, 23, -21], [13, 17, 16], layered(coat(1), only(('down',), fringe(2))))
-    m.cube('body', [-5.5, 21, -19], [11, 3, 12], fringe(3))                                          # quille
+    m.cube('body', [-9.0, 23, -21], [18, 17, 16], layered(coat(1), only(('down',), fringe(2))))
+    m.cube('body', [-7.5, 21, -19], [15, 3, 12], fringe(3))                                          # quille
     m.cube('body', [-5, 31, -6], [10, 9.5, 9], coat(4, 0.96))
     m.cube('body', [-4, 33.5, 3], [8, 7.5, 8], coat(5, 0.94))                                        # taille
     m.cube('body', [-5.8, 31, 10], [11.6, 10, 10], coat(6))                                          # hanches
-    m.cube('body', [-4.5, 40, -18], [9, 2, 13], coat(7, 1.06, 0.5))                                  # garrot
+    m.cube('body', [-7.0, 40, -18], [14, 2.4, 13], coat(7, 1.1, 0.7))   # épaules/garrot hirsutes                                  # garrot
     m.cube('body', [-3.8, 40.5, -6], [7.6, 2.2, 18], coat(8, 1.06, 0.5), pivot=[0, 41, 3], rotation=[-3, 0, 0])
     m.cube('body', [-4.6, 39.5, 11], [9.2, 2.5, 9], coat(9, 1.04, 0.5), pivot=[0, 41, 11], rotation=[8, 0, 0])
     for i, z in enumerate((-6, -2, 2, 6)):          # franges sous le ventre
@@ -81,14 +81,14 @@ def build():
         m.cube('body', [-3.6, 31 - h + (i * 0.9), z], [7.2, h, 4], fringe(10 + i))
 
     # --- long cou et jabot : du garrot jusque sous le crâne ---
-    seg(m, 'body', 0, (37, -16), (51, -31), 8, 8.5, coat(14))
-    seg(m, 'body', 0, (33, -19), (47, -31), 8.4, 5, fringe(15))
+    seg(m, 'body', 0, (37, -16), (51, -31), 11, 10.5, coat(14, 1.0, 1.0))
+    seg(m, 'body', 0, (33, -19), (47, -31), 11.4, 6.5, fringe(15))
     for sx in (-1, 1):
         seg(m, 'body', sx * 3.6, (37, -17), (49, -29), 2.4, 8, coat(16, 0.94, 1.0))
 
     # --- tête étroite en coin ---
     m.bone('head', [0, 52, -31], 'body')
-    m.cube('head', [-4.6, 48, -35], [9.2, 8, 9], coat(17, 1.0, 0.4))
+    m.cube('head', [-5.8, 47.2, -35], [11.6, 8.8, 9], coat(17, 1.0, 0.6))
     m.cube('head', [-4.0, 55.6, -34], [8.0, 1.4, 7.5], coat(18, 1.08, 0.3))
     for sx in (-1, 1):
         m.cube('head', [sx * 4.6 - 1.0, 48, -33], [2.0, 5.5, 6.5], coat(19, 0.92, 0.3))
@@ -97,7 +97,7 @@ def build():
     m.cube('head', [-2.4, 52.6, -45], [4.8, 1.6, 10], coat(29, 1.06, 0.2), pivot=[0, 53, -40], rotation=[-4, 0, 0])
     m.cube('head', [-1.5, 50.6, -52.2], [3.0, 2.0, 1.6], flat(SKIN, 0.8))                         # truffe
     m.bone('jaw', [0, 48.6, -36], 'head')
-    m.cube('jaw', [-2.4, 46.6, -50], [4.8, 2.0, 14], coat(30, 0.9, 0.2))
+    m.cube('jaw', [-3.6, 46.0, -50], [7.2, 2.6, 14], coat(30, 0.9, 0.5))   # mâchoire inférieure plus large
     m.cube('jaw', [-2.0, 48.4, -49], [4.0, 0.4, 12], flat(shade(TONGUE, 0.7), 0.9))
     m.cube('jaw', [0.6, 44.2, -45], [2.0, 3.6, 2.6], material(TONGUE, top=1.1, bottom=0.8, edge=0.8, noise=3),
            pivot=[1.6, 48, -44], rotation=[0, 0, 12])                                              # langue
@@ -113,7 +113,7 @@ def build():
 
     # --- pattes de devant : longues et fines, franges derrière, mains griffues ---
     for sx, name in ((1, 'leg_fl'), (-1, 'leg_fr')):
-        x = sx * 4.6
+        x = sx * 6.2
         m.bone(name, [x, 33, -14], 'root')
         m.cube(name, [x - 2.6, 22, -16.8], [5.2, 12, 5.6], coat(32))
         m.cube(name, [x - 1.7, 3.0, -15.6], [3.4, 19.5, 3.4], coat(33, 0.95, 0.5))

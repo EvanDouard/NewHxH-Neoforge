@@ -1431,6 +1431,43 @@ clearchat
 shot 99zzzv25c_retouche_zushi_dos
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
 cmd kill @e[tag=geo_ci]
+# --- Retouches modèles (guide de revue v3) : Hisoka, Franklin, Gotoh, Chrollo, Illumi, Hanzo ---
+cmd kill @e[tag=geo_ci]
+camera first
+cmd tp @s ~ ~31 ~ 0 0
+hud off
+look 0 8
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"hisoka",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu0_revue_hisoka_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"franklin",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu1_revue_franklin_trois_quarts
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu2_revue_gotoh_dos
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"chrollo",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu3_revue_chrollo_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"illumi",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu4_revue_illumi_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd summon hxh:npc ~ ~ ~3.6 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+wait 25
+clearchat
+shot 99zzzu5_revue_hanzo_profil
+cmd tp @e[tag=geo_ci] ~ ~-40 ~
+cmd kill @e[tag=geo_ci]
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
 shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen

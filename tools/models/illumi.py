@@ -55,10 +55,10 @@ def build_hair(m):
         lock(m, f'i_f{i}', [c[0] + r * math.sin(a), c[1] + 0.2, c[2] + r * math.cos(a)], L, 1.6, 181, rnd.uniform(-2, 2),
              mk(0.1), flat=0.35, curve=(-6 * math.cos(a), rnd.uniform(-2, 2)), segs=4, root=1.0, tip=0.9, taper_pow=0.5)
     # dessus lisse : mèches larges qui partent du sommet et suivent le crâne
-    for i, az in enumerate(range(0, 360, 30)):
+    for i, az in enumerate(range(0, 360, 36)):
         if 140 < az < 220:
             continue
-        crown_lock(m, f'i_t{i}', c, rr + 0.1, az, 98, 9.8, 5.2, mk(0.16 + 0.04 * math.cos(math.radians(az - 120))),
+        crown_lock(m, f'i_t{i}', c, rr - 0.1, az, 104, 9.8, 5.0, mk(0.16 + 0.04 * math.cos(math.radians(az - 120))),
                    flat=0.3, turn=96, tip=0.85, segs=4, taper_pow=0.2)
     # côtés : deux sections latérales qui encadrent le visage et tombent devant l'épaule (les bras restent lisibles)
     for sx in (-1, 1):

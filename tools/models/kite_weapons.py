@@ -101,7 +101,7 @@ def scythe():
     # La courbure diminue vers la pointe (pointe longue et effilée). Le dos (épine) suit la courbe extérieure ; le corps de lame et le
     # tranchant sont décalés vers l'intérieur. Aucune ondulation en profondeur : l'épaisseur seule donne le volume.
     N = 64
-    L_BLADE, A0, TURN = 100.0, 50.0, 145.0           # longueur (px), angle de départ par rapport au prolongement du manche, virage total (°)
+    L_BLADE, A0, TURN = 100.0, 50.0, 170.0           # longueur (px), angle de départ par rapport au prolongement du manche, virage total (°)
     py, pz = -35.5, -1.5
     back, alpha = [(0.0, py, pz)], []
     for i in range(N):
@@ -114,7 +114,7 @@ def scythe():
 
     def wid(t):
         # large et solide à la base, régulièrement effilé jusqu'à une pointe très fine
-        return 0.3 + 6.4 * (1 - t) ** 1.25 * min(1.0, 0.62 + 1.5 * t)
+        return 0.3 + 9.0 * (1 - t) ** 1.25 * min(1.0, 0.62 + 1.5 * t)
 
     body, edge, spine = [], [], []
     for i, (x, y, z) in enumerate(back):
@@ -341,6 +341,13 @@ def scepter():
                 g.ell(4.5 + sx * 1.9 - 1.0, 2.6, 4.5 + sx * 1.9 + 1.0, 4.4, BLUE)
             g.ell(3.6, 4.4, 5.4, 6.2, RED)
             g.poly([(1.8, 6.4), (4.5, 8.2), (7.2, 6.4), (4.5, 7.2)], RED)
+        elif ctx.face == 'south':                                  # visage aussi au dos (yeux, nez rouge, bouche)
+            g = G(ctx, 9, 9)
+            for sx in (-1, 1):
+                g.ell(4.5 + sx * 1.9 - 1.0, 2.6, 4.5 + sx * 1.9 + 1.0, 4.4, BLUE)
+                g.ell(4.5 + sx * 1.9 - 0.4, 3.0, 4.5 + sx * 1.9 + 0.4, 3.9, INK)
+            g.ell(3.6, 4.4, 5.4, 6.2, RED)
+            g.poly([(1.8, 6.4), (4.5, 8.2), (7.2, 6.4), (4.5, 7.2)], RED)
     m.cube('head', [-4.0, 26.4, -4.0], [8, 8, 8], mat(WHITE, 1.0), density=10)
     m.cube('head', [-4.6, 27.2, -3.2], [9.2, 6.4, 6.4], mat(WHITE, 0.96))
     m.cube('head', [-3.2, 26.4, -4.6], [6.4, 8, 9.2], face, density=10)
@@ -433,6 +440,15 @@ def mystery():
     m.bone('rings', [0, 0, 0], 'weapon')
     m.bone('ring2', [0, 0, 0], 'rings')
     GL = mat(GOLD, 1.05)
+    def mystery_clown(ctx):                                        # mini-visage de clown à la place du « ? »
+        mat(GOLD, 1.05)(ctx)
+        if ctx.face in ('north', 'south'):
+            g = G(ctx, 8, 8)
+            g.ell(1.2, 1.4, 6.8, 7.2, WHITE, INK, 1)
+            for sx in (-1, 1):
+                g.ell(4 + sx * 1.5 - 0.7, 3.0, 4 + sx * 1.5 + 0.7, 4.2, BLUE)
+            g.ell(3.3, 4.3, 4.7, 5.6, RED)
+            g.poly([(2.4, 5.8), (4, 6.8), (5.6, 5.8), (4, 6.2)], RED)
     def qface(ctx):
         mat(GOLD, 1.05)(ctx)
         g = G(ctx, 8, 8)
@@ -441,7 +457,7 @@ def mystery():
     m.cube('weapon', [-4.5, -4.5, -4.5], [9, 9, 9], qface, density=10)
     m.cube('weapon', [-5.5, -3.5, -3.5], [11, 7, 7], mat(GOLD, 1.0))
     m.cube('weapon', [-3.5, -5.5, -3.5], [7, 11, 7], mat(GOLD, 0.95))
-    m.cube('weapon', [-3.5, -3.5, -5.5], [7, 7, 11], qface)
+    m.cube('weapon', [-3.5, -3.5, -5.5], [7, 7, 11], mystery_clown)
     for rn, rot in (('rings', [0, 0, 0]), ('ring2', [90, 0, 0])):
         for i in range(12):
             a = math.radians(i * 30)
@@ -485,7 +501,10 @@ def shield():
     m.cube('weapon', [-11.2, -4, -3.4], [1.6, 18.4, 3.2], steel(BRASS))
     m.cube('weapon', [9.6, -4, -3.4], [1.6, 18.4, 3.2], steel(BRASS))
     m.cube('weapon', [-11.2, 14.0, -3.4], [22.4, 1.6, 3.2], steel(BRASS))
-    m.cube('weapon', [-2.4, 2.0, -5.0], [4.8, 4.8, 2.4], steel(BRASS))
+    m.cube('weapon', [-2.4, 2.0, -4.2], [4.8, 4.8, 1.2], steel(BRASS))                 # moyeu : saillie réduite de moitié
+    for sx in (-1, 1):
+        for yy in (0.0, 4.0, 8.0, 12.0):
+            m.cube('weapon', [sx * 10.4 - 0.7, yy, -4.6], [1.4, 1.4, 1.4], steel(BRASS))   # clous du cerclage
     m.cube('weapon', [-0.8, -2.4, -0.7], [1.6, 10, 1.6], steel('#444a54'))     # poignée dos
     for sx in (-1, 1):
         m.cube('weapon', [sx * 11.2 - 1.6, 13.0, -4.4], [3.2, 3.2, 3.2], mat(YELLOW, 1.1))

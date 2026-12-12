@@ -2,7 +2,7 @@
 Soldat de fumée de Morel (Deep Purple) — invocation GeckoLib (Geo-Fx).
 
 Petit soldat (≈ 1,7 bloc) fait de fumée violet-gris : tout en boules de nuage superposées (tête, torse, bras,
-jambes qui s'effilochent en volutes), deux yeux ronds sombres et une bouche en O, casque de fumée à visière ;
+jambes qui s'effilochent en volutes), tête humanoïde lisse sans traits, casque de fumée à visière ;
 il tient une lance de fumée. Rendu translucide. Animations : `appear` (il se forme en gonflant), `idle` (les
 boules respirent et ondulent), `strike` (coup de lance).
 """
@@ -52,13 +52,8 @@ def puff(k=1.0):
 
 
 def face_paint(ctx):
+    """Tête humanoïde lisse, sans traits (pantin de fumée de Morel) : plus d'yeux ni de bouche carrés."""
     puff(1.06)(ctx)
-    if ctx.face != 'north':
-        return
-    f = FaceGrid(ctx)
-    for x0 in (14, 40):
-        f.rect(x0, 24, x0 + 12, 36, INK)
-    f.rect(28, 42, 38, 52, INK)
 
 
 def ball(m, bone, c, s, k=1.0, paint=None):

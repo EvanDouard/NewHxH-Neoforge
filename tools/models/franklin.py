@@ -38,8 +38,8 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=56, front_phi=50,
           rings=((36, 12, -0.08), (56, 9, -0.04), (74, 5, 0.0)))
     rr = R + 0.08
-    for i, x_az in enumerate((-30, -10, 10, 30)):
-        crown_lock(m, f'f_t{i}', c, rr, x_az, 130, 7.4, 3.6, mk(0.2), flat=0.18, turn=104, tip=0.5, segs=4)
+    for i, x_az in enumerate((-36, -12, 12, 36)):
+        crown_lock(m, f'f_t{i}', c, rr, x_az, 138, 6.4, 4.4, mk(0.2), flat=0.18, turn=104, tip=0.5, segs=4)
     for sx in (-1, 1):
         crown_lock(m, f'f_s{sx}', c, rr, sx * 70, 118, 4.4, 3.4, mk(0.1), flat=0.18, turn=90, tip=0.5, segs=3)
 
@@ -116,9 +116,10 @@ def build():
     skeleton(m, b, arm_out=6, leg_out=3)
     head_box(m, b, head_paint, FACE_D, skin=SKIN, ears=False)
     for sx in (-1, 1):                                                         # lobes étirés et percés
-        m.cube('head', [sx * (b.head[0] / 2 + 0.4) - 0.5, b.head_y + 2.6, -0.8], [1.0, 2.6, 1.8], skin_mat(SKIN))   # oreille
-        m.cube('head', [sx * (b.head[0] / 2 + 0.45) - 0.45, b.head_y - 2.6, -0.6], [0.9, 5.4, 1.4], skin_mat(shade(SKIN, 0.97)))  # lobe très étiré
+        m.cube('head', [sx * (b.head[0] / 2 + 0.4) - 0.5, b.head_y + 2.6, -0.8], [1.0, 3.4, 2.0], skin_mat(SKIN))   # oreille plus longue
+        m.cube('head', [sx * (b.head[0] / 2 + 0.45) - 0.45, b.head_y - 2.6, -0.6], [1.1, 7.0, 1.8], skin_mat(shade(SKIN, 0.97)))  # lobe très étiré, gros
         m.cube('head', [sx * (b.head[0] / 2 + 0.45) - 0.55, b.head_y - 1.8, -0.3], [1.1, 1.8, 0.8], flat(rgb('#3a2a24'), 0.9))  # trou
+    m.cube('head', [-b.head[0] / 2 - 0.2, b.head_y - 0.4, -4.3], [b.head[0] + 0.4, 2.4, 3.0], skin_mat(shade(SKIN, 0.97)))  # mâchoire plus carrée
     build_hair(m)
     build_body(m)
     m.animations = humanoid_animations(arm_swing=12, leg_swing=18, breath=1.6)

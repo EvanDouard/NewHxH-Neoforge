@@ -72,14 +72,26 @@ def face_paint(ctx, mode='calme'):
     f.rect(28, 49, 38, 49, rgb('#7a4a44'))
 
 
+def _soft_hair_edge(ctx, frac, color):
+    """Cheveux peints sur la tête avec un bord inférieur irrégulier (dégradé) : plus de bande noire carrée sous les mèches 3D."""
+    import random
+    rnd = random.Random(ctx.w * 13 + ctx.h)
+    d = ctx.draw
+    base = int(ctx.h * frac)
+    d.rectangle([0, 0, ctx.w, max(0, base - 3)], fill=color)
+    for x in range(ctx.w):
+        for y in range(max(0, base - 3), min(ctx.h, base + 3)):
+            if rnd.random() < 1.0 - (y - (base - 3)) / 6.0:
+                d.point((x, y), fill=color)
+
+
 def head_paint(ctx):
     if ctx.face == 'north':
         face_paint(ctx)
         return
     material(SKIN, grad=0.08, noise=2, edge=0.9)(ctx)
     if ctx.face in ('east', 'west', 'south', 'up'):
-        ctx.draw.rectangle([0, 0, ctx.w, int(ctx.h * (0.8 if ctx.face == 'south' else 1 if ctx.face == 'up' else 0.5))],
-                           fill=HAIR)
+        _soft_hair_edge(ctx, 0.8 if ctx.face == 'south' else 1 if ctx.face == 'up' else 0.5, HAIR)
 
 
 def glasses_fines(m, b):

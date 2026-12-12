@@ -59,6 +59,10 @@ def head_paint(ctx):
     if ctx.face == 'up':
         f = FaceGrid(ctx)
         f.rect(18, 18, 40, 30, shade(SKIN, 1.14))
+    elif ctx.face in ('east', 'west', 'south'):                   # ombrage du crâne (moins lisse/cubique de profil)
+        f = FaceGrid(ctx)
+        f.rect(0, 0, 66, 6, shade(SKIN, 0.9))
+        f.rect(0, 6, 66, 10, shade(SKIN, 0.95))
 
 
 def build():

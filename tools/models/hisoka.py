@@ -240,13 +240,13 @@ def build_outfit(m):
         m.box(f'{side}_shin', (cx, 0), 2.4, (2.8, 0.4, 2.9), trim)
         shoe = cloth(SHOE, shade(SHOE, 1.25), shade(SHOE, 0.7), seed=117)
         m.box(f'{side}_shin', (cx, -0.4), 0.0, (2.8, 1.1, 4.0), shoe)
-        m.cube(f'{side}_shin', [cx - 0.9, 0.0, -3.4], [1.8, 0.8, 1.6], shoe,
-               pivot=[cx, 0.4, -2.4], rotation=[-18, 0, 0])                    # pointe relevée
+        m.cube(f'{side}_shin', [cx - 0.9, 0.0, -3.4], [1.8, 0.8, 2.0], shoe,
+               pivot=[cx, 0.4, -2.0], rotation=[-8, 0, 0])                    # pointe relevée
         m.box(f'{side}_shin', (cx, -0.4), 0.0, (2.9, 0.3, 4.1), flat(shade(SHOE, 0.6), 0.9))
-        m.cube(f'{side}_shin', [cx - 0.5, 0.4, -4.9], [1.0, 0.7, 1.5], shoe,
-               pivot=[cx, 0.4, -3.9], rotation=[-35, 0, 0])                                 # pointe relevée
-        m.cube(f'{side}_shin', [cx - 0.3, 1.0, -5.5], [0.6, 0.6, 0.8], shoe,
-               pivot=[cx, 0.4, -3.9], rotation=[-60, 0, 0])
+        m.cube(f'{side}_shin', [cx - 0.5, 0.3, -4.5], [1.0, 0.7, 1.7], shoe,
+               pivot=[cx, 0.4, -3.2], rotation=[-18, 0, 0])                                 # pointe relevée
+        m.cube(f'{side}_shin', [cx - 0.3, 0.6, -5.0], [0.6, 0.6, 1.2], shoe,
+               pivot=[cx, 0.4, -3.9], rotation=[-32, 0, 0])
 
 
 def build_cards(m):

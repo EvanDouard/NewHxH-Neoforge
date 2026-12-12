@@ -38,6 +38,15 @@ def face_paint(ctx):
     f.rect(23, 44, 43, 46, (255, 255, 255))
 
 
+def sign_paint(ctx):
+    flat(rgb('#fbf8ee'), 0.85)(ctx)
+    if ctx.face != 'north':
+        return
+    f = FaceGrid(ctx)                                              # compteur par défaut : un « 0 » (l'effet l'écrase en jeu)
+    f.rect(24, 12, 42, 50, INK)
+    f.rect(29, 18, 37, 44, rgb('#fbf8ee'))
+
+
 def build():
     m = Model('summon_pot_clean', density=8, tex_width=512)
     m.bone('body', [0, 0, 0])
@@ -45,7 +54,11 @@ def build():
     # corps en goutte : trois tranches qui s'affinent, puis la pointe
     for k, (y, w, dz) in enumerate(((5.2, 5.0, 0), (3.6, 3.8, 0.3), (2.2, 2.8, 0.7), (1.0, 1.8, 1.2))):
         m.cube('body', [-w / 2, y, -w / 2 + dz], [w, 2.0 if k == 0 else 1.6, w], blue(1.0 - 0.05 * k))
-    m.cube('body', [-0.6, -0.4, 1.4], [1.2, 1.6, 1.2], blue(0.86), pivot=[0, 0.4, 2], rotation=[30, 0, 0])
+    for k in range(6):                                                              # queue en tire-bouchon
+        import math
+        a = k * 70
+        m.cube('body', [-0.5 + 0.9 * math.sin(math.radians(a)), -0.4 - 0.2 * k, 1.4 + 0.55 * k + 0.5 * math.cos(math.radians(a))],
+               [1.0 - 0.1 * k, 0.8, 1.0 - 0.1 * k], blue(0.86))
     # tête ronde : cube central + joues arrondies
     m.cube('head', [-4.0, 7.6, -4.4], [8, 6.8, 8.6], face_paint)
     m.cube('head', [-3.0, 6.6, -3.6], [6, 8.8, 7.4], blue(0.98))
@@ -62,7 +75,7 @@ def build():
         m.bone(f'arm_{side}', [sx * 2.4, 6.4, -0.5], 'body', rotation=[-50, 0, -sx * 20])
         m.cube(f'arm_{side}', [sx * 2.4 - 0.6, 3.6, -1.1], [1.2, 3.0, 1.2], blue(0.95))
     m.bone('sign', [0, 4.2, -3.6], 'body')
-    m.cube('sign', [-3.6, 2.6, -4.0], [7.2, 3.6, 0.5], flat(rgb('#fbf8ee'), 0.85))
+    m.cube('sign', [-3.6, 2.6, -4.0], [7.2, 3.6, 0.5], sign_paint)
     m.cube('sign', [-3.9, 2.3, -3.9], [7.8, 4.2, 0.3], flat(INK, 0.9))
     m.animations = {
         'appear': {'loop': False, 'animation_length': 0.4, 'bones': {

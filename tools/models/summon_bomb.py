@@ -27,8 +27,11 @@ def build():
     m.cube('body', [-4, 0.6, -4.8], [8, 10.8, 9.6], shell(0.96))
     m.cube('body', [-4.4, 1.0, -4.4], [8.8, 10, 8.8], shell(0.98))
     m.cube('body', [-5.2, 9.4, -5.2], [10.4, 1.0, 10.4], flat(METAL, 0.9))         # cerclage
-    m.cube('body', [-2.8, 3.2, -5.2], [5.6, 5.6, 0.6], flat(WHITE, 0.9))            # cadran
-    m.cube('body', [-3.1, 2.9, -5.0], [6.2, 6.2, 0.4], flat(METAL, 0.9))
+    for ang in (45,):                                                                   # corps plus arrondi (octogone)
+        m.cube('body', [-4.4, 1.0, -4.4], [8.8, 10, 8.8], shell(1.02), pivot=[0, 6, 0], rotation=[0, ang, 0])
+    m.cube('body', [-3.1, 2.9, -5.0], [6.2, 6.2, 0.4], flat(METAL, 0.9))                # cerclage de l'écran
+    m.cube('body', [-2.7, 3.3, -5.3], [5.4, 5.4, 0.5], flat(rgb('#08080a'), 0.95))      # écran numérique noir (chiffres rouges dessinés par le rendu)
+    m.cube('body', [-2.7, 3.3, -5.35], [5.4, 0.3, 0.1], flat(rgb('#ff2a1a'), 1.0))      # liseré rouge vif
     for k, (x, z) in enumerate(((-5.6, 0), (5.6, 0), (0, 5.6), (0, -5.6))):          # pointes de mine
         if z == -5.6:
             continue
