@@ -49,7 +49,8 @@ public final class KickJajankenClient {
     private static final int RETURN_TICKS = 28;
     private static long lastFrame, lastLog = -1;
     // rotation de la cible pendant la descente (jouée chez tous les clients qui reçoivent l'étape)
-    private static int spinId = -1, flyId = -1;
+    private static int spinId = -1, flyId = -1, riseId = -1;
+    private static long riseStart;
     private static long spinStart;
     private static Vec3 spinAxis = new Vec3(1, 0, 0);
 
@@ -84,6 +85,17 @@ public final class KickJajankenClient {
         } else if (st == KickJajanken.Stage.IMPACT || st == KickJajanken.Stage.END) {
             spinId = -1;
         }
+        if (st == KickJajanken.Stage.PROJECTION) {
+            Entity c = mc.level.getEntity(p.source()), t = mc.level.getEntity(p.target());
+            if (c != null && t != null) {
+                Vec3 d = t.position().subtract(c.position());
+                d = new Vec3(d.x, 0, d.z);
+                d = d.lengthSqr() > 1e-6 ? d.normalize() : new Vec3(0, 0, 1);
+                spinAxis = new Vec3(-d.z, 0, d.x);
+                riseId = p.target();
+                riseStart = mc.level.getGameTime();
+            }
+        } else if (st == KickJajanken.Stage.FALL || st == KickJajanken.Stage.IMPACT || st == KickJajanken.Stage.END) riseId = -1;
         if (st == KickJajanken.Stage.IMPACT) {
             flyId = p.target();
             Entity c = mc.level.getEntity(p.source()), t = mc.level.getEntity(p.target());
@@ -149,6 +161,7 @@ public final class KickJajankenClient {
         active = false;
         spinId = -1;
         flyId = -1;
+        riseId = -1;
     }
 
     private static void finishReturn() {
@@ -172,6 +185,7 @@ public final class KickJajankenClient {
         lookPos = null;
         spinId = -1;
         flyId = -1;
+        riseId = -1;
     }
 
     private static void tick() {
@@ -332,6 +346,16 @@ public final class KickJajankenClient {
                 ps.mulPose(new org.joml.Quaternionf().rotationAxis((float) Math.toRadians(70f * Mth.clamp((sp - 0.6f) / 0.6f, 0f, 1f)), (float) spinAxis.x, 0f, (float) spinAxis.z));
                 ps.translate(0, -mid, 0);
             }
+            return;
+        }
+        if (riseId >= 0 && event.getEntity().getId() == riseId) { // décollage : le corps est cambré par le coup, puis se redresse en montant
+            float t = mc.level.getGameTime() - riseStart + event.getPartialTick();
+            float ang = 60f * (float) Math.exp(-t / 10f) + 8f * Mth.sin(t * 0.12f) * (1f - (float) Math.exp(-t / 20f)) * (float) Math.exp(-t / 70f);
+            float mid = event.getEntity().getBbHeight() * 0.5f;
+            var ps = event.getPoseStack();
+            ps.translate(0, mid, 0);
+            ps.mulPose(new org.joml.Quaternionf().rotationAxis((float) Math.toRadians(ang), (float) spinAxis.x, 0f, (float) spinAxis.z));
+            ps.translate(0, -mid, 0);
             return;
         }
         if (spinId < 0 || event.getEntity().getId() != spinId) return;

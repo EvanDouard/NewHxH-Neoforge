@@ -782,3 +782,9 @@ Cause trouvée grâce à la surimpression de la CI : NeoForge déclenche l'évé
 - [ ] Kick sous un plafond/toit : le trou est percé sur la hauteur de la montée.
 - [ ] Fin de Ren : l'enveloppe dorée rétrécit en douceur.
 - [ ] Activation du Ren : l'enveloppe dorée grandit en ~0,5 s (au lieu d'apparaître d'un coup), comme elle se résorbe à la fin.
+
+## Kick & Jajanken : envol en arc (13 déc.)
+- Montée exponentielle inversée : décollage très vif (un tiers de la hauteur dans les 10 premiers % du temps), puis ralentissement jusqu'au sommet.
+- Trajectoire en arc : la cible est d'abord chassée jusqu'à ~1,6 bloc en arrière puis revient au-dessus du point de départ.
+- Le corps est cambré (≈ 60°) au décollage puis se redresse en quelques dixièmes de seconde, avec un léger balancement.
+- [ ] L'envol paraît naturel et plus beau (pas de montée linéaire), sans saut brutal au sommet quand la chute commence.

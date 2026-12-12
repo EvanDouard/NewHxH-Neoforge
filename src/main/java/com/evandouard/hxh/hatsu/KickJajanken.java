@@ -382,8 +382,11 @@ public final class KickJajanken {
     private static void controlTarget(LivingEntity caster, Seq s, long t) {
         if (t < s.fallStart) { // montée : décélération continue, vitesse nulle au sommet
             double u = (t - KICK_CONTACT + 1) / (double) (s.fallStart - KICK_CONTACT);
-            double k = 1 - (1 - u) * (1 - u);
-            Vec3 at = s.hang.lerp(s.apex, k);
+            // décollage très vif puis ralentissement exponentiel jusqu'au sommet ; la trajectoire est un arc (la cible est
+            // d'abord chassée en arrière puis revient au-dessus du point de départ), pas une verticale
+            double k = (1 - Math.exp(-4.0 * u)) / (1 - Math.exp(-4.0));
+            double arc = Math.sin(Math.PI * Math.min(1.0, k * 1.0)) * 1.6;
+            Vec3 at = s.hang.lerp(s.apex, k).add(s.dir.x * arc, 0, s.dir.z * arc);
             holdAt(s, at, s.yaw + 180f);
             // la cible défonce ce qui se trouve au-dessus d'elle (plafonds, branches, toits) ; pas le sol de départ
             if (caster.level() instanceof ServerLevel lv && HxHGameRules.canDestroy(lv) && at.y > s.hang.y + 1.5)
