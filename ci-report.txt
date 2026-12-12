@@ -1,0 +1,527 @@
+Scénario chargé : 1036 lignes
+Création du monde plat
+Monde chargé, joueur Dev
+cmd /gamerule doDaylightCycle false
+cmd /gamerule hxhNenLearning false
+cmd /gamerule doMobSpawning false
+cmd /hunter family set none
+cmd /hunter world hxh
+cmd /gamemode spectator
+cmd /tp @s 33700 170 76800 0 35
+cmd /tp @s 87800 150 83480 0 35
+capture 99zzq_biome_cite_meteore : Capture d'écran enregistrée sous le nom de 99zzq_biome_cite_meteore.png
+cmd /tp @s 37700 150 76800 0 35
+capture 99zzr_biome_ile_baleine : Capture d'écran enregistrée sous le nom de 99zzr_biome_ile_baleine.png
+cmd /tp @s 36500 150 17000 0 35
+capture 99zzr2_biome_desert_meteore : Capture d'écran enregistrée sous le nom de 99zzr2_biome_desert_meteore.png
+capture 99zzr3_biome_jungle_kukuroo : Capture d'écran enregistrée sous le nom de 99zzr3_biome_jungle_kukuroo.png
+cmd /tp @s 68000 260 81000 0 50
+cmd /hunter jenny set 0
+capture 99zzr4_ile_greed_forme : Capture d'écran enregistrée sous le nom de 99zzr4_ile_greed_forme.png
+cmd /difficulty peaceful
+cmd /gamemode creative
+cmd /gamemode creative
+cmd /tp @s 68000 260 81000 0 50
+touche key.hxh.minimap
+capture 99zzs_minimap_region_greed : Capture d'écran enregistrée sous le nom de 99zzs_minimap_region_greed.png
+cmd /fill 67996 259 80996 68004 259 81008 minecraft:stone
+cmd /fill 67996 260 80996 68004 270 81008 minecraft:air
+cmd /gamemode survival
+cmd /tp @s 68000 260 81000 0 0
+cmd /hunter nen unlock
+cmd /hunter nen level 30
+cmd /hunter nen refill
+cmd /hunter hatsu set neferpitou
+cmd /hunter hatsu select pitou_doctor_blythe
+cmd /summon minecraft:pig ~ ~ ~3 {Health:2f,NoAI:1b}
+hold key.hxh.cast
+capture 99zzt_docteur_blythe_sur_mob : Capture d'écran enregistrée sous le nom de 99zzt_docteur_blythe_sur_mob.png
+release key.hxh.cast
+cmd /kill @e[type=minecraft:pig]
+cmd /hunter nen refill
+cmd /hunter hatsu set neferpitou
+cmd /hunter hatsu select pitou_terpsichora
+cmd /summon minecraft:villager ~ ~ ~3 {NoAI:1b}
+touche key.hxh.cast
+cmd /tp @s ~ ~ ~-3 0 0
+capture 99zzu_terpsichora_fils_apres_15s : Capture d'écran enregistrée sous le nom de 99zzu_terpsichora_fils_apres_15s.png
+cmd /kill @e[type=minecraft:villager]
+cmd /hunter nen refill
+cmd /hunter hatsu set hisoka
+cmd /hunter hatsu select hisoka_projectile_return
+touche key.hxh.cast
+capture 99zzv_hisoka_masse_daura : Capture d'écran enregistrée sous le nom de 99zzv_hisoka_masse_daura.png
+cmd /hunter nen level 60
+cmd /hunter nen mastery gyo 50
+cmd /summon hxh:gon ~ ~ ~4 {NoAI:1b,Rotation:[180f,0f]}
+cmd /effect give @e[type=hxh:gon,limit=1] minecraft:speed 120 0 true
+touche key.hxh.gyo
+capture 99zzw_gyo_50_sur_gon : Capture d'écran enregistrée sous le nom de 99zzw_gyo_50_sur_gon.png
+touche key.hxh.gyo
+cmd /kill @e[type=hxh:gon]
+cmd /hunter hatsu set kurapika
+cmd /hunter hatsu select kurapika_chain_throw
+cmd /hunter nen refill
+cmd /summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd /summon minecraft:villager ~-3 ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd /summon minecraft:villager ~3 ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd /hunter hatsu cast
+capture 99zzx_chaine_balayage_debut : Capture d'écran enregistrée sous le nom de 99zzx_chaine_balayage_debut.png
+capture 99zzx2_chaine_balayage_milieu : Capture d'écran enregistrée sous le nom de 99zzx2_chaine_balayage_milieu.png
+cmd /kill @e[type=minecraft:villager]
+cmd /summon minecraft:villager ~ ~ ~5 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd /summon minecraft:villager ~ ~ ~8 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd /hunter nen refill
+cmd /hunter hatsu cast
+capture 99zzy_chaine_tir_droit : Capture d'écran enregistrée sous le nom de 99zzy_chaine_tir_droit.png
+cmd /kill @e[type=minecraft:villager]
+cmd /hunter hatsu set illumi
+cmd /hunter hatsu select illumi_transform
+cmd /hunter nen refill
+cmd /summon hxh:gon ~ ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+hold key.sneak
+touche key.hxh.cast
+capture 99zzza_illumi_copie_gon : Capture d'écran enregistrée sous le nom de 99zzza_illumi_copie_gon.png
+cmd /hunter nen refill
+hold key.hxh.cast
+capture 99zzzb_illumi_charge_deguisement : Capture d'écran enregistrée sous le nom de 99zzzb_illumi_charge_deguisement.png
+release key.hxh.cast
+capture 99zzz_illumi_deguise_en_gon : Capture d'écran enregistrée sous le nom de 99zzz_illumi_deguise_en_gon.png
+release key.sneak
+cmd /kill @e[type=hxh:gon]
+cmd /summon hxh:gon ~ ~ ~4 {NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["hxh_ci_gon"]}
+cmd /damage @e[tag=hxh_ci_gon,limit=1] 8
+cmd /effect give @e[tag=hxh_ci_gon,limit=1] minecraft:instant_health 1 0 true
+capture 99zzzc_gon_soin_chiffre_vert : Capture d'écran enregistrée sous le nom de 99zzzc_gon_soin_chiffre_vert.png
+cmd /kill @e[tag=hxh_ci_gon]
+cmd /summon hxh:mike ~ ~ ~9 {NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["hxh_ci_mike"]}
+capture 99zzzd_mike_tete : Capture d'écran enregistrée sous le nom de 99zzzd_mike_tete.png
+cmd /kill @e[tag=hxh_ci_mike]
+cmd /hunter hatsu set hisoka
+cmd /hunter hatsu select hisoka_cards
+cmd /hunter nen refill
+hold key.hxh.cast
+release key.hxh.cast
+capture 99zzze_hisoka_eventail_de_cartes : Capture d'écran enregistrée sous le nom de 99zzze_hisoka_eventail_de_cartes.png
+cmd /hunter hatsu set gon
+cmd /hunter hatsu select gon_rock
+cmd /hunter nen refill
+hold key.hxh.cast
+capture 99zzzh_jajanken_charge_bras_arme : Capture d'écran enregistrée sous le nom de 99zzzh_jajanken_charge_bras_arme.png
+capture 99zzzf_jajanken_charge_main_vue_normale : Capture d'écran enregistrée sous le nom de 99zzzf_jajanken_charge_main_vue_normale.png
+capture 99zzzg_jajanken_charge_main_regard_bas : Capture d'écran enregistrée sous le nom de 99zzzg_jajanken_charge_main_regard_bas.png
+capture 99zzzg2_jajanken_charge_palier_2_aura_concentree : Capture d'écran enregistrée sous le nom de 99zzzg2_jajanken_charge_palier_2_aura_concentree.png
+release key.hxh.cast
+cmd /gamemode creative
+cmd /hunter disguise minecraft:skeleton
+capture 99zzzi_metamorphose_squelette : Capture d'écran enregistrée sous le nom de 99zzzi_metamorphose_squelette.png
+cmd /hunter disguise hxh:gon
+capture 99zzzj_metamorphose_gon : Capture d'écran enregistrée sous le nom de 99zzzj_metamorphose_gon.png
+cmd /hunter disguise clear
+cmd /hunter hatsu set killua
+cmd /hunter nen refill
+cmd /hunter hatsu select killua_godspeed
+cmd /hunter hatsu cast
+cmd /tp @s ~1 ~ ~
+cmd /tp @s ~1 ~ ~
+cmd /tp @s ~1 ~ ~
+cmd /tp @s ~1 ~ ~
+capture 99zzzk_godspeed_images_remanentes : Capture d'écran enregistrée sous le nom de 99zzzk_godspeed_images_remanentes.png
+cmd /hunter nen refill
+cmd /hunter hatsu select killua_electric_fist
+cmd /hunter hatsu cast
+capture 99zzzl_poing_electrique_charge_main : Capture d'écran enregistrée sous le nom de 99zzzl_poing_electrique_charge_main.png
+capture 99zzzm_poing_electrique_charge_vue_externe : Capture d'écran enregistrée sous le nom de 99zzzm_poing_electrique_charge_vue_externe.png
+cmd /hunter hatsu select killua_godspeed
+cmd /hunter nen refill
+cmd /hunter hatsu cast
+cmd /hunter nen refill
+cmd /hunter hatsu select killua_faster_faster
+cmd /hunter hatsu cast
+capture 99zzzn_faster_faster_sphere_bleue : Capture d'écran enregistrée sous le nom de 99zzzn_faster_faster_sphere_bleue.png
+cmd /hunter hatsu set gon
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_rock
+cmd /hunter hatsu cast
+cmd /tp @s ~ ~ ~ 0 -90
+capture 99zzzo_jajanken_regard_en_haut : Capture d'écran enregistrée sous le nom de 99zzzo_jajanken_regard_en_haut.png
+cmd /hunter hatsu release
+cmd /kill @e[type=!minecraft:player]
+cmd /hunter nen level 60
+cmd /hunter nen mastery gyo 50
+cmd /tp @s ~ ~ ~ 0 0
+cmd /execute at @s run summon minecraft:husk ^ ^ ^4 {NoAI:1b,Silent:1b,CustomName:'"Training dummy"',CustomNameVisible:1b}
+cmd /hunter nen unlock @e[type=minecraft:husk,limit=1]
+cmd /effect clear @s
+cmd /effect give @s minecraft:slow_falling 5 0 true
+touche key.hxh.gyo
+capture 99zzzp_nom_et_gyo_empiles : Capture d'écran enregistrée sous le nom de 99zzzp_nom_et_gyo_empiles.png
+touche key.hxh.gyo
+cmd /kill @e[type=!minecraft:player]
+cmd /effect clear @s
+cmd /hunter hatsu set gon
+cmd /hunter nen level 60
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_rock_epic
+cmd /tp @s ~ ~ ~ 0 20
+cmd /hunter hatsu cast
+capture 99zzzq_jajanken_ultime_etoile_lisse : Capture d'écran enregistrée sous le nom de 99zzzq_jajanken_ultime_etoile_lisse.png
+cmd /hunter hatsu release
+capture 99zzzr_jajanken_ultime_avant_sphere : Capture d'écran enregistrée sous le nom de 99zzzr_jajanken_ultime_avant_sphere.png
+capture 99zzzs_jajanken_ultime_sphere : Capture d'écran enregistrée sous le nom de 99zzzs_jajanken_ultime_sphere.png
+capture 99zzzt_jajanken_ultime_deflagration : Capture d'écran enregistrée sous le nom de 99zzzt_jajanken_ultime_deflagration.png
+cmd /gamemode survival
+cmd /effect clear @s
+cmd /hunter hatsu set kite
+cmd /hunter nen level 60
+cmd /hunter nen refill
+cmd /tp @s ~ ~ ~ 0 5
+cmd /give @s minecraft:diamond_pickaxe
+cmd /hunter crazyslot 4
+capture 99zzzs_kite_clown_bouche_numeros_defilent : Capture d'écran enregistrée sous le nom de 99zzzs_kite_clown_bouche_numeros_defilent.png
+capture 99zzzs1_kite_clown_bouche_ralentit : Capture d'écran enregistrée sous le nom de 99zzzs1_kite_clown_bouche_ralentit.png
+capture 99zzzs2_kite_clown_resultat_arme_apparait : Capture d'écran enregistrée sous le nom de 99zzzs2_kite_clown_resultat_arme_apparait.png
+cmd /hunter crazyslot 1
+capture 99zzzt01_kite_arme_1_sceptre_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt01_kite_arme_1_sceptre_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt01c_kite_arme_1_sceptre_attaque : Capture d'écran enregistrée sous le nom de 99zzzt01c_kite_arme_1_sceptre_attaque.png
+capture 99zzzt01d_kite_arme_1_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt01d_kite_arme_1_geste_milieu.png
+cmd /hunter crazyslot 2
+capture 99zzzt02_kite_arme_2_faux_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt02_kite_arme_2_faux_troisieme_personne.png
+capture 99zzzt02e_kite_arme_2_faux_face_profondeur : Capture d'écran enregistrée sous le nom de 99zzzt02e_kite_arme_2_faux_face_profondeur.png
+capture 99zzzt02f_kite_arme_2_faux_dos_profondeur : Capture d'écran enregistrée sous le nom de 99zzzt02f_kite_arme_2_faux_dos_profondeur.png
+touche key.hxh.pose_editor
+clic sur 'Arme 3P'
+clic sur '»'
+capture 99zzzt02g_outil_pose_menu_arme_decalee : Capture d'écran enregistrée sous le nom de 99zzzt02g_outil_pose_menu_arme_decalee.png
+clic sur '«'
+clic sur 'FX'
+clic sur '▶ FX'
+capture 99zzzt02h_outil_pose_fx_avant_reglage : Capture d'écran enregistrée sous le nom de 99zzzt02h_outil_pose_fx_avant_reglage.png
+clic sur '»'
+clic sur '»'
+capture 99zzzt02i_outil_pose_fx_decale : Capture d'écran enregistrée sous le nom de 99zzzt02i_outil_pose_fx_decale.png
+clic sur '✕ FX'
+clic sur '«'
+clic sur '‹'
+capture 99zzzt02b_kite_arme_2_faux_subjective : Capture d'écran enregistrée sous le nom de 99zzzt02b_kite_arme_2_faux_subjective.png
+cmd /hunter hatsu cast
+capture 99zzzt02c_kite_arme_2_faux_attaque : Capture d'écran enregistrée sous le nom de 99zzzt02c_kite_arme_2_faux_attaque.png
+capture 99zzzt02d_kite_arme_2_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt02d_kite_arme_2_geste_milieu.png
+cmd /hunter crazyslot 3
+capture 99zzzt03_kite_arme_3_massue_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt03_kite_arme_3_massue_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt03c_kite_arme_3_massue_attaque : Capture d'écran enregistrée sous le nom de 99zzzt03c_kite_arme_3_massue_attaque.png
+capture 99zzzt03d_kite_arme_3_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt03d_kite_arme_3_geste_milieu.png
+cmd /hunter crazyslot 4
+capture 99zzzt04_kite_arme_4_carabine_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt04_kite_arme_4_carabine_troisieme_personne.png
+capture 99zzzt04e_kite_arme_4_fusil_face_diagonale : Capture d'écran enregistrée sous le nom de 99zzzt04e_kite_arme_4_fusil_face_diagonale.png
+capture 99zzzt04f_kite_arme_4_fusil_dos_clown : Capture d'écran enregistrée sous le nom de 99zzzt04f_kite_arme_4_fusil_dos_clown.png
+capture 99zzzt04b_kite_arme_4_carabine_subjective : Capture d'écran enregistrée sous le nom de 99zzzt04b_kite_arme_4_carabine_subjective.png
+cmd /hunter hatsu cast
+capture 99zzzt04c_kite_arme_4_carabine_attaque : Capture d'écran enregistrée sous le nom de 99zzzt04c_kite_arme_4_carabine_attaque.png
+capture 99zzzt04d_kite_arme_4_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt04d_kite_arme_4_geste_milieu.png
+cmd /hunter crazyslot 5
+capture 99zzzt05_kite_arme_5_epee_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt05_kite_arme_5_epee_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt05c_kite_arme_5_epee_attaque : Capture d'écran enregistrée sous le nom de 99zzzt05c_kite_arme_5_epee_attaque.png
+capture 99zzzt05d_kite_arme_5_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt05d_kite_arme_5_geste_milieu.png
+cmd /hunter crazyslot 6
+capture 99zzzt06_kite_arme_6_arc_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt06_kite_arme_6_arc_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt06c_kite_arme_6_arc_attaque : Capture d'écran enregistrée sous le nom de 99zzzt06c_kite_arme_6_arc_attaque.png
+capture 99zzzt06d_kite_arme_6_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt06d_kite_arme_6_geste_milieu.png
+cmd /hunter crazyslot 7
+capture 99zzzt07_kite_arme_7_mystere_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt07_kite_arme_7_mystere_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt07c_kite_arme_7_mystere_attaque : Capture d'écran enregistrée sous le nom de 99zzzt07c_kite_arme_7_mystere_attaque.png
+capture 99zzzt07d_kite_arme_7_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt07d_kite_arme_7_geste_milieu.png
+cmd /hunter crazyslot 8
+capture 99zzzt08_kite_arme_8_bouclier_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt08_kite_arme_8_bouclier_troisieme_personne.png
+cmd /hunter hatsu cast
+capture 99zzzt08c_kite_arme_8_bouclier_attaque : Capture d'écran enregistrée sous le nom de 99zzzt08c_kite_arme_8_bouclier_attaque.png
+capture 99zzzt08d_kite_arme_8_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt08d_kite_arme_8_geste_milieu.png
+cmd /hunter crazyslot 9
+cmd /hunter hatsu cast
+capture 99zzzt09_kite_arme_9_marteau_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt09_kite_arme_9_marteau_troisieme_personne.png
+capture 99zzzt09c_kite_arme_9_marteau_attaque : Capture d'écran enregistrée sous le nom de 99zzzt09c_kite_arme_9_marteau_attaque.png
+capture 99zzzt09d_kite_arme_9_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt09d_kite_arme_9_geste_milieu.png
+cmd /hunter crazyslot 10
+capture 99zzzt10_kite_arme_10_bazooka_troisieme_personne : Capture d'écran enregistrée sous le nom de 99zzzt10_kite_arme_10_bazooka_troisieme_personne.png
+capture 99zzzt10b_kite_arme_10_bazooka_subjective : Capture d'écran enregistrée sous le nom de 99zzzt10b_kite_arme_10_bazooka_subjective.png
+cmd /hunter hatsu cast
+capture 99zzzt10c_kite_arme_10_bazooka_attaque : Capture d'écran enregistrée sous le nom de 99zzzt10c_kite_arme_10_bazooka_attaque.png
+capture 99zzzt10d_kite_arme_10_geste_milieu : Capture d'écran enregistrée sous le nom de 99zzzt10d_kite_arme_10_geste_milieu.png
+cmd /hunter crazyslot 1
+cmd /hunter hatsu cast
+cmd /gamemode creative
+cmd /effect clear @s
+cmd /tp @s ~ ~ ~ 0 8
+cmd /summon hxh:nen_summon ~-3 ~ ~4.5 {Model:"clown",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~0 ~1 ~4.5 {Model:"kw_scythe",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~3 ~1 ~4.5 {Model:"kw_mace",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+capture 99zzzu_kite_galerie_clown_faux_massue : Capture d'écran enregistrée sous le nom de 99zzzu_kite_galerie_clown_faux_massue.png
+cmd /kill @e[type=hxh:nen_summon]
+cmd /summon hxh:nen_summon ~-3 ~1 ~4.5 {Model:"kw_rifle",Scale:1.0f,Life:600,Rotation:[135f,0f]}
+cmd /summon hxh:nen_summon ~0 ~1 ~4.5 {Model:"kw_bazooka",Scale:1.0f,Life:600,Rotation:[135f,0f]}
+cmd /summon hxh:nen_summon ~3 ~1 ~4.5 {Model:"kw_bow",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+capture 99zzzv_kite_galerie_fusil_bazooka_arc : Capture d'écran enregistrée sous le nom de 99zzzv_kite_galerie_fusil_bazooka_arc.png
+cmd /kill @e[type=hxh:nen_summon]
+cmd /summon hxh:nen_summon ~-4.5 ~1 ~4.5 {Model:"kw_sword",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~-1.5 ~1 ~4.5 {Model:"kw_scepter",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~1.5 ~1 ~4.5 {Model:"kw_hammer",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~4.5 ~1.5 ~4.5 {Model:"kw_shield",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /summon hxh:nen_summon ~0 ~2 ~4.5 {Model:"kw_mystery",Scale:1.0f,Life:600,Rotation:[160f,0f]}
+cmd /kill @e[type=hxh:nen_summon]
+capture 99zzzw_kite_galerie_epee_sceptre_marteau_bouclier_mystere : Capture d'écran enregistrée sous le nom de 99zzzw_kite_galerie_epee_sceptre_marteau_bouclier_mystere.png
+cmd /kill @e[tag=geo_ci]
+cmd /gamerule sendCommandFeedback false
+cmd /fill ~-6 ~30 ~-3 ~6 ~30 ~12 minecraft:smooth_stone
+cmd /tp @s ~ ~31 ~ 0 0
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzx0a_retouche_gon_face : Capture d'écran enregistrée sous le nom de 99zzzx0a_retouche_gon_face.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+capture 99zzzx0b_retouche_gon_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzx0b_retouche_gon_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzx0c_retouche_gon_profil : Capture d'écran enregistrée sous le nom de 99zzzx0c_retouche_gon_profil.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"gon",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzx0d_retouche_gon_dos : Capture d'écran enregistrée sous le nom de 99zzzx0d_retouche_gon_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzx1a_retouche_ging_face : Capture d'écran enregistrée sous le nom de 99zzzx1a_retouche_ging_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzx1b_retouche_ging_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzx1b_retouche_ging_trois_quarts.png
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzx1c_retouche_ging_profil : Capture d'écran enregistrée sous le nom de 99zzzx1c_retouche_ging_profil.png
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"ging",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzx1d_retouche_ging_dos : Capture d'écran enregistrée sous le nom de 99zzzx1d_retouche_ging_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzx2a_retouche_gotoh_face : Capture d'écran enregistrée sous le nom de 99zzzx2a_retouche_gotoh_face.png
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+capture 99zzzx2b_retouche_gotoh_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzx2b_retouche_gotoh_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+capture 99zzzx2c_retouche_gotoh_profil : Capture d'écran enregistrée sous le nom de 99zzzx2c_retouche_gotoh_profil.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"gotoh",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzx2d_retouche_gotoh_dos : Capture d'écran enregistrée sous le nom de 99zzzx2d_retouche_gotoh_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzx3a_retouche_hanzo_face : Capture d'écran enregistrée sous le nom de 99zzzx3a_retouche_hanzo_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+capture 99zzzx3b_retouche_hanzo_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzx3b_retouche_hanzo_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+capture 99zzzx3c_retouche_hanzo_profil : Capture d'écran enregistrée sous le nom de 99zzzx3c_retouche_hanzo_profil.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.2 {npc:"hanzo",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzx3d_retouche_hanzo_dos : Capture d'écran enregistrée sous le nom de 99zzzx3d_retouche_hanzo_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzx4a_retouche_gon_adulte_face : Capture d'écran enregistrée sous le nom de 99zzzx4a_retouche_gon_adulte_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[35f,0f],Tags:["geo_ci"]}
+capture 99zzzx4b_retouche_gon_adulte_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzx4b_retouche_gon_adulte_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+capture 99zzzx4c_retouche_gon_adulte_profil : Capture d'écran enregistrée sous le nom de 99zzzx4c_retouche_gon_adulte_profil.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:gon_ultime ~ ~ ~8.5 {HxhAdult:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzx4d_retouche_gon_adulte_dos : Capture d'écran enregistrée sous le nom de 99zzzx4d_retouche_gon_adulte_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /tp @s ~ ~31 ~ 0 0
+cmd /summon hxh:npc ~ ~ ~3.4 {npc:"hisoka",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzy0a_retouche_hisoka_face : Capture d'écran enregistrée sous le nom de 99zzzy0a_retouche_hisoka_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.4 {npc:"hisoka",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy0b_retouche_hisoka_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzy0b_retouche_hisoka_trois_quarts.png
+cmd /summon hxh:npc ~ ~ ~3.4 {npc:"hisoka",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy0c_retouche_hisoka_profil : Capture d'écran enregistrée sous le nom de 99zzzy0c_retouche_hisoka_profil.png
+cmd /summon hxh:npc ~ ~ ~3.4 {npc:"hisoka",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzy0d_retouche_hisoka_dos : Capture d'écran enregistrée sous le nom de 99zzzy0d_retouche_hisoka_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"illumi",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzy1a_retouche_illumi_face : Capture d'écran enregistrée sous le nom de 99zzzy1a_retouche_illumi_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"illumi",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy1b_retouche_illumi_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzy1b_retouche_illumi_trois_quarts.png
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"illumi",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy1c_retouche_illumi_profil : Capture d'écran enregistrée sous le nom de 99zzzy1c_retouche_illumi_profil.png
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"illumi",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzy1d_retouche_illumi_dos : Capture d'écran enregistrée sous le nom de 99zzzy1d_retouche_illumi_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"kalluto",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy2a_retouche_kalluto_face : Capture d'écran enregistrée sous le nom de 99zzzy2a_retouche_kalluto_face.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"kalluto",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy2b_retouche_kalluto_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzy2b_retouche_kalluto_trois_quarts.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"kalluto",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy2c_retouche_kalluto_profil : Capture d'écran enregistrée sous le nom de 99zzzy2c_retouche_kalluto_profil.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"kalluto",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzy2d_retouche_kalluto_dos : Capture d'écran enregistrée sous le nom de 99zzzy2d_retouche_kalluto_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"killua",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+capture 99zzzy3a_retouche_killua_face : Capture d'écran enregistrée sous le nom de 99zzzy3a_retouche_killua_face.png
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"killua",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+capture 99zzzy3b_retouche_killua_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzy3b_retouche_killua_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"killua",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+capture 99zzzy3c_retouche_killua_profil : Capture d'écran enregistrée sous le nom de 99zzzy3c_retouche_killua_profil.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~2.8 {npc:"killua",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzy3d_retouche_killua_dos : Capture d'écran enregistrée sous le nom de 99zzzy3d_retouche_killua_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"kite",NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:["geo_ci"]}
+capture 99zzzy4a_retouche_kite_face : Capture d'écran enregistrée sous le nom de 99zzzy4a_retouche_kite_face.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"kite",NoAI:1b,Silent:1b,Rotation:[145f,0f],Tags:["geo_ci"]}
+capture 99zzzy4b_retouche_kite_trois_quarts : Capture d'écran enregistrée sous le nom de 99zzzy4b_retouche_kite_trois_quarts.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"kite",NoAI:1b,Silent:1b,Rotation:[90f,0f],Tags:["geo_ci"]}
+capture 99zzzy4c_retouche_kite_profil : Capture d'écran enregistrée sous le nom de 99zzzy4c_retouche_kite_profil.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /summon hxh:npc ~ ~ ~3.8 {npc:"kite",NoAI:1b,Silent:1b,Rotation:[0f,0f],Tags:["geo_ci"]}
+capture 99zzzy4d_retouche_kite_dos : Capture d'écran enregistrée sous le nom de 99zzzy4d_retouche_kite_dos.png
+cmd /tp @e[tag=geo_ci] ~ ~-40 ~
+cmd /gamemode creative
+cmd /kill @e[type=!minecraft:player]
+cmd /tp @s ~ ~ ~ 0 0
+cmd /hunter hatsu set gon
+cmd /hunter nen level 60
+cmd /hunter nen refill
+cmd /fill ~-4 ~ ~7 ~4 ~5 ~8 minecraft:stone
+touche key.hxh.ren
+capture 99zzzz1a_ren_dore_vue_subjective : Capture d'écran enregistrée sous le nom de 99zzzz1a_ren_dore_vue_subjective.png
+capture 99zzzz1b_ren_dore_3e_personne : Capture d'écran enregistrée sous le nom de 99zzzz1b_ren_dore_3e_personne.png
+touche key.hxh.ren
+cmd /hunter nen level 100
+cmd /hunter hatsu select gon_rock
+cmd /hunter nen refill
+touche key.hxh.ren
+hold key.hxh.cast
+capture 99zzzz1c_transfert_aura_debut : Capture d'écran enregistrée sous le nom de 99zzzz1c_transfert_aura_debut.png
+capture 99zzzz1d_transfert_aura_milieu : Capture d'écran enregistrée sous le nom de 99zzzz1d_transfert_aura_milieu.png
+capture 99zzzz1e_transfert_aura_fin : Capture d'écran enregistrée sous le nom de 99zzzz1e_transfert_aura_fin.png
+release key.hxh.cast
+touche key.hxh.ren
+cmd /hunter nen refill
+hold key.hxh.cast
+capture 99zzzz2a_classique_charge_1re_debut : Capture d'écran enregistrée sous le nom de 99zzzz2a_classique_charge_1re_debut.png
+capture 99zzzz2b_classique_charge_1re_milieu : Capture d'écran enregistrée sous le nom de 99zzzz2b_classique_charge_1re_milieu.png
+capture 99zzzz2d_classique_charge_face : Capture d'écran enregistrée sous le nom de 99zzzz2d_classique_charge_face.png
+capture 99zzzz2c_classique_charge_1re_fin : Capture d'écran enregistrée sous le nom de 99zzzz2c_classique_charge_1re_fin.png
+release key.hxh.cast
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_rock_epic
+hold key.hxh.cast
+capture 99zzzz3a_ultime_charge_1re_debut : Capture d'écran enregistrée sous le nom de 99zzzz3a_ultime_charge_1re_debut.png
+capture 99zzzz3b_ultime_charge_1re_gonflee : Capture d'écran enregistrée sous le nom de 99zzzz3b_ultime_charge_1re_gonflee.png
+capture 99zzzz3c_ultime_charge_1re_noyau : Capture d'écran enregistrée sous le nom de 99zzzz3c_ultime_charge_1re_noyau.png
+capture 99zzzz3e_ultime_charge_face : Capture d'écran enregistrée sous le nom de 99zzzz3e_ultime_charge_face.png
+capture 99zzzz3d_ultime_charge_1re_tardive : Capture d'écran enregistrée sous le nom de 99zzzz3d_ultime_charge_1re_tardive.png
+release key.hxh.cast
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_rock_new
+hold key.hxh.cast
+capture 99zzzzA1_nouv_classique_charge_1re_debut : Capture d'écran enregistrée sous le nom de 99zzzzA1_nouv_classique_charge_1re_debut.png
+capture 99zzzzA2_nouv_classique_charge_1re_cercle : Capture d'écran enregistrée sous le nom de 99zzzzA2_nouv_classique_charge_1re_cercle.png
+capture 99zzzzA3_nouv_classique_charge_face : Capture d'écran enregistrée sous le nom de 99zzzzA3_nouv_classique_charge_face.png
+capture 99zzzzA4_nouv_classique_charge_dos : Capture d'écran enregistrée sous le nom de 99zzzzA4_nouv_classique_charge_dos.png
+release key.hxh.cast
+capture 99zzzzA5_nouv_classique_frappe_1re : Capture d'écran enregistrée sous le nom de 99zzzzA5_nouv_classique_frappe_1re.png
+capture 99zzzzA6_nouv_classique_frappe_3e : Capture d'écran enregistrée sous le nom de 99zzzzA6_nouv_classique_frappe_3e.png
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_rock_new_epic
+hold key.hxh.cast
+capture 99zzzzB1_nouv_ultime_charge_1re_debut : Capture d'écran enregistrée sous le nom de 99zzzzB1_nouv_ultime_charge_1re_debut.png
+capture 99zzzzB2_nouv_ultime_charge_1re_milieu : Capture d'écran enregistrée sous le nom de 99zzzzB2_nouv_ultime_charge_1re_milieu.png
+capture 99zzzzB3_nouv_ultime_charge_face_milieu : Capture d'écran enregistrée sous le nom de 99zzzzB3_nouv_ultime_charge_face_milieu.png
+capture 99zzzzB3a_nouv_ultime_rafale_face_1 : Capture d'écran enregistrée sous le nom de 99zzzzB3a_nouv_ultime_rafale_face_1.png
+capture 99zzzzB3b_nouv_ultime_rafale_face_2 : Capture d'écran enregistrée sous le nom de 99zzzzB3b_nouv_ultime_rafale_face_2.png
+capture 99zzzzB3c_nouv_ultime_rafale_face_3 : Capture d'écran enregistrée sous le nom de 99zzzzB3c_nouv_ultime_rafale_face_3.png
+capture 99zzzzB3d_nouv_ultime_rafale_face_4 : Capture d'écran enregistrée sous le nom de 99zzzzB3d_nouv_ultime_rafale_face_4.png
+capture 99zzzzB3e_nouv_ultime_rafale_face_5 : Capture d'écran enregistrée sous le nom de 99zzzzB3e_nouv_ultime_rafale_face_5.png
+capture 99zzzzB3f_nouv_ultime_rafale_face_6 : Capture d'écran enregistrée sous le nom de 99zzzzB3f_nouv_ultime_rafale_face_6.png
+capture 99zzzzB4_nouv_ultime_charge_1re_pleine : Capture d'écran enregistrée sous le nom de 99zzzzB4_nouv_ultime_charge_1re_pleine.png
+capture 99zzzzB5_nouv_ultime_charge_face_pleine : Capture d'écran enregistrée sous le nom de 99zzzzB5_nouv_ultime_charge_face_pleine.png
+release key.hxh.cast
+capture 99zzzzB6_nouv_ultime_frappe_1re : Capture d'écran enregistrée sous le nom de 99zzzzB6_nouv_ultime_frappe_1re.png
+capture 99zzzzB7_nouv_ultime_frappe_plan_camera : Capture d'écran enregistrée sous le nom de 99zzzzB7_nouv_ultime_frappe_plan_camera.png
+capture 99zzzzB8_nouv_ultime_frappe_suite : Capture d'écran enregistrée sous le nom de 99zzzzB8_nouv_ultime_frappe_suite.png
+capture 99zzzzB9_nouv_ultime_creusement : Capture d'écran enregistrée sous le nom de 99zzzzB9_nouv_ultime_creusement.png
+capture 99zzzzBa_nouv_ultime_apres_3e : Capture d'écran enregistrée sous le nom de 99zzzzBa_nouv_ultime_apres_3e.png
+cmd /kill @e[type=minecraft:villager]
+cmd /hunter nen level 60
+cmd /hunter stat willpower set 60
+cmd /hunter nen refill
+cmd /hunter hatsu select gon_kick_jajanken
+cmd /summon minecraft:villager ~ ~ ~3 {NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,Tags:["hxh_dummy","hxh_stationary"],Rotation:[180f,0f]}
+cmd /hunter hatsu cast
+cmd /hunter nen refill
+cmd /hunter hatsu cast
+capture 99zzzzK01_kick_debut_01 : Capture d'écran enregistrée sous le nom de 99zzzzK01_kick_debut_01.png
+capture 99zzzzK02_kick_debut_02 : Capture d'écran enregistrée sous le nom de 99zzzzK02_kick_debut_02.png
+capture 99zzzzK03_kick_debut_03 : Capture d'écran enregistrée sous le nom de 99zzzzK03_kick_debut_03.png
+capture 99zzzzK04_kick_debut_04 : Capture d'écran enregistrée sous le nom de 99zzzzK04_kick_debut_04.png
+capture 99zzzzK05_kick_plan_05 : Capture d'écran enregistrée sous le nom de 99zzzzK05_kick_plan_05.png
+capture 99zzzzK06_kick_plan_06 : Capture d'écran enregistrée sous le nom de 99zzzzK06_kick_plan_06.png
+capture 99zzzzK07_kick_plan_07 : Capture d'écran enregistrée sous le nom de 99zzzzK07_kick_plan_07.png
+capture 99zzzzK08_kick_plan_08 : Capture d'écran enregistrée sous le nom de 99zzzzK08_kick_plan_08.png
+capture 99zzzzK09_kick_plan_09 : Capture d'écran enregistrée sous le nom de 99zzzzK09_kick_plan_09.png
+capture 99zzzzK10_kick_plan_10 : Capture d'écran enregistrée sous le nom de 99zzzzK10_kick_plan_10.png
+capture 99zzzzK11_kick_plan_11 : Capture d'écran enregistrée sous le nom de 99zzzzK11_kick_plan_11.png
+capture 99zzzzK12_kick_plan_12 : Capture d'écran enregistrée sous le nom de 99zzzzK12_kick_plan_12.png
+capture 99zzzzK13_kick_plan_13 : Capture d'écran enregistrée sous le nom de 99zzzzK13_kick_plan_13.png
+capture 99zzzzK14_kick_plan_14 : Capture d'écran enregistrée sous le nom de 99zzzzK14_kick_plan_14.png
+capture 99zzzzK15_kick_plan_15 : Capture d'écran enregistrée sous le nom de 99zzzzK15_kick_plan_15.png
+capture 99zzzzK16_kick_plan_16 : Capture d'écran enregistrée sous le nom de 99zzzzK16_kick_plan_16.png
+capture 99zzzzK17_kick_plan_17 : Capture d'écran enregistrée sous le nom de 99zzzzK17_kick_plan_17.png
+capture 99zzzzK18_kick_plan_18 : Capture d'écran enregistrée sous le nom de 99zzzzK18_kick_plan_18.png
+capture 99zzzzK19_kick_plan_19 : Capture d'écran enregistrée sous le nom de 99zzzzK19_kick_plan_19.png
+capture 99zzzzK20_kick_plan_20 : Capture d'écran enregistrée sous le nom de 99zzzzK20_kick_plan_20.png
+capture 99zzzzK21_kick_plan_21 : Capture d'écran enregistrée sous le nom de 99zzzzK21_kick_plan_21.png
+capture 99zzzzK22_kick_plan_22 : Capture d'écran enregistrée sous le nom de 99zzzzK22_kick_plan_22.png
+capture 99zzzzK23_kick_plan_23 : Capture d'écran enregistrée sous le nom de 99zzzzK23_kick_plan_23.png
+capture 99zzzzK24_kick_plan_24 : Capture d'écran enregistrée sous le nom de 99zzzzK24_kick_plan_24.png
+capture 99zzzzK25_kick_plan_25 : Capture d'écran enregistrée sous le nom de 99zzzzK25_kick_plan_25.png
+capture 99zzzzK26_kick_plan_26 : Capture d'écran enregistrée sous le nom de 99zzzzK26_kick_plan_26.png
+capture 99zzzzK27_kick_plan_27 : Capture d'écran enregistrée sous le nom de 99zzzzK27_kick_plan_27.png
+capture 99zzzzK28_kick_plan_28 : Capture d'écran enregistrée sous le nom de 99zzzzK28_kick_plan_28.png
+capture 99zzzzK29_kick_plan_29 : Capture d'écran enregistrée sous le nom de 99zzzzK29_kick_plan_29.png
+capture 99zzzzK30_kick_plan_30 : Capture d'écran enregistrée sous le nom de 99zzzzK30_kick_plan_30.png
+capture 99zzzzK31_kick_plan_31 : Capture d'écran enregistrée sous le nom de 99zzzzK31_kick_plan_31.png
+capture 99zzzzK32_kick_plan_32 : Capture d'écran enregistrée sous le nom de 99zzzzK32_kick_plan_32.png
+capture 99zzzzK33_kick_plan_33 : Capture d'écran enregistrée sous le nom de 99zzzzK33_kick_plan_33.png
+capture 99zzzzK34_kick_plan_34 : Capture d'écran enregistrée sous le nom de 99zzzzK34_kick_plan_34.png
+capture 99zzzzK35_kick_plan_35 : Capture d'écran enregistrée sous le nom de 99zzzzK35_kick_plan_35.png
+capture 99zzzzK36_kick_plan_36 : Capture d'écran enregistrée sous le nom de 99zzzzK36_kick_plan_36.png
+capture 99zzzzKy_kick_vol_1 : Capture d'écran enregistrée sous le nom de 99zzzzKy_kick_vol_1.png
+capture 99zzzzKx_kick_vol_2 : Capture d'écran enregistrée sous le nom de 99zzzzKx_kick_vol_2.png
+capture 99zzzzKz0_kick_retour_0 : Capture d'écran enregistrée sous le nom de 99zzzzKz0_kick_retour_0.png
+capture 99zzzzKz1_kick_retour_1 : Capture d'écran enregistrée sous le nom de 99zzzzKz1_kick_retour_1.png
+capture 99zzzzKz2_kick_retour_2 : Capture d'écran enregistrée sous le nom de 99zzzzKz2_kick_retour_2.png
+capture 99zzzzKz3_kick_retour_3 : Capture d'écran enregistrée sous le nom de 99zzzzKz3_kick_retour_3.png
+capture 99zzzzKz4_kick_retour_4 : Capture d'écran enregistrée sous le nom de 99zzzzKz4_kick_retour_4.png
+capture 99zzzzKz5_kick_retour_5 : Capture d'écran enregistrée sous le nom de 99zzzzKz5_kick_retour_5.png
+capture 99zzzzKz6_kick_retour_6 : Capture d'écran enregistrée sous le nom de 99zzzzKz6_kick_retour_6.png
+capture 99zzzzKz7_kick_retour_7 : Capture d'écran enregistrée sous le nom de 99zzzzKz7_kick_retour_7.png
+capture 99zzzzKz8_kick_retour_8 : Capture d'écran enregistrée sous le nom de 99zzzzKz8_kick_retour_8.png
+capture 99zzzzKz9_kick_retour_9 : Capture d'écran enregistrée sous le nom de 99zzzzKz9_kick_retour_9.png
+capture 99zzzzKw_kick_cratere_3e : Capture d'écran enregistrée sous le nom de 99zzzzKw_kick_cratere_3e.png
+Fin du scénario (quit)
