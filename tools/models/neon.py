@@ -39,16 +39,16 @@ def build_hair(m):
     c, R = (0.0, top - 3.6, 0.3), 4.7
     scalp(m, c, R, lambda k: mk(k)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.25
-    for i, az in enumerate(range(0, 360, 22)):
-        if 140 < az < 220:
+    for i, az in enumerate(range(0, 360, 36)):           # moins de mèches, plus larges
+        if 130 < az < 230 or 150 < az < 210:
             continue
-        crown_lock(m, f'n_m{i}', c, rr, az + rnd.uniform(-3, 3), 94, 8.6, 4.2,
+        crown_lock(m, f'n_m{i}', c, rr, az + rnd.uniform(-3, 3), 94, 8.0, 5.4,
                    mk(0.16 + 0.06 * math.cos(math.radians(az - 150))), flat=0.4, turn=98, tip=0.3, segs=4,
                    twist=rnd.uniform(-5, 5))
-    curtain(m, 'n_c', c, rr - 0.5, range(-96, 97, 12), 1.6, lambda az: 15.5 - 3.0 * abs(az) / 96, 4.0,
+    curtain(m, 'n_c', c, rr - 0.5, range(-56, 57, 28), 1.6, lambda az: 13.0 - 3.0 * abs(az) / 56, 5.0,
             lambda i: mk(0.08 + 0.05 * (i % 2)), inward=14, flare=0.15, wave=8, rnd=rnd, vary=0.2, layer=0.55, tip=0.15, belly=1.12)
     for sx in (-1, 1):
-        curtain(m, f'n_s{sx}', c, rr - 0.1, [sx * 112, sx * 124], 1.2, 10.5, 3.4, lambda i: mk(0.14), inward=0,
+        curtain(m, f'n_s{sx}', c, rr - 0.1, [sx * 112], 1.2, 10.5, 4.6, lambda i: mk(0.14), inward=0,
                 rnd=rnd, tip=0.12, belly=1.1)
     for j, (az, L, lean) in enumerate(((146, 5.0, -12), (160, 5.6, -5), (174, 6.0, 0), (188, 6.0, 3), (202, 5.6, 7),
                                        (216, 5.0, 12))):
@@ -95,10 +95,13 @@ def build_body(m):
     d2 = b.torso_d / 2
     m.cube('torso', [-b.torso_w / 2, y0, -d2], [b.torso_w, y1 - y0, b.torso_d], dress)
     m.cube('torso', [-1.0, y1 - 0.2, -1.0], [2.0, 0.6, 2.0], skin_mat(shade(SKIN, 0.92)))
-    m.cube('torso', [-1.4, y1 - 2.4, -d2 - 0.6], [2.8, 1.8, 0.6], flat(BOW, 0.95))
+    m.cube('torso', [-0.5, y1 - 2.0, -d2 - 0.5], [1.0, 1.0, 0.45], flat(shade(BOW, 0.85), 0.95))     # nœud central
     for sx in (-1, 1):
-        m.cube('torso', [sx * 1.7 - 1.0, y1 - 2.8, -d2 - 0.5], [2.0, 2.6, 0.5], flat(shade(BOW, 1.08), 0.9),
-               pivot=[sx * 0.9, y1 - 1.5, -d2], rotation=[0, 0, -sx * 22])
+        m.cube('torso', [sx * 1.5 - 1.0, y1 - 2.4, -d2 - 0.4], [2.0, 1.4, 0.3], flat(shade(BOW, 1.08), 0.9),
+               pivot=[sx * 0.6, y1 - 1.5, -d2], rotation=[0, 0, -sx * 20])                          # boucles
+        m.cube('torso', [sx * 0.9 - 0.25, y1 - 4.4, -d2 - 0.4], [0.5, 2.2, 0.25], flat(BOW, 0.9),
+               pivot=[sx * 0.9, y1 - 2.0, -d2], rotation=[0, 0, sx * 10])                           # queues fines
+    m.cube('torso', [-d2 - 0.5 + 0.0 - 1.5, y1 - 0.6, -d2 - 0.1], [3.0, 0.5, 0.25], flat(shade(DRESS, 0.9), 0.9))   # col
     m.bone('skirt', [0, b.hip_y + 0.4, 0], 'body')
     for k, (y, w, d) in enumerate(((b.hip_y - 0.8, 6.4, 4.2), (b.hip_y - 2.2, 7.4, 5.0))):
         m.cube('skirt', [-w / 2, y, -d / 2], [w, 1.8, d], dress)

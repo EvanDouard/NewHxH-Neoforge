@@ -39,7 +39,7 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=52, front_phi=50,
           rings=((8, 14, -0.12), (30, 12, -0.08), (52, 9, -0.04), (72, 5, 0.0)))
     rr = R + 0.15
-    for ring, (phi, n, L) in enumerate(((40, 12, 1.8), (62, 10, 2.0), (82, 6, 2.2))):        # brosse courte
+    for ring, (phi, n, L) in enumerate(((40, 8, 1.8), (62, 7, 2.0), (82, 5, 2.2))):        # brosse courte
         for i in range(n):
             az = i * 360 / n + ring * 15
             if phi < 50 and abs(((az + 180) % 360) - 180) > 130:
@@ -49,7 +49,7 @@ def build_hair(m):
             tilt = (90 - phi) * 0.9
             lock(m, f't_b{ring}{i}', base, L, 2.8, tilt * math.cos(a), -tilt * math.sin(a), mk(0.1 + 0.06 * ring),
                  flat=0.7, segs=2, root=1.15, tip=0.1, taper_pow=0.6, ry=rnd.uniform(-25, 25))
-    lock(m, 't_epi', [0, top - 0.3, -3.4], 3.0, 2.4, 160, 0, mk(0.3), flat=0.6, segs=2, root=1.1, tip=0.1)
+    lock(m, 't_epi', [0, top - 0.3, -3.4], 2.4, 2.2, 160, 0, mk(0.3), flat=0.6, segs=2, root=1.1, tip=0.1)
     for sx in (-1, 1):                                                     # grandes oreilles
         m.cube('head', [sx * (b.head[0] / 2 + 0.5) - 0.5, b.head_y + 2.6, -0.8], [1.0, 3.0, 2.0], skin_mat(SKIN))
 

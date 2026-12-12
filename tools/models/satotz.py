@@ -41,16 +41,16 @@ def build_hair(m):
     # deux grosses boucles enroulées au-dessus des oreilles : rouleaux (anneau de mèches autour d'un axe gauche-droite)
     import math
     for sx in (-1, 1):
-        cx, cy, cz = sx * (b.head[0] / 2 + 1.2), b.head_y + 6.0, 0.6
+        cx, cy, cz = sx * (b.head[0] / 2 + 0.7), b.head_y + 6.0, 0.6
         m.cube('head', [cx - 1.3, cy - 1.6, cz - 1.6], [2.6, 3.2, 3.2], mk(0.12)(0.5))
         for k in range(10):
             a = k * 36
             r = math.radians(a)
-            y, z = cy + 2.0 * math.cos(r), cz + 2.0 * math.sin(r)
+            y, z = cy + 1.5 * math.cos(r), cz + 1.5 * math.sin(r)
             m.cube('head', [cx - 1.5, y - 0.7, z - 1.0], [3.0, 1.4, 2.0], mk(0.1 + 0.18 * (0.5 + 0.5 * math.cos(r)))(0.5),
                    pivot=[cx, y, z], rotation=[-a, 0, 0])
             # bord extérieur arrondi : anneau plus petit qui dépasse, vu de face la boucle n'est plus un rectangle
-            y2, z2 = cy + 1.3 * math.cos(r), cz + 1.3 * math.sin(r)
+            y2, z2 = cy + 1.0 * math.cos(r), cz + 1.0 * math.sin(r)
             m.cube('head', [cx + sx * 1.3 - 0.6, y2 - 0.5, z2 - 0.7], [1.2, 1.0, 1.4], mk(0.16 + 0.14 * (0.5 + 0.5 * math.cos(r)))(0.5),
                    pivot=[cx + sx * 1.3, y2, z2], rotation=[-a, 0, 0])
 

@@ -39,13 +39,13 @@ def build_hair(m):
     c, R = (0.0, top - 3.4, 0.35), 4.7
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=36)
     rr = R + 0.25
-    for i, az in enumerate(range(-150, 151, 20)):                # casque ondulé : mèches qui se recourbent en dedans
+    for i, az in enumerate(range(-140, 141, 35)):                # casque ondulé : mèches qui se recourbent en dedans
         crown_lock(m, f's_m{i}', c, rr, az + rnd.uniform(-6, 6), 86 + rnd.uniform(-6, 6), 7.4 + rnd.uniform(-0.8, 1.0),
                    3.8 + rnd.uniform(-0.3, 0.8), mk(0.14 + 0.06 * math.cos(math.radians(az))), flat=0.45,
                    turn=124 + rnd.uniform(-14, 12), tip=0.4, segs=5, twist=rnd.uniform(-14, 14),
                    side=rnd.choice((-1, 1)) * rnd.uniform(10, 30))               # ondulations
     # bas du casque : mèches qui couvrent les côtés et la nuque jusqu'à la mâchoire et se recourbent en dedans
-    curtain(m, 's_c', c, rr - 0.45, range(-118, 119, 16), 1.0, 5.2, 3.8, lambda i: mk(0.06 + 0.05 * (i % 2)),
+    curtain(m, 's_c', c, rr - 0.45, range(-105, 106, 35), 1.0, 5.0, 4.6, lambda i: mk(0.06 + 0.05 * (i % 2)),
             inward=8, flip=0, rnd=rnd, tip=0.35, segs=4, belly=1.1)
     for j, az in enumerate((150, 168, 192, 210)):
         crown_lock(m, f's_f{j}', c, rr, az, 76, 4.6, 3.6, mk(0.28), flat=0.45, turn=110, tip=0.3, segs=3)
@@ -69,7 +69,7 @@ def face_paint(ctx, mode='calme'):
     if listen:
         f.rect(22, 47, 44, 50, rgb('#8a4a44'))
     else:
-        f.poly((18, 45, 48, 45, 44, 52, 22, 52), rgb('#9a4e48'))  # grande bouche aux lèvres épaisses
+        f.poly((24, 47, 42, 47, 40, 51, 26, 51), rgb('#9a4e48'))  # grande bouche aux lèvres épaisses
         f.rect(22, 47, 44, 49, rgb('#5a2424'))
 
 

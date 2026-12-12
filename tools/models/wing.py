@@ -38,18 +38,17 @@ def build_hair(m):
     c, R = (0.0, top - 3.4, 0.3), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.25
-    for i, az in enumerate(range(0, 360, 24)):                    # en bataille : mèches qui partent dans tous les sens
+    for i, az in enumerate(range(0, 360, 40)):                    # courts, quelques mèches orientées : mèches qui partent dans tous les sens
         if 140 < az < 220:
             continue
-        crown_lock(m, f'w_m{i}', c, rr, az + rnd.uniform(-8, 8), 80 + rnd.uniform(-8, 8), 7.0 + rnd.uniform(-0.8, 1.0),
-                   4.0 + rnd.uniform(-0.3, 0.4), mk(0.12 + 0.05 * (i % 2)), flat=0.5, turn=92 + rnd.uniform(-20, 16),
+        crown_lock(m, f'w_m{i}', c, rr, az + rnd.uniform(-8, 8), 80 + rnd.uniform(-8, 8), 6.2 + rnd.uniform(-0.8, 1.0),
+                   5.0 + rnd.uniform(-0.3, 0.4), mk(0.12 + 0.05 * (i % 2)), flat=0.5, turn=92 + rnd.uniform(-20, 16),
                    tip=0.12, segs=4, lean=rnd.uniform(-18, 18), twist=rnd.uniform(-18, 18),
                    skew=rnd.uniform(-0.16, 0.16))
     crown_lock(m, 'w_epi', c, rr + 0.3, 30, 106, 5.2, 3.2, mk(0.3), flat=0.5, turn=-30, tip=0.06, segs=3, twist=20)
     crown_lock(m, 'w_epi2', c, rr + 0.2, -10, 100, 4.0, 2.8, mk(0.26), flat=0.5, turn=-14, tip=0.06, segs=2,
                twist=-16)
-    for j, (az, L, W, lean) in enumerate(((148, 5.6, 3.6, -16), (164, 6.2, 3.6, -6), (182, 5.8, 3.4, 6),
-                                          (198, 6.4, 3.6, 12), (214, 5.2, 3.4, 18))):
+    for j, (az, L, W, lean) in enumerate(((152, 5.6, 4.4, -16), (182, 5.8, 4.2, 4), (210, 5.4, 4.2, 16))):
         crown_lock(m, f'w_f{j}', c, rr, az, 70, L, W, mk(0.3), flat=0.45, turn=80, tip=0.1, segs=3, lean=lean,
                    skew=rnd.uniform(-0.15, 0.15), twist=rnd.uniform(-10, 10))
 

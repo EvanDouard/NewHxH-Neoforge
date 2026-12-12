@@ -41,17 +41,17 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.12)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.25
     # longue masse ondulée : mèches épaisses qui pendent de l'arrière du crâne jusqu'au bas du dos, en s'évasant
-    for i, az in enumerate(range(-80, 81, 13)):
+    for i, az in enumerate(range(-60, 61, 30)):
         a = math.radians(az)
         r = rr + 0.2 + (0.45 if i % 2 else 0.0)
         x, z = c[0] + r * math.sin(a), c[2] + r * math.cos(a)
         side = abs(az) / 80
         L = 19.0 - 4.0 * side + rnd.uniform(-2.0, 1.6)
-        lock(m, f's_c{i}', [x, c[1] + 1.6, z], L + 1.0, 4.8, 178, az * 0.1, mk(0.04 + 0.05 * (i % 2)),
+        lock(m, f's_c{i}', [x, c[1] + 1.6, z], L + 1.0, 5.4, 178, az * 0.1, mk(0.04 + 0.05 * (i % 2)),
              ry=rnd.uniform(-8, 8), flat=0.45, curve=(-20 * math.cos(a), az * 0.08), segs=5, root=1.1, tip=0.1,
              taper_pow=0.5, belly=1.18, skew=rnd.uniform(-0.15, 0.15))
     # dessus : mèches épaisses rejetées depuis le front, qui gonflent et retombent sur la masse
-    for i, az in enumerate(range(-125, 126, 25)):
+    for i, az in enumerate(range(-110, 111, 55)):
         crown_lock(m, f's_t{i}', c, rr + 0.25, az + rnd.uniform(-4, 4), 76 + rnd.uniform(-4, 4),
                    14.0 + rnd.uniform(-1.2, 1.2), 5.0, mk(0.2 + 0.05 * math.cos(math.radians(az))), flat=0.42,
                    turn=74, tip=0.12, segs=5, twist=rnd.uniform(-8, 8), skew=rnd.uniform(-0.12, 0.12),
@@ -61,7 +61,7 @@ def build_hair(m):
                    twist=rnd.uniform(-6, 6))
     # mèches de côté qui passent devant les épaules
     for sx in (-1, 1):
-        for j, az in enumerate((118, 132)):
+        for j, az in enumerate((120,)):
             a = math.radians(sx * az)
             r = rr + 0.2
             lock(m, f's_s{sx}{j}', [c[0] + r * math.sin(a), c[1] + 1.0, c[2] + r * math.cos(a)], 13.5 - 1.5 * j, 3.6,

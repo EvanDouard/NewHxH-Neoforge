@@ -35,12 +35,12 @@ def build_hair(m):
     top = b.top
     m.bone('hair', [0, top, 0], 'head')
     rnd = random.Random(151)
-    c, R = (0.0, top - 3.6, 0.35), 4.3
+    c, R = (0.0, top - 3.6, 0.35), 4.45
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=52, front_phi=46,
           rings=((40, 12, -0.08), (58, 9, -0.04), (74, 5, 0.0)))
     rr = R + 0.12
     for i, x_az in enumerate((-30, -18, -6, 6, 18, 30)):           # plaqué vers l'arrière depuis un front haut
-        crown_lock(m, f'p_t{i}', c, rr, x_az + rnd.uniform(-2, 2), 132 + rnd.uniform(-3, 3), 9.4, 3.6,
+        crown_lock(m, f'p_t{i}', c, rr, x_az + rnd.uniform(-2, 2), 126 + rnd.uniform(-3, 3), 9.4, 4.0,
                    mk(0.2 + 0.03 * (2.5 - abs(i - 2.5))), flat=0.22, turn=104, tip=0.4, segs=5,
                    twist=rnd.uniform(-4, 4))
     for sx in (-1, 1):

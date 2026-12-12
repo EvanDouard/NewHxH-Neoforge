@@ -23,7 +23,7 @@ HAKAMA = rgb('#6a6258')
 OBI = rgb('#3a5a8a')
 
 BODY = Body(head=(7.8, 8.4, 7.6), head_y=21.6, hip_y=11.8, knee_y=6.0, shoulder_y=20.0, arm_x=4.9, leg_x=1.9,
-            torso_w=7.2, torso_d=4.0)
+            torso_w=6.8, torso_d=3.8)
 FACE_D = 7
 
 
@@ -41,10 +41,10 @@ def build_hair(m):
     rr = R + 0.22
     # cheveux tirés vers le chignon : mèches plaquées du front et des tempes vers le sommet arrière
     for i, x_az in enumerate((-28, -14, 0, 14, 28)):
-        crown_lock(m, f'n_p{i}', c, rr, x_az + rnd.uniform(-2, 2), 140, 6.6, 3.6, mk(0.2 + 0.03 * (2 - abs(i - 2))),
+        crown_lock(m, f'n_p{i}', c, rr, x_az + rnd.uniform(-2, 2), 140, 5.6, 3.8, mk(0.2 + 0.03 * (2 - abs(i - 2))),
                    flat=0.3, turn=64, tip=0.5, segs=4, taper_pow=0.35, twist=rnd.uniform(-4, 4))
     for sx in (-1, 1):
-        for j, (az, phi, L) in enumerate(((sx * 56, 132, 6.4), (sx * 80, 118, 6.0), (sx * 104, 104, 5.4))):
+        for j, (az, phi, L) in enumerate(((sx * 62, 128, 4.8), (sx * 92, 112, 4.4))):
             crown_lock(m, f'n_s{sx}{j}', c, rr - 0.05 * j, az, phi, L, 3.4, mk(0.12 if sx > 0 else 0.04), flat=0.32,
                        turn=70, tip=0.5, segs=3, lean=sx * 4)
     # chignon au sommet arrière et queue épaisse qui retombe dans le dos
@@ -56,9 +56,9 @@ def build_hair(m):
         m.cube('knot', [kx - 1.55, ky - 0.4 + 0.25 * g, kz - 0.25], [3.1, 0.3, 0.5], mk(0.3)(0.5),
                pivot=[kx, ky, kz], rotation=[0, 45 * g, 18])
     m.cube('knot', [kx - 1.3, ky - 1.3, kz - 1.3], [2.6, 0.8, 2.6], flat(rgb('#d8d0b0'), 0.9))            # lien clair, bien visible
-    for k, (dx, L, W, rz, cz) in enumerate(((0, 12.0, 3.8, 0, 0), (-0.8, 10.0, 3.0, 14, -10), (0.8, 10.5, 3.0, -14, 10))):
+    for k, (dx, L, W, rz, cz) in enumerate(((0, 12.0, 4.2, 0, 0), (-0.8, 10.0, 2.6, 12, -8), (0.8, 10.5, 2.6, -12, 8))):
         lock(m, f'n_tail{k}', [kx + dx, ky - 0.6, kz + 1.0], L + 2.5, W, 150, rz * 0.6, mk(0.22 - 0.06 * k), flat=0.7,
-             curve=(26, cz), segs=5, root=1.1, tip=0.08, taper_pow=0.6, parent='knot', skew=0.06 * (k - 1))
+             curve=(26, cz), segs=5, root=1.3, tip=0.04, taper_pow=0.9, parent='knot', skew=0.06 * (k - 1))   # épaisse à la base, effilée
     for sx in (-1, 1):                                            # mèches libres sur les tempes
         lock(m, f'n_t{sx}', [sx * 3.7, b.head_y + 6.2, -hz + 0.4], 4.6, 1.5, 180, -sx * 6, mk(0.18), flat=0.5,
              curve=(-8, sx * 8), segs=3, root=1.1, tip=0.15, taper_pow=0.6, parent='head')
@@ -80,7 +80,8 @@ def face_paint(ctx, mode='calme'):
     stub = shade(SKIN, 0.8)                                       # barbe de quelques jours
     f.rect(8, 44, 58, 58, stub)
     f.rect(16, 42, 50, 44, stub)
-    f.rect(26, 49, 40, 50, rgb('#6a3e34'))
+    f.rect(22, 44, 44, 46, HAIR)                                  # moustache distincte
+    f.rect(26, 50, 40, 51, rgb('#6a3e34'))
 
 
 def head_paint(ctx):
@@ -98,7 +99,7 @@ def kimono_paint(ctx):
         f = FaceGrid(ctx)                                          # col croisé (gauche sur droite)
         f.poly((18, 0, 26, 0, 40, 40, 34, 46), KIMONO_SH)
         f.poly((48, 0, 40, 0, 30, 26, 34, 30), shade(KIMONO_SH, 0.9))
-        f.poly((26, 0, 40, 0, 33, 22), SKIN)
+        f.poly((24, 0, 42, 0, 33, 30), SKIN)
 
 
 def build_body(m):
@@ -114,8 +115,9 @@ def build_body(m):
     # katana passé dans la ceinture, côté gauche (fourreau noir, garde, poignée tressée)
     m.bone('katana', [b.torso_w / 2 - 0.6, y0 + 0.6, -d2 - 0.4], 'torso', rotation=[0, 0, 62])
     kx, ky, kz = b.torso_w / 2 - 0.6, y0 + 0.6, -d2 - 0.4
-    m.cube('katana', [kx - 0.45, ky - 9.0, kz - 0.45], [0.9, 9.0, 0.9], flat(rgb('#1a1418'), 0.9))
-    m.cube('katana', [kx - 1.0, ky, kz - 1.0], [2.0, 0.4, 2.0], flat(rgb('#8a7a4a'), 0.95))
+    m.cube('katana', [kx - 0.5, ky - 9.6, kz - 0.5], [1.0, 9.6, 1.0], flat(rgb('#1a1418'), 0.9))                 # fourreau
+    m.cube('katana', [kx - 0.6, ky - 9.8, kz - 0.6], [1.2, 0.5, 1.2], flat(rgb('#8a7a4a'), 0.95))                 # embout
+    m.cube('katana', [kx - 1.3, ky, kz - 1.3], [2.6, 0.45, 2.6], flat(rgb('#c9a640'), 0.95))                      # garde
     m.cube('katana', [kx - 0.4, ky + 0.4, kz - 0.4], [0.8, 3.6, 0.8], cloth(rgb('#2a2a3a'), rgb('#4a4a62'), folds=5, seed=274))
     for side, sx in (('right', -1), ('left', 1)):
         cx = sx * b.arm_x

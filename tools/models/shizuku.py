@@ -37,14 +37,14 @@ def build_hair(m):
     c, R = (0.0, top - 3.7, 0.3), 4.4
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=36)
     rr = R + 0.25
-    for i, az in enumerate(range(0, 360, 20)):
+    for i, az in enumerate(range(0, 360, 30)):
         if 136 < az < 224:
             continue
-        crown_lock(m, f's_m{i}', c, rr, az + rnd.uniform(-4, 4), 70 + rnd.uniform(-2, 2), 11.6 + rnd.uniform(-0.3, 0.3),
-                   3.6 + rnd.uniform(-0.4, 0.8), mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
+        crown_lock(m, f's_m{i}', c, rr, az + rnd.uniform(-4, 4), 70 + rnd.uniform(-2, 2), 10.0 + rnd.uniform(-1.6, 1.0),
+                   4.2 + rnd.uniform(-0.4, 0.8), mk(0.14 + 0.06 * math.cos(math.radians(az - 140))),
                    flat=0.3, turn=78 + rnd.uniform(-3, 3), tip=0.9, segs=5, taper_pow=0.12,
                    twist=rnd.uniform(-3, 3))
-    for j, (az, L, lean) in enumerate(((146, 4.6, -6), (163, 4.6, -2), (180, 4.6, 0), (197, 4.6, 2), (214, 4.6, 6))):
+    for j, (az, L, lean) in enumerate(((150, 3.8, -6), (172, 5.0, -2), (194, 4.2, 2), (214, 3.6, 6))):
         crown_lock(m, f's_f{j}', c, rr + 0.05, az, 74, L + 1.6, 4.0, mk(0.24), flat=0.28, turn=80, tip=0.95, segs=3, lean=lean)
 
 

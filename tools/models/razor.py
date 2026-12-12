@@ -42,17 +42,17 @@ def build_hair(m):
     c, R = (0.0, top - 3.7, 0.4), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=48, front_phi=42)
     rr = R + 0.25
-    for i, x_az in enumerate((-36, -22, -8, 8, 22, 36)):
-        crown_lock(m, f'r_t{i}', c, rr + 0.1, x_az + rnd.uniform(-3, 3), 132, 11.5 + rnd.uniform(-0.5, 0.8), 4.8,
+    for i, x_az in enumerate((-36, -12, 12, 36)):
+        crown_lock(m, f'r_t{i}', c, rr + 0.1, x_az + rnd.uniform(-3, 3), 132, 11.0 + rnd.uniform(-0.5, 0.8), 5.4,
                    mk(0.18 + 0.03 * (2.5 - abs(i - 2.5))), flat=0.42, turn=94, tip=0.15, segs=5,
                    twist=rnd.uniform(-8, 8), skew=rnd.uniform(-0.12, 0.12), side=rnd.uniform(-16, 16))
     for sx in (-1, 1):
-        for j, (az, phi, L) in enumerate(((sx * 62, 120, 10.0), (sx * 86, 104, 8.8), (sx * 110, 90, 7.6))):
+        for j, (az, phi, L) in enumerate(((sx * 70, 118, 9.4), (sx * 108, 94, 7.4))):
             crown_lock(m, f'r_s{sx}{j}', c, rr, az, phi, L, 4.2, mk(0.1), flat=0.42, turn=90, tip=0.15, segs=4,
                        twist=rnd.uniform(-10, 10))
         crown_lock(m, f'r_w{sx}', c, rr + 0.3, sx * 140, 96, 5.4, 2.8, mk(0.22), flat=0.5, turn=60, tip=0.08,
                    segs=3, lean=sx * 10, twist=sx * 14)                # mèche rebelle sur la tempe
-    curtain(m, 'r_c', c, rr - 0.5, range(-100, 101, 14), 1.8, lambda az: 17.0 - 4.0 * abs(az) / 100, 5.0,
+    curtain(m, 'r_c', c, rr - 0.5, range(-66, 67, 33), 1.8, lambda az: 15.0 - 4.0 * abs(az) / 66, 6.4,
             lambda i: mk(0.05 + 0.05 * (i % 2)), inward=22, flare=0.3, wave=16, rnd=rnd, tip=0.1, belly=1.25)
 
 

@@ -12,9 +12,9 @@ from adult import Body, head_box, skeleton, write_expression
 from chibi import FaceGrid, cloth, flat, lock, skin_mat, strand_paint
 from geolib import Model, humanoid_animations, material, rgb, shade
 
-SKIN = rgb('#8e2f2a')
-SKIN_L = rgb('#b04a40')
-SKIN_D = rgb('#5c1a18')
+SKIN = rgb('#962a26')
+SKIN_L = rgb('#b8453a')
+SKIN_D = rgb('#4a1414')
 HAIR = rgb('#1c1a1e')
 HAIR_L = rgb('#3c3a44')
 LINE = rgb('#220a0a')
@@ -22,7 +22,7 @@ EYE = rgb('#f2d24a')
 PANTS = rgb('#141418')
 PANTS_L = rgb('#2c2c36')
 
-BODY = Body(head=(7.2, 7.6, 7.2), head_y=29.4, hip_y=15.4, knee_y=7.6, shoulder_y=27.6, arm_x=8.8, leg_x=2.7,
+BODY = Body(head=(7.9, 8.3, 7.7), head_y=29.4, hip_y=15.4, knee_y=7.6, shoulder_y=27.6, arm_x=8.8, leg_x=2.7,
             torso_w=13.8, torso_d=10.0)
 FACE_D = 7
 
@@ -116,6 +116,10 @@ def build_body(m):
         for k in range(3):
             m.cube('torso', [sx * 1.3 - 1.1, y0 + 0.6 + k * 1.75, -d2 + 0.0], [2.2, 1.5, 0.5], skin(1.04 - 0.02 * k))
     m.cube('torso', [-2.4, y1 - 0.2, -2.2], [4.8, 1.6, 4.4], skin(0.88))                           # cou épais
+    # appendices dorsaux organiques (excroissances de chair qui partent des omoplates, pas des plaques)
+    for sx, (dx, dy, L, rz) in ((-1, (-3.6, 4.0, 6.0, 26)), (1, (3.6, 4.0, 6.0, -26)), (-1, (-2.0, 1.0, 4.4, 14)), (1, (2.0, 1.0, 4.4, -14))):
+        lock(m, f'y_dorsal{dx}', [dx, y1 - dy, d2 + 0.1], L, 2.2, 150, rz, lambda t: skin(0.9 - 0.2 * t), flat=0.8,
+             curve=(-24, -rz * 0.5), segs=4, root=1.0, tip=0.1, taper_pow=0.7, parent='torso')
     for sx in (-1, 1):
         m.cube('torso', [sx * 3.6 - 2.6, y1 - 0.6, -2.6], [5.2, 2.6, 5.4], skin(0.94),
                pivot=[sx * 3.4, y1, 0], rotation=[0, 0, -sx * 26])                                 # trapèzes
@@ -123,7 +127,7 @@ def build_body(m):
         cx = sx * b.arm_x
         m.box(f'{side}_arm', (cx, 0), b.shoulder_y - 4.2, (7.0, 5.6, 6.8), skin(0.98))           # deltoïde
         m.box(f'{side}_arm', (cx, 0), b.elbow_y, (5.8, b.shoulder_y - b.elbow_y - 3.2, 5.8), skin())
-        m.box(f'{side}_arm', (cx, -0.6), b.elbow_y + 1.0, (5.0, 3.6, 5.6), skin(1.05))            # biceps
+        m.box(f'{side}_arm', (cx, -0.6), b.elbow_y + 1.0, (5.0 + 0.6 * sx, 3.6, 5.6), skin(1.05))            # biceps (asymétrique)
         m.box(f'{side}_forearm', (cx, 0), b.wrist_y + 0.2, (5.6, b.elbow_y - b.wrist_y - 0.2, 5.6), skin(0.97))
         m.box(f'{side}_forearm', (cx, 0), b.elbow_y - 3.6, (6.2, 3.0, 6.0), skin(1.02))          # avant-bras gonflé
         m.box(f'{side}_hand', (cx, 0), b.wrist_y - 3.8, (4.8, 4.0, 4.8), skin(0.95))

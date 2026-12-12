@@ -40,17 +40,16 @@ def build_hair(m):
     c, R = (0.0, top - 3.5, 0.3), 4.35
     scalp(m, c, R, lambda k: mk(k)(0.5), skip_front=46, front_phi=32)
     rr = R + 0.25
-    for i, az in enumerate(range(0, 360, 24)):
-        if 140 < az < 220:
+    for i, az in enumerate(range(0, 360, 40)):
+        if 130 < az < 230:
             continue
-        crown_lock(m, f's_m{i}', c, rr, az + rnd.uniform(-5, 5), 82 + rnd.uniform(-5, 5), 7.4 + rnd.uniform(-0.6, 0.8),
-                   4.0, mk(0.14 + 0.08 * math.cos(math.radians(az - 150))), flat=0.48, turn=108 + rnd.uniform(-8, 8),
+        crown_lock(m, f's_m{i}', c, rr, az + rnd.uniform(-5, 5), 82 + rnd.uniform(-5, 5), 6.6 + rnd.uniform(-0.6, 0.8),
+                   5.2, mk(0.14 + 0.08 * math.cos(math.radians(az - 150))), flat=0.48, turn=108 + rnd.uniform(-8, 8),
                    tip=0.12, segs=4, lean=rnd.uniform(-8, 8), twist=rnd.uniform(-10, 10), skew=rnd.uniform(-0.12, 0.12))
-    for i, az in enumerate((-40, 40, 120, 240)):                  # quelques épis légers sur le dessus
+    for i, az in enumerate((-40, 120)):                  # quelques épis légers sur le dessus
         crown_lock(m, f's_k{i}', c, rr + 0.3, az, 100, 3.8, 3.0, mk(0.3), flat=0.5, turn=30, tip=0.08, segs=2,
                    twist=rnd.uniform(-20, 20))
-    for j, (az, L, W, lean) in enumerate(((146, 5.2, 3.4, -12), (162, 5.8, 3.6, -5), (178, 6.2, 3.4, 0),
-                                          (194, 5.8, 3.6, 5), (210, 5.2, 3.4, 12))):
+    for j, (az, L, W, lean) in enumerate(((150, 5.4, 4.4, -12), (180, 6.2, 4.6, 0), (210, 5.4, 4.4, 12))):
         crown_lock(m, f's_f{j}', c, rr, az, 70, L, W, mk(0.36), flat=0.45, turn=84, tip=0.1, segs=3, lean=lean,
                    skew=rnd.uniform(-0.12, 0.12))
 

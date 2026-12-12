@@ -45,15 +45,15 @@ def build_hair(m):
     rr = R + 0.25
     # crinière : grosses mèches du sommet vers l'arrière, très longues dans le dos, plus courtes et plus écartées
     # sur les côtés (silhouette de lion)
-    for i, az in enumerate(range(-120, 121, 20)):
+    for i, az in enumerate(range(-120, 121, 30)):
         side = abs(az) / 120
         L = 28.0 - 13.0 * side + rnd.uniform(-2.4, 1.8)             # jusqu'au milieu du dos
         crown_lock(m, f'u_m{i}', c, rr + (0.45 if i % 2 else 0.0), az + rnd.uniform(-5, 5), 62 + rnd.uniform(-5, 5), L,
-                   5.6 + rnd.uniform(-0.6, 0.9), mk(0.06 + 0.06 * (i % 2)), flat=0.5, turn=84 - 6 * side + rnd.uniform(-6, 6),
+                   6.8 + rnd.uniform(-0.6, 0.9), mk(0.06 + 0.06 * (i % 2)), flat=0.5, turn=84 - 6 * side + rnd.uniform(-6, 6),
                    tip=0.08, segs=5, lean=(1 if az > 0 else -1) * (5 + 12 * side) + rnd.uniform(-4, 4),
                    twist=rnd.uniform(-16, 16), skew=rnd.uniform(-0.18, 0.18), side=rnd.uniform(-18, 18))
     # pointes sauvages qui s'écartent de la masse (mi-hauteur)
-    for i, az in enumerate((-110, -78, -46, -14, 18, 50, 82, 112)):
+    for i, az in enumerate((-100, -50, 0, 50, 100)):
         sgn = 1 if az > 0 else -1
         crown_lock(m, f'u_w{i}', c, rr + 0.2, az + rnd.uniform(-6, 6), 46 + rnd.uniform(-6, 6),
                    11.5 + rnd.uniform(-1.5, 2.0), 4.2, mk(-0.04), flat=0.5, turn=40, tip=0.06, segs=4,

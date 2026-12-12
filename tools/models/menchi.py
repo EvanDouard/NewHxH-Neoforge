@@ -41,25 +41,27 @@ def build_hair(m):
     c, R = (0.0, top - 3.5, 0.3), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.22
-    for i, az in enumerate(range(0, 360, 26)):                    # mèches courtes qui suivent le crâne
+    for i, az in enumerate(range(0, 360, 38)):                    # mèches courtes qui suivent le crâne
         if 140 < az < 220:
             continue
         crown_lock(m, f'm_m{i}', c, rr, az + rnd.uniform(-4, 4), 82 + rnd.uniform(-4, 4), 6.4 + rnd.uniform(-0.4, 0.6),
                    4.0, mk(0.14 + 0.06 * math.cos(math.radians(az - 150))), flat=0.45, turn=104, tip=0.15, segs=4,
                    twist=rnd.uniform(-8, 8))
-    for j, (az, L, W, lean) in enumerate(((148, 5.0, 3.4, -14), (164, 5.6, 3.6, -6), (180, 6.0, 3.4, 0),
-                                          (196, 5.6, 3.6, 6), (212, 5.0, 3.4, 14))):
+    # frange allégée : trois mèches courtes écartées, les yeux verts restent bien lisibles
+    for j, (az, L, W, lean) in enumerate(((152, 4.2, 3.4, -16), (184, 3.8, 3.4, 4), (214, 4.4, 3.4, 18))):
         crown_lock(m, f'm_f{j}', c, rr, az, 70, L, W, mk(0.34), flat=0.45, turn=80, tip=0.1, segs=3, lean=lean,
                    skew=rnd.uniform(-0.12, 0.12))
     # cinq petites couettes en pointe : nœud rose + mèche courte qui pointe vers l'extérieur
-    for k, (az, phi, out) in enumerate(((66, 58, 74), (118, 40, 82), (-66, 58, 74), (-118, 40, 82), (0, 70, 60))):
+    # deux grandes pointes dominantes (longues, relevées) ; les autres plus courtes et dans d'autres directions
+    for k, (az, phi, out, ln) in enumerate(((62, 62, 70, 9.4), (124, 36, 90, 5.0), (-72, 52, 80, 7.4), (-132, 44, 70, 4.2),
+                                            (8, 74, 48, 5.6))):
         a, p = math.radians(az), math.radians(phi)
         base = [c[0] + (rr + 0.7) * math.cos(p) * math.sin(a), c[1] + (rr + 0.7) * math.sin(p),
                 c[2] + (rr + 0.7) * math.cos(p) * math.cos(a)]
         m.cube('hair', [base[0] - 1.05, base[1] - 1.05, base[2] - 1.05], [2.1, 2.1, 2.1], flat(TIE, 0.95))       # nœud
         rx = out * math.cos(a)
         rz = -out * math.sin(a)
-        lock(m, f'm_t{k}', base, 5.8 + rnd.uniform(-0.4, 0.6), 2.8, rx, rz, mk(0.24), flat=0.7,
+        lock(m, f'm_t{k}', base, ln, 2.8 if ln < 6 else 3.2, rx, rz, mk(0.24), flat=0.7,
              curve=(14 * math.cos(a), -14 * math.sin(a)), segs=3, root=1.1, tip=0.06, taper_pow=0.55, belly=1.2)
 
 
@@ -95,10 +97,10 @@ def head_paint(ctx):
 def mesh_paint(ctx):
     material(SKIN, grad=0.06, noise=2, edge=0.9)(ctx)
     f = FaceGrid(ctx)
-    for k in range(0, 66, 11):                                     # résille
-        f.rect(k, 0, k + 1, 60, MESH)
-    for k in range(0, 60, 10):
-        f.rect(0, k, 66, k + 1, MESH)
+    for k in range(0, 66, 7):                                      # résille plus fine, plus serrée
+        f.rect(k, 0, k, 60, MESH)
+    for k in range(0, 60, 7):
+        f.rect(0, k, 66, k, MESH)
     f.rect(0, 16, 66, 30, TOP)                                     # brassière
 
 

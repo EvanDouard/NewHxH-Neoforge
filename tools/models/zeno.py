@@ -41,17 +41,17 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.15)(0.5), skip_front=52, front_phi=40)
     rr = R + 0.25
     # pointes épaisses rejetées vers le haut et l'arrière (partent haut sur le crâne : front dégarni)
-    for i, az in enumerate((-50, -30, -10, 10, 30, 50)):
+    for i, az in enumerate((-48, -24, 0, 24, 48)):
         crown_lock(m, f'z_t{i}', c, rr, az + rnd.uniform(-4, 4), 112 + rnd.uniform(-4, 4),
-                   7.2 + 1.2 * (1 - abs(i - 2.5) / 2.5) + rnd.uniform(-0.4, 0.4), 4.0 + rnd.uniform(0, 0.4),
+                   7.2 + 1.2 * (1 - abs(i - 2.5) / 2.5) + rnd.uniform(-0.4, 0.4), 5.2 + rnd.uniform(0, 0.4),
                    mk(0.22 + 0.03 * (2.5 - abs(i - 2.5))), flat=0.55, turn=34, tip=0.08, segs=3,
                    twist=rnd.uniform(-10, 10), skew=rnd.uniform(-0.12, 0.12))
     # arrière et côtés : pointes en couronne, plus courtes, qui s'écartent
-    for i, az in enumerate(range(-140, 141, 28)):
+    for i, az in enumerate(range(-140, 141, 56)):
         if abs(az) < 20:
             continue
         crown_lock(m, f'z_b{i}', c, rr, az + rnd.uniform(-5, 5), 66 + rnd.uniform(-5, 5), 4.4 + rnd.uniform(-0.6, 0.8),
-                   3.6, mk(0.08), flat=0.55, turn=62, tip=0.1, segs=3, lean=(1 if az > 0 else -1) * 6,
+                   4.6, mk(0.08), flat=0.55, turn=62, tip=0.1, segs=3, lean=(1 if az > 0 else -1) * 6,
                    twist=rnd.uniform(-12, 12))
     # longue tresse : part de la nuque et descend dans le dos (maillons alternés)
     m.bone('braid', [0, b.head_y + 1.4, hz - 0.4], 'head', rotation=[7, 0, 0])
@@ -76,8 +76,8 @@ def build_face_hair(m):
     yf = lambda gy: b.head_y + b.head[1] * (1 - gy / 60)
     for sx in (-1, 1):
         # longue moustache fine et tombante
-        lock(m, f'z_mu{sx}', [sx * 1.0, yf(43), -hz - 0.15], 6.0, 0.8, 180, sx * 18, mk(0.3), flat=0.7,
-             curve=(-4, -sx * 14), segs=3, root=1.3, tip=0.25, taper_pow=0.5, parent='head')
+        lock(m, f'z_mu{sx}', [sx * 0.8, yf(43), -hz - 0.2], 7.4, 1.4, 180, sx * 24, mk(0.3), flat=0.7,
+             curve=(-10, -sx * 26), segs=4, root=1.3, tip=0.15, taper_pow=0.5, parent='head')
         # sourcils broussailleux relevés vers l'extérieur
         lock(m, f'z_br{sx}', [sx * 1.6, yf(21), -hz - 0.15], 2.8, 1.3, 0, -sx * 98, mk(0.32), flat=0.45,
              curve=(0, sx * 12), segs=2, root=1.1, tip=0.2, taper_pow=0.6, parent='head')

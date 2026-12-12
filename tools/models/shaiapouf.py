@@ -46,15 +46,15 @@ def build_hair(m):
     scalp(m, c, R, lambda k: mk(k - 0.1)(0.5))
     rr = R + 0.3
     # mèches mi-longues qui descendent jusqu'aux épaules en ondulant (courbure + déjettement alternés)
-    for i, az in enumerate(range(0, 360, 26)):
+    for i, az in enumerate(range(0, 360, 34)):
         if 140 < az < 220:
             continue
         side = 1 if az < 180 else -1
         crown_lock(m, f'f_m{i}', c, rr, az + rnd.uniform(-4, 4), 80 + rnd.uniform(-5, 5), 8.6 + rnd.uniform(-0.8, 1.2) + 1.2 * max(0.0, 1 - min(az, 360 - az) / 90),
-                   3.8 + rnd.uniform(-0.3, 0.5), mk(0.14 if 50 < az < 310 else 0.02), flat=0.42,
+                   4.4 + rnd.uniform(-0.3, 0.5), mk(0.14 if 50 < az < 310 else 0.02), flat=0.42,
                    turn=122 + rnd.uniform(-6, 6), tip=0.18, segs=5, lean=rnd.uniform(-6, 6),
                    twist=rnd.uniform(-10, 10), skew=0.14 * side * (1 if i % 2 else -1), side=rnd.uniform(-24, 24))
-    for i, az in enumerate(range(13, 360, 26)):
+    for i, az in enumerate(range(17, 360, 52)):
         if 140 < az < 220:
             continue
         crown_lock(m, f'f_s{i}', c, rr - 0.3, az, 70, 6.8 + rnd.uniform(-0.8, 0.8) + 1.0 * max(0.0, 1 - min(az, 360 - az) / 90), 3.0, mk(-0.02), flat=0.45, turn=120,
@@ -67,7 +67,7 @@ def build_hair(m):
     crown_lock(m, 'f_f9', c, rr, 222, 74, 7.8, 3.6, mk(0.28), flat=0.5, turn=96, tip=0.15, segs=4, lean=-8)
     # deux antennes fines qui sortent du haut du front et se courbent vers l'arrière
     for sx in (-1, 1):
-        lock(m, f'f_ant{sx}', [sx * 1.2, top + 0.4, -2.2], 6.0, 0.5, -18, -sx * 14,
+        lock(m, f'f_ant{sx}', [sx * 1.2, top + 0.4, -2.2], 8.4, 0.45, -18, -sx * 14,
              lambda t: strand_paint(rgb('#2a1a3a'), rgb('#5a4a6a'), t, lit=0.2), flat=1.0, curve=(-60, -sx * 10),
              segs=3, root=1.0, tip=0.8, taper_pow=0.3)
 

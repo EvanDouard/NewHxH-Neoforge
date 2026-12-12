@@ -39,22 +39,16 @@ def build_hair(m):
     c, R = (0.0, top - 3.4, 0.3), 4.8
     scalp(m, c, R, lambda k: mk(k)(0.5), skip_front=48, front_phi=40)
     rr = R + 0.3
-    # boucles bouffantes : mèches larges et courtes, très courbées (elles s'enroulent), sur deux couches
-    for layer, (phi, L, turn, W) in enumerate(((60, 5.6, 150, 4.6), (92, 6.2, 160, 5.0))):
-        for i, az in enumerate(range(0 + layer * 12, 360, 24)):
-            if layer == 0 and 140 < az < 220:
-                continue
-            crown_lock(m, f'p_l{layer}{i}', c, rr + 0.25 * layer, az + rnd.uniform(-5, 5), phi + rnd.uniform(-5, 5),
-                       L + rnd.uniform(-0.4, 0.5), W, mk(0.14 + 0.08 * layer + 0.04 * (i % 2)), flat=0.6, turn=turn,
-                       tip=0.3, segs=5, twist=rnd.uniform(-12, 12), skew=rnd.uniform(-0.1, 0.1),
-                       side=rnd.choice((-1, 1)) * rnd.uniform(25, 55))                    # boucles distinctes
-    for i, az in enumerate(range(6, 360, 30)):                    # petites boucles serrées sur le dessus et les tempes
-        crown_lock(m, f'p_c{i}', c, rr + 0.5, az + rnd.uniform(-6, 6), 108 + rnd.uniform(-10, 10), 3.4, 2.8,
-                   mk(0.3), flat=0.65, turn=200, tip=0.4, segs=5, twist=rnd.uniform(-30, 30),
-                   side=rnd.choice((-1, 1)) * rnd.uniform(30, 60))
-    for j, (az, lean) in enumerate(((150, -10), (170, -2), (192, 6), (212, 12))):     # boucles sur le front
-        crown_lock(m, f'p_f{j}', c, rr + 0.2, az, 76, 5.0, 4.0, mk(0.32), flat=0.6, turn=180, tip=0.3, segs=5,
-                   lean=lean, twist=rnd.uniform(-10, 10), side=(1 if j % 2 else -1) * 35)
+    # cheveux blonds peignés vers l'arrière : peu de mèches lisses et larges (plus de boucles froissées)
+    for i, (az, L) in enumerate(((-40, 7.0), (-20, 8.0), (0, 8.4), (20, 8.0), (40, 7.0))):
+        crown_lock(m, f'p_l{i}', c, rr, az, 118, L, 5.0, mk(0.18 + 0.04 * (i % 2)), flat=0.4, turn=70, tip=0.3,
+                   segs=4, twist=rnd.uniform(-3, 3))
+    for sx in (-1, 1):
+        crown_lock(m, f'p_s{sx}', c, rr, sx * 80, 108, 6.0, 4.6, mk(0.1), flat=0.4, turn=64, tip=0.3, segs=4)
+        crown_lock(m, f'p_t{sx}', c, rr, sx * 120, 100, 5.4, 4.6, mk(0.08), flat=0.4, turn=60, tip=0.3, segs=4)
+    for j, (az, lean) in enumerate(((158, -6), (184, 0), (208, 6))):     # mèches courtes sur le front, yeux dégagés
+        crown_lock(m, f'p_f{j}', c, rr + 0.2, az, 80, 3.6, 4.6, mk(0.32), flat=0.5, turn=90, tip=0.35, segs=3,
+                   lean=lean)
 
 
 def face_paint(ctx, mode='calme'):

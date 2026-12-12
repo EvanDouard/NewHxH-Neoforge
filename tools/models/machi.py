@@ -41,13 +41,14 @@ def build_hair(m):
     rr = R + 0.22
     # cheveux tirés vers la queue : mèches plaquées des tempes vers le sommet arrière
     for sx in (-1, 1):
-        for j, (az, phi, L) in enumerate(((sx * 60, 130, 6.4), (sx * 82, 116, 6.0), (sx * 104, 102, 5.4))):
-            crown_lock(m, f'm_s{sx}{j}', c, rr - 0.05 * j, az, phi, L, 3.4, mk(0.16 if sx > 0 else 0.08), flat=0.32,
+        # moins de petites plaques : deux grandes mèches plaquées par côté, de longueurs différentes
+        for j, (az, phi, L, W) in enumerate(((sx * 66, 128, 7.0, 5.0), (sx * 100, 104, 5.6, 5.4))):
+            crown_lock(m, f'm_s{sx}{j}', c, rr - 0.05 * j, az, phi, L, W, mk(0.16 if sx > 0 else 0.08), flat=0.32,
                        turn=70, tip=0.5, segs=3, lean=sx * 4)
     # frange balayée vers la gauche du perso, mèches pointues
-    for j, (az, L, W, lean, k) in enumerate(((150, 5.4, 3.6, 18, 0.3), (166, 6.0, 3.8, 22, 0.36),
-                                             (182, 6.4, 3.8, 26, 0.4), (198, 5.6, 3.4, 30, 0.34))):
-        crown_lock(m, f'm_f{j}', c, rr + 0.05, az, 74, L, W, mk(k), flat=0.42, turn=84, tip=0.1, segs=3, lean=lean,
+    # frange en trois mèches larges, plus courte au-dessus de l'œil gauche : le front et les yeux restent dégagés
+    for j, (az, L, W, lean, k) in enumerate(((152, 4.4, 5.0, 18, 0.3), (178, 5.4, 5.2, 26, 0.4), (204, 4.2, 4.2, 32, 0.34))):
+        crown_lock(m, f'm_f{j}', c, rr + 0.05, az, 76, L, W, mk(k), flat=0.42, turn=84, tip=0.1, segs=3, lean=lean,
                    skew=0.12)
     # longues mèches qui encadrent le visage
     for sx in (-1, 1):
@@ -58,9 +59,10 @@ def build_hair(m):
     m.bone('knot', [kx, ky, kz], 'hair')
     m.cube('knot', [kx - 1.3, ky - 1.2, kz - 1.3], [2.6, 2.6, 2.6], mk(0.22)(0.5))
     m.cube('knot', [kx - 1.0, ky - 1.4, kz - 1.0], [2.0, 0.5, 2.0], flat(rgb('#2a2a3a'), 0.9))
-    for k, (dx, L, W, rz, cz) in enumerate(((0, 15.0, 4.2, 0, 0), (-0.8, 12.5, 3.2, 12, -8), (0.8, 13.0, 3.2, -12, 8))):
+    # longue mèche arrière : fine, effilée, légèrement décalée (pas une queue épaisse et centrée)
+    for k, (dx, L, W, rz, cz) in enumerate(((1.0, 14.0, 2.8, 4, 6), (-0.4, 10.5, 2.0, 14, -6))):
         lock(m, f'm_tail{k}', [kx + dx, ky - 0.2, kz + 0.8], L + 1.0, W, 150, rz * 0.7, mk(0.24 - 0.06 * k), flat=0.7,
-             curve=(30, cz), segs=5, root=1.2, tip=0.08, taper_pow=0.6, parent='knot', skew=0.06 * (k - 1))
+             curve=(26, cz), segs=5, root=0.9, tip=0.05, taper_pow=0.5, parent='knot', skew=0.06 * (k - 1))
 
 
 def face_paint(ctx, mode='calme'):

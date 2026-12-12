@@ -22,8 +22,8 @@ PANTS = rgb('#2f2f36')
 BELT = rgb('#8a6a3a')
 SANDAL = rgb('#6a4a2a')
 
-BODY = Body(head=(8.0, 8.4, 7.8), head_y=16.8, hip_y=8.6, knee_y=4.4, shoulder_y=15.4, arm_x=4.6, leg_x=1.8,
-            torso_w=6.8, torso_d=3.8)
+BODY = Body(head=(8.0, 8.4, 7.8), head_y=16.8, hip_y=8.6, knee_y=4.4, shoulder_y=15.4, arm_x=4.8, leg_x=1.8,
+            torso_w=7.2, torso_d=4.0)
 FACE_D = 7
 
 
@@ -38,8 +38,8 @@ def build_hair(m):
     base = mk(0.1)(0.5)
     # couronne de cheveux autour du crâne chauve (côtés et arrière), d'où partent des mèches plaquées qui
     # remontent toutes vers le chignon à l'arrière du crâne
-    m.cube('hair', [-hx - 0.2, b.head_y + 2.6, -1.2], [0.5, 3.4, 5.2], base)
-    m.cube('hair', [hx - 0.3, b.head_y + 2.6, -1.2], [0.5, 3.4, 5.2], base)
+    m.cube('hair', [-hx - 0.2, b.head_y + 2.6, -1.2], [0.4, 3.0, 4.4], base)
+    m.cube('hair', [hx - 0.3, b.head_y + 2.6, -1.2], [0.4, 3.0, 4.4], base)
     m.cube('hair', [-hx + 0.3, b.head_y + 2.4, hz - 0.3], [b.head[0] - 0.6, 3.4, 0.5], base)
     for sx in (-1, 1):                     # côtés : rubans plaqués peignés vers l'arrière (épaisseur faible)
         for j, (y, z, L, k) in enumerate(((b.head_y + 5.0, -1.8, 5.8, 0.3), (b.head_y + 3.2, -1.4, 5.4, 0.18))):
@@ -64,19 +64,19 @@ def build_beard(m):
     yf = lambda gy: b.head_y + b.head[1] * (1 - gy / 60)
     m.bone('beard', [0, yf(46), -hz], 'head')
     for sx in (-1, 1):                                           # moustache
-        lock(m, f'n_mu{sx}', [sx * 0.8, yf(43), -hz - 0.25], 3.6, 1.6, 180, sx * 40, mk(0.3), flat=0.7,
+        lock(m, f'n_mu{sx}', [sx * 0.8, yf(43), -hz - 0.45], 3.8, 1.3, 180, sx * 40, mk(0.3), flat=0.7,
              curve=(0, -sx * 30), segs=2, root=1.1, tip=0.15, taper_pow=0.6, parent='beard')
     # longue barbe en mèches groupées : une pointe centrale longue, des mèches latérales plus courtes qui
     # convergent vers elle, une couche arrière plus sombre qui donne l'épaisseur
-    for j, (x, L, W, rz, k) in enumerate(((-2.5, 6.4, 3.0, 18, 0.2), (-1.3, 8.8, 3.2, 8, 0.26), (0.0, 11.4, 3.4, 0, 0.32),
-                                          (1.3, 9.0, 3.2, -8, 0.24), (2.5, 6.2, 3.0, -18, 0.18))):
+    for j, (x, L, W, rz, k) in enumerate(((-2.2, 5.0, 1.9, 14, 0.2), (-1.1, 7.6, 2.1, 7, 0.26), (0.0, 10.4, 2.2, 0, 0.32),
+                                          (1.1, 7.8, 2.1, -7, 0.24), (2.2, 4.8, 1.9, -14, 0.18))):
         lock(m, f'n_beard{j}', [x, yf(50), -hz - 0.3 - 0.08 * (2 - abs(j - 2))], L, W, 184, rz, mk(k), flat=0.55,
              curve=(-22, -rz * 0.8), segs=4, root=1.05, tip=0.06, taper_pow=0.65, parent='beard',
              skew=0.08 * (j - 2) / 2)
-    lock(m, 'n_beard_b', [0, yf(52), -hz - 0.02], 7.0, 6.2, 182, 0, mk(0.06), flat=0.4, curve=(-10, 0), segs=3,
+    lock(m, 'n_beard_b', [0, yf(52), -hz - 0.02], 5.2, 4.0, 182, 0, mk(0.06), flat=0.4, curve=(-10, 0), segs=3,
          root=1.0, tip=0.12, taper_pow=0.7, parent='beard')
     for sx in (-1, 1):                                           # favoris qui rejoignent la barbe
-        lock(m, f'n_fav{sx}', [sx * 3.4, yf(36), -hz - 0.1], 5.2, 2.4, 182, sx * 12, mk(0.16), flat=0.5,
+        lock(m, f'n_fav{sx}', [sx * 3.5, yf(34), -hz - 0.1], 4.4, 1.5, 182, sx * 12, mk(0.16), flat=0.5,
              curve=(-8, -sx * 18), segs=2, root=1.0, tip=0.2, taper_pow=0.6, parent='beard')
         # sourcils longs, tombants vers l'extérieur
         lock(m, f'n_br{sx}', [sx * 1.4, yf(19), -hz - 0.3], 3.6, 1.4, 0, -sx * 104, mk(0.32), flat=0.7,
@@ -121,7 +121,8 @@ def build_face(m):
         m.box('head', (sx * (hx + 0.3), 0.3), b.head_y + 1.2, (0.6, 3.6, 1.4), skin_mat(shade(SKIN, 0.95)),
               density=FACE_D)
         m.box('head', (sx * (hx + 0.35), 0.4), b.head_y + 0.2, (0.6, 1.2, 1.2), skin_mat(shade(SKIN, 0.92)))
-    m.cube('head', [-0.5, b.head_y + 2.6, -hz - 0.4], [1.0, 1.7, 0.45], skin_mat(shade(SKIN, 0.97)))
+    m.cube('head', [-0.7, b.head_y + 2.4, -hz - 0.5], [1.4, 1.9, 0.6], skin_mat(shade(SKIN, 0.97)))   # nez
+    m.cube('head', [-1.6, b.head_y + 1.2, -hz - 0.15], [3.2, 0.35, 0.2], flat(shade(SKIN, 0.55), 0.9))  # bouche
 
 
 def shirt_paint(ctx):

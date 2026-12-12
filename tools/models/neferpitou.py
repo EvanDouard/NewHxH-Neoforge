@@ -27,8 +27,9 @@ SHORTS = rgb('#2c2f4a')
 SOCK = rgb('#ef8a3a')
 SOCK_LINE = rgb('#2a1a14')
 SHOE = rgb('#3550a0')
-EAR_FUR = rgb('#ecd27a')
-EAR_FUR_D = rgb('#c8a64e')
+EAR_FUR = rgb('#f0e6c8')        # fourrure crème (plus d'aspect doré / métallique)
+EAR_FUR_D = rgb('#b8a888')
+EAR_INNER = rgb('#9a5663')      # intérieur plus sombre
 JOINT = rgb('#d9c8bc')
 
 BODY = Body(head=(8.4, 8.4, 8.0), head_y=19.8, hip_y=10.6, knee_y=5.6, shoulder_y=18.4, arm_x=4.5, leg_x=1.7,
@@ -52,14 +53,14 @@ def build_hair(m):
     rr = R + 0.3
     # mèches souples et ondulées : longueurs, largeurs et directions toutes différentes ; chacune s'enroule un peu
     # sur le côté (side) et rebique en pointe arrondie : volume ébouriffé, pas de coque
-    azs = [0, 34, 62, 92, 118, 242, 268, 296, 326]
+    azs = [0, 44, 90, 124, 236, 270, 316]       # moins de mèches, plus larges : plus de sphère compacte
     for i, az in enumerate(azs):
-        L = 9.6 + rnd.uniform(-1.4, 2.0)
-        crown_lock(m, f'p_m{i}', c, rr, az + rnd.uniform(-8, 8), 70 + rnd.uniform(-10, 8), L, 4.0 + rnd.uniform(-0.6, 1.0),
+        L = 8.4 + rnd.uniform(-1.6, 2.2)
+        crown_lock(m, f'p_m{i}', c, rr, az + rnd.uniform(-8, 8), 70 + rnd.uniform(-10, 8), L, 5.0 + rnd.uniform(-0.6, 1.0),
                    mk(0.16 if 60 < az < 300 else 0.04), flat=0.42, turn=104 + rnd.uniform(-12, 14), tip=0.45,
                    segs=5, lean=rnd.uniform(-14, 14), twist=rnd.uniform(-22, 22), skew=rnd.uniform(-0.18, 0.18),
                    side=rnd.choice((-1, 1)) * rnd.uniform(14, 30))
-    for i, az in enumerate((16, 48, 78, 105, 255, 282, 312, 342)):   # couche secondaire plus courte (boucles)
+    for i, az in enumerate((24, 100, 260, 335)):   # couche secondaire plus courte (boucles)
         crown_lock(m, f'p_s{i}', c, rr - 0.3, az + rnd.uniform(-6, 6), 64 + rnd.uniform(-6, 6), 7.2 + rnd.uniform(-0.8, 1.4),
                    2.8 + rnd.uniform(0, 0.8), mk(0.0), flat=0.5, turn=128 + rnd.uniform(-10, 14), tip=0.5, segs=4,
                    lean=rnd.uniform(-16, 16), twist=rnd.uniform(-26, 26), side=rnd.uniform(-45, 45))
@@ -72,14 +73,14 @@ def build_hair(m):
     # pointes légèrement tournées vers l'extérieur, intérieur clair
     for sx in (-1, 1):
         ex, ey = sx * 2.9, top - 0.6
-        m.bone(f'ear{sx}', [ex, ey, 0.4], 'hair', rotation=[-10, -sx * 12, -sx * 22])
+        m.bone(f'ear{sx}', [ex, ey, 0.4], 'hair', rotation=[-10, -sx * 14, -sx * 32])      # inclinées vers l'extérieur
         # oreille triangulaire à flancs droits (pas de marches) : fourrure jaune, intérieur clair en retrait
         fur = lambda t: material(shade(EAR_FUR, 1.04 - 0.1 * t), top=1.05, bottom=0.92, edge=0.9, noise=6)
-        _fin(m, f'ear{sx}', ex, ey, 0.0, 6.4, 4.8, 1.4, fur, ((0.0, 0.5, 0.6, 1.0), (0.5, 1.0, 0.45, 0.8)))
-        _fin(m, f'ear{sx}', ex, ey + 0.4, -0.72, 5.0, 3.0, 0.12, lambda t: flat(shade(EAR_FUR, 1.2), 0.95),
+        _fin(m, f'ear{sx}', ex, ey, 0.0, 6.8, 6.4, 1.4, fur, ((0.0, 0.5, 0.6, 1.0), (0.5, 1.0, 0.45, 0.8)))
+        _fin(m, f'ear{sx}', ex, ey + 0.4, -0.72, 5.4, 4.2, 0.12, lambda t: flat(EAR_INNER, 0.95),
              ((0.0, 1.0, 0.3, 1.0),))
         n = 12
-        m.cube(f'ear{sx}', [ex - 0.25, ey + n * 0.52 - 0.2, -0.75], [0.5, 0.9, 1.0], flat(EAR_FUR_D, 0.9))    # touffe
+        m.cube(f'ear{sx}', [ex - 0.2, ey + n * 0.52 - 0.5, -0.75], [0.4, 0.6, 0.8], flat(EAR_FUR_D, 0.9))    # pointe fine
         for k, (daz, L) in enumerate(((-14, 5.6), (10, 6.2), (26, 5.0))):     # mèches ondulées autour de la base
             crown_lock(m, f'p_e{sx}{k}', c, rr + 0.35, sx * (68 + daz), 84, L, 3.2, mk(0.18), flat=0.45,
                        turn=118, tip=0.45, segs=4, twist=rnd.uniform(-20, 20), side=sx * rnd.uniform(15, 35))
@@ -178,8 +179,8 @@ def build_body(m):
         m.box(f'{side}_shin', (cx, 0), 1.0, (2.5, b.knee_y - 1.4, 2.6), sock_paint)
         m.box(f'{side}_shin', (cx, -0.4), 0.0, (2.8, 1.2, 3.8), cloth(SHOE, shade(SHOE, 1.3), shade(SHOE, 0.7), seed=176))
     # longue queue de chat blanche et fournie : épaisse à la base, en S, bout plus touffu
-    lock(m, 'tail', [0, b.hip_y + 0.4, 1.9], 15.0, 2.4, 150, 0, mk(0.12), flat=1.0, curve=(-60, 14), segs=5,
-         root=1.1, tip=0.8, taper_pow=0.2, belly=1.15, parent='body')
+    lock(m, 'tail', [0, b.hip_y + 0.4, 1.9], 16.0, 1.7, 150, 0, mk(0.12), flat=1.0, curve=(-72, 18), segs=5,
+         root=1.0, tip=0.35, taper_pow=0.5, belly=1.1, parent='body')      # fine, souple, extrémité fine
 
 
 def build():

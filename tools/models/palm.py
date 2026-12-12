@@ -39,17 +39,17 @@ def build_hair(m):
     c, R = (0.0, top - 3.6, 0.3), 4.7
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=46, front_phi=34)
     rr = R + 0.25
-    for i, az in enumerate(range(0, 360, 22)):                    # dessus en désordre
-        if 140 < az < 220:
+    for i, az in enumerate(range(0, 360, 34)):                    # dessus en désordre
+        if 130 < az < 230:
             continue
         crown_lock(m, f'p_m{i}', c, rr, az + rnd.uniform(-6, 6), 90 + rnd.uniform(-6, 6), 9.0 + rnd.uniform(-0.8, 1.0),
                    4.4, mk(0.12 + 0.05 * (i % 2)), flat=0.45, turn=94 + rnd.uniform(-12, 10), tip=0.1, segs=4,
                    lean=rnd.uniform(-12, 12), twist=rnd.uniform(-14, 14), skew=rnd.uniform(-0.15, 0.15))
     # masse jusqu'aux cuisses, mèches qui s'écartent du corps
-    curtain(m, 'p_c', c, rr - 0.1, range(-90, 91, 12), 1.2, lambda az: 20.0 - 4.0 * abs(az) / 90, 4.4,
+    curtain(m, 'p_c', c, rr - 0.1, range(-40, 41, 40), 1.2, lambda az: 16.0 - 5.0 * abs(az) / 40, 5.6,
             lambda i: mk(0.04 + 0.05 * (i % 2)), inward=8, flare=0.5, wave=18, rnd=rnd, vary=0.22, layer=0.55, tip=0.08, belly=1.2)
     for sx in (-1, 1):                                            # mèches devant les épaules
-        curtain(m, f'p_s{sx}', c, rr, [sx * 108, sx * 120], 1.0, 14.0, 3.4, lambda i: mk(0.1),
+        curtain(m, f'p_s{sx}', c, rr, [sx * 100], 1.0, 12.0, 4.4, lambda i: mk(0.1),
                 inward=-6, flare=0.3, wave=14, rnd=rnd, tip=0.08, belly=1.15)
     for j, (az, L, lean) in enumerate(((148, 4.6, -16), (162, 5.4, -6), (176, 4.8, 4), (190, 5.6, 8), (206, 4.4, 14))):
         crown_lock(m, f'p_f{j}', c, rr, az, 70, L, 3.6, mk(0.2), flat=0.45, turn=78, tip=0.08, segs=3, lean=lean,

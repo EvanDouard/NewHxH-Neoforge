@@ -29,13 +29,13 @@ def build_hair(m):
     b = BODY
     top = b.top
     m.bone('hair', [0, top, 0], 'head')
-    c, R = (0.0, top - 3.4, 0.4), 4.85
+    c, R = (0.0, top - 3.1, 0.4), 4.75
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=48, front_phi=40)
     rr = R + 0.18
-    for i, x_az in enumerate((-30, -18, -6, 6, 18, 30)):
-        crown_lock(m, f't_t{i}', c, rr, x_az, 136, 9.4, 3.6, mk(0.22), flat=0.28, turn=104, tip=0.35, segs=5)
+    for i, x_az in enumerate((-26, 0, 26)):
+        crown_lock(m, f't_t{i}', c, rr, x_az, 136, 8.4, 5.0, mk(0.22), flat=0.28, turn=104, tip=0.35, segs=5)
     for sx in (-1, 1):
-        for j, (az, phi, L) in enumerate(((sx * 58, 124, 8.4), (sx * 82, 108, 7.2), (sx * 104, 94, 6.0))):
+        for j, (az, phi, L) in enumerate(((sx * 62, 122, 7.0), (sx * 96, 100, 5.4))):
             crown_lock(m, f't_s{sx}{j}', c, rr - 0.04 * j, az, phi, L, 3.4, mk(0.12), flat=0.3, turn=100, tip=0.35, segs=4)
 
 

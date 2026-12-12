@@ -39,16 +39,18 @@ def build_hair(m):
     c, R = (0.0, top - 3.6, 0.4), 4.9
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=48, front_phi=42)
     rr = R + 0.25
-    for i, x_az in enumerate((-32, -19, -6, 7, 20, 33)):           # rejeté en arrière depuis le front
-        crown_lock(m, f'm_t{i}', c, rr + 0.1, x_az + rnd.uniform(-2, 2), 132, 11.0 + rnd.uniform(-0.5, 0.8),
-                   4.4, mk(0.2 + 0.03 * (2.5 - abs(i - 2.5))), flat=0.4, turn=96, tip=0.2, segs=5,
+    # volume supérieur : cinq mèches plus larges, de longueurs inégales, rejetées en arrière
+    for i, (x_az, ln) in enumerate(((-30, 10.0), (-15, 12.0), (0, 11.0), (15, 12.4), (30, 9.8))):
+        crown_lock(m, f'm_t{i}', c, rr + 0.1, x_az + rnd.uniform(-2, 2), 132, ln,
+                   5.6, mk(0.2 + 0.03 * (2.5 - abs(i - 2.5))), flat=0.4, turn=96, tip=0.2, segs=5,
                    twist=rnd.uniform(-6, 6), skew=rnd.uniform(-0.1, 0.1))
     for sx in (-1, 1):
-        for j, (az, phi, L) in enumerate(((sx * 60, 120, 9.6), (sx * 84, 104, 8.4), (sx * 108, 90, 7.4))):
-            crown_lock(m, f'm_s{sx}{j}', c, rr, az, phi, L, 4.0, mk(0.1), flat=0.4, turn=92, tip=0.2, segs=4,
+        # derrière les oreilles : deux mèches larges qui retombent, distinctes du dessus
+        for j, (az, phi, L) in enumerate(((sx * 66, 118, 9.0), (sx * 100, 92, 6.8))):
+            crown_lock(m, f'm_s{sx}{j}', c, rr, az, phi, L, 5.4, mk(0.1), flat=0.4, turn=92, tip=0.2, segs=4,
                        twist=rnd.uniform(-8, 8))
-    curtain(m, 'm_c', c, rr - 0.5, range(-100, 101, 14), 1.8, lambda az: 13.0 - 3.0 * abs(az) / 96, 4.6,
-            lambda i: mk(0.05 + 0.05 * (i % 2)), inward=22, flare=0.2, wave=12, rnd=rnd, tip=0.12, belly=1.2)
+    curtain(m, 'm_c', c, rr - 0.5, range(-72, 73, 24), 1.8, lambda az: 11.0 - 4.0 * abs(az) / 72 + 1.4 * math.sin(az * 0.11), 6.0,
+            lambda i: mk(0.05 + 0.05 * (i % 2)), inward=38, flare=0.0, wave=12, rnd=rnd, tip=0.12, belly=1.2)
 
 
 def face_paint(ctx, mode='calme'):
@@ -90,6 +92,8 @@ def build_body(m):
         m.cube('torso', [x0, y0 - 0.2, -d2 - 0.3], [3.0, y1 - y0 + 0.2, b.torso_d + 0.6], coat)
     m.cube('torso', [-b.torso_w / 2, y0 - 0.2, d2 - 0.2], [b.torso_w, y1 - y0 + 0.2, 0.6], coat)
     m.cube('torso', [-b.torso_w / 2 - 0.3, y1 - 1.2, -d2 - 0.5], [b.torso_w + 0.6, 1.8, b.torso_d + 1.0], coat)  # col
+    for sx in (-1, 1):                                            # revers plus clairs, fins
+        m.cube('torso', [sx * 1.6 - 0.7, y0 + 1.0, -d2 - 0.55], [1.4, y1 - y0 - 1.6, 0.3], cloth(COAT_L, seed=425))
     for name, sz in (('coat_f', -1), ('coat_b', 1)):
         m.bone(name, [0, y0, sz * d2], 'body', rotation=[-sz * 5, 0, 0])
         if sz < 0:
@@ -121,6 +125,8 @@ def build():
     ym = b.head_y + b.head[1] * (1 - 47 / 60)
     m.cube('head', [1.6, ym - 0.4, -hz - 2.6], [0.6, 0.6, 2.8], flat(PIPE, 0.9))
     m.cube('head', [1.3, ym - 0.4, -hz - 3.6], [1.4, 1.8, 1.4], flat(shade(PIPE, 1.15), 0.9))
+    m.cube('head', [-1.8, b.head_y + 2.0, -hz - 0.4], [3.6, 0.9, 0.55], flat(HAIR, 0.9))        # moustache (volume)
+    m.cube('head', [-1.2, b.head_y + 0.2, -hz - 0.45], [2.4, 1.5, 0.65], flat(HAIR, 0.9))      # bouc (volume séparé)
     build_hair(m)
     build_body(m)
     m.animations = humanoid_animations(arm_swing=14, leg_swing=20, breath=1.4)

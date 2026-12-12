@@ -33,12 +33,12 @@ def build_hair(m):
     top = b.top
     m.bone('hair', [0, top, 0], 'head')
     rnd = random.Random(167)
-    c, R = (0.0, top - 3.6, 0.3), 4.6
+    c, R = (0.0, top - 3.9, 0.3), 4.6
     scalp(m, c, R, lambda k: mk(k - 0.05)(0.5), skip_front=50, front_phi=50,
           rings=((8, 14, -0.12), (30, 12, -0.08), (52, 9, -0.04), (72, 5, 0.0)))
     rr = R + 0.15
     import math
-    for ring, (phi, n, L) in enumerate(((36, 12, 2.0), (58, 10, 2.4), (78, 7, 2.8), (90, 1, 3.0))):   # brosse drue
+    for ring, (phi, n, L) in enumerate(((36, 7, 2.2), (58, 6, 3.2), (78, 5, 3.6), (90, 1, 3.4))):   # brosse drue
         for i in range(n):
             az = i * 360 / n + ring * 15 + rnd.uniform(-6, 6)
             if phi < 50 and abs(((az + 180) % 360) - 180) > 130:
@@ -47,7 +47,7 @@ def build_hair(m):
             base = [c[0] + rr * math.cos(p) * math.sin(a), c[1] + rr * math.sin(p) - 0.3,
                     c[2] + rr * math.cos(p) * math.cos(a)]
             tilt = (90 - phi) * 0.9 + rnd.uniform(-6, 6)
-            lock(m, f'z_b{ring}{i}', base, L + rnd.uniform(-0.3, 0.4), 2.8, tilt * math.cos(a), -tilt * math.sin(a),
+            lock(m, f'z_b{ring}{i}', base, L + rnd.uniform(-0.6, 0.9), 3.8, tilt * math.cos(a), -tilt * math.sin(a),
                  mk(0.1 + 0.06 * ring), flat=0.7, curve=(8 * math.cos(a), -8 * math.sin(a)), segs=2, root=1.15,
                  tip=0.1, taper_pow=0.6, ry=rnd.uniform(-25, 25))
 

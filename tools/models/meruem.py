@@ -24,12 +24,12 @@ SHELL = rgb('#4f6e60')        # carapace de la tête
 SHELL_L = rgb('#729383')
 SHELL_D = rgb('#2c4238')
 EYE = rgb('#7a3c9a')
-CAPE = rgb('#2e2347')
-CAPE_L = rgb('#45386a')
+CAPE = rgb('#34303f')
+CAPE_L = rgb('#4a4658')
 CAPE_IN = rgb('#5a2a3a')
 
-BODY = Body(head=(7.4, 8.4, 7.4), head_y=24.2, hip_y=13.2, knee_y=6.6, shoulder_y=22.6, arm_x=5.6, leg_x=2.0,
-            torso_w=8.6, torso_d=4.2)
+BODY = Body(head=(6.6, 8.8, 7.0), head_y=24.2, hip_y=13.2, knee_y=6.6, shoulder_y=22.6, arm_x=5.4, leg_x=2.0,
+            torso_w=8.2, torso_d=4.2)
 FACE_D = 7
 
 
@@ -91,15 +91,15 @@ def build_head(m):
     for sx in (-1, 1):
         bn = f'm_lobe{sx}'
         x0, y0, z0 = sx * 1.75, top - 0.6, -1.0
-        m.bone(bn, [x0, y0, z0], 'hair', rotation=[6, sx * 10, sx * 3])
-        n = 14
+        m.bone(bn, [x0, y0, z0], 'hair', rotation=[8, sx * 18, sx * 8])    # divergent vers l'extérieur
+        n = 11
         for i in range(n):
             t = i / (n - 1)
-            w = 3.3 * (1.0 - 0.55 * t ** 1.3)
-            h = 3.4 * (1.0 - 0.5 * t ** 1.2)
+            w = 3.0 * (1.0 - 0.72 * t ** 1.1)       # effilés, pas des poutres
+            h = 3.2 * (1.0 - 0.68 * t ** 1.1)
             L = 1.15
             z = z0 + i * (L - 0.1)
-            y = y0 - h / 2 + 0.16 * i * t
+            y = y0 - h / 2 + 0.26 * i * t * t        # la courbure se relève vers la pointe
             k = 1.06 - 0.12 * t
             m.cube(bn, [x0 - w / 2, y, z], [w, h, L], cloth(shade(SHELL, k), SHELL_L, SHELL_D, seed=140 + i))
             s2 = min(w, h) * 0.45                                 # arêtes adoucies
@@ -107,7 +107,7 @@ def build_head(m):
                 m.cube(bn, [x0 + ex * w / 2 - s2 / 2, y + h - s2 / 2, z], [s2, s2, L],
                        cloth(shade(SHELL_L, k), seed=150 + i), pivot=[x0 + ex * w / 2, y + h, z + L / 2],
                        rotation=[0, 0, 45])
-        m.cube(bn, [x0 - 0.45, y0 + 0.16 * (n - 1) - 0.4, z0 + n * 1.05], [0.9, 0.9, 1.0], cloth(SHELL_D, seed=160))
+        m.cube(bn, [x0 - 0.35, y0 + 0.26 * (n - 1) - 0.4, z0 + n * 1.05], [0.7, 0.7, 0.9], cloth(SHELL_D, seed=160))
     # antennes : longues, fines, elles pendent des oreilles le long des joues jusqu'aux épaules
     for sx in (-1, 1):
         lock(m, f'm_ant{sx}', [sx * (hx + 0.35), b.head_y + 3.6, 0.2], 7.4, 1.3, 176, -sx * 6, mk(0.25), flat=0.9,
@@ -164,15 +164,15 @@ def build_body(m):
     m.cube('torso', [-b.torso_w / 2, y0 + 3.8, -d2], [b.torso_w, y1 - y0 - 3.8, b.torso_d], torso_paint)
     for sx in (-1, 1):                                              # pectoraux en léger relief
         m.cube('torso', [sx * 1.95 - 1.75, y1 - 4.4, -d2 - 0.3], [3.5, 2.6, 0.35], skin_paint(20, 1.03))
-        m.cube('torso', [sx * (b.torso_w / 2 + 0.2) - 1.6, y1 - 1.6, -2.1], [3.2, 2.0, 4.2], pig_paint(21),
-               pivot=[sx * b.torso_w / 2, y1 - 0.6, 0], rotation=[0, 0, -sx * 18])                # épaules pigmentées
+        m.cube('torso', [sx * (b.torso_w / 2 + 0.2) - 1.6, y1 - 1.6, -2.1], [2.6, 1.8, 3.8], pig_paint(21),
+               pivot=[sx * b.torso_w / 2, y1 - 0.6, 0], rotation=[0, 0, -sx * 24])                # épaules pigmentées
     m.cube('torso', [-1.5, y1 - 0.2, -1.4], [3.0, 1.0, 2.8], skin_paint(22, 0.95))                 # cou
     # cape royale attachée aux épaules (fermoirs dorés), qui tombe jusqu'aux mollets en deux pans
     for half, hx in (('r', -1), ('l', 1)):
         bn = f'cape_{half}'
         m.bone(bn, [hx * 0.1, y1, d2 + 0.3], 'torso', rotation=[7, hx * 4, hx * 2])
         x0 = -b.torso_w / 2 - 0.9 if hx < 0 else 0.0
-        L = y1 - 4.0
+        L = 9.0           # cape courte (haut du dos) : plus de grande zone violette
         m.cube(bn, [x0, y1 - L, d2 + 0.3], [b.torso_w / 2 + 0.9, L, 0.5], cloth(CAPE, CAPE_L, shade(CAPE, 0.7), folds=3, seed=134 + (hx > 0)))
         m.cube(bn, [x0 + 0.1, y1 - L + 0.1, d2 + 0.25], [b.torso_w / 2 + 0.7, L - 0.2, 0.06], flat(CAPE_IN, 0.9))
     for sx in (-1, 1):
@@ -198,12 +198,12 @@ def build_body(m):
             m.cube(f'{side}_shin', [cx - 1.3 + k * 0.7, 0.0, -2.9], [0.55, 0.8, 0.6], flat(PIG_D, 0.85))
     # queue de scorpion : part du bas du dos, descend, puis remonte en s'affinant, dard recourbé au bout
     parent, py, pz = 'body', b.hip_y + 0.4, 1.9
-    pitches = [22, -4, -12, -14, -16, -16, -14, -12, -10]
+    pitches = [26, 2, -8, -13, -17, -19, -18, -15, -12]
     for i, rx in enumerate(pitches):
         bn = f'tail_{i}'
         m.bone(bn, [0, py, pz], parent, rotation=[rx, 0, 0])
-        w = 2.5 * (1 - 0.07 * i)
-        L = 2.2
+        w = 2.5 * (1 - 0.09 * i) * (1.0 + 0.06 * ((i * 5) % 3 - 1))
+        L = 2.0 + 0.3 * ((i * 7) % 3) / 2
         m.cube(bn, [-w / 2, py - w / 2, pz], [w, w, L], pig_paint(170 + i) if i % 2 else cloth(SHELL, SHELL_L, SHELL_D, seed=170 + i))
         m.cube(bn, [-w / 2 - 0.12, py - w / 2 - 0.12, pz + L - 0.4], [w + 0.24, w + 0.24, 0.4], flat(PIG_D, 0.85))
         parent, pz = bn, pz + L - 0.1
