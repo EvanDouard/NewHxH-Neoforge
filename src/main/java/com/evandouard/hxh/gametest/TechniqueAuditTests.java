@@ -205,6 +205,7 @@ public final class TechniqueAuditTests {
         switch (id) {
             case "kurapika_judgment_chain" -> {
                 target.setHealth(target.getMaxHealth() * 0.1f);
+                HunterStats.get(target).setKit("chrollo"); // le Jugement ne prend que sur la Brigade fantôme
                 d.setKitValue(com.evandouard.hxh.hatsu.Technique.FLAG_PREFIX + "kurapika_chain_jail", 1f); // Chain Jail en cours
             }
             case "kurapika_steal_chain" -> caster.addEffect(new net.minecraft.world.effect.MobEffectInstance(
