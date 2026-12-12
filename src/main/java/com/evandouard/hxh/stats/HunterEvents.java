@@ -183,6 +183,11 @@ public final class HunterEvents {
                     HunterStats.applyAttributes(living);
                 }
             }
+            // Les mobs à Nen (Meruem, Kite…) renvoient leurs données complètes toutes les 5 s : un joueur qui les a vus
+            // apparaître avant la synchro initiale (ou qui l'a ratée) ne restait sinon jamais au courant de leur aura
+            if (living.tickCount % 100 == 7 && HunterStats.get(living).nenUnlocked()) {
+                HxHNetwork.sendToTrackingAndSelf(living, new com.evandouard.hxh.network.SyncHunterPayload(living.getId(), HunterStats.get(living).writeAll()));
+            }
             NenModes.tick(living);
             NenHealing.tick(living);
             NenAwakening.tickMeditation(living);

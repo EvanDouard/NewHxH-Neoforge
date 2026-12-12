@@ -819,3 +819,10 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] À deux joueurs : l'un enchaîné / sous aiguille / sous Terpsichora, l'autre voit la barre au-dessus de lui.
 - [ ] Avec Gyo 30 : le nom « Contrôlé … » s'affiche (les deux formats).
 - [ ] Marionnette de Kite : elle attaque Gon quand tu le frappes ou qu'il te vise.
+
+## Aura des entités à Nen (12 déc.)
+- Règle : ceux qui possèdent le Nen voient l'aura des autres sans activer le Gyo ; sans Nen, on ne la voit pas.
+- Les mobs à Nen (Meruem, Kite, tous les personnages) renvoient leurs données complètes toutes les 5 s aux joueurs proches, pour que leur aura s'affiche même si la synchro initiale a été ratée.
+- [ ] Avec le Nen débloqué : Meruem, Kite, etc. ont une aura autour d'eux, sans Gyo (capture CI `99zzzzAu`).
+- [ ] Sans le Nen : aucune aura visible sur les autres (ni joueurs ni mobs).
+- [ ] Zetsu masque toujours l'aura ; l'In reste visible seulement avec le Gyo 25.

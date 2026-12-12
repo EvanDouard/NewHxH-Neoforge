@@ -158,6 +158,9 @@ public final class AuraClient {
         if (e.isInvisible() || !e.hasData(ModAttachments.HUNTER)) return null;
         HunterData d = e.getData(ModAttachments.HUNTER);
         if (!d.nenUnlocked() || d.mode() == NenMode.ZETSU) return null;
+        // Seuls ceux qui possèdent le Nen perçoivent l'aura des autres (sans avoir à activer le Gyo) ; sans Nen, on ne la voit pas
+        var viewer = Minecraft.getInstance().player;
+        if (viewer != null && e != viewer && !viewer.getData(ModAttachments.HUNTER).nenUnlocked()) return null;
         float chargeAge = NenFxClient.chargeAge(e);
         float retreat = 1f; // Jajanken en charge : l'aura du corps se retire peu à peu, aspirée vers le poing
         if (chargeAge >= 0f) {

@@ -1032,5 +1032,8 @@ shot 99zzzzKz9_kick_retour_9
 camera back
 wait 5
 shot 99zzzzKw_kick_cratere_3e
+cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
+wait 60
+shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen
 wait 10
 quit
