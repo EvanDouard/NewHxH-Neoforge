@@ -856,3 +856,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Guide de revue v3 — 2e passe (12 déc.)
 - **Shaiapouf** : ailes à contour ondulé, paire basse plus écartée de la paire haute, 5 nervures. **Phinks, Silva, Tsezguerra** : épaules/torse élargis (Tsezguerra : tête réduite). **Clown de Crazy Slots** : collerette plus ample. **Dragon de Zeno** : museau plus fin, moustaches plus longues. **Fourmi-Chimère** : buste redressé. **Kiriko** : torse allongé, serres plus longues.
 - À regarder en jeu (pas de capture automatique pour les invocations/bêtes). Toujours non faits : Doctor Blythe (queue), Kannon (lèvres), Foxbear, mini-clowns des armes #3/#5/#6/#9/#10, carabine #4, Gon adulte (colonne), Kalluto, Ging, Hisoka (taille/épaules), Meruem (cou).
+
+## Guide de revue v3 — 3e passe (13 déc.)
+- **Armes** : mini-visage de clown sur la garde de l'épée, la poignée de l'arc, la tête de frappe du marteau et près du viseur du bazooka. **Doctor Blythe** : cordon prolongé en zigzag. **Foxbear** : panache blanc plus volumineux. **Hisoka** : épaules un peu plus larges. **Uvogin** : torse plus large.
+- Toujours non faits : carabine #4, Kannon (lèvres/lobes), Gon adulte (colonne), Kalluto, Ging, Meruem (cou), Hisoka (taille), visages volume 6 (mâchoires/sourcils), Youpi (plaques).

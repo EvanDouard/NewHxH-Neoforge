@@ -23,7 +23,7 @@ PANTS = rgb('#6a4a2e')
 LEATHER = rgb('#3e2a1c')
 
 BODY = Body(head=(8.2, 8.4, 8.0), head_y=27.8, hip_y=14.6, knee_y=7.2, shoulder_y=26.2, arm_x=8.0, leg_x=2.6,
-            torso_w=12.8, torso_d=6.6)
+            torso_w=13.6, torso_d=7.0)
 FACE_D = 7
 
 

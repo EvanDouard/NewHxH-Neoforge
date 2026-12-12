@@ -374,6 +374,7 @@ def sword():
         m.cube('weapon', [sx * 9.0 - 1.4 if sx > 0 else -10.4, -1.0, -1.8], [2.8, 4.4, 3.6], mat(BRASS, 0.9))
     m.cube('weapon', [-1.8, 2.4, -1.8], [3.6, 2.4, 3.6], mat(RED, 1.1))
     m.cube('weapon', [-2.8, 2.4, -0.7], [5.6, 2.0, 1.4], mat(PINK, 1.0))
+    m.cube('weapon', [-1.9, 2.8, -3.2], [3.8, 3.8, 2.4], clown_face, density=10)          # mini-clown sur la garde
     m.cube('weapon', [-2.4, 4.8, -0.9], [4.8, 38, 1.8], blade_edge('#e9eef4', '#ffffff', '#9aa4b0'), density=8)
     m.cube('weapon', [-0.5, 5.0, -1.2], [1.0, 36, 2.4], steel('#aab4c0'))
     tip = [(-2.4, 42.8), (2.4, 42.8)]
@@ -400,6 +401,7 @@ def bow():
         m.cube('weapon', [-1.2, y - 1.0 if sy > 0 else y - 1.8, z - 1.2], [2.4, 2.8, 2.4], mat(BRASS, 1.0))
         m.cube('weapon', [-0.5, y if sy > 0 else y - 2.2, z - 3.6], [1.0, 1.0, 1.4], mat(PINK, 1.0))
     m.cube('weapon', [-1.6, -4.5, -1.8], [3.2, 9, 3.6], leather('#2a1c3a', '#e8c8a0'))
+    m.cube('weapon', [-1.9, -1.9, -3.8], [3.8, 3.8, 2.2], clown_face, density=10)        # mini-clown sur la poignée
     m.cube('weapon', [-1.8, 4.6, -1.0], [3.6, 1.0, 2.4], mat(BRASS, 1.0))
     m.cube('weapon', [-1.8, -5.6, -1.0], [3.6, 1.0, 2.4], mat(BRASS, 1.0))
     # corde : deux moitiés qui se rejoignent au milieu, et forment un V quand on la bande
@@ -528,6 +530,7 @@ def hammer():
     m.cube('head', [-4.6, 29.4, -11.4], [9.2, 9.2, 3.0], steel('#aab4c0', seed=4))               # frappe avant
     m.cube('head', [-4.6, 29.4, 8.4], [9.2, 9.2, 3.0], steel('#aab4c0', seed=5))
     m.cube('head', [-4.3, 33.2, -4.0], [8.6, 1.6, 8.0], mat(PINK, 1.0))
+    m.cube('head', [-2.4, 31.4, -12.8], [4.8, 4.8, 1.6], clown_face, density=10)        # petit visage de clown sur la tête de frappe
     for sz in (-1, 1):
         for sy in (0, 1):
             m.cube('head', [-1.4, 31.2 + sy * 5.0, sz * 12.2 - 0.6], [2.8, 2.8, 1.2], steel(STEEL))
@@ -563,6 +566,7 @@ def bazooka():
     m.cube('weapon', [-2.4, 3.0, 9.0], [4.8, 3.0, 6.0], mat(PINK, 1.0))                              # bande rose + 10
     m.cube('weapon', [-4.5, 3.0, -6.0], [9.0, 3.0, 3.0], mat(BRASS, 1.0))
     m.cube('weapon', [-1.0, 8.0, 1.0], [2.0, 2.0, 2.0], mat(RED, 1.0))
+    m.cube('weapon', [-2.0, 8.8, -17.6], [4.0, 4.0, 2.2], clown_face, density=10)         # tête de clown articulée près du viseur
     m.cube('weapon', [-0.6, -1.2, -17.4], [1.2, 1.2, 1.2], steel(BRASS))
     m.cube('weapon', [-0.6, -1.2, 14.4], [1.2, 1.2, 1.2], steel(BRASS))
     std_anims(m, {'loop': False, 'animation_length': 1.3, 'bones': {

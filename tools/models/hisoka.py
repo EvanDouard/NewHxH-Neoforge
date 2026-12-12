@@ -38,7 +38,7 @@ HEAD_Y = 22.6
 HIP_Y = 12.4
 KNEE_Y = 6.3
 SHOULDER_Y = 21.0
-ARM_X = 4.9
+ARM_X = 5.2
 TORSO_W, TORSO_D = 7.2, 3.8
 
 

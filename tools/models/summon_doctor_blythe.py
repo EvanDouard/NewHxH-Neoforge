@@ -96,7 +96,8 @@ def build():
         else:
             m.cube(b, [sx * 5.5 - 0.4, hy, -0.4], [0.8, 3, 0.8], flat(rgb('#3a3a44'), 0.9))
             m.cube(b, [sx * 5.5 - 0.15, hy - 4, -1.0], [0.3, 4, 2.0], flat(STEEL, 1.0))
-    m.cube('body', [-1, 0, 2], [2, 5, 2], flat(rgb('#c06a8a'), 0.9))             # départ du cordon
+    for k in range(5):                                                           # cordon prolongé vers le bas, en zigzag
+        m.cube('body', [-1 + 0.6 * (k % 2), -1.5 * k - 0.0, 2 - 0.3 * k], [2 - 0.2 * k, 5, 2 - 0.2 * k], flat(rgb('#c06a8a'), 0.9))
 
     sew = {}
     for i, (name, sx, *_rest) in enumerate(arms):

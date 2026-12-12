@@ -83,8 +83,8 @@ def build():
     m.bone('tail', [0, 22, 16], 'body', rotation=[42, 0, 0])
     m.cube('tail', [-3.5, 18.5, 15], [7, 7, 7], coat2)
     m.cube('tail', [-4.5, 18, 21], [9, 8, 8], coat)
-    m.cube('tail', [-3.5, 18.5, 28.5], [7, 7, 5], fur(CREAM, noise=5))
-    m.cube('tail', [-2, 19.5, 33], [4, 5, 2.5], fur(CREAM, noise=5))
+    m.cube('tail', [-5.0, 17.5, 28.0], [10, 9, 6.5], fur(CREAM, noise=5))   # panache blanc plus volumineux
+    m.cube('tail', [-3.2, 18.8, 34], [6.4, 6.5, 3.5], fur(CREAM, noise=5))
 
     m.animations = quad_animations(swing=22, walk_len=1.1, attack='swipe', tail_wag=8)
     return m
