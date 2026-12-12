@@ -206,7 +206,7 @@ def build_outfit(m):
     y0, y1 = HIP_Y + 0.2, SHOULDER_Y + 0.6
     d2 = TORSO_D / 2
     # haut près du corps, taille fine, épaules un peu plus larges
-    m.cube('torso', [-TORSO_W / 2 + 0.5, y0, -d2], [TORSO_W - 1.0, 4.2, TORSO_D], cloth(TOP, seed=114))
+    m.cube('torso', [-TORSO_W / 2 + 1.0, y0, -d2 + 0.2], [TORSO_W - 2.0, 4.2, TORSO_D - 0.4], cloth(TOP, seed=114))   # taille plus fine
     m.cube('torso', [-TORSO_W / 2, y0 + 4.0, -d2 - 0.1], [TORSO_W, y1 - y0 - 4.0, TORSO_D + 0.2], top)
     # col large en V échancré, bordé de rose
     m.cube('torso', [-1.3, y1 - 0.4, -1.2], [2.6, 0.7, 2.4], skin_mat(shade(SKIN, 0.93)))
@@ -215,7 +215,7 @@ def build_outfit(m):
                pivot=[sx * 1.1, y1, -d2], rotation=[0, 0, -sx * 22])
     m.cube('torso', [-0.9, y1 - 3.0, -d2 - 0.12], [1.8, 2.6, 0.1], skin_mat(SKIN))
     # écharpe-ceinture magenta nouée sur le côté, pans qui retombent
-    m.cube('torso', [-TORSO_W / 2 + 0.3, y0 - 0.2, -d2 - 0.25], [TORSO_W - 0.6, 1.5, TORSO_D + 0.5], sash)
+    m.cube('torso', [-TORSO_W / 2 + 0.9, y0 - 0.2, -d2 - 0.15], [TORSO_W - 1.8, 1.5, TORSO_D + 0.3], sash)
     m.cube('torso', [TORSO_W / 2 - 1.6, y0 - 0.5, -d2 - 0.5], [1.3, 1.9, 0.5], sash)
     for k, (dx, L, rz) in enumerate(((0.0, 4.6, 8), (0.6, 3.6, 18))):
         m.cube('body', [TORSO_W / 2 - 1.4 + dx, y0 - L, -d2 - 0.48], [0.6, L, 0.22], sash,

@@ -88,11 +88,11 @@ def build_glasses(m):
     fr = flat(FRAME, 0.9)
     for sx in (-1, 1):
         cx = sx * 1.75
-        m.cube('head', [cx - 1.1, yl - 1.0, -hz - 0.36], [2.2, 2.0, 0.1], flat(LENS, 0.95))
-        m.cube('head', [cx - 1.2, yl + 0.95, -hz - 0.42], [2.4, 0.18, 0.1], fr)
-        m.cube('head', [cx - 1.2, yl - 1.15, -hz - 0.42], [2.4, 0.18, 0.1], fr)
-        m.cube('head', [cx - 1.3, yl - 1.0, -hz - 0.42], [0.18, 2.0, 0.1], fr)
-        m.cube('head', [cx + 1.12, yl - 1.0, -hz - 0.42], [0.18, 2.0, 0.1], fr)
+        m.cube('head', [cx - 0.95, yl - 0.85, -hz - 0.36], [1.9, 1.7, 0.1], flat(LENS, 0.95))
+        m.cube('head', [cx - 1.05, yl + 0.8, -hz - 0.42], [2.1, 0.18, 0.1], fr)
+        m.cube('head', [cx - 1.05, yl - 1.0, -hz - 0.42], [2.1, 0.18, 0.1], fr)
+        m.cube('head', [cx - 1.15, yl - 0.85, -hz - 0.42], [0.18, 1.7, 0.1], fr)
+        m.cube('head', [cx + 0.97, yl - 0.85, -hz - 0.42], [0.18, 1.7, 0.1], fr)
         m.cube('head', [sx * (hx + 0.05) - 0.06, yl, -hz - 0.2], [0.12, 0.2, hz + 0.4], fr)
     m.cube('head', [-0.6, yl + 0.2, -hz - 0.42], [1.2, 0.18, 0.1], fr)
 

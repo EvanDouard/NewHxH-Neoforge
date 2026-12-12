@@ -868,3 +868,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Guide de revue v3 — 5e passe (13 déc.)
 - **Carabine #4** : canon plus long et fin, frein de bouche plus marqué, fût affiné. **Kannon** : lèvres sculptées, lobes plus étirés. **Phinks, Uvogin, Razor** : mâchoire plus ferme et arcade marquée (volumes ajoutés sur la tête). **Youpi** : pectoraux inclinés (moins « plaque »).
 - Toujours non faits : Gon adulte (colonne), Hisoka (taille), reste des visages du volume 6 (Wing lunettes, Senritsu yeux, Satotz, Tonpa, Zushi), Youpi (armure des jambes/bras).
+
+## Guide de revue v3 — 6e passe
+- **Hisoka** : taille et ceinture plus fines. **Wing** : lunettes plus petites.
