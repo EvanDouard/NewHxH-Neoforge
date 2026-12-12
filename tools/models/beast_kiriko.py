@@ -52,8 +52,8 @@ def build():
     m.bone('body', [0, 20, 0], 'root', rotation=[-6, 0, 0])
     plum = feathers(GREEN, seed=1, rows=3, dark=GREEN_D)
     headmat = material(GREEN, top=1.1, bottom=0.85, edge=0.8, noise=6, grad=0.15)
-    m.cube('body', [-5, 18, -3.5], [10, 13, 7], layered(plum, only(('north',), feathers(BELLY, seed=2, rows=3, dark='#9a986e'))))
-    m.cube('body', [-6, 27, -3.8], [12, 4.5, 7.6], plum)                                   # épaules
+    m.cube('body', [-5, 16, -3.5], [10, 15, 7], layered(plum, only(('north',), feathers(BELLY, seed=2, rows=3, dark='#9a986e'))))
+    m.cube('body', [-6, 27, -4.4], [12, 4.5, 7.6], plum)                                   # épaules
     m.cube('body', [-4, 15.5, -3], [8, 3.5, 6], plum)                                      # bassin
     m.cube('body', [-2, 31, -2], [4, 3, 4], feathers(GREEN_D, seed=3, rows=2))            # cou
 
@@ -78,7 +78,7 @@ def build():
         m.cube(name, [x - 0.6 * sx - 0.4, 9, -0.2], [0.8, 14, 6.5], feathers(GREEN_D, seed=8, rows=5, dark='#262e1e'))
         m.cube(name, [x - 1.2, 13.5, -1.2], [2.4, 5, 2.4], plum)
         for f, dz in enumerate((-1.0, 0.0, 1.0)):
-            m.cube(name, [x - 0.4 + dz * 0.5, 10.5, -1.0 + dz * 0.4], [0.8, 3.4, 0.8], flat(SKIN, 0.85))
+            m.cube(name, [x - 0.4 + dz * 0.5, 10.5, -1.0 + dz * 0.4], [0.8, 5.0, 0.8], flat(SKIN, 0.85))
             m.cube(name, [x - 0.35 + dz * 0.5, 9.6, -1.2 + dz * 0.4], [0.7, 1.0, 0.7], flat(CLAW, 0.85))
 
     m.bone('tail', [0, 17, 3], 'body', rotation=[30, 0, 0])

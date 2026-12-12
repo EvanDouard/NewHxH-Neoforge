@@ -23,8 +23,8 @@ TUNIC = rgb('#1e2a44')
 TUNIC_L = rgb('#30406a')
 BELT = rgb('#7a7a86')
 
-BODY = Body(head=(8.2, 8.6, 8.0), head_y=25.2, hip_y=13.6, knee_y=6.8, shoulder_y=23.6, arm_x=6.7, leg_x=2.4,
-            torso_w=10.4, torso_d=5.3)
+BODY = Body(head=(8.2, 8.6, 8.0), head_y=25.2, hip_y=13.6, knee_y=6.8, shoulder_y=23.6, arm_x=7.3, leg_x=2.4,
+            torso_w=11.6, torso_d=5.8)
 FACE_D = 7
 
 

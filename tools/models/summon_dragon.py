@@ -31,7 +31,7 @@ def build():
     # tête
     m.bone('head', [0, 6, 0], 'root')
     m.cube('head', [-3.5, 3, -6], [7, 6, 8], gold(1.0))                       # crâne
-    m.cube('head', [-2.6, 4.6, -12], [5.2, 3.2, 6.5], gold(1.05))             # museau
+    m.cube('head', [-2.0, 4.8, -12], [4.0, 3.0, 6.5], gold(1.05))             # museau plus fin
     m.cube('head', [-2.0, 7.6, -11.5], [4.0, 0.8, 5], gold(1.15))             # arête du museau
     for sx in (-1, 1):
         m.cube('head', [sx * 1.6 - 0.5, 6.8, -12.3], [1.0, 1.0, 0.6], flat(GOLD_D, 0.9))     # naseaux
@@ -42,7 +42,7 @@ def build():
         m.cube('head', [sx * 2.2 - 0.7, 9, -3.2], [1.4, 9, 1.4], flat(GOLD_L, 0.9), pivot=[sx * 2.2, 9, -2.5],
                rotation=[62, 0, -sx * 22])
         # longues moustaches qui flottent vers l'arrière depuis le museau
-        m.cube('head', [sx * 2.7 - 0.3, 5.0, -11.6], [0.6, 0.6, 13], flat(GOLD_L, 0.95), pivot=[sx * 2.7, 5.3, -11.3],
+        m.cube('head', [sx * 2.7 - 0.3, 5.0, -11.6], [0.6, 0.6, 18], flat(GOLD_L, 0.95), pivot=[sx * 2.7, 5.3, -11.3],
                rotation=[12, sx * 28, 0])
     # crinière en pointes derrière la tête
     for i, (x, y, rz) in enumerate(((-3, 8, 40), (-1.5, 9, 15), (0, 9.4, 0), (1.5, 9, -15), (3, 8, -40), (-3.6, 5, 70), (3.6, 5, -70))):

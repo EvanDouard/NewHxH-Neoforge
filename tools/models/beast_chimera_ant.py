@@ -63,7 +63,7 @@ def leg(m, name, x, z, sx, spread, length=(9, 12), parent='body'):
 def build():
     m = Model('beast_chimera_ant', density=4, tex_width=512)
     m.bone('root', [0, 0, 0])
-    m.bone('body', [0, 11, 0], 'root')
+    m.bone('body', [0, 11, 0], 'root', rotation=[-8, 0, 0])   # buste plus redressé
     # thorax étroit
     m.cube('body', [-3.5, 8, -9], [7, 6.5, 11], shell(1.0, 1, bands=3))
     m.cube('body', [-2.5, 14, -8], [5, 2, 7], shell(1.1, 2))

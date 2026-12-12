@@ -21,8 +21,8 @@ TRACK = rgb('#22305a')
 TRACK_L = rgb('#344478')
 STRIPE = rgb('#eceae4')
 
-BODY = Body(head=(7.8, 8.4, 7.6), head_y=21.6, hip_y=11.8, knee_y=6.0, shoulder_y=20.0, arm_x=4.8, leg_x=1.85,
-            torso_w=7.0, torso_d=3.8)
+BODY = Body(head=(7.8, 8.4, 7.6), head_y=21.6, hip_y=11.8, knee_y=6.0, shoulder_y=20.0, arm_x=5.2, leg_x=1.85,
+            torso_w=7.8, torso_d=3.8)
 FACE_D = 7
 
 

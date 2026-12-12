@@ -231,7 +231,7 @@ def build(show_wheel=True):
     m.cube('torso', [-3.4, 8.0, 2.8], [6.8, 5.0, 1.2], mat(BLUE, 0.9))                       # nœud/dos
     for i in range(12):                                                                       # collerette à volants
         c = WHITE if i % 2 else PINK
-        m.cube('torso', [-1.7, 13.4, -5.0], [3.4, 1.8, 2.4], mat(c, 1.0), pivot=[0, 14.3, 0], rotation=[0, i * 30, 0])
+        m.cube('torso', [-2.3, 13.2, -6.2], [4.6, 2.4, 3.2], mat(c, 1.0), pivot=[0, 14.3, 0], rotation=[0, i * 30, 0])   # collerette plus ample
     # tête : crâne, mâchoire, nez, cheveux, chapeau
     m.bone('head', [0, 15, 0], 'torso')
     m.cube('head', [-6.0, 18.4, -5.5], [12, 9.3, 11], head_paint, density=9)

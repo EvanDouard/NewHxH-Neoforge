@@ -852,3 +852,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - **Bêtes** : Mike nettement plus massif (poitrail, épaules, cou, mâchoire, pattes avant écartées). Non faits : Fourmi-Chimère, Kiriko, Foxbear.
 - **Personnages** : Hisoka (pointes de chaussures soudées au soulier ; taille/épaules non retouchées), Franklin (mâchoire plus carrée, oreilles/lobes plus grands, brosse plus plate), Illumi (dessus moins épais), Gotoh et Chrollo (bord des cheveux peints adouci), Hanzo (ombrage du crâne). Non faits : Gon adulte (colonne capillaire), Kalluto, Ging, Meruem (cou), Zeno/Silva (mèches).
 - Captures : `99zzzu*` (6 personnages). Les armes et invocations n'ont pas de capture automatique : à regarder dans la galerie (workflow manuel) ou en jeu.
+
+## Guide de revue v3 — 2e passe (12 déc.)
+- **Shaiapouf** : ailes à contour ondulé, paire basse plus écartée de la paire haute, 5 nervures. **Phinks, Silva, Tsezguerra** : épaules/torse élargis (Tsezguerra : tête réduite). **Clown de Crazy Slots** : collerette plus ample. **Dragon de Zeno** : museau plus fin, moustaches plus longues. **Fourmi-Chimère** : buste redressé. **Kiriko** : torse allongé, serres plus longues.
+- À regarder en jeu (pas de capture automatique pour les invocations/bêtes). Toujours non faits : Doctor Blythe (queue), Kannon (lèvres), Foxbear, mini-clowns des armes #3/#5/#6/#9/#10, carabine #4, Gon adulte (colonne), Kalluto, Ging, Hisoka (taille/épaules), Meruem (cou).

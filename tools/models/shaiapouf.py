@@ -157,14 +157,14 @@ def build_wings(m):
     vein = flat(shade(WING, 0.45), 0.9)
     for sx in (-1, 1):
         m.cube('torso', [sx * 0.6 - 0.35, y - 4.0, b.torso_d / 2 - 0.1], [0.7, 4.6, 1.2], flat(shade(WING, 0.6), 0.9))
-        for k, (w, h, rz, dy, up) in enumerate(((13.5, 12.0, -24, 0.6, 0.66), (9.0, 8.0, 26, -4.8, 0.32))):
+        for k, (w, h, rz, dy, up) in enumerate(((13.5, 12.0, -24, 0.6, 0.66), (9.0, 8.0, 38, -6.4, 0.32))):
             name = f'wing{sx}{k}'
             m.bone(name, [sx * 0.8, y + dy, z0], 'torso', rotation=[4, -sx * 14, -sx * rz])
             n = 9
             for i in range(n):                      # bandes du bas (attache) vers le haut de l'aile
                 t = (i + 0.5) / n
                 prof = math.sin(math.pi * (0.12 + 0.82 * t)) ** 0.7       # aile arrondie, plus large au milieu
-                ww = w * (0.35 + 0.65 * prof)
+                ww = w * (0.35 + 0.65 * prof) * (1.0 + 0.09 * math.sin(i * 2.4 + k * 1.7))   # contour ondulé
                 hy = y + dy - h * (1 - up) + i * h / n
                 x0 = sx * 0.8 + (0 if sx > 0 else -ww)
                 col = tuple(int(WING[c] + (WING_L[c] - WING[c]) * (0.15 + 0.75 * t)) for c in range(3))
@@ -174,8 +174,8 @@ def build_wings(m):
                 if i in (n // 2, n // 2 + 1):                                      # ocelle orange
                     m.cube(name, [x0 + ww * (0.55 if sx > 0 else 0.25), hy, z0 - 0.08], [ww * 0.2, h / n + 0.05, 0.12],
                            flat(WING_SPOT, 0.9))
-            for j, ang in enumerate((-35, 0, 30)):                                 # nervures
-                L = w * (0.85 if j == 1 else 0.7)
+            for j, ang in enumerate((-48, -24, 0, 24, 46)):                                 # nervures
+                L = w * (0.85 if j == 2 else 0.68)
                 m.cube(name, [sx * 0.8 + (0 if sx > 0 else -L), y + dy - 0.1, z0 - 0.08], [L, 0.2, 0.36], vein,
                        pivot=[sx * 0.8, y + dy, z0], rotation=[0, 0, sx * ang])
 
