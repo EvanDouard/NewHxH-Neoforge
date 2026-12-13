@@ -871,3 +871,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Guide de revue v3 — 6e passe
 - **Hisoka** : taille et ceinture plus fines. **Wing** : lunettes plus petites.
+
+## Guide de revue v3 — 7e passe
+- **Senritsu** : yeux plus ronds (coins coupés, moins carrés). **Satotz** : tête plus étroite et plus haute (visage plus fin).

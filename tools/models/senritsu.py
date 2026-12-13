@@ -62,7 +62,7 @@ def face_paint(ctx, mode='calme'):
             f.rect(x0 + 7, 28, x0 + 12, 31, (14, 10, 8))
             f.rect(x0, 26, x0 + 20, 28, LINE)
         else:
-            f.rect(x0, 21, x0 + 20, 37, (248, 246, 242))         # grands yeux ronds saillants
+            f.poly((x0 + 4, 21, x0 + 16, 21, x0 + 20, 25, x0 + 20, 33, x0 + 16, 37, x0 + 4, 37, x0, 33, x0, 25), (248, 246, 242))   # yeux ronds (coins coupés)
             f.rect(x0 + 7, 25, x0 + 13, 33, (14, 10, 8))
             f.rect(x0 + 8, 26, x0 + 10, 28, (255, 255, 255))
             f.rect(x0 - 1, 19, x0 + 21, 21, LINE)

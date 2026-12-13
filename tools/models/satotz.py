@@ -18,7 +18,7 @@ HAIR = rgb('#9a7ac8')
 HAIR_L = rgb('#d0b8f0')
 LINE = rgb('#2a2234')
 
-BODY = Body(head=(7.4, 8.6, 7.2), head_y=22.8, hip_y=12.6, knee_y=6.4, shoulder_y=21.2, arm_x=4.4, leg_x=1.7,
+BODY = Body(head=(6.8, 8.8, 7.0), head_y=22.8, hip_y=12.6, knee_y=6.4, shoulder_y=21.2, arm_x=4.4, leg_x=1.7,
             torso_w=6.2, torso_d=3.4)
 FACE_D = 7
 
