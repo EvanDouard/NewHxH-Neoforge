@@ -63,7 +63,7 @@ def face_paint(ctx, mode='calme'):
         f.poly((x0, 27, x0 + 6, 25, x0 + 12, 27, x0 + 12, 29, x0 + 6, 27, x0, 29), LINE)      # yeux plissés
         if sly:
             f.rect(x0 + 8 if x0 < 30 else x0 + 1, 27, x0 + 10 if x0 < 30 else x0 + 3, 29, (10, 8, 6))
-    f.poly((27, 32, 39, 32, 41, 40, 25, 40), shade(SKIN, 0.92))           # gros nez rond
+    f.poly((28, 32, 38, 32, 40, 39, 26, 39), shade(SKIN, 0.92))           # gros nez rond
     f.rect(27, 40, 39, 41, shade(SKIN, 0.78))
     if sly:
         f.poly((22, 47, 46, 44, 46, 47, 22, 49), rgb('#6a2a28'))

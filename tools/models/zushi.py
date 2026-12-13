@@ -61,11 +61,12 @@ def face_paint(ctx, mode='calme'):
     f.poly((57, 18 if focus else 19, 38, 21, 38, 25, 57, 23), LINE)
     for x0 in (11, 39):
         top = 30 if focus else 27
-        f.rect(x0, top, x0 + 16, 38, (248, 246, 242))
+        f.poly((x0 + 2, top, x0 + 14, top, x0 + 16, top + 3, x0 + 16, 36, x0 + 13, 38, x0 + 3, 38, x0, 36, x0, top + 3), (248, 246, 242))   # yeux ovales
         f.rect(x0 + 4, top, x0 + 12, 38, rgb('#2a1e16'))
         f.rect(x0 + 6, top + 1, x0 + 10, 37, (8, 6, 4))
         f.rect(x0 + 5, top + 1, x0 + 7, top + 3, (255, 255, 255))
-    f.rect(30, 48, 36, 48, rgb('#8a4a44'))
+    f.rect(28, 48, 38, 49, rgb('#8a4a44'))
+    f.rect(31, 44, 35, 45, shade(SKIN, 0.88))                  # nez marqué
 
 
 def head_paint(ctx):

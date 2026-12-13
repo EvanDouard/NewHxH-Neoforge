@@ -877,3 +877,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Guide de revue v3 — 8e passe
 - **Youpi** : pointes osseuses aux genoux et crêtes de cuisse, de taille différente à gauche/droite (jambes non identiques).
+
+## Guide de revue v3 — 9e passe
+- **Zushi** : yeux ovales, nez marqué, bouche plus large. **Tonpa** : nez plus petit.
