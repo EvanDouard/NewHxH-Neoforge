@@ -880,3 +880,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Guide de revue v3 — 9e passe
 - **Zushi** : yeux ovales, nez marqué, bouche plus large. **Tonpa** : nez plus petit.
+
+## Guide de revue v3 — 10e passe (retouches mineures)
+- **Clown** : la tige du pompon est maintenant un ressort (spires décalées rose/or).
+- Non faits (rien à modifier proprement) : transitions Chrollo/Gotoh (déjà adoucies), translucidité du Dragon (pas de mécanisme d'alpha dans le générateur), extras Knuckle/Pot-Clean.

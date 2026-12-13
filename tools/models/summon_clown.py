@@ -257,9 +257,10 @@ def build(show_wheel=True):
         bx, by, bz = pts[-1]
         m.cube('head', [bx - 1.3, by - 1.3, -1.3], [2.6, 2.6, 2.6], mat(GOLD, 1.12))
         m.cube('head', [bx - 0.5, by - 0.3, -1.5], [1.0, 0.8, 0.5], mat(INK, 1.0))
-    pts = bezier((0, 30.4, 0), (0, 35, 0), (1.5, 37.5, 0), 5)
-    chain(m, 'head', pts, (3.4, 1.0), mat(PINK, 1.0), thick=(3.4, 1.0))
-    m.cube('head', [0.2, 36.8, -1.3], [2.6, 2.6, 2.6], mat(RED, 1.0))
+    for k in range(8):                                                                    # ressort : spires décalées
+        ox = 0.7 * math.sin(k * 1.6) + 0.18 * k
+        m.cube('head', [ox - 1.5, 30.4 + k * 0.85, -1.5], [3.0, 0.45, 3.0], mat(PINK if k % 2 == 0 else GOLD, 1.0))
+    m.cube('head', [1.4 - 1.3, 37.4, -1.3], [2.6, 2.6, 2.6], mat(RED, 1.0))
     # bouche grande ouverte (comme dans l'anime) : un tambour de chiffres jaunes défile dans la gueule, un seul numéro visible
     LIP = rgb('#9b2a45')
     m.bone('maw', [0, 18.4, -5.5], 'head')
