@@ -884,3 +884,8 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Guide de revue v3 — 10e passe (retouches mineures)
 - **Clown** : la tige du pompon est maintenant un ressort (spires décalées rose/or).
 - Non faits (rien à modifier proprement) : transitions Chrollo/Gotoh (déjà adoucies), translucidité du Dragon (pas de mécanisme d'alpha dans le générateur), extras Knuckle/Pot-Clean.
+
+## Changer de Hatsu libère tout ce qu'on contrôle
+- Changer de Hatsu (choix, `/hxh kit`, retrait) ou perdre sa capacité de contrôle met fin à tout contrôle exercé (aiguilles, Terpsichora, marionnettes, Voix noire, joueurs tenus) ; rien n'est transféré à quelqu'un d'autre. Les marionnettes ressuscitées de Pitou sont défaites (elles se dissolvent).
+- **CI** GameTest `changingHatsuReleasesControlledAndDissolvesPuppets`.
+- **À tester** : Pitou lève une marionnette, passe en kit Gon (`/hxh kit gon`) → la marionnette se dissout ; Illumi/Shalnark : les cibles sont libérées.

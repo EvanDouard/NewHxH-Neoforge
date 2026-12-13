@@ -219,6 +219,30 @@ public final class FicheTechniquesTests {
         helper.succeed();
     }
 
+    /** Changer de Hatsu met fin au contrôle : les marionnettes ressuscitées sont défaites, sans passer à quelqu'un d'autre. */
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void changingHatsuReleasesControlledAndDissolvesPuppets(GameTestHelper helper) {
+        Mob pitou = mob(helper, EntityType.VINDICATOR, 1, -90f);
+        kit(pitou, NenType.SPECIALIST, "neferpitou");
+        pitou.setInvulnerable(true);
+        com.evandouard.hxh.hatsu.Hatsu.tickPassives(pitou); // mémorise le kit actuel
+        Mob victim = mob(helper, EntityType.PILLAGER, 3, 90f);
+        FicheTechniques.onKill(pitou, victim);
+        victim.discard();
+        helper.assertTrue(FicheTechniques.PITOU_PUPPETEERING.perform(pitou, 1f), "marionnette");
+        Mob puppet = helper.getLevel().getEntitiesOfClass(Mob.class, pitou.getBoundingBox().inflate(12),
+                m -> m.getPersistentData().getBoolean(FicheTechniques.PUPPET)).get(0);
+        helper.assertTrue(com.evandouard.hxh.hatsu.Specials.isControlled(puppet), "contrôlée");
+        HunterStats.get(pitou).setKit("gon"); // plus aucune capacité de contrôle
+        com.evandouard.hxh.hatsu.Hatsu.tickPassives(pitou);
+        helper.assertFalse(puppet.getPersistentData().hasUUID(com.evandouard.hxh.hatsu.Specials.CONTROLLED_BY), "contrôle levé au changement de Hatsu");
+        helper.runAfterDelay(45, () -> {
+            helper.assertTrue(puppet.isRemoved(), "la marionnette est défaite");
+            pitou.discard();
+            helper.succeed();
+        });
+    }
+
     /** Marionnette : le mort revient avec son arme ; une marionnette tuée ne se relève plus ; une cible déjà contrôlée ne l'est jamais deux fois ; plus de peur. */
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void puppetKeepsItsWeaponIsRaisedOnceAndNeverControlledTwice(GameTestHelper helper) {

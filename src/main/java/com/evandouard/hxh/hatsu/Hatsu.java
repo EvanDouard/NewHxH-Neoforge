@@ -114,6 +114,16 @@ public final class Hatsu {
     }
 
     public static void tickPassives(LivingEntity entity) {
+        // changer de Hatsu (choix, commande, retrait) ou perdre sa capacité de contrôle met fin à tout contrôle exercé
+        if (entity.hasData(com.evandouard.hxh.data.ModAttachments.HUNTER) && !entity.level().isClientSide()) {
+            String kitNow = HunterStats.get(entity).kit();
+            var ptag = entity.getPersistentData();
+            if (!ptag.contains(LAST_KIT)) ptag.putString(LAST_KIT, kitNow);
+            else if (!ptag.getString(LAST_KIT).equals(kitNow)) {
+                ptag.putString(LAST_KIT, kitNow);
+                com.evandouard.hxh.control.ControlNeedles.releaseAll(entity);
+            }
+        }
         Specials.cleanup(entity);
         Characters.expireStolen(entity);
         Vows.tick(entity);
@@ -129,6 +139,9 @@ public final class Hatsu {
         for (Passive p : activePassives(attacker)) amount = p.modifyOutgoingMelee(attacker, target, amount);
         return amount;
     }
+
+    /** Dernier kit vu sur l'entité (détecte un changement de Hatsu). */
+    private static final String LAST_KIT = "hxh_last_kit";
 
     /** Passe à la technique suivante (boucle), sans délai. */
     public static void cycle(LivingEntity entity) {
