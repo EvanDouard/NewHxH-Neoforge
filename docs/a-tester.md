@@ -874,3 +874,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Guide de revue v3 — 7e passe
 - **Senritsu** : yeux plus ronds (coins coupés, moins carrés). **Satotz** : tête plus étroite et plus haute (visage plus fin).
+
+## Guide de revue v3 — 8e passe
+- **Youpi** : pointes osseuses aux genoux et crêtes de cuisse, de taille différente à gauche/droite (jambes non identiques).

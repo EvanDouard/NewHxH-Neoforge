@@ -142,6 +142,11 @@ def build_body(m):
                pivot=[cx, b.hip_y, 0], rotation=[16, 0, 0])                                        # cuisse massive, genou en avant
         m.cube(f'{side}_leg', [cx - 2.4, b.knee_y - 1.2, -4.8], [4.8, 2.6, 2.6], pants,
                pivot=[cx, b.hip_y, 0], rotation=[16, 0, 0])                                        # genou
+        k = 1.0 if sx < 0 else 0.7                                                          # jambes non identiques
+        m.cube(f'{side}_leg', [cx - 0.7, b.knee_y + 1.0, -5.6], [1.4, 1.4 + 1.2 * k, 1.6], skin(1.1),
+               pivot=[cx, b.hip_y, 0], rotation=[16, 0, 0])                                        # pointe osseuse du genou
+        m.cube(f'{side}_leg', [cx - 3.3 * sx - 0.5 + (0.3 if sx > 0 else -0.3), b.knee_y + 2.5, -2.4], [1.0, 3.8 * k, 4.8], skin(0.9),
+               pivot=[cx, b.hip_y, 0], rotation=[16, 0, 0])                                        # crête de cuisse
         m.cube(f'{side}_shin', [cx - 2.2, 1.6, -0.6], [4.4, b.knee_y - 0.6, 4.4], pants,
                pivot=[cx, b.knee_y, -2.0], rotation=[-30, 0, 0])                                      # tibia incliné
         m.cube(f'{side}_shin', [cx - 1.8, 0.4, 1.4], [3.6, 3.0, 2.8], skin(0.86))                  # talon haut (jarret)
