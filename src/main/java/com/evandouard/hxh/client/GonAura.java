@@ -199,7 +199,7 @@ final class GonAura {
         Mesh3D.sphere(mm, vc, at, r * (0.8f + 1.1f * e), AMBER, 0.4f * fade, 8, 14, lumpy(0.35f, u * 14f, 5), false, true);
         // onde de choc transparente, fine, qui se propage vite et reste modeste
         float wave = easeOut(Math.min(1f, u * 1.8f));
-        if (wave < 1f) Mesh3D.sphere(mm, vc, at, r * (0.8f + 3.0f * wave), GOLD, 0.3f * (1f - wave), 10, 16, null, false, true);
+        if (wave < 1f) Mesh3D.sphere(mm, vc, at, r * (0.8f + 2.2f * wave), GOLD, 0.2f * (1f - wave), 14, 26, lumpy(0.12f, u * 9f, 4), false, true);
         // pointes irrégulières qui jaillissent radialement du poing
         int n = epic ? 16 : 11;
         for (int k = 0; k < n; k++) {
@@ -224,6 +224,7 @@ final class GonAura {
      * = direction opposée au vol.
      */
     static void orb(Mesh3D.Ctx mm, float r, float age, Vec3 back, boolean epic) {
+        r *= 0.5f + 0.5f * smooth(age / 8f);   // elle part petite, du poing, et grossit jusqu'à sa taille en quelques ticks
         VertexConsumer vc = Mesh3D.glow(mm);
         float pulse = 1f + 0.06f * Mth.sin(age * 1.2f);
         Vec3 o = Vec3.ZERO;
@@ -231,7 +232,7 @@ final class GonAura {
         Mesh3D.sphere(mm, vc, o, r * 0.42f * pulse, epic ? WHITE : HOT, 0.7f, 8, 14, lumpy(0.12f, age, 3), false, false);
         vc = Mesh3D.solid(mm);   // le reste en mélange translucide : sur ciel clair la lumière additive vire au blanc
         Mesh3D.sphere(mm, vc, o, r * 0.72f * pulse, YELLOW, 0.6f, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
-        Mesh3D.sphere(mm, vc, o, r * pulse, ORANGE, 0.45f, 12, 20, lumpy(0.28f, age * 0.9f, 11), false, true);
+        Mesh3D.sphere(mm, vc, o, r * pulse, ORANGE, 0.45f, 14, 26, lumpy(0.28f, age * 0.9f, 11), false, true);
 
         // flammes qui partent de la surface et sont tirées vers l'arrière, toutes différentes
         Vec3[] bs = Mesh3D.basis(back);
