@@ -89,10 +89,21 @@ final class GonAura {
         // cœur : presque blanc au centre, jaune vif, puis orangé ; bosselé, jamais un contour régulier
         int core = mix(HOT, WHITE, heat);
         int mid = mix(YELLOW, GOLD, heat * 0.6f);
-        float rc = r * (0.46f + 0.1f * comp + 0.12f * contract) * pulse;
+        float rc = r * (0.42f + 0.09f * comp + 0.1f * contract) * pulse;
         Mesh3D.sphere(mm, vc, at, rc, core, (0.7f + 0.3f * heat) * a, 8, 14, lumpy(0.12f, age, 3), false, false);
-        Mesh3D.sphere(mm, vc, at, r * 0.74f * pulse, mid, 0.5f * a, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
-        Mesh3D.sphere(mm, vc, at, r * (1.0f - 0.12f * contract) * pulse, ORANGE, 0.36f * a, 10, 16, lumpy(0.3f, age * 0.8f, 11), false, true);
+        Mesh3D.sphere(mm, vc, at, r * 0.68f * pulse, mid, 0.6f * a, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
+        Mesh3D.sphere(mm, vc, at, r * (0.9f - 0.1f * contract) * pulse, ORANGE, 0.55f * a, 10, 16, lumpy(0.32f, age * 0.8f, 11), false, true);
+        // petites extensions courtes qui jaillissent de la surface, chacune à son rythme
+        for (int k = 0; k < 7; k++) {
+            float cyc = age / (5f + 6f * h(k + 21)) + h(k * 3 + 22);
+            int gen = (int) Math.floor(cyc);
+            float ph = cyc - gen;
+            Vec3 dir = randDir(k * 11 + gen * 7 + 300);
+            float grow = Mth.sin(Mth.PI * ph);
+            Vec3 b0 = at.add(dir.scale(r * 0.62f));
+            Mesh3D.cone(mm, vc, b0, b0.add(dir.scale(r * (0.25f + 0.5f * h(k + gen)) * grow)), r * (0.07f + 0.05f * h(k + 5)),
+                    k % 2 == 0 ? YELLOW : AMBER, 0.85f * grow * a, 4, false);
+        }
 
         // particules qui convergent vers le poing (surtout pendant la concentration)
         float pull = (1f - 0.65f * comp) * (0.35f + 0.65f * conc);
@@ -145,24 +156,29 @@ final class GonAura {
     /** Deux ou trois rubans d'aura semi-transparents : arcs courbes et irréguliers (jamais un cercle complet), épaisseur et éclat qui varient. */
     private static void ribbons(Mesh3D.Ctx mm, VertexConsumer vc, Vec3 at, float r, float age, float conc, float comp, float contract, float a) {
         for (int k = 0; k < 3; k++) {
-            Vec3 axis = randDir(k * 13 + 100);
+            // axe de l'arc incliné et qui dérive : la courbe passe devant puis derrière la sphère
+            Vec3 axis = randDir(k * 13 + 100).add(new Vec3(Mth.sin(age * 0.045f + k * 2f), Mth.cos(age * 0.038f + k), 0).scale(0.45f)).normalize();
             Vec3[] b = Mesh3D.basis(axis);
-            float speed = (0.08f + 0.045f * k) * (1f + 2.6f * comp) * (k % 2 == 0 ? 1f : -1f);
-            float start = age * speed + k * 2.1f;
-            float span = 2.4f + 1.5f * h(k + 5) + 0.4f * Mth.sin(age * 0.07f + k);   // arc de 140° à 250° : jamais fermé
-            float rad0 = r * (1.55f - 0.3f * contract);
+            // vitesse irrégulière : jamais une orbite régulière
+            float speed = (0.075f + 0.04f * k) * (1f + 2.4f * comp) * (k % 2 == 0 ? 1f : -1f);
+            float start = age * speed + 0.35f * Mth.sin(age * 0.11f + k * 1.7f) + k * 2.1f;
+            float span = 2.0f + 1.3f * h(k + 5) + 0.5f * Mth.sin(age * 0.07f + k);   // arc de 115° à 220° : jamais fermé
+            float rad0 = r * (1.25f - 0.3f * contract);
             List<Vec3> path = new ArrayList<>();
-            for (int i = 0; i <= 14; i++) {
-                float t = i / 14f;
+            for (int i = 0; i <= 16; i++) {
+                float t = i / 16f;
                 float ang = start + span * t;
-                float rad = rad0 * (1f + 0.3f * Mth.sin(ang * 1.7f + k) + 0.15f * Mth.sin(ang * 3.1f + age * 0.1f));
-                float lift = r * 0.45f * Mth.sin(ang * 2.3f + k * 1.3f);
+                float rad = rad0 * (1f + 0.3f * Mth.sin(ang * 1.7f + k) + 0.18f * Mth.sin(ang * 3.1f + age * 0.1f));
+                float lift = r * 0.7f * Mth.sin(ang * 1.9f + k * 1.3f + age * 0.05f);
                 path.add(at.add(b[0].scale(Mth.cos(ang) * rad)).add(b[1].scale(Mth.sin(ang) * rad)).add(axis.scale(lift)));
             }
-            final float thick = r * (0.035f + 0.1f * (0.5f + 0.5f * Mth.sin(age * 0.2f + k * 1.9f)));
-            float light = 0.26f + 0.2f * Mth.sin(age * 0.15f + k * 2f);
-            Mesh3D.tube(mm, vc, path, t -> thick * (float) Math.pow(Mth.sin(Mth.PI * Math.min(1f, t * 0.94f + 0.03f)), 0.8f) + r * 0.004f,
-                    mix(YELLOW, ORANGE, 0.25f + 0.25f * k), light * (0.4f + 0.6f * Math.max(conc, 0.25f)) * (1f + 0.5f * comp) * a, 6, false);
+            final float thick = r * (0.14f + 0.12f * (0.5f + 0.5f * Mth.sin(age * 0.17f + k * 1.9f)));
+            final float wob = k * 1.3f;
+            // largeur variable le long du ruban, fine aux bouts ; transparence qui varie aussi
+            float light = 0.34f + 0.22f * Mth.sin(age * 0.13f + k * 2f);
+            Mesh3D.tube(mm, vc, path, t -> thick * (0.25f + 0.75f * (float) Math.pow(Mth.sin(Mth.PI * Mth.clamp(t, 0.02f, 0.98f)), 0.7f))
+                            * (0.8f + 0.35f * Mth.sin(t * 7f + wob)) + r * 0.005f,
+                    mix(YELLOW, ORANGE, 0.2f + 0.25f * k), light * (0.4f + 0.6f * Math.max(conc, 0.25f)) * (1f + 0.4f * comp) * a, 8, false);
         }
     }
 
@@ -176,20 +192,27 @@ final class GonAura {
         VertexConsumer vc = Mesh3D.glow(mm);
         float fade = 1f - u;
         float e = easeOut(u);
-        Mesh3D.sphere(mm, vc, at, r * (0.9f + 2.2f * e), WHITE, 0.8f * fade * fade, 8, 14, lumpy(0.2f, u * 20f, 2), false, false);
-        Mesh3D.sphere(mm, vc, at, r * (1.2f + 3.4f * e), AMBER, 0.4f * fade, 8, 14, lumpy(0.35f, u * 14f, 5), false, true);
-        int n = epic ? 24 : 15;
+        // flash blanc : 3 ticks sur 8 au maximum, petit (le personnage reste visible), puis les couleurs jaune/orangé reviennent
+        float flash = Mth.clamp(1f - u * 8f / 3f, 0f, 1f);
+        float hot = Mth.clamp(1f - u * 1.6f, 0f, 1f);
+        Mesh3D.sphere(mm, vc, at, r * (0.6f + 0.7f * e), mix(YELLOW, WHITE, flash), (0.35f + 0.5f * flash) * hot, 8, 14, lumpy(0.25f, u * 20f, 2), false, false);
+        Mesh3D.sphere(mm, vc, at, r * (0.8f + 1.1f * e), AMBER, 0.4f * fade, 8, 14, lumpy(0.35f, u * 14f, 5), false, true);
+        // onde de choc transparente, fine, qui se propage vite et reste modeste
+        float wave = easeOut(Math.min(1f, u * 1.8f));
+        if (wave < 1f) Mesh3D.sphere(mm, vc, at, r * (0.8f + 3.0f * wave), GOLD, 0.3f * (1f - wave), 10, 16, null, false, true);
+        // pointes irrégulières qui jaillissent radialement du poing
+        int n = epic ? 16 : 11;
         for (int k = 0; k < n; k++) {
             Vec3 dir = randDir(k + 900);
-            float len = r * (2.2f + 6f * h(k + 3)) * easeOut(Math.min(1f, u * 1.5f)) * (epic ? 1.3f : 1f);
-            Vec3 base = at.add(dir.scale(r * (0.6f + 1.6f * u)));
-            Mesh3D.cone(mm, vc, base, base.add(dir.scale(len)), r * (0.05f + 0.1f * h(k + 7)), k % 3 == 0 ? WHITE : (k % 3 == 1 ? GOLD : AMBER),
+            float len = r * (0.9f + 2.4f * h(k + 3)) * easeOut(Math.min(1f, u * 1.8f)) * (epic ? 1.25f : 1f);
+            Vec3 base = at.add(dir.scale(r * (0.4f + 0.9f * u)));
+            Mesh3D.cone(mm, vc, base, base.add(dir.scale(len)), r * (0.05f + 0.08f * h(k + 7)), k % 3 == 0 ? GOLD : (k % 3 == 1 ? YELLOW : AMBER),
                     0.9f * fade, 4, false);
         }
-        for (int k = 0; k < 9; k++) {
+        for (int k = 0; k < 6; k++) {
             Vec3 dir = randDir(k + 950);
-            Vec3 p = at.add(dir.scale(r * (1.4f + 6.5f * e * (0.5f + h(k + 11)))));
-            Mesh3D.sphere(mm, vc, p, r * 0.06f * (1f - 0.5f * u), YELLOW, 0.85f * fade, 4, 6, null, false, false);
+            Vec3 p = at.add(dir.scale(r * (1.0f + 3.0f * e * (0.5f + h(k + 11)))));
+            Mesh3D.sphere(mm, vc, p, r * 0.05f * (1f - 0.5f * u), YELLOW, 0.85f * fade * fade, 4, 6, null, false, false);
         }
     }
 
