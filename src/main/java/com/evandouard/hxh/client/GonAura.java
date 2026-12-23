@@ -80,7 +80,7 @@ final class GonAura {
      */
     static void fist(Mesh3D.Ctx mm, boolean additive, Vec3 at, float r, float age, float conc, float comp, float peak, boolean epic) {
         VertexConsumer vc = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
-        float a = additive ? 1f : 0.85f;
+        float a = additive ? 0.55f : 0.85f;
         float heat = Mth.clamp(0.2f + 0.45f * conc + 0.5f * comp + 0.3f * peak, 0f, 1f);
         float contract = smooth(peak);                          // contraction brutale juste avant le départ
         float spread = (0.45f + 0.55f * conc) * (1f - 0.45f * contract) * (epic ? 1.15f : 1f);
