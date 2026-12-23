@@ -89,36 +89,47 @@ jobs:
           grep -q "Fin du scénario" run-ci-menu/ci-report.txt
           ! grep -q "ECHEC" run-ci-menu/ci-report.txt
 
-      - name: Serveur dédié (runServer, vrai monde normal)
+      - name: Serveur dédié (runServer, vrais mondes normaux, 3 graines)
         id: server
         if: always() && steps.build.outcome == 'success'
         run: |
-          # Lance runServer comme en local (monde normal généré, mods du jeu seulement), attend « Done », puis l'arrête proprement.
-          # Si le démarrage dépasse 6 min : thread dump du serveur (jstack) pour voir où il bloque.
-          mkfifo srv.in
-          tail -f /dev/null > srv.in &
-          KEEP=$!
-          ./gradlew runServer --stacktrace < srv.in > ci-out/server.log 2>&1 &
-          GRADLE=$!
-          ok=0
-          for i in $(seq 1 72); do
-            sleep 5
-            if grep -q 'Done (' ci-out/server.log; then ok=1; break; fi
-            kill -0 $GRADLE 2>/dev/null || break
-          done
-          if [ $ok = 1 ]; then
-            echo stop > srv.in
-            for i in $(seq 1 24); do kill -0 $GRADLE 2>/dev/null || break; sleep 5; done
-          else
-            for pid in $(pgrep -f 'net.neoforged.devlaunch.Main|BootstrapLauncher' || true); do
-              echo "=== jstack $pid ===" >> ci-out/server-threads.txt
-              jstack $pid >> ci-out/server-threads.txt 2>&1 || true
+          # Lance runServer comme en local (monde normal généré), attend « Done », l'arrête proprement. 3 graines différentes :
+          # la pose de la Tour dépend du terrain. Si un démarrage dépasse 3 min : thread dump (jstack) pour voir où il bloque.
+          fail=0
+          for seed in 1 424242 -7777777; do
+            rm -rf run-server/world
+            printf 'eula=true\n' > /dev/null
+            mkdir -p run-server
+            printf 'online-mode=false\nlevel-seed=%s\n' "$seed" > run-server/server.properties
+            rm -f srv.in; mkfifo srv.in
+            tail -f /dev/null > srv.in &
+            KEEP=$!
+            ./gradlew runServer --stacktrace < srv.in > "ci-out/server-$seed.log" 2>&1 &
+            GRADLE=$!
+            ok=0
+            for i in $(seq 1 36); do
+              sleep 5
+              if grep -q 'Done (' "ci-out/server-$seed.log"; then ok=1; break; fi
+              kill -0 $GRADLE 2>/dev/null || break
             done
-          fi
-          kill $KEEP 2>/dev/null || true
-          pkill -f 'net.neoforged.devlaunch.Main' 2>/dev/null || true
-          grep -E "HxH\] (Démarrage|Tour|Navigateur)" ci-out/server.log || true
-          [ $ok = 1 ]
+            if [ $ok = 1 ]; then
+              sleep 20   # laisse les étapes de démarrage du mod (Tour, Navigateur) se terminer
+              echo stop > srv.in
+              for i in $(seq 1 24); do kill -0 $GRADLE 2>/dev/null || break; sleep 5; done
+            else
+              fail=1
+              for pid in $(pgrep -f 'net.neoforged.devlaunch.Main|BootstrapLauncher' || true); do
+                echo "=== graine $seed : jstack $pid ===" >> ci-out/server-threads.txt
+                jstack $pid >> ci-out/server-threads.txt 2>&1 || true
+              done
+            fi
+            kill $KEEP 2>/dev/null || true
+            pkill -f 'net.neoforged.devlaunch.Main' 2>/dev/null || true
+            sleep 3
+            echo "--- graine $seed (ok=$ok) ---"
+            grep -E "Done \(|HxH\] (Démarrage|Tour|Navigateur)" "ci-out/server-$seed.log" || true
+          done
+          [ $fail = 0 ]
 
       - name: Rassembler les résultats
         if: always()

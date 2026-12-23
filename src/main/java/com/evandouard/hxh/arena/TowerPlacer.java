@@ -135,7 +135,12 @@ public final class TowerPlacer {
     /** Premier terrain sec en spirale autour de {@code around} (pas de 16, jusqu'à ~700 blocs) ; sinon le point de départ. */
     public static BlockPos findDrySpot(ServerLevel level, BlockPos around) {
         if (isDryLand(level, around.getX(), around.getZ(), FOOTPRINT_HALF)) return around;
+        long deadline = System.nanoTime() + 10_000_000_000L; // le démarrage du monde ne doit jamais attendre plus de ~10 s ici
         for (int ring = 1; ring <= 44; ring++) {
+            if (System.nanoTime() > deadline) {
+                HxHMod.LOGGER.warn("[HxH] Recherche de terre ferme trop longue autour de {} : tour posée au point d'origine", around);
+                return around;
+            }
             int r = ring * 16;
             for (int i = 0; i < ring * 8; i++) {
                 double a = Math.PI * 2 * i / (ring * 8);
