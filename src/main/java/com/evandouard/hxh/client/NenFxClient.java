@@ -1601,7 +1601,7 @@ public final class NenFxClient {
                 conc = 1f;
                 comp = age < 25f ? (age - 20f) / 5f : 1f;
             }
-            GonAura.fist(mesh(c), self, at, half, age, conc, comp, peak, epic);
+            GonAura.fist(mesh(c), false, at, half, age, conc, comp, peak, epic);
         } else {
             gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
         }

@@ -80,7 +80,7 @@ final class GonAura {
      */
     static void fist(Mesh3D.Ctx mm, boolean additive, Vec3 at, float r, float age, float conc, float comp, float peak, boolean epic) {
         VertexConsumer vc = additive ? Mesh3D.glow(mm) : Mesh3D.solid(mm);
-        float a = additive ? 1f : 0.75f;
+        float a = additive ? 1f : 0.85f;
         float heat = Mth.clamp(0.2f + 0.45f * conc + 0.5f * comp + 0.3f * peak, 0f, 1f);
         float contract = smooth(peak);                          // contraction brutale juste avant le départ
         float spread = (0.45f + 0.55f * conc) * (1f - 0.45f * contract) * (epic ? 1.15f : 1f);
@@ -204,9 +204,10 @@ final class GonAura {
         VertexConsumer vc = Mesh3D.glow(mm);
         float pulse = 1f + 0.06f * Mth.sin(age * 1.2f);
         Vec3 o = Vec3.ZERO;
-        Mesh3D.sphere(mm, vc, o, r * 0.42f * pulse, epic ? WHITE : HOT, 0.95f, 8, 14, lumpy(0.12f, age, 3), false, false);
-        Mesh3D.sphere(mm, vc, o, r * 0.72f * pulse, YELLOW, 0.55f, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
-        Mesh3D.sphere(mm, vc, o, r * pulse, ORANGE, 0.4f, 12, 20, lumpy(0.28f, age * 0.9f, 11), false, true);
+        Mesh3D.sphere(mm, vc, o, r * 0.42f * pulse, epic ? WHITE : HOT, 0.7f, 8, 14, lumpy(0.12f, age, 3), false, false);
+        vc = Mesh3D.solid(mm);   // le reste en mélange translucide : sur ciel clair la lumière additive vire au blanc
+        Mesh3D.sphere(mm, vc, o, r * 0.72f * pulse, YELLOW, 0.6f, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
+        Mesh3D.sphere(mm, vc, o, r * pulse, ORANGE, 0.45f, 12, 20, lumpy(0.28f, age * 0.9f, 11), false, true);
 
         // flammes qui partent de la surface et sont tirées vers l'arrière, toutes différentes
         Vec3[] bs = Mesh3D.basis(back);
