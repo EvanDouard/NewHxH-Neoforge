@@ -92,7 +92,12 @@ public final class HxHMod {
                 e -> com.evandouard.hxh.hatsu.LingeringNen.tickAll());
         // Tour Céleste : posée par le mod dans une plaine, une fois par monde
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.server.ServerStartedEvent.class,
-                e -> com.evandouard.hxh.arena.TowerPlacer.ensurePlaced(e.getServer()));
+                e -> {
+                    long t0 = System.currentTimeMillis();
+                    LOGGER.info("[HxH] Démarrage : pose de la Tour Céleste (si besoin)…");
+                    com.evandouard.hxh.arena.TowerPlacer.ensurePlaced(e.getServer());
+                    LOGGER.info("[HxH] Tour Céleste : terminé en {} ms", System.currentTimeMillis() - t0);
+                });
         com.evandouard.hxh.quest.QuestEvents.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.exam.ExamTournament.register(NeoForge.EVENT_BUS);
         com.evandouard.hxh.exam.Exam288.register(NeoForge.EVENT_BUS);

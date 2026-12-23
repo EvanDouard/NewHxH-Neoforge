@@ -34,6 +34,16 @@ public final class ExamPlacer {
     private ExamPlacer() {}
 
     public static void onServerStarted(ServerStartedEvent event) {
+        long t0 = System.currentTimeMillis();
+        com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] Démarrage : pose du Navigateur…");
+        try {
+            placeNavigator(event);
+        } finally {
+            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] Navigateur : terminé en {} ms", System.currentTimeMillis() - t0);
+        }
+    }
+
+    private static void placeNavigator(ServerStartedEvent event) {
         ServerLevel overworld = event.getServer().overworld();
         ExamSavedData d = ExamSavedData.get(overworld);
         // Monde HxH disponible : le Navigateur vit dans le village de l'île de la Baleine (une structure d'Evan le remplacera)
