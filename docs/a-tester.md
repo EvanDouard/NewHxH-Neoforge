@@ -889,3 +889,9 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Changer de Hatsu (choix, `/hxh kit`, retrait) ou perdre sa capacité de contrôle met fin à tout contrôle exercé (aiguilles, Terpsichora, marionnettes, Voix noire, joueurs tenus) ; rien n'est transféré à quelqu'un d'autre. Les marionnettes ressuscitées de Pitou sont défaites (elles se dissolvent).
 - **CI** GameTest `changingHatsuReleasesControlledAndDissolvesPuppets`.
 - **À tester** : Pitou lève une marionnette, passe en kit Gon (`/hxh kit gon`) → la marionnette se dissout ; Illumi/Shalnark : les cibles sont libérées.
+
+## Jajanken Pierre (ancienne version, classique et ultime) : nouvelle aura
+- Plus de grand cercle, de tirets ni d'anneaux : cœur blanc-jaune bosselé, flammes jaunes/orangées toutes différentes qui se tordent, fragments qui se détachent, particules qui convergent, 2-3 rubans d'aura en arcs ouverts.
+- Concentration (l'aura apparaît), compression (cœur plus blanc, rubans plus rapides, contraction brutale juste avant le départ), libération (éclair court + pointes projetées au lancer).
+- Le projectile reprend le même langage (cœur blanc-jaune, enveloppe irrégulière, flammes et traînée qui s'estompent, particules). Les autres boules (Silva, Razor…) gardent l'ancien rendu.
+- À vérifier en jeu : lisibilité en vue subjective (le bras/poing reste visible), taille de l'ultime, rendu sur ciel clair en 3e personne.

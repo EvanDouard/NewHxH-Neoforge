@@ -97,7 +97,9 @@ public final class NenFx {
         /** Jajanken Pierre (nouvelle version), frappe : éclat au point touché, ondes, lignes du creusement. Taille : charge (0-1), +2 pour l'ultime. */
         JAJANKEN_STRIKE,
         /** Kick & Jajanken : étape de la cinématique (taille = numéro d'étape, voir KickJajanken.Stage) ; la caméra du lanceur la suit. */
-        KICK_STAGE
+        KICK_STAGE,
+        /** Jajanken : Pierre (boule lancée), libération : éclair et pointes d'énergie au départ du coup. Taille 1 = classique, 2 = ultime. */
+        GON_BURST
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -308,7 +310,11 @@ public final class NenFx {
         }
     }
 
-    /** Efface la boule en charge du lanceur (relâchée ou annulée). */
+    /** Explosion lumineuse au départ de la boule de Gon (libération de la charge). */
+    public static void gonBurst(LivingEntity caster, boolean epic) {
+        if (caster.level() instanceof ServerLevel s) send(s, Kind.GON_BURST, caster, null, caster.position(), epic ? 2f : 1f, 0xFFFFFFFF, 8);
+    }
+
     /** Retire tous les effets accrochés au lanceur (changement de kit). */
     public static void clearAll(Entity caster) {
         if (caster.level() instanceof ServerLevel s) send(s, Kind.CLEAR, caster, null, caster.position(), 2f, 0, 1);

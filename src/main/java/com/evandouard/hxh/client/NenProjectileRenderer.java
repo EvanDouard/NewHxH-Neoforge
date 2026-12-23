@@ -32,8 +32,14 @@ public class NenProjectileRenderer extends EntityRenderer<NenProjectile> {
                     .subtract(e.getPosition(pt).add(0, e.getBbHeight() / 2, 0));
             Mesh3D.Ctx ctx = new Mesh3D.Ctx(pose, buffers, net.minecraft.world.phys.Vec3.ZERO, eye);
             boolean white = (color & 0xFFFFFF) == 0xFFFFFF;
-            if (white) comet(e, pt, ctx, r * 1.15f, 0xFFD060, age); // ultime : même comète dorée, plus grosse
-            else comet(e, pt, ctx, r, color, age);
+            boolean gon = white || (color & 0xFFFFFF) == (com.evandouard.hxh.fx.NenFx.ENHANCER & 0xFFFFFF);
+            if (gon) {
+                // Jajanken : Pierre (classique et ultime) : même langage que la charge, boule irrégulière et traînée qui s'estompe
+                net.minecraft.world.phys.Vec3 v = e.position().subtract(new net.minecraft.world.phys.Vec3(e.xo, e.yo, e.zo));
+                if (v.lengthSqr() < 1e-6) v = e.getDeltaMovement();
+                if (v.lengthSqr() < 1e-6) v = net.minecraft.world.phys.Vec3.directionFromRotation(e.getXRot(), e.getYRot());
+                GonAura.orb(ctx, white ? r * 1.15f : r, age, v.normalize().scale(-1), white);
+            } else comet(e, pt, ctx, r, color, age);
         } else if (e.kind() == NenProjectile.CARD) {
             // Carte à jouer qui tournoie à plat, avec une traînée rose
             pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));

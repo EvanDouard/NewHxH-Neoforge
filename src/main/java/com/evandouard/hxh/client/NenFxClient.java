@@ -219,6 +219,7 @@ public final class NenFxClient {
             for (Object[] e : HAND_PASS) {
                 Fx hf = (Fx) e[0];
                 if (hf.kind == NenFx.Kind.JAJANKEN_CHARGE) JajankenFx.charge(c, hf, (Float) e[1]);
+                else if (hf.kind == NenFx.Kind.GON_BURST) gonBurst(c, hf, (Float) e[1]);
                 else chargeOrb(c, hf, (Float) e[1]);
             }
             c.buffers.endBatch();
@@ -329,6 +330,10 @@ public final class NenFxClient {
                 else JajankenFx.charge(c, f, age);
             }
             case JAJANKEN_STRIKE -> JajankenFx.strike(c, f, age);
+            case GON_BURST -> {
+                if (c.deferHand && firstPerson(entity(f.source))) HAND_PASS.add(new Object[]{f, age});
+                else gonBurst(c, f, age);
+            }
             case CHARGE_ORB -> {
                 if (c.deferHand && firstPerson(entity(f.source))) HAND_PASS.add(new Object[]{f, age});
                 else chargeOrb(c, f, age);
@@ -1506,6 +1511,24 @@ public final class NenFxClient {
         return -1f;
     }
 
+    /** Libération du Jajanken : Pierre (boule lancée) : éclair et pointes d'énergie à la place du poing. */
+    private static void gonBurst(Ctx c, Fx f, float age) {
+        Entity src = entity(f.source);
+        if (src == null) return;
+        boolean epic = f.size > 1.5f;
+        float half = Math.max(0.3f, src.getBbHeight() * 0.25f) * (epic ? 0.8f : 1f);
+        Vec3 look = src.getViewVector(c.pt);
+        Vec3 right = horizontalRight(src, c.pt);
+        Vec3 at;
+        if (firstPerson(src)) {
+            at = handOnScreen(c, 0.56, -0.32);
+            half *= (epic ? 0.2f : 0.4f) * handScale(c);
+        } else {
+            at = center(src, c.pt).add(right.scale(0.5 + half)).add(look.scale(0.5)).add(0, half * 0.5, 0);
+        }
+        GonAura.burst(mesh(c), at, half, Mth.clamp(age / f.duration, 0f, 1f), epic);
+    }
+
     private static void chargeOrb(Ctx c, Fx f, float age) {
         Entity src = entity(f.source);
         if (src == null) return;
@@ -1565,7 +1588,23 @@ public final class NenFxClient {
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         float peak = Mth.clamp((age - (f.duration - 16f)) / 14f, 0f, 1f); // dernier instant avant le départ automatique
         if (epic && self) ImpactFrameClient.dim(0.12f + 0.13f * power); // ambiance plus lourde pendant la charge ultime
-        gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
+        if (gon) {
+            // Gon : aura organique (flammes, rubans, fragments) ; la charge passe de la concentration à la compression
+            float conc, comp;
+            if (!epic) {
+                conc = Mth.clamp(power / 0.6f, 0f, 1f);
+                comp = Mth.clamp((power - 0.6f) / 0.4f, 0f, 1f);
+            } else if (age < 20f) {
+                conc = age / 20f;
+                comp = 0f;
+            } else {
+                conc = 1f;
+                comp = age < 25f ? (age - 20f) / 5f : 1f;
+            }
+            GonAura.fist(mesh(c), self, at, half, age, conc, comp, peak, epic);
+        } else {
+            gatherAura(c, at, half, color, age, power, epic ? 2.4f : 1f, self, peak);
+        }
         if (!self) {
             if (age < TRANSFER_TICKS + 10f) transferArcs(c, src, at, age, color);
             forearmAura(c, src, at, half, age, power, epic);

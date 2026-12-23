@@ -1468,6 +1468,55 @@ clearchat
 shot 99zzzu5_revue_hanzo_profil
 cmd tp @e[tag=geo_ci] ~ ~-40 ~
 cmd kill @e[tag=geo_ci]
+# --- Jajanken Pierre (ancienne version) : nouvelle aura organique (concentration, compression, libération, projectile) ---
+cmd effect clear @s
+cmd hunter hatsu set gon
+cmd hunter nen level 60
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock
+camera back
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu cast
+wait 25
+clearchat
+shot 99zzzv1_gon_pierre_concentration
+wait 55
+clearchat
+shot 99zzzv2_gon_pierre_compression
+cmd hunter hatsu release
+wait 2
+clearchat
+shot 99zzzv3_gon_pierre_liberation
+wait 4
+clearchat
+shot 99zzzv4_gon_pierre_projectile
+wait 100
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock_epic
+cmd hunter hatsu cast
+wait 40
+clearchat
+shot 99zzzv5_gon_pierre_ultime_charge
+wait 120
+clearchat
+shot 99zzzv6_gon_pierre_ultime_compression
+cmd hunter hatsu release
+wait 2
+clearchat
+shot 99zzzv7_gon_pierre_ultime_liberation
+wait 4
+clearchat
+shot 99zzzv8_gon_pierre_ultime_projectile
+wait 120
+camera first
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock
+cmd hunter hatsu cast
+wait 50
+clearchat
+shot 99zzzv9_gon_pierre_main_vue_subjective
+cmd hunter hatsu release
+wait 100
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
 shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen

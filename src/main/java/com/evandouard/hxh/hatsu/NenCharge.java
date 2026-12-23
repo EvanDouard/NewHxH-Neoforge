@@ -158,6 +158,7 @@ public final class NenCharge {
         NenProjectile orb = NenProjectile.launch(entity, NenProjectile.ORB, spent * c.power() * t.blastScale * ryu * factor, damage,
                 t.epic ? 0xFFFFFFFF : t.color);
         orb.setEpic(t.epic); // seul le Jajanken ultime creuse et fait des cratères
+        NenFx.gonBurst(entity, t.epic);
         Vec3 at = entity.getEyePosition().add(entity.getLookAngle());
         entity.level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
         com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.CHARGED_PUNCH);
