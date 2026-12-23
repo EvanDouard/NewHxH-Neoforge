@@ -227,6 +227,7 @@ final class GonAura {
         VertexConsumer vc = Mesh3D.glow(mm);
         float pulse = 1f + 0.06f * Mth.sin(age * 1.2f);
         Vec3 o = Vec3.ZERO;
+        float ramp = smooth(age / 10f);   // au départ la queue n'existe pas encore : elle se déploie en quelques ticks (rien de géant devant la caméra)
         Mesh3D.sphere(mm, vc, o, r * 0.42f * pulse, epic ? WHITE : HOT, 0.7f, 8, 14, lumpy(0.12f, age, 3), false, false);
         vc = Mesh3D.solid(mm);   // le reste en mélange translucide : sur ciel clair la lumière additive vire au blanc
         Mesh3D.sphere(mm, vc, o, r * 0.72f * pulse, YELLOW, 0.6f, 8, 14, lumpy(0.2f, age * 1.2f, 7), false, false);
@@ -243,7 +244,7 @@ final class GonAura {
             Vec3 side = bs[0].scale(Mth.cos(h(seed) * Mth.TWO_PI)).add(bs[1].scale(Mth.sin(h(seed) * Mth.TWO_PI)));
             Vec3 dir = back.scale(0.55f + 0.9f * h(seed + 1)).add(side.scale(0.8f)).normalize();
             boolean thin = h(seed + 4) < 0.5f;
-            float len = r * (thin ? 2.2f + 3.2f * h(seed + 5) : 1.0f + 1.2f * h(seed + 6));
+            float len = r * (thin ? 1.4f + 1.8f * h(seed + 5) : 0.7f + 0.8f * h(seed + 6)) * ramp;
             float env = (float) Math.pow(Mth.sin(Mth.PI * ph), 0.6);
             List<Vec3> path = flamePath(o.add(side.scale(r * 0.75f)), dir, Math.max(0.02f, len * (0.4f + 0.6f * env)), age, seed, 7, 0.7f);
             final float w = r * (thin ? 0.05f : 0.14f);
@@ -251,16 +252,16 @@ final class GonAura {
         }
 
         // traînée lumineuse qui s'estompe : plusieurs tronçons de plus en plus fins et transparents
-        for (int s = 0; s < 6; s++) {
+        for (int s = 0; s < 5; s++) {
             List<Vec3> seg = new ArrayList<>();
             for (int i = 0; i <= 3; i++) {
-                float d = r * (0.8f + (s + i / 3f) * 1.05f);
+                float d = r * (0.7f + (s + i / 3f) * 0.8f * ramp);
                 float w = r * 0.18f * Mth.sin(d * 0.9f - age * 0.4f + s);
                 seg.add(back.scale(d).add(bs[0].scale(w)).add(bs[1].scale(w * 0.6f)));
             }
-            final float w0 = r * 0.62f * (1f - s / 6.5f);
-            final float w1 = r * 0.62f * (1f - (s + 1) / 6.5f);
-            Mesh3D.tube(mm, vc, seg, t -> Mth.lerp(t, w0, w1), s < 2 ? GOLD : (s < 4 ? YELLOW : AMBER), 0.5f * (float) Math.pow(1f - s / 6f, 1.5), 6, false);
+            final float w0 = r * 0.34f * (1f - s / 5.5f);
+            final float w1 = r * 0.34f * (1f - (s + 1) / 5.5f);
+            Mesh3D.tube(mm, vc, seg, t -> Mth.lerp(t, w0, w1), s < 2 ? GOLD : (s < 4 ? YELLOW : AMBER), 0.45f * (float) Math.pow(1f - s / 5f, 1.5), 6, false);
         }
 
         // particules qui se détachent en vol
