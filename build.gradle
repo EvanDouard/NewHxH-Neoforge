@@ -242,8 +242,8 @@ idea {
 
 // runServer : prépare run-server (EULA accepté, mode hors-ligne pour tester avec deux clients) avant de lancer
 tasks.register('prepareRunServer') {
+    def dir = layout.projectDirectory.dir('run-server').asFile   // calculé à la configuration (cache de configuration)
     doLast {
-        def dir = project.file('run-server')
         dir.mkdirs()
         def eula = new File(dir, 'eula.txt')
         if (!eula.exists()) eula.text = 'eula=true\n'
