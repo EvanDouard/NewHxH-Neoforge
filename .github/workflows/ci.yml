@@ -89,6 +89,37 @@ jobs:
           grep -q "Fin du scénario" run-ci-menu/ci-report.txt
           ! grep -q "ECHEC" run-ci-menu/ci-report.txt
 
+      - name: Serveur dédié (runServer, vrai monde normal)
+        id: server
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          # Lance runServer comme en local (monde normal généré, mods du jeu seulement), attend « Done », puis l'arrête proprement.
+          # Si le démarrage dépasse 6 min : thread dump du serveur (jstack) pour voir où il bloque.
+          mkfifo srv.in
+          tail -f /dev/null > srv.in &
+          KEEP=$!
+          ./gradlew runServer --stacktrace < srv.in > ci-out/server.log 2>&1 &
+          GRADLE=$!
+          ok=0
+          for i in $(seq 1 72); do
+            sleep 5
+            if grep -q 'Done (' ci-out/server.log; then ok=1; break; fi
+            kill -0 $GRADLE 2>/dev/null || break
+          done
+          if [ $ok = 1 ]; then
+            echo stop > srv.in
+            for i in $(seq 1 24); do kill -0 $GRADLE 2>/dev/null || break; sleep 5; done
+          else
+            for pid in $(pgrep -f 'net.neoforged.devlaunch.Main|BootstrapLauncher' || true); do
+              echo "=== jstack $pid ===" >> ci-out/server-threads.txt
+              jstack $pid >> ci-out/server-threads.txt 2>&1 || true
+            done
+          fi
+          kill $KEEP 2>/dev/null || true
+          pkill -f 'net.neoforged.devlaunch.Main' 2>/dev/null || true
+          grep -E "HxH\] (Démarrage|Tour|Navigateur)" ci-out/server.log || true
+          [ $ok = 1 ]
+
       - name: Rassembler les résultats
         if: always()
         run: |
@@ -100,6 +131,8 @@ jobs:
           cp run-ci-menu/logs/latest.log ci-out/client-menu-latest.log 2>/dev/null || true
           cp run-ci/logs/latest.log ci-out/client-latest.log 2>/dev/null || true
           cp run/logs/latest.log ci-out/gametest-latest.log 2>/dev/null || true
+          cp run-server/logs/latest.log ci-out/server-latest.log 2>/dev/null || true
+          cp run-server/crash-reports/* ci-out/crash-reports/ 2>/dev/null || true
           mkdir -p ci-out/crash-reports
           cp run/crash-reports/* run-ci/crash-reports/* ci-out/crash-reports/ 2>/dev/null || true
           {
@@ -111,6 +144,7 @@ jobs:
             echo "- GameTests : ${{ steps.gametest.outcome }}"
             echo "- Client : ${{ steps.client.outcome }}"
             echo "- Monde créé par les menus : ${{ steps.menuclient.outcome }}"
+            echo "- Serveur dédié (runServer) : ${{ steps.server.outcome }}"
           } > ci-out/SUMMARY.md
           cat ci-out/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
 
