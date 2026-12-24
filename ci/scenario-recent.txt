@@ -1529,6 +1529,8 @@ wait 3
 shot 99zzzw1_frappe_chargee_onde_disque_vertical
 wait 25
 shot 99zzzw2_frappe_chargee_cone_de_destruction
+# difficulté pacifique = les mobs invoqués disparaissent aussitôt : on repasse en facile pour les captures avec cible
+cmd difficulty easy
 # --- Kick de base : petit plan de caméra sur l'animation du joueur (le coup reste en ligne droite) ---
 cmd gamemode survival
 cmd hunter nen refill
@@ -1635,6 +1637,7 @@ shot 99zzzzG17_pierre_explosion_sur_cible
 wait 20
 shot 99zzzzG18_pierre_explosion_apres
 cmd kill @e[type=minecraft:husk]
+cmd difficulty peaceful
 camera first
 wait 20
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
