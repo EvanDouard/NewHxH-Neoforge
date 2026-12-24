@@ -216,6 +216,7 @@ public final class Impacts {
             Vec3 center = t.getBoundingBox().getCenter();
             double progress = Math.max(0, center.subtract(f.lineOrigin).dot(f.aim));
             Vec3 onLine = f.lineOrigin.add(f.aim.scale(progress));
+            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG tunnel ligne expected={} progress={} dist={} v={} tunnel={}", expected, progress, center.distanceTo(onLine), v, f.tunnel);
             if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
             // bloquée par la paroi : on la relance le long de la ligne (la verticale reste celle de la physique)
             if (v.horizontalDistance() < expected * 0.5 * f.aim.horizontalDistance()) {
