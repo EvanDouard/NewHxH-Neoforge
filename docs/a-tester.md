@@ -911,3 +911,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Frappe chargée parfaite (Force ≥ 75 %) : la destruction des blocs est un cône qui part de la cible, commence après 1,5 bloc devant toi, s'élargit (1 → 5 blocs sur 10 blocs de portée), couvre le sol et ~3 blocs de haut, plus une destruction renforcée (rayon 2) à l'impact. Rien derrière toi ni sous tes pieds : tu ne tombes plus dans ton trou. Valeurs réglables : constantes `CONE_*` dans `combat/Impacts.java`.
 - L'onde de choc est un disque vertical, face tournée vers la cible, qui avance dans la direction du coup (plus un anneau au sol). L'ancien anneau au sol reste pour les autres effets.
 - Dégâts et projection inchangés.
+
+## Kick vers le haut
+- Une cible bloquée par un plafond ou un mur en montant est relancée le long de la ligne visée (pas seulement à l'horizontale) : elle perce les blocs au lieu de s'y arrêter. À vérifier en jeu avec un kick à ~30-50° vers le haut.

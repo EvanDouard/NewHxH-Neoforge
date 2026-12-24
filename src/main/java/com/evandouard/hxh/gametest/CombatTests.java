@@ -368,6 +368,30 @@ public final class CombatTests {
         helper.succeed();
     }
 
+    /** Kick vers le haut : la cible traverse ce qui est sur la ligne visée au lieu de s'arrêter contre. */
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel_up")
+    public static void upwardKickTunnelsThroughBlocks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        for (int x = 3; x <= 30; x++) for (int y = 1; y <= 30; y++) for (int z = 0; z <= 2; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+        Zombie strong = husk(helper, 0);
+        com.evandouard.hxh.stats.HunterStats.setLevel(strong, com.evandouard.hxh.data.Stat.STRENGTH, 100);
+        strong.setXRot(-40f);
+        var eye = strong.getEyePosition();
+        Zombie t = husk(helper, 2);
+        t.setInvulnerable(true);
+        t.setPos(eye.x + 2.0, eye.y + 2.0 * Math.tan(Math.toRadians(40)) - 0.97, eye.z);
+        Combat.kickNow(strong);
+        helper.runAfterDelay(70, () -> {
+            int dug = 0;
+            for (int x = 4; x <= 30; x++) for (int y = 3; y <= 30; y++)
+                if (level.getBlockState(helper.absolutePos(new BlockPos(x, y, 1))).isAir()) dug++;
+            helper.assertTrue(dug >= 8, "Kick vers le haut : la cible perce la roche sur la ligne visée (" + dug + " blocs creusés)");
+            helper.succeed();
+        });
+    }
+
     /** On ne bouge pas pendant qu'on arme une frappe chargée. */
     @GameTest(template = "empty")
     public static void chargingAStrikeRootsTheAttacker(GameTestHelper helper) {

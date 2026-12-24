@@ -217,9 +217,10 @@ public final class Impacts {
             double progress = Math.max(0, center.subtract(f.lineOrigin).dot(f.aim));
             Vec3 onLine = f.lineOrigin.add(f.aim.scale(progress));
             if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
-            // bloquée par la paroi : on la relance le long de la ligne (la verticale reste celle de la physique)
-            if (v.horizontalDistance() < expected * 0.5 * f.aim.horizontalDistance()) {
-                t.setDeltaMovement(f.aim.x * expected, v.y, f.aim.z * expected);
+            // bloquée par une paroi, un plafond ou un sol (la collision a annulé sa vitesse) : on la relance le long de la ligne
+            // visée, vers le haut comme à l'horizontale. Libre, elle suit la physique (gravité comprise).
+            if ((t.horizontalCollision || t.verticalCollision) && v.dot(f.aim) < expected * 0.5) {
+                t.setDeltaMovement(f.aim.scale(expected));
                 t.hurtMarked = true;
             }
             sp = Math.max(sp, expected);
