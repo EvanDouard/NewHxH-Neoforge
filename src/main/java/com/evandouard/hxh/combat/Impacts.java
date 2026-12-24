@@ -265,6 +265,7 @@ public final class Impacts {
             if (t.tickCount % 3 == 0) level.playSound(null, lastSolid.x, lastSolid.y, lastSolid.z,
                     SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5f, 1.6f);
         }
+        com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG fin tunnelStep tunnel={} entered={} tunneled={} lastSolid={}", f.tunnel, f.entered, f.tunneled, lastSolid);
         if (f.tunnel <= 0) f.tunnel = 0;
     }
 
