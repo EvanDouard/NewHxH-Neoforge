@@ -1551,6 +1551,91 @@ wait 40
 key key.hxh.cast
 wait 3
 shot 99zzzzKC5_kick_dans_le_vide_sans_camera
+# --- Dossier Gon (document illustré) : coups de base et Ciseaux/Papier, vue 3e personne, cible devant ---
+cmd gamemode survival
+cmd hunter hatsu set gon
+cmd hunter nen level 60
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+camera back
+cmd summon minecraft:husk ~ ~ ~1.8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu select basic_attack
+key key.hxh.cast
+wait 2
+shot 99zzzzG01_poing_droit_sur_cible
+wait 12
+key key.hxh.cast
+wait 2
+shot 99zzzzG02_poing_gauche_sur_cible
+cmd kill @e[type=minecraft:husk]
+wait 10
+cmd hunter hatsu select basic_kick
+cmd summon minecraft:husk ~ ~ ~1.8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+key key.hxh.cast
+wait 1
+shot 99zzzzG03_kick_contact_instant
+wait 6
+shot 99zzzzG04_kick_cible_projetee
+wait 14
+shot 99zzzzG05_kick_cible_retombee
+cmd kill @e[type=minecraft:husk]
+cmd hunter hatsu select basic_charged
+cmd summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+hold key.hxh.cast
+wait 8
+shot 99zzzzG06_frappe_chargee_montee_de_barre
+wait 8
+shot 99zzzzG07_frappe_chargee_barre_haute
+release key.hxh.cast
+wait 2
+shot 99zzzzG08_frappe_chargee_impact
+wait 8
+shot 99zzzzG09_frappe_chargee_onde
+wait 30
+shot 99zzzzG10_frappe_chargee_apres
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd hunter hatsu select gon_scissors
+cmd summon minecraft:husk ~ ~ ~6 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+wait 2
+shot 99zzzzG11_ciseaux_lancee
+wait 5
+shot 99zzzzG12_ciseaux_en_vol
+wait 6
+shot 99zzzzG13_ciseaux_impact
+wait 20
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd hunter hatsu select gon_paper
+cmd summon minecraft:husk ~-1 ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd summon minecraft:husk ~1.5 ~ ~5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+wait 2
+shot 99zzzzG14_papier_vague_depart
+wait 4
+shot 99zzzzG15_papier_cibles_projetees
+wait 20
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock
+cmd summon minecraft:husk ~ ~ ~8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd hunter hatsu cast
+wait 80
+cmd hunter hatsu release
+wait 8
+shot 99zzzzG16_pierre_boule_en_vol_vers_cible
+wait 10
+shot 99zzzzG17_pierre_explosion_sur_cible
+wait 20
+shot 99zzzzG18_pierre_explosion_apres
+cmd kill @e[type=minecraft:husk]
+camera first
 wait 20
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
