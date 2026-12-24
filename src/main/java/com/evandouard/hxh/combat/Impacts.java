@@ -216,7 +216,6 @@ public final class Impacts {
             Vec3 center = t.getBoundingBox().getCenter();
             double progress = Math.max(0, center.subtract(f.lineOrigin).dot(f.aim));
             Vec3 onLine = f.lineOrigin.add(f.aim.scale(progress));
-            com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG tunnel ligne expected={} progress={} dist={} v={} tunnel={}", expected, progress, center.distanceTo(onLine), v, f.tunnel);
             if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
             // bloquée par la paroi : on la relance le long de la ligne (la verticale reste celle de la physique)
             if (v.horizontalDistance() < expected * 0.5 * f.aim.horizontalDistance()) {
@@ -240,7 +239,7 @@ public final class Impacts {
             BlockPos bp = BlockPos.containing(p);
             BlockState here = level.getBlockState(bp);
             boolean solid = !here.isAir() && here.getFluidState().isEmpty();
-            if (solid && !breakable(level, bp, here)) { com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG inbrisable {} en {} d={} base={}", here, bp, d, base); f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
+            if (solid && !breakable(level, bp, here)) { f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
             if (solid) {
                 if (!f.entered) {
                     f.entered = true;
@@ -265,7 +264,6 @@ public final class Impacts {
             if (t.tickCount % 3 == 0) level.playSound(null, lastSolid.x, lastSolid.y, lastSolid.z,
                     SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5f, 1.6f);
         }
-        com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG fin tunnelStep tunnel={} entered={} tunneled={} lastSolid={}", f.tunnel, f.entered, f.tunneled, lastSolid);
         if (f.tunnel <= 0) f.tunnel = 0;
     }
 
