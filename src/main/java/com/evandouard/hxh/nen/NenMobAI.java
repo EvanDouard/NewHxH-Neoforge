@@ -110,6 +110,7 @@ public final class NenMobAI {
         }
         // Un creeper qui maîtrise le Nen n'explose plus lui-même : ses mines le font pour lui
         if (mob instanceof net.minecraft.world.entity.monster.Creeper creeper && data.kit().equals("mob_creeper")) creeper.setSwellDir(-1);
+        if (com.evandouard.hxh.combat.Combat.isStunned(mob)) return; // touché par un kick : rien ce tick-ci
         if (mob.isNoAi()) return; // un mob figé (sans IA) garde son kit mais ne lance rien
         LivingEntity target = mob.getTarget();
         boolean fighting = target != null && target.isAlive();

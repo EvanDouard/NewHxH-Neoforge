@@ -324,6 +324,42 @@ public final class CombatTests {
         helper.succeed();
     }
 
+    /** Mob au contact, regard levé vers sa tête : le kick le touche quand même (et part dans la direction visée). */
+    @GameTest(template = "empty")
+    public static void kickHitsAMobAtContactEvenWhenLookingAtItsHead(GameTestHelper helper) {
+        Zombie attacker = husk(helper, 0);
+        Zombie t = husk(helper, 1);
+        attacker.setXRot(-55f);
+        float before = t.getHealth();
+        helper.assertTrue(Combat.kickNow(attacker) == t, "Le mob juste devant est touché malgré le regard levé");
+        helper.assertTrue(t.getHealth() < before, "Il subit les dégâts");
+        helper.succeed();
+    }
+
+    /** Un mob loin devant, hors de la ligne de visée, n'est pas touché. */
+    @GameTest(template = "empty")
+    public static void kickMissesAMobBehindTheAttacker(GameTestHelper helper) {
+        Zombie attacker = husk(helper, 1);
+        Zombie t = husk(helper, 0); // derrière (le tueur regarde vers +x)
+        helper.assertTrue(Combat.kickNow(attacker) == null, "Rien derrière ne prend le coup");
+        helper.succeed();
+    }
+
+    /** La cible d'un kick ne peut plus rien lancer pendant un court instant. */
+    @GameTest(template = "empty")
+    public static void kickedTargetIsStunnedAndCannotCast(GameTestHelper helper) {
+        Zombie attacker = husk(helper, 0);
+        Zombie t = husk(helper, 2);
+        helper.assertTrue(!Combat.isStunned(t), "Pas incapable avant le coup");
+        Combat.kickNow(attacker);
+        helper.assertTrue(Combat.isStunned(t), "Incapable juste après le coup");
+        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.cast(t) != null, "Une cible touchée ne lance aucune technique");
+        helper.runAfterDelay(Combat.KICK_STUN_TICKS + 2, () -> {
+            helper.assertTrue(!Combat.isStunned(t), "L'incapacité prend fin");
+            helper.succeed();
+        });
+    }
+
     /** Un coup de pied dans le vide, même près d'un mur, ne casse jamais rien : seule une cible projetée creuse sa route. */
     @GameTest(template = "empty")
     public static void kickWithoutTargetBreaksNoBlock(GameTestHelper helper) {

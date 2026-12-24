@@ -921,3 +921,9 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Le plan ne se déclenche que pour le joueur qui frappe (pas pour les mobs), pas pendant la cinématique Kick & Jajanken, et s'arrête si tu meurs ou te déconnectes.
 - Un kick enchaîné pendant le plan ou pendant le retour reprend le plan sans à-coup.
 - À vérifier en jeu : lisibilité de l'animation, caméra qui ne traverse pas les murs (kick dos au mur), confort en 1re personne.
+
+## Kick : cible au contact et incapacité
+- Mob collé devant toi (≈ 1 bloc) : le kick le touche même si tu regardes sa tête (ou ses pieds). Le coup part toujours dans la direction visée. Un mob dans ton dos n'est pas touché.
+- La cible touchée est incapable de lancer une technique ou un coup de pied pendant ~0,6 s (`KICK_STUN_TICKS`) et perd sa cible d'IA : plus d'esquive possible sur l'instant du coup.
+- Réglages dans `Combat` : `KICK_CONTACT_REACH`, `KICK_STUN_TICKS`.
+- Limite : l'incapacité bloque les actions et l'IA de Nen, elle ne fige pas le déplacement physique du mob.

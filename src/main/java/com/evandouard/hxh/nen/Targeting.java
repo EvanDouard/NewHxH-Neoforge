@@ -35,6 +35,46 @@ public final class Targeting {
         return best;
     }
 
+    /**
+     * Cible d'un coup au corps à corps (coup de pied) : la plus proche entité qu'on touche vraiment, sans exiger de la
+     * viser au centre. Deux façons d'être touchée : le rayon du regard traverse sa boîte (agrandie de 0,3), ou elle est
+     * au contact devant soi (à plat : moins de {@code reach} blocs et dans les 60° de la direction du regard) quelle que
+     * soit la hauteur visée : regarder sa tête de tout près suffit. Les murs ne sont pas traversés.
+     */
+    @Nullable
+    public static LivingEntity melee(LivingEntity source, double range, double reach) {
+        Vec3 eye = source.getEyePosition();
+        Vec3 look = source.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        boolean hasFlat = flat.lengthSqr() > 1e-4;
+        if (hasFlat) flat = flat.normalize();
+        LivingEntity best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (LivingEntity e : source.level().getEntitiesOfClass(LivingEntity.class, source.getBoundingBox().inflate(range + 1),
+                e -> e != source && e.isAlive() && !e.isSpectator())) {
+            AABB box = e.getBoundingBox();
+            Vec3 center = box.getCenter();
+            double dist = Math.sqrt(box.distanceToSqr(eye));
+            boolean hit = false;
+            if (dist <= range && box.inflate(0.3).clip(eye, eye.add(look.scale(range))).isPresent()) hit = true;
+            if (!hit && hasFlat) {
+                Vec3 to = new Vec3(center.x - source.getX(), 0, center.z - source.getZ());
+                double flatDist = to.length() - e.getBbWidth() * 0.5 - source.getBbWidth() * 0.5;
+                boolean level = box.maxY > source.getY() - 0.2 && box.minY < source.getY() + source.getBbHeight() + 0.2;
+                if (level && flatDist <= reach && (to.lengthSqr() < 1e-4 || to.normalize().dot(flat) >= 0.5)) hit = true;
+            }
+            if (!hit) continue;
+            // pas à travers un bloc plein
+            if (source.level().clip(new net.minecraft.world.level.ClipContext(eye, center, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, source)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = e;
+            }
+        }
+        return best;
+    }
+
     /** Toutes les entités vivantes dans un rayon, sauf la source. */
     public static List<LivingEntity> around(LivingEntity source, double radius) {
         return source.level().getEntitiesOfClass(LivingEntity.class, source.getBoundingBox().inflate(radius),

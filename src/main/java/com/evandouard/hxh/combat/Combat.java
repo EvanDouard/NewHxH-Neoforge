@@ -231,6 +231,7 @@ public final class Combat {
     public static String kick(LivingEntity attacker) {
         long now = attacker.level().getGameTime();
         Long ready = KICK_READY.get(attacker);
+        if (isStunned(attacker)) return "message.hxh.kick_cooldown";
         if (ready != null && now < ready) return "message.hxh.kick_cooldown";
         KICK_READY.put(attacker, now + KICK_COOLDOWN_TICKS);
         kickNow(attacker);
@@ -241,17 +242,44 @@ public final class Combat {
     public static final float KICK_BLOCK_BOOST = 1.8f;
     public static final double KICK_BLOCK_REACH = 3.0;
 
+    /** Un mob (ou joueur) à moins de ce nombre de blocs devant soi est touché par le kick, quelle que soit la hauteur visée. */
+    public static final double KICK_CONTACT_REACH = 1.6;
+    /** Incapacité de la cible touchée par un kick (ticks) : aucune technique, aucun coup de pied, plus d'objectif d'IA. */
+    public static final int KICK_STUN_TICKS = 12;
+
+    private static final Map<LivingEntity, Long> STUNNED_UNTIL = new WeakHashMap<>();
+
+    /** Rend {@code e} incapable de lancer quoi que ce soit pendant {@code ticks} ticks (un mob perd aussi sa cible et son chemin). */
+    public static void stun(LivingEntity e, int ticks) {
+        STUNNED_UNTIL.merge(e, e.level().getGameTime() + ticks, Math::max);
+        if (e instanceof net.minecraft.world.entity.Mob m) {
+            m.getNavigation().stop();
+            m.setTarget(null);
+        }
+    }
+
+    public static boolean isStunned(LivingEntity e) {
+        Long until = STUNNED_UNTIL.get(e);
+        if (until == null) return false;
+        if (e.level().getGameTime() >= until) {
+            STUNNED_UNTIL.remove(e);
+            return false;
+        }
+        return true;
+    }
+
     /** Le coup de pied lui-même (la recharge est gérée par la technique « coup de pied »). @return la cible ou null */
     public static LivingEntity kickNow(LivingEntity attacker) {
         CombatAnimations.play(attacker, CombatAnim.KICK);
         com.evandouard.hxh.fx.NenFx.kickCam(attacker); // petit plan de caméra sur l'animation (le coup reste droit devant)
-        LivingEntity target = Targeting.inFront(attacker, 3.0, 0.8);
+        LivingEntity target = Targeting.melee(attacker, 3.0, KICK_CONTACT_REACH); // touche aussi un mob au contact quand on regarde sa tête
         attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
                 SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);
         if (target == null) {
             // Coup dans le vide : il part, mais ne casse rien. Seule une cible projetée détruit des blocs sur sa route.
             return null;
         }
+        stun(target, KICK_STUN_TICKS); // plus d'esquive ni de technique pendant le coup
         target.invulnerableTime = 0;
         target.hurt(meleeSource(attacker), baseAttack(attacker) * 0.7f + 1f);
         AreaScaling.baseSplash(attacker, target, baseAttack(attacker) * 0.7f + 1f, meleeSource(attacker));
