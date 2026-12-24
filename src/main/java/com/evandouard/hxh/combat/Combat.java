@@ -244,6 +244,7 @@ public final class Combat {
     /** Le coup de pied lui-même (la recharge est gérée par la technique « coup de pied »). @return la cible ou null */
     public static LivingEntity kickNow(LivingEntity attacker) {
         CombatAnimations.play(attacker, CombatAnim.KICK);
+        com.evandouard.hxh.fx.NenFx.kickCam(attacker); // petit plan de caméra sur l'animation (le coup reste droit devant)
         LivingEntity target = Targeting.inFront(attacker, 3.0, 0.8);
         attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
                 SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);

@@ -101,7 +101,9 @@ public final class NenFx {
         /** Jajanken : Pierre (boule lancée), libération : éclair et pointes d'énergie au départ du coup. Taille 1 = classique, 2 = ultime. */
         GON_BURST,
         /** Frappe chargée parfaite : disque d'énergie vertical, face tournée vers la cible, qui avance dans la direction du coup (attaquant → cible). */
-        STRIKE_WAVE
+        STRIKE_WAVE,
+        /** Coup de pied de base : petit plan de caméra sur le joueur qui frappe (aucun effet visible). */
+        KICK_CAM
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -310,6 +312,12 @@ public final class NenFx {
         if (caster.level() instanceof ServerLevel s) {
             send(s, Kind.CHARGE_ORB, caster, null, caster.position(), epic ? 2f : 1f, color, maxTicks);
         }
+    }
+
+    /** Annonce un coup de pied de base au client du lanceur (caméra). */
+    public static void kickCam(LivingEntity attacker) {
+        if (attacker.level() instanceof ServerLevel s && attacker instanceof net.minecraft.server.level.ServerPlayer)
+            send(s, Kind.KICK_CAM, attacker, null, attacker.position(), 0f, 0xFFFFFFFF, 16);
     }
 
     /** Onde de choc frontale du coup : disque perpendiculaire à la direction attaquant → cible (voir {@link Kind#STRIKE_WAVE}). */

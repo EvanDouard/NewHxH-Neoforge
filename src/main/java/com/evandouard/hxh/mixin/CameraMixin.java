@@ -16,5 +16,6 @@ public abstract class CameraMixin {
     @Inject(method = "setup", at = @At("TAIL"))
     private void hxh$cinematicPosition(CallbackInfo ci) {
         KickJajankenClient.afterCameraSetup((Camera) (Object) this);
+        com.evandouard.hxh.client.KickCamClient.afterCameraSetup((Camera) (Object) this);
     }
 }

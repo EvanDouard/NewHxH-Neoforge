@@ -1529,6 +1529,23 @@ wait 3
 shot 99zzzw1_frappe_chargee_onde_disque_vertical
 wait 25
 shot 99zzzw2_frappe_chargee_cone_de_destruction
+# --- Kick de base : petit plan de caméra sur l'animation du joueur (le coup reste en ligne droite) ---
+cmd gamemode survival
+cmd hunter nen refill
+cmd hunter hatsu select basic_kick
+cmd summon minecraft:husk ~ ~ ~2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+clearchat
+wait 20
+key key.hxh.cast
+wait 3
+shot 99zzzzKC1_kick_camera_01
+wait 3
+shot 99zzzzKC2_kick_camera_02
+wait 4
+shot 99zzzzKC3_kick_camera_03
+wait 30
+shot 99zzzzKC4_kick_camera_retour
+cmd kill @e[type=minecraft:husk]
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
 shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen

@@ -54,6 +54,11 @@ public final class KickJajankenClient {
     private static long spinStart;
     private static Vec3 spinAxis = new Vec3(1, 0, 0);
 
+    /** Aucune cinématique Kick & Jajanken en cours (ni retour de caméra). */
+    static boolean idle() {
+        return !active && !returning;
+    }
+
     static void register() {
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeCameraAngles.class, KickJajankenClient::onAngles);
         NeoForge.EVENT_BUS.addListener(ViewportEvent.ComputeFov.class, KickJajankenClient::onFov);

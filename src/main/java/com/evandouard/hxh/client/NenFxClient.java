@@ -127,6 +127,10 @@ public final class NenFxClient {
             KickJajankenClient.onStage(p);
             return;
         }
+        if (p.kindEnum() == NenFx.Kind.KICK_CAM) { // pas d'image : seulement la caméra du joueur qui frappe
+            KickCamClient.onKick(p);
+            return;
+        }
         ACTIVE.add(new Fx(p, fxNow(mc)));
     }
 

@@ -20,6 +20,7 @@ public final class HxHClient {
         LevelTagRenderer.register();
         JajankenFx.register();
         KickJajankenClient.register();
+        KickCamClient.register();
         GyoBrightness.register();
         DisguiseClient.register();
         DamageNumberRenderer.register();

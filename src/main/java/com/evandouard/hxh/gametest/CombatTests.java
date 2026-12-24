@@ -310,6 +310,20 @@ public final class CombatTests {
         });
     }
 
+    /** Le plan de caméra du kick n'est qu'un signal client : le coup est identique (même cible touchée, mêmes dégâts). */
+    @GameTest(template = "empty")
+    public static void kickCamSignalDoesNotChangeTheKick(GameTestHelper helper) {
+        Zombie attacker = husk(helper, 0);
+        Zombie t = husk(helper, 2);
+        t.setInvulnerable(false);
+        float before = t.getHealth();
+        com.evandouard.hxh.fx.NenFx.kickCam(attacker); // non joueur : aucun envoi, aucune erreur
+        net.minecraft.world.entity.LivingEntity hit = Combat.kickNow(attacker);
+        helper.assertTrue(hit == t, "Le kick touche toujours la cible devant");
+        helper.assertTrue(t.getHealth() < before, "Le kick inflige toujours des dégâts");
+        helper.succeed();
+    }
+
     /** Un coup de pied dans le vide, même près d'un mur, ne casse jamais rien : seule une cible projetée creuse sa route. */
     @GameTest(template = "empty")
     public static void kickWithoutTargetBreaksNoBlock(GameTestHelper helper) {

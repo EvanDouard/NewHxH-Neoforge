@@ -914,3 +914,10 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Kick vers le haut
 - Une cible bloquée par un plafond ou un mur en montant est relancée le long de la ligne visée (pas seulement à l'horizontale) : elle perce les blocs au lieu de s'y arrêter. À vérifier en jeu avec un kick à ~30-50° vers le haut.
+
+## Kick de base : petit plan de caméra
+- Donne un kick (technique « basic_kick » ou appui court sur Frappe) : la caméra quitte tes yeux, passe de trois quarts avant, bas, sur ton corps pendant ~0,7 s (la jambe tendue la rapproche), puis revient en douceur à ta vue d'origine (1re ou 3e personne).
+- Le kick lui-même ne change pas : ligne droite dans la visée, mêmes dégâts, même projection, même destruction.
+- Le plan ne se déclenche que pour le joueur qui frappe (pas pour les mobs), pas pendant la cinématique Kick & Jajanken, et s'arrête si tu meurs ou te déconnectes.
+- Un kick enchaîné pendant le plan ou pendant le retour reprend le plan sans à-coup.
+- À vérifier en jeu : lisibilité de l'animation, caméra qui ne traverse pas les murs (kick dos au mur), confort en 1re personne.
