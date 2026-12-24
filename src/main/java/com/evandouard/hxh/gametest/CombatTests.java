@@ -446,6 +446,11 @@ public final class CombatTests {
         shot.hurtMarked = true;
         // même chemin que le vrai coup de pied : ligne de visée fixe (la cible, freinée par la roche, est relancée le long d'elle)
         com.evandouard.hxh.combat.Impacts.watchKickTunnel(shot, 60, 80, new net.minecraft.world.phys.Vec3(1, 0, 0));
+        // la cible du test est sans IA (la physique ne l'avance pas) : on la fait avancer à la main le long de la ligne
+        int[] ticks = {0};
+        helper.onEachTick(() -> {
+            if (ticks[0]++ < 30) shot.setPos(shot.getX() + 0.9, shot.getY(), shot.getZ());
+        });
         helper.runAfterDelay(60, () -> {
             float lost = 200f - shot.getHealth();
             // choc d'entrée (3) + environ 10 blocs de roche à 0,75 : nettement plus que le seul choc d'entrée
