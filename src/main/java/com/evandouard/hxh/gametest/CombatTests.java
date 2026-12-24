@@ -375,6 +375,9 @@ public final class CombatTests {
         level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
         for (int x = 3; x <= 30; x++) for (int y = 1; y <= 30; y++) for (int z = 0; z <= 2; z++)
             helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+        // plafond de roche au-dessus du départ (remplace aussi la barrière du haut du test)
+        for (int x = 0; x <= 2; x++) for (int y = 4; y <= 30; y++) for (int z = 0; z <= 2; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
         Zombie strong = husk(helper, 0);
         com.evandouard.hxh.stats.HunterStats.setLevel(strong, com.evandouard.hxh.data.Stat.STRENGTH, 100);
         strong.setXRot(-40f);

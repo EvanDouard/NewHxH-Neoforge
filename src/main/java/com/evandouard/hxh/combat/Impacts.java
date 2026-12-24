@@ -227,7 +227,7 @@ public final class Impacts {
                 t.setDeltaMovement(f.aim.scale(expected));
                 t.hurtMarked = true;
             }
-            if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG coupure ligne expected={} dist={} v={} col={}/{}", expected, center.distanceTo(onLine), v, t.horizontalCollision, t.verticalCollision); f.tunnel = 0; return; } // freinée, ou sortie de la ligne
+            if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
             sp = Math.max(sp, expected);
             dir = f.aim;
             from = f.lineOrigin;
@@ -245,7 +245,7 @@ public final class Impacts {
             BlockPos bp = BlockPos.containing(p);
             BlockState here = level.getBlockState(bp);
             boolean solid = !here.isAir() && here.getFluidState().isEmpty();
-            if (solid && !breakable(level, bp, here)) { com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG inbrisable {} en {} d={} base={}", here, bp, d, base); f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
+            if (solid && !breakable(level, bp, here)) { f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
             if (solid) {
                 if (!f.entered) {
                     f.entered = true;
