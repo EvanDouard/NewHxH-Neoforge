@@ -222,10 +222,10 @@ public final class Hatsu {
     /** Lance {@code technique} (la sélectionnée, ou un raccourci) avec tous les contrôles. @return null si lancée, sinon la clé du refus */
     @Nullable
     public static String castTechnique(LivingEntity entity, @Nullable Technique technique) {
+        if (com.evandouard.hxh.combat.Combat.isStunned(entity)) return "message.hxh.hatsu_cooldown"; // touché par un kick : incapable de lancer quoi que ce soit
         HunterData data = HunterStats.get(entity);
         if (technique == null) return "message.hxh.hatsu_none";
         if (KiteSlots.spinning(entity)) return "message.hxh.kite_spinning";
-        if (com.evandouard.hxh.combat.Combat.isStunned(entity)) return "message.hxh.hatsu_cooldown"; // touché par un kick : incapable de lancer quoi que ce soit
         // Chaîne du jugement : lancer une technique brise la règle imposée par Kurapika
         if (FicheTechniques.breaksJudgment(entity)) return "message.hxh.judgment_broken";
         // corps de Pitou animé par Terpsichora : plus aucun Hatsu

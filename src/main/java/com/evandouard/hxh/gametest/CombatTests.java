@@ -353,7 +353,7 @@ public final class CombatTests {
         helper.assertTrue(!Combat.isStunned(t), "Pas incapable avant le coup");
         Combat.kickNow(attacker);
         helper.assertTrue(Combat.isStunned(t), "Incapable juste après le coup");
-        helper.assertTrue(com.evandouard.hxh.hatsu.Hatsu.cast(t) != null, "Une cible touchée ne lance aucune technique");
+        helper.assertTrue("message.hxh.hatsu_cooldown".equals(com.evandouard.hxh.hatsu.Hatsu.cast(t)), "Une cible touchée ne lance aucune technique");
         helper.runAfterDelay(Combat.KICK_STUN_TICKS + 2, () -> {
             helper.assertTrue(!Combat.isStunned(t), "L'incapacité prend fin");
             helper.succeed();
