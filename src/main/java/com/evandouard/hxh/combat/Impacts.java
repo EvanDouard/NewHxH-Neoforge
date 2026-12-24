@@ -240,7 +240,7 @@ public final class Impacts {
             BlockPos bp = BlockPos.containing(p);
             BlockState here = level.getBlockState(bp);
             boolean solid = !here.isAir() && here.getFluidState().isEmpty();
-            if (solid && !breakable(level, bp, here)) { f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
+            if (solid && !breakable(level, bp, here)) { com.evandouard.hxh.HxHMod.LOGGER.info("[HxH] DBG inbrisable {} en {} d={} base={}", here, bp, d, base); f.tunnel = 0; break; } // roche inbrisable : on s'y écrase
             if (solid) {
                 if (!f.entered) {
                     f.entered = true;
