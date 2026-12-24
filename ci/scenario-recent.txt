@@ -1535,7 +1535,9 @@ cmd difficulty easy
 cmd gamemode survival
 cmd hunter nen refill
 cmd hunter hatsu select basic_kick
-cmd summon minecraft:husk ~ ~ ~2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd tp @s ~ ~ ~ 0 0
+camera first
+cmd summon minecraft:husk ~ ~ ~1.8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
 clearchat
 wait 20
 key key.hxh.cast
@@ -1601,14 +1603,14 @@ shot 99zzzzG10_frappe_chargee_apres
 cmd kill @e[type=minecraft:husk]
 cmd hunter nen refill
 cmd hunter hatsu select gon_scissors
-cmd summon minecraft:husk ~ ~ ~6 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd summon minecraft:husk ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
 wait 20
 cmd hunter hatsu cast
-wait 2
+wait 1
 shot 99zzzzG11_ciseaux_lancee
-wait 5
+wait 1
 shot 99zzzzG12_ciseaux_en_vol
-wait 6
+wait 2
 shot 99zzzzG13_ciseaux_impact
 wait 20
 cmd kill @e[type=minecraft:husk]
