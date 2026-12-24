@@ -328,7 +328,7 @@ public final class CombatTests {
     }
 
     /** Cible collée à un mur : la ligne de destruction part de la visée, même si la collision a annulé sa vitesse au premier tick. */
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel")
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel_close")
     public static void kickedTargetRightBeforeAWallStillTunnelsOnTheAimLine(GameTestHelper helper) {
         var level = helper.getLevel();
         level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
@@ -349,7 +349,7 @@ public final class CombatTests {
     }
 
     /** Frappe chargée : cône de destruction vers la cible, rien sous l'attaquant ni derrière lui. */
-    @GameTest(template = "empty", timeoutTicks = 60, batch = "tunnel")
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "cone")
     public static void chargedStrikeConeSparesTheAttackerAndTheBack(GameTestHelper helper) {
         var level = helper.getLevel();
         level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
