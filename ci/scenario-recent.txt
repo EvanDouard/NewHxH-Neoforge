@@ -1546,6 +1546,12 @@ shot 99zzzzKC3_kick_camera_03
 wait 30
 shot 99zzzzKC4_kick_camera_retour
 cmd kill @e[type=minecraft:husk]
+# kick dans le vide : coup raté, aucune caméra (vue d'origine conservée)
+wait 40
+key key.hxh.cast
+wait 3
+shot 99zzzzKC5_kick_dans_le_vide_sans_camera
+wait 20
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
 shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen

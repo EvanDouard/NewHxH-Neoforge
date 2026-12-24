@@ -918,6 +918,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Kick de base : petit plan de caméra
 - Donne un kick (technique « basic_kick » ou appui court sur Frappe) : la caméra quitte tes yeux, passe de trois quarts avant, bas, sur ton corps pendant ~0,7 s (la jambe tendue la rapproche), puis revient en douceur à ta vue d'origine (1re ou 3e personne).
 - Le kick lui-même ne change pas : ligne droite dans la visée, mêmes dégâts, même projection, même destruction.
+- Le plan de caméra ne se lance que si le pied touche quelqu'un. Kick dans le vide = coup raté et mal timé : la jambe part, souffle de coup raté, la recharge est consommée, mais ni caméra, ni impact, ni bloc cassé (test CI `kickInTheVoidIsAMissAndStillCostsTheCooldown`, capture `KC5`).
 - Le plan ne se déclenche que pour le joueur qui frappe (pas pour les mobs), pas pendant la cinématique Kick & Jajanken, et s'arrête si tu meurs ou te déconnectes.
 - Un kick enchaîné pendant le plan ou pendant le retour reprend le plan sans à-coup.
 - À vérifier en jeu : lisibilité de l'animation, caméra qui ne traverse pas les murs (kick dos au mur), confort en 1re personne.

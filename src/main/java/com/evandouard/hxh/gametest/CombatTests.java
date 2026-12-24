@@ -324,6 +324,16 @@ public final class CombatTests {
         helper.succeed();
     }
 
+    /** Coup de pied dans le vide : raté (aucune cible), mais la recharge est bien consommée (pas de second kick immédiat). */
+    @GameTest(template = "empty")
+    public static void kickInTheVoidIsAMissAndStillCostsTheCooldown(GameTestHelper helper) {
+        Zombie attacker = husk(helper, 0);
+        helper.assertTrue(Combat.kick(attacker) == null, "Le premier kick part (même dans le vide)");
+        helper.assertTrue(Combat.kickNow(attacker) == null, "Rien devant : le kick est raté");
+        helper.assertTrue("message.hxh.kick_cooldown".equals(Combat.kick(attacker)), "La recharge est consommée par le coup raté");
+        helper.succeed();
+    }
+
     /** Mob au contact, regard levé vers sa tête : le kick le touche quand même (et part dans la direction visée). */
     @GameTest(template = "empty")
     public static void kickHitsAMobAtContactEvenWhenLookingAtItsHead(GameTestHelper helper) {

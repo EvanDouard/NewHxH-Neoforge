@@ -271,14 +271,18 @@ public final class Combat {
     /** Le coup de pied lui-même (la recharge est gérée par la technique « coup de pied »). @return la cible ou null */
     public static LivingEntity kickNow(LivingEntity attacker) {
         CombatAnimations.play(attacker, CombatAnim.KICK);
-        com.evandouard.hxh.fx.NenFx.kickCam(attacker); // petit plan de caméra sur l'animation (le coup reste droit devant)
         LivingEntity target = Targeting.melee(attacker, 3.0, KICK_CONTACT_REACH); // touche aussi un mob au contact quand on regarde sa tête
-        attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
-                SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);
         if (target == null) {
-            // Coup dans le vide : il part, mais ne casse rien. Seule une cible projetée détruit des blocs sur sa route.
+            // Coup dans le vide : raté et mal timé. Le pied part (pose + souffle de coup raté), la recharge est déjà
+            // consommée, mais aucun plan de caméra, aucun impact, aucun bloc cassé.
+            attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
+                    SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 1f, 0.8f);
             return null;
         }
+        // Le plan de caméra n'existe que si le pied touche vraiment quelqu'un (le coup reste droit devant)
+        com.evandouard.hxh.fx.NenFx.kickCam(attacker);
+        attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
+                SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);
         stun(target, KICK_STUN_TICKS); // plus d'esquive ni de technique pendant le coup
         target.invulnerableTime = 0;
         target.hurt(meleeSource(attacker), baseAttack(attacker) * 0.7f + 1f);
