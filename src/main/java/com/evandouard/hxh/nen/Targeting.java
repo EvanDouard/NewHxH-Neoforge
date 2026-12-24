@@ -55,18 +55,16 @@ public final class Targeting {
             AABB box = e.getBoundingBox();
             Vec3 center = box.getCenter();
             double dist = Math.sqrt(box.distanceToSqr(eye));
-            boolean hit = false;
-            if (dist <= range && box.inflate(0.3).clip(eye, eye.add(look.scale(range))).isPresent()) hit = true;
+            boolean hit = dist <= range && box.inflate(0.3).clip(eye, eye.add(look.scale(range))).isPresent(); // comme le regard : pas de contrôle de mur
             if (!hit && hasFlat) {
                 Vec3 to = new Vec3(center.x - source.getX(), 0, center.z - source.getZ());
                 double flatDist = to.length() - e.getBbWidth() * 0.5 - source.getBbWidth() * 0.5;
                 boolean level = box.maxY > source.getY() - 0.2 && box.minY < source.getY() + source.getBbHeight() + 0.2;
-                if (level && flatDist <= reach && (to.lengthSqr() < 1e-4 || to.normalize().dot(flat) >= 0.5)) hit = true;
+                if (level && flatDist <= reach && (to.lengthSqr() < 1e-4 || to.normalize().dot(flat) >= 0.5)
+                        && source.level().clip(new net.minecraft.world.level.ClipContext(eye, center, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, source)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) hit = true; // au contact : pas à travers un mur
             }
             if (!hit) continue;
-            // pas à travers un bloc plein
-            if (source.level().clip(new net.minecraft.world.level.ClipContext(eye, center, net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                    net.minecraft.world.level.ClipContext.Fluid.NONE, source)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
             if (dist < bestDist) {
                 bestDist = dist;
                 best = e;
