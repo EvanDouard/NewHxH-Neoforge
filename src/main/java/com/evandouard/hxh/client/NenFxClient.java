@@ -318,6 +318,7 @@ public final class NenFxClient {
             case IMPACT -> impact(c, f.at, f.size, f.color, t, f.seed, IMPACT);
             case SLASH -> impact(c, f.at, f.size, f.color, t, f.seed, SLASH);
             case SHOCKWAVE -> shockwave(c, f, t);
+            case STRIKE_WAVE -> strikeWave(c, f, t);
             case ORB -> orb(c, f, age);
             case BOLT -> bolt(c, f, age);
             case CRACKLE -> crackle(c, f, age);
@@ -770,6 +771,30 @@ public final class NenFxClient {
         Mesh3D.sphere(m, g, at, half * (0.5f + 0.9f * t), rgb, alpha * 0.7f, 8, 12, null, false, true);
         Mesh3D.sphere(m, g, at, half * 0.3f * (1f - t), light, alpha * 0.85f, 6, 8, null, false, false);
         Mesh3D.sphere(m, g, at, half * (0.35f + 1.5f * t), rgb, alpha * 0.2f, 8, 12, null, false, true);   // boule de feu qui gonfle
+    }
+
+    /**
+     * Onde de choc frontale : disque d'énergie dont la normale est la direction du coup (attaquant → cible), jamais un
+     * anneau posé au sol. Il garde cette orientation et avance vers la cible en s'élargissant. Un anneau épais (le
+     * bord) et un voile cylindrique très fin (la face) : un vrai disque de pression, sans grande surface plate.
+     */
+    private static void strikeWave(Ctx c, Fx f, float t) {
+        if (f.dir == null) {
+            Entity a = entity(f.source);
+            Vec3 d = a == null ? Vec3.ZERO : f.at.subtract(a.getEyePosition());
+            f.dir = d.lengthSqr() < 1e-6 ? (a == null ? new Vec3(0, 0, 1) : a.getLookAngle()) : d.normalize();
+        }
+        Vec3 dir = f.dir;
+        float e = ease(t * 1.2f);
+        float radius = Math.max(0.2f, f.size * 1.6f * e);
+        Vec3 center = f.at.add(dir.scale(0.5 + f.size * 1.4f * e));
+        float alpha = 1f - t;
+        Mesh3D.Ctx m = mesh(c);
+        int rgb = f.color & 0xFFFFFF;
+        Mesh3D.torus(m, Mesh3D.glow(m), center, dir, radius, 0.06f + 0.05f * f.size * (1 - t), rgb, alpha, 44, 6, false);
+        // face du disque : cylindre très court d'axe = direction du coup, translucide
+        Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(center.subtract(dir.scale(0.06)), center.add(dir.scale(0.06))),
+                radius, radius * 0.97f, rgb, alpha * 0.35f, 44, false);
     }
 
     /** Anneau au sol qui s'élargit. */

@@ -905,3 +905,9 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - La zone de destruction suit une ligne droite fixe : la direction visée au moment du coup. La gravité ne la courbe pas ; la cible qui retombe ne creuse plus le sol sous sa trajectoire initiale.
 - Cible collée à un mur : le tunnel part maintenant de la ligne visée (avant, la collision annulait la vitesse dès le premier tick et le tunnel ne se faisait pas). Visée vers le bas : seuil de « tunnel » passé de -0,35 à -0,6 (regard plus incliné).
 - À vérifier en jeu : kick dans le vide près d'un bloc (rien ne casse), kick d'un mob collé à un mur (il le traverse), kick de loin (inchangé), mob qui retombe (pas de trou en dessous).
+
+## Frappe chargée : immobile, cône de destruction, onde de choc frontale
+- Pendant que tu maintiens la frappe chargée, impossible de bouger ou de sauter ; tout revient au relâchement.
+- Frappe chargée parfaite (Force ≥ 75 %) : la destruction des blocs est un cône qui part de la cible, commence après 1,5 bloc devant toi, s'élargit (1 → 5 blocs sur 10 blocs de portée), couvre le sol et ~3 blocs de haut, plus une destruction renforcée (rayon 2) à l'impact. Rien derrière toi ni sous tes pieds : tu ne tombes plus dans ton trou. Valeurs réglables : constantes `CONE_*` dans `combat/Impacts.java`.
+- L'onde de choc est un disque vertical, face tournée vers la cible, qui avance dans la direction du coup (plus un anneau au sol). L'ancien anneau au sol reste pour les autres effets.
+- Dégâts et projection inchangés.

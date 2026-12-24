@@ -348,6 +348,38 @@ public final class CombatTests {
         });
     }
 
+    /** Frappe chargée : cône de destruction vers la cible, rien sous l'attaquant ni derrière lui. */
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "tunnel")
+    public static void chargedStrikeConeSparesTheAttackerAndTheBack(GameTestHelper helper) {
+        var level = helper.getLevel();
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        for (int x = -3; x <= 12; x++) for (int y = 0; y <= 3; y++) for (int z = -3; z <= 5; z++)
+            helper.setBlock(new BlockPos(x, y, z), y == 0 || x >= 5 || x <= -1 ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR);
+        Zombie a = husk(helper, 0), t = husk(helper, 3);
+        int broken = com.evandouard.hxh.combat.Impacts.destroyCone(level, a, t);
+        helper.assertTrue(broken > 0, "Le cône détruit des blocs");
+        helper.assertTrue(!level.getBlockState(helper.absolutePos(new BlockPos(0, 0, 1))).isAir(), "Le sol sous l'attaquant reste");
+        helper.assertTrue(!level.getBlockState(helper.absolutePos(new BlockPos(1, 0, 1))).isAir(), "Zone de sécurité : le sol juste devant reste");
+        helper.assertTrue(!level.getBlockState(helper.absolutePos(new BlockPos(-1, 0, 1))).isAir()
+                && !level.getBlockState(helper.absolutePos(new BlockPos(-2, 1, 1))).isAir(), "Rien derrière l'attaquant");
+        helper.assertTrue(level.getBlockState(helper.absolutePos(new BlockPos(3, 0, 1))).isAir(), "Le sol vers la cible part");
+        helper.assertTrue(level.getBlockState(helper.absolutePos(new BlockPos(6, 1, 1))).isAir(), "Le mur devant est percé");
+        helper.assertTrue(!level.getBlockState(helper.absolutePos(new BlockPos(6, 0, 4))).isAir(), "Hors du cône (côté), le sol reste");
+        helper.succeed();
+    }
+
+    /** On ne bouge pas pendant qu'on arme une frappe chargée. */
+    @GameTest(template = "empty")
+    public static void chargingAStrikeRootsTheAttacker(GameTestHelper helper) {
+        Zombie a = husk(helper, 0);
+        double before = a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        Combat.startStrike(a);
+        helper.assertTrue(a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) < 1e-6, "Immobile pendant la charge");
+        Combat.releaseStrike(a);
+        helper.assertTrue(Math.abs(a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) - before) < 1e-9, "Libre après le coup");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void strongKickFollowsTheAim(GameTestHelper helper) {
         // Viser vers le bas : la cible est enfoncée vers le bas ; viser à plat : elle part à l'horizontale

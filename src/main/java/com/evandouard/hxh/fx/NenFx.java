@@ -99,7 +99,9 @@ public final class NenFx {
         /** Kick & Jajanken : étape de la cinématique (taille = numéro d'étape, voir KickJajanken.Stage) ; la caméra du lanceur la suit. */
         KICK_STAGE,
         /** Jajanken : Pierre (boule lancée), libération : éclair et pointes d'énergie au départ du coup. Taille 1 = classique, 2 = ultime. */
-        GON_BURST
+        GON_BURST,
+        /** Frappe chargée parfaite : disque d'énergie vertical, face tournée vers la cible, qui avance dans la direction du coup (attaquant → cible). */
+        STRIKE_WAVE
     }
 
     /** Images dessinées des techniques (textures {@code textures/fx/sprite_<nom>.png}). Ajouter à la fin seulement. */
@@ -308,6 +310,11 @@ public final class NenFx {
         if (caster.level() instanceof ServerLevel s) {
             send(s, Kind.CHARGE_ORB, caster, null, caster.position(), epic ? 2f : 1f, color, maxTicks);
         }
+    }
+
+    /** Onde de choc frontale du coup : disque perpendiculaire à la direction attaquant → cible (voir {@link Kind#STRIKE_WAVE}). */
+    public static void strikeWave(LivingEntity attacker, LivingEntity target, float size, int color) {
+        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, target.getBoundingBox().getCenter(), size, color, 14);
     }
 
     /** Explosion lumineuse au départ de la boule de Gon (libération de la charge). */

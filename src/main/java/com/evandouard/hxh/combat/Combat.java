@@ -292,7 +292,7 @@ public final class Combat {
 
     /** Relâche une frappe chargée par la technique (la barre décide : ratée, chargée ou parfaite). */
     public static boolean releaseChargedTechnique(LivingEntity attacker) {
-        Long start = CHARGE_START.remove(attacker);
+        Long start = endCharge(attacker);
         if (start == null) return false;
         chargedStrike(attacker, chargeValue(attacker.level().getGameTime() - start));
         return true;
@@ -309,7 +309,31 @@ public final class Combat {
             return; // arme de Crazy Slot : plus de coup de base, la technique-arme se lance à la touche de technique
         }
         CHARGE_START.put(attacker, attacker.level().getGameTime());
+        rootWhileCharging(attacker, true); // on ne bouge pas pendant qu'on arme la frappe
         CombatAnimations.play(attacker, CombatAnim.CHARGE); // le bras ne recule qu'après un appui « long »
+    }
+
+    private static final net.minecraft.resources.ResourceLocation ROOT_SPEED = com.evandouard.hxh.HxHMod.id("strike_root_speed");
+    private static final net.minecraft.resources.ResourceLocation ROOT_JUMP = com.evandouard.hxh.HxHMod.id("strike_root_jump");
+
+    /** Fin de l'armement (relâché ou annulé) : l'attaquant peut de nouveau bouger. */
+    private static Long endCharge(LivingEntity attacker) {
+        Long start = CHARGE_START.remove(attacker);
+        if (start != null) rootWhileCharging(attacker, false);
+        return start;
+    }
+
+    /** Fige sur place pendant l'armement : vitesse et saut à zéro (par les attributs, donc aussi côté client). */
+    private static void rootWhileCharging(LivingEntity e, boolean on) {
+        modifier(e.getAttribute(Attributes.MOVEMENT_SPEED), ROOT_SPEED, on);
+        modifier(e.getAttribute(Attributes.JUMP_STRENGTH), ROOT_JUMP, on);
+    }
+
+    private static void modifier(AttributeInstance a, net.minecraft.resources.ResourceLocation id, boolean on) {
+        if (a == null) return;
+        a.removeModifier(id);
+        if (on) a.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, -1.0,
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     /** Temps ralenti : la frappe en cours d'armement prend {@code ticks} de retard (la barre avance moins vite). */
@@ -330,7 +354,7 @@ public final class Combat {
 
     /** Touche relâchée : coup de pied si l'appui était court, sinon frappe chargée selon la barre. */
     public static void releaseStrike(LivingEntity attacker) {
-        Long start = CHARGE_START.remove(attacker);
+        Long start = endCharge(attacker);
         if (start == null) return;
         long held = attacker.level().getGameTime() - start;
         if (held < CHARGE_MIN_TICKS) {
@@ -371,11 +395,11 @@ public final class Combat {
         // Étoile d'impact : dorée et grosse pour une frappe parfaite, avec onde au sol
         com.evandouard.hxh.fx.NenFx.impactOn(attacker, target, perfect ? 2.4f : 1.6f,
                 perfect ? com.evandouard.hxh.fx.NenFx.GOLD : com.evandouard.hxh.fx.NenFx.WHITE);
-        if (perfect) com.evandouard.hxh.fx.NenFx.shockwave(target, 2.5f, com.evandouard.hxh.fx.NenFx.GOLD);
+        if (perfect) com.evandouard.hxh.fx.NenFx.strikeWave(attacker, target, 2.5f, com.evandouard.hxh.fx.NenFx.GOLD);
         // Palier d'impact selon la Force (un de moins si la frappe n'est pas parfaite)
         Projection proj = projection(isStrong(attacker), perfect ? Charge.PERFECT : Charge.GOOD);
         Impacts.Tier tier = perfect ? Impacts.tierOf(attacker) : Impacts.tierOf(attacker).down();
-        Impacts.land(attacker, target, tier, () -> project(attacker, target, proj));
+        Impacts.land(attacker, target, tier, () -> project(attacker, target, proj), true); // destruction en cône, jamais sous l'attaquant
         return damage;
     }
 

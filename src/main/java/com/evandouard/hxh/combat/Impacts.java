@@ -355,6 +355,14 @@ public final class Impacts {
      * sauf au palier dévastateur où elle attend la fin de l'image d'impact.
      */
     public static void land(LivingEntity attacker, LivingEntity target, Tier tier, Runnable projection) {
+        land(attacker, target, tier, projection, false);
+    }
+
+    /**
+     * @param cone au palier dévastateur : détruit en cône dirigé vers la cible ({@link #destroyCone}) au lieu de la
+     *             cuvette sous la cible (frappe chargée parfaite)
+     */
+    public static void land(LivingEntity attacker, LivingEntity target, Tier tier, Runnable projection, boolean cone) {
         if (!(attacker.level() instanceof ServerLevel level) || tier == Tier.WEAK) {
             projection.run();
             return;
@@ -372,11 +380,86 @@ public final class Impacts {
         }
         level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GENERIC_EXPLODE.value(),
                 SoundSource.PLAYERS, 0.8f, 1.4f);
-        if (destructive(level)) bowl(level, Vec3.atBottomCenterOf(ground.above()), BOWL_RADIUS, attacker);
+        if (destructive(level)) {
+            if (cone) destroyCone(level, attacker, target);
+            else bowl(level, Vec3.atBottomCenterOf(ground.above()), BOWL_RADIUS, attacker);
+        }
         NenFx.impactFrame(attacker, target, FREEZE_TICKS);
         FROZEN.removeIf(f -> f.target == target || f.attacker == attacker);
         FROZEN.add(new Frozen(attacker, target, attacker.position(), target.position(),
                 level.getGameTime() + FREEZE_TICKS, projection));
+    }
+
+    // ---- Frappe chargée parfaite : cône de destruction (valeurs à ajuster ici) ----
+    /** Portée du cône (blocs) mesurée depuis l'attaquant, le long de la direction du coup. */
+    public static final double CONE_RANGE = 10.0;
+    /** Largeur totale à la base (près de l'attaquant) et au bout du cône (blocs). */
+    public static final double CONE_START_WIDTH = 1.0, CONE_MAX_WIDTH = 5.0;
+    /** Hauteur du cône au-dessus du sol (blocs) ; le sol lui-même est inclus. */
+    public static final double CONE_HEIGHT = 3.0;
+    /** Zone de sécurité autour de l'attaquant (rayon horizontal, blocs) : rien n'y est détruit, ni le sol sous ses pieds. */
+    public static final double CONE_SAFE_RADIUS = 1.5;
+    /** Destruction renforcée autour de la cible (rayon, blocs). */
+    public static final float CONE_IMPACT_RADIUS = 2.0f;
+
+    /**
+     * Détruit un cône de blocs dirigé de l'attaquant vers la cible, calculé d'après la direction initiale du coup :
+     * il commence en avant de la zone de sécurité, s'élargit linéairement avec la distance (jusqu'à
+     * {@link #CONE_MAX_WIDTH}), couvre le sol et {@link #CONE_HEIGHT} blocs au-dessus ; rien derrière l'attaquant.
+     * Autour de la cible, une destruction renforcée (sphère de {@link #CONE_IMPACT_RADIUS}), toujours hors zone de sécurité.
+     * @return blocs détruits
+     */
+    public static int destroyCone(ServerLevel level, LivingEntity attacker, LivingEntity target) {
+        Vec3 origin = attacker.position();
+        Vec3 f = target.getBoundingBox().getCenter().subtract(attacker.getEyePosition());
+        if (f.lengthSqr() < 1e-6) f = attacker.getLookAngle();
+        f = f.normalize();
+        Vec3 right = f.cross(new Vec3(0, 1, 0));
+        if (right.lengthSqr() < 1e-6) right = new Vec3(1, 0, 0); // visée verticale : repère quelconque
+        right = right.normalize();
+        Vec3 up = right.cross(f).normalize();
+        int reach = (int) Math.ceil(CONE_RANGE) + 2;
+        int top = reach + 4;
+        int broken = 0;
+        BlockPos o = BlockPos.containing(origin);
+        for (BlockPos p : BlockPos.betweenClosed(o.offset(-reach, -2, -reach), o.offset(reach, top, reach))) {
+            Vec3 c = Vec3.atCenterOf(p);
+            if (inSafeZone(origin, c)) continue;
+            BlockState st = level.getBlockState(p);
+            if (st.isAir() || !breakable(level, p, st)) continue;
+            Vec3 v = c.subtract(origin);
+            double s = v.dot(f);
+            if (s < CONE_SAFE_RADIUS || s > CONE_RANGE) continue; // rien derrière, rien avant la zone de sécurité
+            double k = s / CONE_RANGE;
+            double half = (CONE_START_WIDTH + (CONE_MAX_WIDTH - CONE_START_WIDTH) * k) * 0.5;
+            double lateral = v.dot(right);
+            // hauteur : de la rangée du sol (centre à -0,5 sous les pieds) jusqu'à CONE_HEIGHT au-dessus, qui s'ouvre avec la distance
+            double vert = v.dot(up);
+            double ceil = -1.0 + CONE_HEIGHT * (0.5 + 0.5 * k);
+            if (Math.abs(lateral) > half || vert < -1.0 || vert > ceil) continue;
+            level.destroyBlock(p, false, attacker);
+            broken++;
+        }
+        // destruction renforcée à l'impact (hors zone de sécurité)
+        Vec3 impact = target.getBoundingBox().getCenter();
+        int ir = (int) Math.ceil(CONE_IMPACT_RADIUS);
+        BlockPos ic = BlockPos.containing(impact);
+        for (BlockPos p : BlockPos.betweenClosed(ic.offset(-ir, -ir, -ir), ic.offset(ir, ir, ir))) {
+            Vec3 c = Vec3.atCenterOf(p);
+            if (c.distanceToSqr(impact) > CONE_IMPACT_RADIUS * CONE_IMPACT_RADIUS || inSafeZone(origin, c)) continue;
+            if (c.subtract(origin).dot(f) < 0) continue; // jamais derrière l'attaquant
+            BlockState st = level.getBlockState(p);
+            if (st.isAir() || !breakable(level, p, st)) continue;
+            level.destroyBlock(p, false, attacker);
+            broken++;
+        }
+        return broken;
+    }
+
+    /** Zone de sécurité : disque de {@link #CONE_SAFE_RADIUS} autour de l'attaquant, du sol sous ses pieds jusqu'au-dessus de sa tête. */
+    static boolean inSafeZone(Vec3 attackerFeet, Vec3 blockCenter) {
+        double dx = blockCenter.x - attackerFeet.x, dz = blockCenter.z - attackerFeet.z;
+        return dx * dx + dz * dz <= CONE_SAFE_RADIUS * CONE_SAFE_RADIUS && blockCenter.y <= attackerFeet.y + 3.0;
     }
 
     /** Seuils de dégâts (un seul coup, avant défense) d'une technique ratée qui frappe le décor. */

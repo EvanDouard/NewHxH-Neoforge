@@ -1517,6 +1517,18 @@ clearchat
 shot 99zzzv9_gon_pierre_main_vue_subjective
 cmd hunter hatsu release
 wait 100
+# --- Frappe chargée parfaite : cône de destruction et onde de choc en disque vertical ---
+cmd gamerule hxhNenDestruction true
+cmd hunter spawn mannequin ~-3 ~ ~
+look 90 5
+wait 10
+cmd hunter stat strength set 100
+clearchat
+cmd hunter strike 1
+wait 3
+shot 99zzzw1_frappe_chargee_onde_disque_vertical
+wait 25
+shot 99zzzw2_frappe_chargee_cone_de_destruction
 cmd summon hxh:meruem ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f]}
 wait 60
 shot 99zzzzAu_aura_meruem_vue_par_un_porteur_de_nen
