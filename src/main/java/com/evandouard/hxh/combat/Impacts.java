@@ -240,6 +240,7 @@ public final class Impacts {
         double reach = base + sp + 1.2;
         int color = -1;
         Vec3 lastSolid = null;
+        double rockTraversed = 0; // blocs de roche franchis ce tick (pour les dégâts de traversée)
         for (double d = base; d <= reach && f.tunnel > 0; d += 0.5) {
             Vec3 p = from.add(dir.scale(d));
             BlockPos bp = BlockPos.containing(p);
@@ -259,11 +260,16 @@ public final class Impacts {
                     t.invulnerableTime = 0;
                     t.hurt(t.damageSources().flyIntoWall(), 3f);
                 }
-                if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; }
+                if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; rockTraversed += 0.5; }
                 color = here.getMapColor(level, bp).col;
                 lastSolid = p;
             }
             if (f.entered) carveRound(level, p, tunnelRadius(f.tunneled), t);
+        }
+        if (rockTraversed > 0 && t.isAlive()) {
+            // chaque bloc de roche traversé fait mal : faible, mais cumulé sur un long tunnel (une cave entière) il compte
+            t.invulnerableTime = 0;
+            t.hurt(t.damageSources().flyIntoWall(), tunnelDamage(rockTraversed));
         }
         if (lastSolid != null) {
             NenFx.debris(level, lastSolid, 10, color);
@@ -271,6 +277,14 @@ public final class Impacts {
                     SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5f, 1.6f);
         }
         if (f.tunnel <= 0) f.tunnel = 0;
+    }
+
+    /** Dégâts (PV) infligés à la cible projetée par bloc de roche traversé dans un tunnel (cumulatifs sur toute la traversée). */
+    public static final float TUNNEL_DAMAGE_PER_BLOCK = 0.75f;
+
+    /** Dégâts pour {@code blocks} blocs de roche traversés. */
+    public static float tunnelDamage(double blocks) {
+        return (float) (blocks * TUNNEL_DAMAGE_PER_BLOCK);
     }
 
     /** Boule de blocs cassés aux bords un peu irréguliers (un vrai trou d'impact, pas un tube lisse). */

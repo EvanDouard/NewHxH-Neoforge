@@ -928,3 +928,8 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - La cible touchée est incapable de lancer une technique ou un coup de pied pendant ~0,6 s (`KICK_STUN_TICKS`) et perd sa cible d'IA : plus d'esquive possible sur l'instant du coup.
 - Réglages dans `Combat` : `KICK_CONTACT_REACH`, `KICK_STUN_TICKS`.
 - Limite : l'incapacité bloque les actions et l'IA de Nen, elle ne fige pas le déplacement physique du mob.
+
+## Kick : dégâts de traversée (24 déc., nuit)
+- Une cible projetée qui perce de la roche perd **0,75 PV par bloc de roche traversé** (en plus du choc d'entrée de 3 PV) : un tunnel de 10 blocs coûte ≈ 7,5 PV, un long tunnel peut tuer un mob de 20 PV. Constante `Impacts.TUNNEL_DAMAGE_PER_BLOCK`.
+- Test CI : `tunnelCrossingHurtsTheTargetPerBlock`.
+- À vérifier en jeu : un zombie kické à travers une cave ne doit plus ressortir presque intact ; ajuster 0,75 si c'est trop fort/faible.

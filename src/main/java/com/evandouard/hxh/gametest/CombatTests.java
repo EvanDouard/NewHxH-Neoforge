@@ -428,6 +428,31 @@ public final class CombatTests {
         helper.succeed();
     }
 
+    /** Chaque bloc de roche traversé dans un tunnel fait des dégâts (faibles, cumulatifs) : plus de mob intact après une cave. */
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel_damage")
+    public static void tunnelCrossingHurtsTheTargetPerBlock(GameTestHelper helper) {
+        var level = helper.getLevel();
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        helper.assertTrue(Math.abs(com.evandouard.hxh.combat.Impacts.tunnelDamage(10) - 7.5f) < 1e-4, "10 blocs de roche : 7,5 PV");
+        for (int x = 3; x <= 40; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 8; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+        for (int x = 0; x <= 2; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 8; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.AIR);
+        Zombie shot = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 4, 4));
+        shot.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+        shot.setHealth(200f);
+        shot.setNoGravity(true);
+        shot.setDeltaMovement(2.2, 0.0, 0);
+        shot.hurtMarked = true;
+        com.evandouard.hxh.combat.Impacts.watchTunnel(shot, 10, 80);
+        helper.runAfterDelay(60, () -> {
+            float lost = 200f - shot.getHealth();
+            // choc d'entrée (3) + environ 10 blocs de roche à 0,75 : nettement plus que le seul choc d'entrée
+            helper.assertTrue(lost >= 3f + 4f, "La traversée coûte des PV en plus du choc d'entrée (" + lost + " PV perdus)");
+            helper.succeed();
+        });
+    }
+
     /** Kick vers le haut : la cible traverse ce qui est sur la ligne visée au lieu de s'arrêter contre. */
     @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel_up")
     public static void upwardKickTunnelsThroughBlocks(GameTestHelper helper) {
