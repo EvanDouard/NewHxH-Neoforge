@@ -75,6 +75,14 @@ public final class Impacts {
         /** Coup de pied : course libre théorique (blocs) ; le budget se calcule au premier mur (voir {@link #tunnelLength}). -1 = budget fixe. */
         double potential = -1;
         Vec3 origin = Vec3.ZERO;
+        /**
+         * Coup de pied : ligne de destruction, FIXE, dans la direction visée au départ (indépendante de la trajectoire
+         * réelle de la cible, donc de la gravité). Null = ancien comportement (suit la vitesse).
+         */
+        Vec3 aim;
+        Vec3 lineOrigin = Vec3.ZERO;
+        double speed0;
+        long startTick;
         /** Longueur de roche déjà traversée (le trou est un entonnoir à l'entrée, puis un tunnel régulier). */
         double tunneled;
         boolean entered;
@@ -136,8 +144,12 @@ public final class Impacts {
     }
 
     /** Coup de pied fort : comme {@link #watchTunnel}, mais le budget est calculé quand la cible touche le premier mur. */
-    public static void watchKickTunnel(LivingEntity target, double potential, int ticks) {
+    public static void watchKickTunnel(LivingEntity target, double potential, int ticks, Vec3 aim) {
         Flying f = new Flying(target, target.level().getGameTime() + ticks, TUNNEL_CHAMBER, 1);
+        f.aim = aim.normalize();
+        f.lineOrigin = target.getBoundingBox().getCenter();
+        f.speed0 = target.getDeltaMovement().length();
+        f.startTick = target.level().getGameTime();
         f.hitsMobs = true;
         f.tunnel = potential * TUNNEL_CROSS_SHARE; // provisoire : recalculé au contact
         f.potential = potential;
@@ -195,13 +207,34 @@ public final class Impacts {
         LivingEntity t = f.target;
         Vec3 v = t.getDeltaMovement();
         double sp = v.length();
-        if (!canTunnel(v)) { f.tunnel = 0; return; } // freinée, ou en train de retomber : la course est finie
-        Vec3 dir = v.scale(1 / sp);
-        Vec3 from = t.getBoundingBox().getCenter();
-        double reach = sp + 1.2;
+        Vec3 dir, from;
+        double base = 0;
+        if (f.aim != null) {
+            // Ligne droite fixe dans la direction visée : la gravité ne la courbe pas, et la cible n'a pas besoin d'avoir
+            // gardé sa vitesse (au contact d'un mur très proche, la collision l'annule dès le premier tick).
+            double expected = f.speed0 * Math.pow(0.91, t.level().getGameTime() - f.startTick);
+            Vec3 center = t.getBoundingBox().getCenter();
+            double progress = Math.max(0, center.subtract(f.lineOrigin).dot(f.aim));
+            Vec3 onLine = f.lineOrigin.add(f.aim.scale(progress));
+            if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
+            // bloquée par la paroi : on la relance le long de la ligne (la verticale reste celle de la physique)
+            if (v.horizontalDistance() < expected * 0.5 * f.aim.horizontalDistance()) {
+                t.setDeltaMovement(f.aim.x * expected, v.y, f.aim.z * expected);
+                t.hurtMarked = true;
+            }
+            sp = Math.max(sp, expected);
+            dir = f.aim;
+            from = f.lineOrigin;
+            base = progress;
+        } else {
+            if (!canTunnel(v)) { f.tunnel = 0; return; } // freinée, ou en train de retomber : la course est finie
+            dir = v.scale(1 / sp);
+            from = t.getBoundingBox().getCenter();
+        }
+        double reach = base + sp + 1.2;
         int color = -1;
         Vec3 lastSolid = null;
-        for (double d = 0; d <= reach && f.tunnel > 0; d += 0.5) {
+        for (double d = base; d <= reach && f.tunnel > 0; d += 0.5) {
             Vec3 p = from.add(dir.scale(d));
             BlockPos bp = BlockPos.containing(p);
             BlockState here = level.getBlockState(bp);
@@ -220,7 +253,7 @@ public final class Impacts {
                     t.invulnerableTime = 0;
                     t.hurt(t.damageSources().flyIntoWall(), 3f);
                 }
-                if (d <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; }
+                if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; }
                 color = here.getMapColor(level, bp).col;
                 lastSolid = p;
             }
@@ -461,7 +494,7 @@ public final class Impacts {
                 if (f.hitsMobs) bodyHits(level, f);
                 // Projetée vers le bas : à l'arrivée au sol, elle y creuse un cratère (selon sa vitesse de chute)
                 if (t.getDeltaMovement().y < -0.3) f.fallSpeed = Math.max(f.fallSpeed, -t.getDeltaMovement().y);
-                if (f.hitsMobs && f.fallSpeed >= FLOOR_MIN_SPEED && t.onGround()) {
+                if (f.hitsMobs && f.aim == null && f.fallSpeed >= FLOOR_MIN_SPEED && t.onGround()) { // ligne fixe : la retombée ne creuse rien
                     floorHit(level, t, f.fallSpeed);
                     // Un seul cratère de sol par projection : sinon la cible retombe au fond de sa cuvette, reprend de la
                     // vitesse et creuse encore, de plus en plus profond (kick en l'air répété)

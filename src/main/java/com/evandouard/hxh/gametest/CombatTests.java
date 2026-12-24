@@ -310,6 +310,44 @@ public final class CombatTests {
         });
     }
 
+    /** Un coup de pied dans le vide, même près d'un mur, ne casse jamais rien : seule une cible projetée creuse sa route. */
+    @GameTest(template = "empty")
+    public static void kickWithoutTargetBreaksNoBlock(GameTestHelper helper) {
+        var level = helper.getLevel();
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        Zombie strong = husk(helper, 0);
+        com.evandouard.hxh.stats.HunterStats.setLevel(strong, com.evandouard.hxh.data.Stat.STRENGTH, 100);
+        for (int x = 1; x <= 2; x++) for (int y = 1; y <= 4; y++) for (int z = 0; z <= 2; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+        Combat.kickNow(strong);
+        int air = 0;
+        for (int x = 1; x <= 2; x++) for (int y = 1; y <= 4; y++) for (int z = 0; z <= 2; z++)
+            if (level.getBlockState(helper.absolutePos(new BlockPos(x, y, z))).isAir()) air++;
+        helper.assertTrue(air == 0, "Coup de pied dans le vide : aucun bloc cassé (" + air + ")");
+        helper.succeed();
+    }
+
+    /** Cible collée à un mur : la ligne de destruction part de la visée, même si la collision a annulé sa vitesse au premier tick. */
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "tunnel")
+    public static void kickedTargetRightBeforeAWallStillTunnelsOnTheAimLine(GameTestHelper helper) {
+        var level = helper.getLevel();
+        level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
+        for (int x = 3; x <= 40; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 8; z++)
+            helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
+        Zombie strong = husk(helper, 0);
+        com.evandouard.hxh.stats.HunterStats.setLevel(strong, com.evandouard.hxh.data.Stat.STRENGTH, 100);
+        Zombie t = husk(helper, 1);
+        t.setInvulnerable(true);
+        Combat.kickNow(strong);
+        helper.runAfterDelay(70, () -> {
+            int dug = 0;
+            for (int x = 3; x <= 40; x++)
+                if (level.getBlockState(helper.absolutePos(new BlockPos(x, 2, 1))).isAir()) dug++;
+            helper.assertTrue(dug >= 3, "Cible collée au mur : le tunnel part quand même de la ligne visée (" + dug + " blocs creusés)");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void strongKickFollowsTheAim(GameTestHelper helper) {
         // Viser vers le bas : la cible est enfoncée vers le bas ; viser à plat : elle part à l'horizontale

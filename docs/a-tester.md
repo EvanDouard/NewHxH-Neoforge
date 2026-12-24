@@ -899,3 +899,9 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Aura sauvage supprimée
 - Plus d'« aura sauvage » (flammes au repos) : ni pour les mobs, ni pour les personnages (Hisoka, Illumi, Meruem…), ni dans les presets (`"aura"`), ni via `/hunter aura calm|wild` (commande retirée).
 - Au repos et au Ten, tout le monde a l'aura calme (vapeur). Les flammes restent réservées au Ren, au Ken et aux techniques.
+
+## Coup de pied : destruction de blocs
+- Un coup de pied qui ne touche personne ne casse plus aucun bloc, même collé à un mur. Seule une cible projetée détruit des blocs sur sa route.
+- La zone de destruction suit une ligne droite fixe : la direction visée au moment du coup. La gravité ne la courbe pas ; la cible qui retombe ne creuse plus le sol sous sa trajectoire initiale.
+- Cible collée à un mur : le tunnel part maintenant de la ligne visée (avant, la collision annulait la vitesse dès le premier tick et le tunnel ne se faisait pas). Visée vers le bas : seuil de « tunnel » passé de -0,35 à -0,6 (regard plus incliné).
+- À vérifier en jeu : kick dans le vide près d'un bloc (rien ne casse), kick d'un mob collé à un mur (il le traverse), kick de loin (inchangé), mob qui retombe (pas de trou en dessous).

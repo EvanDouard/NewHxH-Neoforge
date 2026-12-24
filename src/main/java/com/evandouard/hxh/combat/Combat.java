@@ -146,7 +146,7 @@ public final class Combat {
     /** Part de la course libre utilisable au Force 100 (toute), et tunnel minimal (blocs). Au contact : voir {@link Impacts#tunnelLength}. */
     public static final double TUNNEL_SHARE = 1.0, TUNNEL_MIN = 3.0;
     /** Au-delà de cette pente vers le bas (composante verticale du regard), un coup de pied fort ne creuse pas de tunnel. */
-    public static final double KICK_TUNNEL_MAX_DOWN_AIM = -0.35;
+    public static final double KICK_TUNNEL_MAX_DOWN_AIM = -0.6;
 
     /**
      * Course libre théorique de la cible projetée (distance qu'elle parcourrait sans rien sur sa route), au niveau 100
@@ -237,7 +237,7 @@ public final class Combat {
         return null;
     }
 
-    /** Dégâts au décor d'un coup de pied fort dans le vide ; la portée reste celle du pied (3 blocs) : jamais de blocs détruits au loin. */
+    /** Portée du pied ; le coup de pied dans le vide ne détruit plus aucun bloc (seule une cible projetée creuse sa route). */
     public static final float KICK_BLOCK_BOOST = 1.8f;
     public static final double KICK_BLOCK_REACH = 3.0;
 
@@ -248,9 +248,7 @@ public final class Combat {
         attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
                 SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);
         if (target == null) {
-            // Coup dans le vide : il part quand même, et le décor à portée de pied encaisse
-            boolean strong = isStrong(attacker);
-            Impacts.missedStrike(attacker, KICK_BLOCK_REACH, (baseAttack(attacker) * 0.7f + 1f) * (strong ? KICK_BLOCK_BOOST : 1f));
+            // Coup dans le vide : il part, mais ne casse rien. Seule une cible projetée détruit des blocs sur sa route.
             return null;
         }
         target.invulnerableTime = 0;
@@ -259,13 +257,14 @@ public final class Combat {
         com.evandouard.hxh.fx.NenFx.impactOn(attacker, target, 1.2f, com.evandouard.hxh.fx.NenFx.WHITE);
         if (isStrong(attacker)) {
             // Coup de pied fort : la cible part très loin et creuse les murs qu'elle percute
+            Vec3 aim = attacker.getLookAngle(); // visée au moment du coup : la ligne de destruction reste droite
             Impacts.land(attacker, target, Impacts.tierOf(attacker).down(), () -> {
                 kickFar(attacker, target);
                 double budget = tunnelBudget(attacker, target);
                 // visé vers le bas : le contact avec le sol est immédiat, donc « la course restante » serait énorme et le
                 // tunnel descendrait à des dizaines de blocs. On s'en tient au cratère d'impact au sol.
-                boolean downward = attacker.getLookAngle().y < KICK_TUNNEL_MAX_DOWN_AIM;
-                if (!downward && budget * Impacts.TUNNEL_CROSS_SHARE >= TUNNEL_MIN) Impacts.watchKickTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2);
+                boolean downward = aim.y < KICK_TUNNEL_MAX_DOWN_AIM;
+                if (!downward && budget * Impacts.TUNNEL_CROSS_SHARE >= TUNNEL_MIN) Impacts.watchKickTunnel(target, budget, Impacts.KICK_WATCH_TICKS * 2, aim);
                 else Impacts.watchWallHits(target, Impacts.KICK_DIG_RADIUS, Impacts.KICK_DIGS, Impacts.KICK_WATCH_TICKS);
             });
             return target;
