@@ -117,15 +117,6 @@ wait 3
 key key.hxh.ten
 wait 30
 shot 12b_ken_flammes
-key key.hxh.ten
-cmd hunter aura wild
-key key.hxh.ten
-wait 30
-clearchat
-wait 2
-shot 12c_aura_sauvage_au_ten
-key key.hxh.ten
-cmd hunter aura calm
 cmd hunter nen ryu 100
 key key.hxh.ren
 wait 30

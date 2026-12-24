@@ -128,7 +128,7 @@ Dernier survivant du clan Kurta : chaînes matérialisées.
 
 #### Neferpitou — Spécialisation
 
-*aura #7A2E8C, aura sauvage (flammes même au repos)*  
+*aura #7A2E8C*  
 Garde royal du roi des fourmis-chimères, spécialiste félin.
 
 - **Passif — Agilité féline** : Aucun dégât de chute.
@@ -144,7 +144,7 @@ Garde royal du roi des fourmis-chimères, spécialiste félin.
 
 #### Illumi Zoldyck — Manipulation
 
-*aura #4A3570, aura sauvage (flammes même au repos)*  
+*aura #4A3570*  
 Aîné des Zoldyck : aiguilles qui manipulent les corps.
 
 - **Passif — Entraînement Zoldyck** : Immunisé au poison.
@@ -188,7 +188,7 @@ Président de l'Association, maître absolu du Renforcement. Sa force vient de l
 
 #### Hisoka Morow — Transformation
 
-*aura #FF4FA3, aura sauvage (flammes même au repos)*  
+*aura #FF4FA3*  
 Magicien imprévisible, amoureux des combats.
 
 - **Passif — Frisson du combat** : Plus l'adversaire est robuste (vie max), plus tes coups font mal : +1 % par PV au-delà de 20, jusqu'à +30 %.
@@ -354,7 +354,7 @@ Chef de la Brigade fantôme.
 
 #### Feitan Portor — Transformation
 
-*aura #FF4500, aura sauvage (flammes même au repos)*  
+*aura #FF4500*  
 Membre de la Brigade, tortionnaire.
 
 - **Passif — Douleur** : Chaque PV perdu remplit la jauge de Douleur ; elle redescend hors combat. Jusqu'à +50 % de dégâts quand elle est pleine.
@@ -383,7 +383,7 @@ Membre de la Brigade, samouraï.
 
 #### Phinks Magcub — Renforcement
 
-*aura #D9A441, aura sauvage (flammes même au repos)*  
+*aura #D9A441*  
 Membre de la Brigade, bagarreur.
 
 - **Passif — Bagarreur** : Chaque tour de bras accumulé ajoute +2,5 dégâts au prochain coup de poing. À mains nues : +15 % de dégâts. Résiste mieux au recul.
@@ -395,7 +395,7 @@ Membre de la Brigade, bagarreur.
 
 #### Uvogin — Renforcement
 
-*aura #FF6A3D, aura sauvage (flammes même au repos)*  
+*aura #FF6A3D*  
 Membre de la Brigade, force brute pure.
 
 - **Passif — Corps d'acier** : Dégâts physiques reçus −25 %.
@@ -494,7 +494,7 @@ Maître du jeu à Greed Island.
 
 #### Genthru (le Bombardier) — Matérialisation
 
-*aura #FF5A2A, aura sauvage (flammes même au repos)*  
+*aura #FF5A2A*  
 Le Bombardier de Greed Island.
 
 - **Passif — Bombardier** : Dégâts d'explosion reçus −50 %.
@@ -570,7 +570,7 @@ Hunter de l'équipe d'extermination, fumeur de pipe.
 
 #### Meruem — Émission
 
-*aura #6A2C91, aura sauvage (flammes même au repos)*  
+*aura #6A2C91*  
 Le roi des fourmis-chimères.
 
 - **Passif — Roi** : Chaque ennemi vaincu le renforce (+0,5 % de dégâts, 25 % au plus). Corps du Roi : 1 PV / 2 s, physiques −15 %. Génie du combat : +5 % par coup déjà porté au même ennemi (20 % au plus). Synthèse d'aura : achever un utilisateur du Nen rend 25 % d'aura.
@@ -607,7 +607,7 @@ Garde royal du roi, manipulateur.
 
 #### Menthuthuyoupi — Transformation
 
-*aura #FF3B3B, aura sauvage (flammes même au repos)*  
+*aura #FF3B3B*  
 Garde royal du roi, monstre de puissance.
 
 - **Passif — Vitalité** : +20 PV max. Corps monstrueux : dégâts physiques −15 %, explosions −50 %.

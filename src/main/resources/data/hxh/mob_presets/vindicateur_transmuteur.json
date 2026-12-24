@@ -7,8 +7,7 @@
   "nen": {
     "level": 40,
     "kit": "killua",
-    "mastery": 30,
-    "aura": "wild"
+    "mastery": 30
   },
   "natural": {
     "chance": 0.15,

@@ -123,25 +123,6 @@ public final class HatsuKits {
             FicheTechniques.POUF_SCALE_HYPNOSIS, FicheTechniques.POUF_RECONSTRUCTION, FicheTechniques.POUF_SPY_SWARM, FicheTechniques.POUF_BUTTERFLY_EN);
     public static final HatsuKit WING = playable("wing", ENHANCER, List.of(Characters.WING_TEACHER), Characters.WING_SHINGEN_RYU);
 
-    /**
-     * Personnages à l'aura hostile, incontrôlée : des flammes même au repos. Hypothèses tirées de l'histoire, à revoir :
-     * <ul>
-     *     <li>hisoka : soif de combat, aura malsaine dès sa première apparition ;</li>
-     *     <li>illumi : aura glaçante, meurtrière (Killua en tremble) ;</li>
-     *     <li>meruem, neferpitou, youpi : Gardes royaux et Roi, aura monstrueuse (Pitou fait fuir Kaito d'un regard,
-     *         Youpi est fait de colère) ;</li>
-     *     <li>feitan, uvogin, phinks : membres de la Brigade les plus brutaux ;</li>
-     *     <li>genthru : le Bombardier, hostile et sans pitié.</li>
-     * </ul>
-     * Les autres (Gon, Killua, Kurapika, Leorio, Netero, Chrollo, Shaiapouf…) ont une aura calme et maîtrisée.
-     */
-    private static final java.util.Set<String> WILD_AURA = java.util.Set.of("hisoka", "illumi", "meruem", "neferpitou",
-            "youpi", "feitan", "uvogin", "phinks", "genthru");
-
-    public static boolean wildAuraByDefault(String kit) {
-        return kit != null && WILD_AURA.contains(kit);
-    }
-
     /** Couleur d'aura de chaque personnage, d'après l'anime (prise au choix du Hatsu ; /hunter nen color la change). */
     private static final java.util.Map<String, Integer> AURA_COLORS = java.util.Map.ofEntries(
             java.util.Map.entry("gon", 0xF5D547), java.util.Map.entry("killua", 0x7FD3FF),

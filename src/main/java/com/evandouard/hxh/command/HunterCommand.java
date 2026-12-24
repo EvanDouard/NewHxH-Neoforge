@@ -514,10 +514,6 @@ public final class HunterCommand {
                                 .executes(ctx -> jenny(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "amount"), false))))
                         .then(Commands.literal("set").then(Commands.argument("amount", IntegerArgumentType.integer(0))
                                 .executes(ctx -> jenny(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "amount"), true)))))
-                // Tempérament de l'aura : calme (vapeur au repos) ou sauvage (flammes même au repos)
-                .then(Commands.literal("aura").requires(s -> s.hasPermission(2))
-                        .then(Commands.literal("calm").executes(ctx -> setTemper(ctx.getSource(), false)))
-                        .then(Commands.literal("wild").executes(ctx -> setTemper(ctx.getSource(), true))))
                 // Frappe chargée immédiate avec une valeur de barre donnée (tests des paliers d'impact)
                 .then(Commands.literal("strike").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("value", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0f, 1f))
@@ -1118,13 +1114,6 @@ public final class HunterCommand {
             lines.add(Component.translatable("command.hxh.show.nen_admin", nenType).withStyle(ChatFormatting.DARK_GRAY));
         }
         for (Component line : lines) source.sendSuccess(() -> line, false);
-        return 1;
-    }
-
-    private static int setTemper(CommandSourceStack source, boolean wild) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        if (!(source.getEntityOrException() instanceof LivingEntity living)) return 0;
-        HunterStats.get(living).setWildAura(wild);
-        source.sendSuccess(() -> Component.translatable(wild ? "command.hxh.aura.wild" : "command.hxh.aura.calm"), false);
         return 1;
     }
 

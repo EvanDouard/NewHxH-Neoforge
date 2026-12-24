@@ -26,8 +26,7 @@ import java.util.List;
  * <ul>
  *     <li><b>Vapeur</b> — aura calme : au repos, au Ten. Une lueur douce collée au corps ({@link AuraLayer}) et des
  *         volutes qui montent lentement et s'effacent.</li>
- *     <li><b>Flammes</b> (langues de feu en volume) — aura agressive : Ren (grandes flammes, cœur blanc), Ken (plus serrées), et toujours pour une
- *         aura « sauvage » (personnages hostiles ou incontrôlés). Des langues de feu cernées de noir naissent au pied,
+ *     <li><b>Flammes</b> (langues de feu en volume) — aura agressive : Ren (grandes flammes, cœur blanc), Ken (plus serrées). Des langues de feu cernées de noir naissent au pied,
  *         montent le long du corps et vacillent.</li>
  * </ul>
  * Ryu à 75 % ou plus vers l'attaque : le corps ne garde presque plus d'aura, elle se concentre en flammes aux poings.
@@ -178,7 +177,6 @@ public final class AuraClient {
         }
         boolean fists = d.ryuAttack() >= RYU_FISTS_FROM && d.mode() != NenMode.IN;
         float body = (fists ? 0.3f : 1f) * retreat;
-        boolean wild = d.wildAura() || com.evandouard.hxh.hatsu.HatsuKits.wildAuraByDefault(d.kit());
         if (d.mode() == NenMode.IN) {
             // In : pâle au palier 25, nette au palier 50
             float k = Mth.clamp((viewerGyo - com.evandouard.hxh.nen.NenSenses.GYO_SEE_IN)
@@ -216,8 +214,8 @@ public final class AuraClient {
         return switch (d.mode()) {
             case REN -> new Look(true, 1.6f, mixToward(color, 0xFFC830, 0.6f), body, fists); // Ren : aura bien plus grosse et large
             case KEN -> new Look(true, 0.6f, color, body, fists);
-            case TEN -> wild ? new Look(true, 0.35f, color, body, fists) : new Look(false, 0.8f, color, body, fists);
-            default -> wild ? new Look(true, 0.25f, color, body, fists) : new Look(false, 0.45f, color, body, fists);
+            case TEN -> new Look(false, 0.8f, color, body, fists);
+            default -> new Look(false, 0.45f, color, body, fists);
         };
     }
 

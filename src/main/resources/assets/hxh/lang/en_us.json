@@ -885,8 +885,6 @@
   "technique.hxh.gon_rock_new_epic.desc": "A much longer charge: the circle in the fist swells into a blinding white sphere. The punch lands 2 blocks ahead with enormous force and digs out the ground and everything behind it in a long wedge, whether or not it hits an enemy, followed by a slow-motion beat and an impact frame.",
   "technique.hxh.cond.fist": "Hold to charge (%s s max), release to punch %s blocks ahead",
   "technique.hxh.cond.cone": "everything in front of you, up to %s blocks, in a %s° cone",
-  "command.hxh.aura.wild": "Wild aura: flames even at rest.",
-  "command.hxh.aura.calm": "Calm aura: vapour at rest, flames with Ren and Ken.",
   "technique.hxh.hisoka_cards": "Reinforced cards",
   "technique.hxh.hisoka_cards.desc": "A playing card reinforced with Nen, thrown like a blade. It cuts through whatever it hits. Tap: one card. Hold to charge: on release, a fan of 3 to 7 cards.",
   "technique.hxh.cond.gum": "a target in front of you, up to %s blocks",

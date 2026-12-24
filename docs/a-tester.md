@@ -895,3 +895,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Concentration (l'aura apparaît), compression (cœur plus blanc, rubans plus rapides, contraction brutale juste avant le départ), libération (éclair court + pointes projetées au lancer).
 - Le projectile reprend le même langage (cœur blanc-jaune, enveloppe irrégulière, flammes et traînée qui s'estompent, particules). Les autres boules (Silva, Razor…) gardent l'ancien rendu.
 - À vérifier en jeu : lisibilité en vue subjective (le bras/poing reste visible), taille de l'ultime, rendu sur ciel clair en 3e personne.
+
+## Aura sauvage supprimée
+- Plus d'« aura sauvage » (flammes au repos) : ni pour les mobs, ni pour les personnages (Hisoka, Illumi, Meruem…), ni dans les presets (`"aura"`), ni via `/hunter aura calm|wild` (commande retirée).
+- Au repos et au Ten, tout le monde a l'aura calme (vapeur). Les flammes restent réservées au Ren, au Ken et aux techniques.
