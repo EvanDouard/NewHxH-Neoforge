@@ -216,13 +216,18 @@ public final class Impacts {
             Vec3 center = t.getBoundingBox().getCenter();
             double progress = Math.max(0, center.subtract(f.lineOrigin).dot(f.aim));
             Vec3 onLine = f.lineOrigin.add(f.aim.scale(progress));
-            if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
-            // bloquée par une paroi, un plafond ou un sol (la collision a annulé sa vitesse) : on la relance le long de la ligne
-            // visée, vers le haut comme à l'horizontale. Libre, elle suit la physique (gravité comprise).
-            if ((t.horizontalCollision || t.verticalCollision) && v.dot(f.aim) < expected * 0.5) {
+            // bloquée par une paroi, un plafond ou un sol (la collision a annulé une partie de sa vitesse : elle a pu glisser le
+            // long de la paroi) : on la remet sur la ligne visée et on la relance le long de cette ligne, vers le haut comme à
+            // l'horizontale. Libre, elle suit la physique (gravité comprise).
+            if ((t.horizontalCollision || t.verticalCollision) && expected >= 0.4 && v.dot(f.aim) < expected * 0.8) {
+                if (center.distanceTo(onLine) > 0.8) {
+                    t.setPos(onLine.x, onLine.y - t.getBbHeight() * 0.5, onLine.z);
+                    center = t.getBoundingBox().getCenter();
+                }
                 t.setDeltaMovement(f.aim.scale(expected));
                 t.hurtMarked = true;
             }
+            if (expected < 0.4 || center.distanceTo(onLine) > 3.0) { f.tunnel = 0; return; } // freinée, ou sortie de la ligne
             sp = Math.max(sp, expected);
             dir = f.aim;
             from = f.lineOrigin;
