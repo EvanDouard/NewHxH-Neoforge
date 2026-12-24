@@ -332,16 +332,16 @@ public final class CombatTests {
     public static void kickedTargetRightBeforeAWallStillTunnelsOnTheAimLine(GameTestHelper helper) {
         var level = helper.getLevel();
         level.getGameRules().getRule(com.evandouard.hxh.HxHGameRules.NEN_DESTRUCTION).set(true, level.getServer());
-        for (int x = 3; x <= 40; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 8; z++)
+        for (int x = 4; x <= 40; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 8; z++)
             helper.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.STONE);
         Zombie strong = husk(helper, 0);
         com.evandouard.hxh.stats.HunterStats.setLevel(strong, com.evandouard.hxh.data.Stat.STRENGTH, 100);
-        Zombie t = husk(helper, 1);
+        Zombie t = husk(helper, 2); // à 2 blocs (le cône de visée exige plus d'un bloc), le mur juste derrière
         t.setInvulnerable(true);
         Combat.kickNow(strong);
         helper.runAfterDelay(70, () -> {
             int dug = 0;
-            for (int x = 3; x <= 40; x++)
+            for (int x = 4; x <= 40; x++)
                 if (level.getBlockState(helper.absolutePos(new BlockPos(x, 2, 1))).isAir()) dug++;
             helper.assertTrue(dug >= 3, "Cible collée au mur : le tunnel part quand même de la ligne visée (" + dug + " blocs creusés)");
             helper.succeed();

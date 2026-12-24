@@ -411,15 +411,14 @@ public final class Impacts {
      */
     public static int destroyCone(ServerLevel level, LivingEntity attacker, LivingEntity target) {
         Vec3 origin = attacker.position();
-        Vec3 f = target.getBoundingBox().getCenter().subtract(attacker.getEyePosition());
-        if (f.lengthSqr() < 1e-6) f = attacker.getLookAngle();
+        // direction initiale du coup, à plat : le cône reste posé sur le terrain (la hauteur se mesure à la verticale du monde)
+        Vec3 f = target.getBoundingBox().getCenter().subtract(attacker.getEyePosition()).multiply(1, 0, 1);
+        if (f.lengthSqr() < 1e-6) f = attacker.getLookAngle().multiply(1, 0, 1);
+        if (f.lengthSqr() < 1e-6) f = new Vec3(0, 0, 1);
         f = f.normalize();
-        Vec3 right = f.cross(new Vec3(0, 1, 0));
-        if (right.lengthSqr() < 1e-6) right = new Vec3(1, 0, 0); // visée verticale : repère quelconque
-        right = right.normalize();
-        Vec3 up = right.cross(f).normalize();
+        Vec3 right = f.cross(new Vec3(0, 1, 0)).normalize();
         int reach = (int) Math.ceil(CONE_RANGE) + 2;
-        int top = reach + 4;
+        int top = 6;
         int broken = 0;
         BlockPos o = BlockPos.containing(origin);
         for (BlockPos p : BlockPos.betweenClosed(o.offset(-reach, -2, -reach), o.offset(reach, top, reach))) {
@@ -434,7 +433,7 @@ public final class Impacts {
             double half = (CONE_START_WIDTH + (CONE_MAX_WIDTH - CONE_START_WIDTH) * k) * 0.5;
             double lateral = v.dot(right);
             // hauteur : de la rangée du sol (centre à -0,5 sous les pieds) jusqu'à CONE_HEIGHT au-dessus, qui s'ouvre avec la distance
-            double vert = v.dot(up);
+            double vert = v.y;
             double ceil = -1.0 + CONE_HEIGHT * (0.5 + 0.5 * k);
             if (Math.abs(lateral) > half || vert < -1.0 || vert > ceil) continue;
             level.destroyBlock(p, false, attacker);

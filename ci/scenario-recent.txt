@@ -1520,7 +1520,7 @@ wait 100
 # --- Frappe chargée parfaite : cône de destruction et onde de choc en disque vertical ---
 cmd gamerule hxhNenDestruction true
 cmd hunter spawn mannequin ~-3 ~ ~
-look 90 5
+look 90 20
 wait 10
 cmd hunter stat strength set 100
 clearchat
