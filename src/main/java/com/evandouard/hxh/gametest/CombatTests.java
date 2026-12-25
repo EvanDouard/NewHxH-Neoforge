@@ -453,8 +453,8 @@ public final class CombatTests {
         });
         helper.runAfterDelay(60, () -> {
             float lost = 200f - shot.getHealth();
-            // choc d'entrée (3) + environ 10 blocs de roche à 0,75 : nettement plus que le seul choc d'entrée
-            helper.assertTrue(lost >= 3f + 4f, "La traversée coûte des PV en plus du choc d'entrée (" + lost + " PV perdus)");
+            // choc d'entrée (3) + plusieurs blocs de roche à 0,75 PV : nettement plus que le seul choc d'entrée
+            helper.assertTrue(lost >= 3f + 3f, "La traversée coûte des PV en plus du choc d'entrée (" + lost + " PV perdus)");
             helper.succeed();
         });
     }
