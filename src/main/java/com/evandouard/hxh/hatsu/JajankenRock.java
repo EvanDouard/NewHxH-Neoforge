@@ -34,7 +34,7 @@ import java.util.WeakHashMap;
  * Jajanken : Pierre, nouvelle version. Une technique de corps à corps, sans projectile.
  * <ul>
  *   <li><b>Charge</b> : on maintient la touche. L'aura du corps descend (et avec elle la protection : les coups
- *   reçus font plus mal), puis un petit cercle d'aura apparaît dans le poing. On est figé, en garde, prêt à frapper.</li>
+ *   reçus font plus mal), puis un petit cercle d'aura apparaît dans le poing. On avance seulement à pas lents, en garde, prêt à frapper.</li>
  *   <li><b>Frappe</b> : au relâchement, le poing part tout droit devant ({@link #REACH} blocs). Plus la charge a duré,
  *   plus les dégâts sont forts.</li>
  *   <li><b>Version ultime</b> : la charge est plus longue, la sphère devient blanche et éblouissante, et la frappe
@@ -50,6 +50,8 @@ public final class JajankenRock {
     /** Surcroît de dégâts reçus quand l'aura est entièrement partie dans le poing. */
     static final float EXPOSED = 0.4f;
     /** Part des dégâts reçue par les cibles secondaires (la cible principale prend le plein tarif). */
+    /** Part de vitesse perdue pendant la charge : marche lente (25 % de la vitesse), jamais de sprint ni de saut. */
+    static final double SLOW = 0.75;
     static final float SECONDARY_SHARE = 0.5f;
 
     private static final ResourceLocation ROOT_SPEED = HxHMod.id("jajanken_root_speed");
@@ -146,14 +148,14 @@ public final class JajankenRock {
 
     /** Fige sur place : vitesse et saut à zéro. */
     private static void root(LivingEntity entity, boolean on) {
-        modifier(entity.getAttribute(Attributes.MOVEMENT_SPEED), ROOT_SPEED, on);
-        modifier(entity.getAttribute(Attributes.JUMP_STRENGTH), ROOT_JUMP, on);
+        modifier(entity.getAttribute(Attributes.MOVEMENT_SPEED), ROOT_SPEED, on, -SLOW);
+        modifier(entity.getAttribute(Attributes.JUMP_STRENGTH), ROOT_JUMP, on, -1.0);
     }
 
-    private static void modifier(AttributeInstance a, ResourceLocation id, boolean on) {
+    private static void modifier(AttributeInstance a, ResourceLocation id, boolean on, double amount) {
         if (a == null) return;
         a.removeModifier(id);
-        if (on) a.addTransientModifier(new AttributeModifier(id, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        if (on) a.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     /** Chaque tick (serveur) : le corps reste figé, le coup part tout seul un peu après la charge pleine. */
@@ -168,7 +170,8 @@ public final class JajankenRock {
                 continue;
             }
             long held = entity.level().getGameTime() - h.start();
-            entity.setDeltaMovement(0, Math.min(0, entity.getDeltaMovement().y), 0);
+            entity.setSprinting(false);
+            entity.setDeltaMovement(entity.getDeltaMovement().x, Math.min(0, entity.getDeltaMovement().y), entity.getDeltaMovement().z);
             if (held % 12 == 0 && held > 0) {
                 float k = Math.min(1f, held / (float) h.technique().chargeTicks);
                 entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(),

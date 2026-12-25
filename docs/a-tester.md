@@ -942,3 +942,5 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Pierre au poing (nouvelle version) : en chargeant, les coups reçus font au plus ×1,4 (avant ×1,6) ; la cible la plus proche prend le plein dégât, les autres dans le poing la moitié ; une cible sur une marche (un bloc plus haut) est touchée. CI : `jajankenRockMainTargetTakesFullDamageAndOthersHalf`, `jajankenRockPunchToleratesAStepInHeight`.
 - [ ] Papier (et Paume de Netero / charge de Phinks, même rendu) : un seul front d'onde translucide qui s'élargit + un écho pâle + 4 stries d'aura dans l'axe, plus de cinq anneaux épais. À valider à l'œil en jeu (captures `shot` de la séquence Papier).
 - [ ] Texte de Papier : affinité 90 % (et non 80 %).
+- [ ] Pierre au poing : pendant la charge on peut marcher très lentement (25 % de la vitesse), sans sprint ni saut (test `chargingJajankenRockSlowsButDoesNotFreeze`). À sentir en jeu : est-ce assez lent / trop lent ?
+- [ ] Pierre au poing : l'aura s'enroule en hélice autour du poing et se resserre, plus d'anneaux concentriques (captures `99zzzzW1` à `W6`).

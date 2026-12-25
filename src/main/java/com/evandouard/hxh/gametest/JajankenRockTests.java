@@ -88,6 +88,23 @@ public final class JajankenRockTests {
     }
 
     @GameTest(template = "empty")
+    public static void chargingJajankenRockSlowsButDoesNotFreeze(GameTestHelper helper) {
+        var holder = helper.spawn(EntityType.HUSK, 2, 1, 2);
+        holder.setNoAi(true);
+        double base = holder.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        classic().perform(holder, 1f);
+        helper.runAfterDelay(2, () -> {
+            double now = holder.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            helper.assertTrue(now > 0.01 * base && now < base * 0.35, "marche lente : " + now + " pour une base de " + base);
+            helper.assertTrue(holder.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) < 0.01, "pas de saut");
+            JajankenRock.interrupt(holder);
+            helper.assertTrue(Math.abs(holder.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) - base) < 1e-6,
+                    "la vitesse revient à la normale");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void chargingJajankenRockLowersProtection(GameTestHelper helper) {
         // des husks : un zombie brûle au soleil, et les dégâts de feu interrompent la charge au hasard
         var holder = helper.spawn(EntityType.HUSK, 2, 1, 2);

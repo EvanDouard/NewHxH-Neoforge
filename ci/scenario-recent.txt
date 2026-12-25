@@ -2007,6 +2007,38 @@ shot 99zzzzI04_pierre_lancee_1re_personne_15
 wait 30
 cmd kill @e[type=minecraft:husk]
 wait 30
+# --- Analyse Gon : Pierre au poing, charge en marchant lentement + aura qui s'enroule (fait sur 3 tailles de plan) ---
+cmd hunter nen refill
+cmd hunter hatsu select gon_rock_new
+cmd tp @s ~ ~ ~ 0 0
+look 0 0
+camera back
+hold key.hxh.cast
+hold key.forward
+wait 10
+clearchat
+shot 99zzzzW1_charge_marche_3e_debut
+wait 10
+clearchat
+shot 99zzzzW2_charge_marche_3e_milieu
+wait 10
+clearchat
+shot 99zzzzW3_charge_marche_3e_tard
+camera first
+wait 2
+clearchat
+shot 99zzzzW4_charge_marche_1re
+release key.forward
+wait 2
+clearchat
+shot 99zzzzW5_charge_arret_1re
+camera front
+wait 1
+clearchat
+shot 99zzzzW6_charge_face
+release key.hxh.cast
+wait 40
+cmd hunter nen refill
 cmd difficulty peaceful
 camera first
 wait 20

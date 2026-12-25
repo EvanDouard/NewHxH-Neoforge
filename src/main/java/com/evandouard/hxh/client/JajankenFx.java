@@ -113,15 +113,9 @@ final class JajankenFx {
             Mesh3D.sphere(mm, glow, at, r * 0.78f * pulse, midRgb, 0.5f, 10, 16, null, false, false);
             Mesh3D.sphere(mm, glow, at, r * pulse, haloRgb, 0.4f, 12, 20, null, false, true);
             Vec3 axis = c.cam.subtract(at);
-            ring(mm, glow, at, axis, r * 1.65f * pulse, r * 0.055f, mix(haloRgb, 0xFFFFFF, 0.35f), 0.7f * gate);
-            // anneaux concentriques qui convergent vers le poing, dans le plan du coup (face à l'écran en vue subjective)
-            Vec3 ringAxis = self ? axis : flatLook(src, c.pt);
-            for (int k = 0; k < 3; k++) {
-                float cyc = age * 0.07f + k / 3f;
-                float ph = cyc - (float) Math.floor(cyc);
-                float rad = r * (1.0f + 3.4f * (1f - ph) * (1f - ph));
-                ring(mm, glow, at, ringAxis, rad, r * (0.03f + 0.03f * ph), mix(midRgb, 0xFFFFFF, 0.5f * ph), 0.8f * Mth.sin(Mth.PI * ph) * gate);
-            }
+            // l'aura s'enroule autour du poing puis se contracte (plus d'anneaux concentriques façon viseur)
+            Vec3 wrapAxis = self ? axis.cross(new Vec3(0, 1, 0)) : flatLook(src, c.pt);
+            wrap(mm, glow, at, wrapAxis, r, age, midRgb, gate);
             crackle(mm, glow, at, r, age, 7, haloRgb, gate);
             sparks(mm, glow, at, r, age, 8, 0xFFFFFF, gate); // étincelles presque blanches vers le centre
         }
@@ -131,6 +125,31 @@ final class JajankenFx {
         }
     }
 
+
+    /** Trois filets d'aura en hélice autour du poing : ils s'enroulent, se resserrent d'un coup, puis recommencent. */
+    private static void wrap(Mesh3D.Ctx mm, VertexConsumer glow, Vec3 at, Vec3 axisIn, float r, float age, int rgb, float gate) {
+        Vec3 ax = axisIn.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : axisIn.normalize();
+        Vec3 ref = Math.abs(ax.y) < 0.9 ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0);
+        Vec3 u = ax.cross(ref).normalize(), v = ax.cross(u).normalize();
+        for (int k = 0; k < 3; k++) {
+            float cyc = age * 0.05f + k / 3f;
+            float ph = cyc - (float) Math.floor(cyc);
+            float tighten = ph * ph;                       // se resserre de plus en plus vite
+            float rad = r * (2.6f - 1.5f * tighten);
+            float alpha = 0.75f * Mth.sin(Mth.PI * ph) * gate;
+            if (alpha < 0.02f) continue;
+            List<Vec3> path = new ArrayList<>();
+            int pts = 14;
+            for (int i = 0; i < pts; i++) {
+                float s = i / (float) (pts - 1);
+                float ang = k * 2.1f + age * 0.25f + s * Mth.TWO_PI * 1.25f;
+                float along = (s - 0.5f) * r * 3.4f;
+                float rr = rad * (0.75f + 0.25f * Mth.sin(Mth.PI * s));
+                path.add(at.add(ax.scale(along)).add(u.scale(Mth.cos(ang) * rr)).add(v.scale(Mth.sin(ang) * rr)));
+            }
+            Mesh3D.tube(mm, glow, path, r * 0.07f, r * 0.02f, mix(rgb, 0xFFFFFF, 0.5f * ph), alpha, 6, false);
+        }
+    }
 
     // ---------- Aura de l'ultime : masse irrégulière + rafales brèves ----------
 
