@@ -1639,6 +1639,265 @@ shot 99zzzzG17_pierre_explosion_sur_cible
 wait 20
 shot 99zzzzG18_pierre_explosion_apres
 cmd kill @e[type=minecraft:husk]
+# --- Dossier Gon, séquences denses (une capture par tick) ---
+camera back
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select basic_attack
+cmd summon minecraft:husk ~ ~ ~1.8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+key key.hxh.cast
+shot 99zzzzH01_poing_droit_00
+wait 1
+shot 99zzzzH01_poing_droit_01
+wait 1
+shot 99zzzzH01_poing_droit_02
+wait 1
+shot 99zzzzH01_poing_droit_03
+wait 1
+shot 99zzzzH01_poing_droit_04
+wait 1
+shot 99zzzzH01_poing_droit_05
+wait 1
+shot 99zzzzH01_poing_droit_06
+wait 1
+shot 99zzzzH01_poing_droit_07
+wait 12
+key key.hxh.cast
+shot 99zzzzH02_poing_gauche_00
+wait 1
+shot 99zzzzH02_poing_gauche_01
+wait 1
+shot 99zzzzH02_poing_gauche_02
+wait 1
+shot 99zzzzH02_poing_gauche_03
+wait 1
+shot 99zzzzH02_poing_gauche_04
+wait 1
+shot 99zzzzH02_poing_gauche_05
+wait 1
+shot 99zzzzH02_poing_gauche_06
+wait 1
+shot 99zzzzH02_poing_gauche_07
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select basic_kick
+cmd summon minecraft:husk ~ ~ ~1.8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+key key.hxh.cast
+shot 99zzzzH03_kick_00
+wait 1
+shot 99zzzzH03_kick_01
+wait 1
+shot 99zzzzH03_kick_02
+wait 1
+shot 99zzzzH03_kick_03
+wait 1
+shot 99zzzzH03_kick_04
+wait 1
+shot 99zzzzH03_kick_05
+wait 1
+shot 99zzzzH03_kick_06
+wait 1
+shot 99zzzzH03_kick_07
+wait 1
+shot 99zzzzH03_kick_08
+wait 1
+shot 99zzzzH03_kick_09
+wait 1
+shot 99zzzzH03_kick_10
+wait 1
+shot 99zzzzH03_kick_11
+wait 1
+shot 99zzzzH03_kick_12
+wait 1
+shot 99zzzzH03_kick_13
+wait 1
+shot 99zzzzH03_kick_14
+wait 1
+shot 99zzzzH03_kick_15
+wait 1
+shot 99zzzzH03_kick_16
+wait 1
+shot 99zzzzH03_kick_17
+wait 1
+shot 99zzzzH03_kick_18
+wait 1
+shot 99zzzzH03_kick_19
+wait 1
+shot 99zzzzH03_kick_20
+wait 1
+shot 99zzzzH03_kick_21
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select basic_charged
+cmd summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+hold key.hxh.cast
+wait 2
+shot 99zzzzH04_frappe_charge_00
+wait 4
+shot 99zzzzH04_frappe_charge_01
+wait 4
+shot 99zzzzH04_frappe_charge_02
+wait 4
+shot 99zzzzH04_frappe_charge_03
+wait 4
+shot 99zzzzH04_frappe_charge_04
+wait 4
+shot 99zzzzH04_frappe_charge_05
+release key.hxh.cast
+shot 99zzzzH05_frappe_liberation_00
+wait 1
+shot 99zzzzH05_frappe_liberation_01
+wait 1
+shot 99zzzzH05_frappe_liberation_02
+wait 1
+shot 99zzzzH05_frappe_liberation_03
+wait 1
+shot 99zzzzH05_frappe_liberation_04
+wait 1
+shot 99zzzzH05_frappe_liberation_05
+wait 1
+shot 99zzzzH05_frappe_liberation_06
+wait 1
+shot 99zzzzH05_frappe_liberation_07
+wait 1
+shot 99zzzzH05_frappe_liberation_08
+wait 1
+shot 99zzzzH05_frappe_liberation_09
+wait 1
+shot 99zzzzH05_frappe_liberation_10
+wait 1
+shot 99zzzzH05_frappe_liberation_11
+wait 1
+shot 99zzzzH05_frappe_liberation_12
+wait 1
+shot 99zzzzH05_frappe_liberation_13
+wait 1
+shot 99zzzzH05_frappe_liberation_14
+wait 1
+shot 99zzzzH05_frappe_liberation_15
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_scissors
+cmd summon minecraft:husk ~ ~ ~5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+shot 99zzzzH06_ciseaux_00
+wait 1
+shot 99zzzzH06_ciseaux_01
+wait 1
+shot 99zzzzH06_ciseaux_02
+wait 1
+shot 99zzzzH06_ciseaux_03
+wait 1
+shot 99zzzzH06_ciseaux_04
+wait 1
+shot 99zzzzH06_ciseaux_05
+wait 1
+shot 99zzzzH06_ciseaux_06
+wait 1
+shot 99zzzzH06_ciseaux_07
+wait 1
+shot 99zzzzH06_ciseaux_08
+wait 1
+shot 99zzzzH06_ciseaux_09
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_paper
+cmd summon minecraft:husk ~ ~ ~4 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd summon minecraft:husk ~-1.5 ~ ~5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+shot 99zzzzH07_papier_00
+wait 1
+shot 99zzzzH07_papier_01
+wait 1
+shot 99zzzzH07_papier_02
+wait 1
+shot 99zzzzH07_papier_03
+wait 1
+shot 99zzzzH07_papier_04
+wait 1
+shot 99zzzzH07_papier_05
+wait 1
+shot 99zzzzH07_papier_06
+wait 1
+shot 99zzzzH07_papier_07
+wait 1
+shot 99zzzzH07_papier_08
+wait 1
+shot 99zzzzH07_papier_09
+wait 1
+shot 99zzzzH07_papier_10
+wait 1
+shot 99zzzzH07_papier_11
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_rock
+cmd summon minecraft:husk ~ ~ ~8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 10
+cmd hunter hatsu cast
+wait 3
+shot 99zzzzH08_pierre_charge_00
+wait 8
+shot 99zzzzH08_pierre_charge_01
+wait 8
+shot 99zzzzH08_pierre_charge_02
+wait 8
+shot 99zzzzH08_pierre_charge_03
+wait 8
+shot 99zzzzH08_pierre_charge_04
+wait 8
+shot 99zzzzH08_pierre_charge_05
+wait 8
+shot 99zzzzH08_pierre_charge_06
+wait 8
+shot 99zzzzH08_pierre_charge_07
+cmd hunter hatsu release
+shot 99zzzzH09_pierre_vol_explosion_00
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_01
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_02
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_03
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_04
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_05
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_06
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_07
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_08
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_09
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_10
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_11
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_12
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_13
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_14
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_15
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_16
+wait 1
+shot 99zzzzH09_pierre_vol_explosion_17
+wait 30
 cmd difficulty peaceful
 camera first
 wait 20
