@@ -147,7 +147,7 @@ final class JajankenFx {
                 float rr = rad * (0.75f + 0.25f * Mth.sin(Mth.PI * s));
                 path.add(at.add(ax.scale(along)).add(u.scale(Mth.cos(ang) * rr)).add(v.scale(Mth.sin(ang) * rr)));
             }
-            Mesh3D.tube(mm, glow, path, r * 0.07f, r * 0.02f, mix(rgb, 0xFFFFFF, 0.5f * ph), alpha, 6, false);
+            Mesh3D.tube(mm, glow, path, r * 0.15f, r * 0.04f, mix(rgb, 0xFFFFFF, 0.25f * ph), Math.min(1f, alpha * 1.3f), 6, false);
         }
     }
 
