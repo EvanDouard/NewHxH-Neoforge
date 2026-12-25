@@ -60,6 +60,34 @@ public final class JajankenRockTests {
     }
 
     @GameTest(template = "empty")
+    public static void jajankenRockMainTargetTakesFullDamageAndOthersHalf(GameTestHelper helper) {
+        Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        Husk main = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        Husk behind = helper.spawn(EntityType.HUSK, 4, 1, 3);
+        main.setNoAi(true);
+        behind.setNoAi(true);
+        main.setPos(main.getX(), main.getY(), main.getZ() - 0.4);
+        float m0 = main.getHealth(), b0 = behind.getHealth();
+        JajankenRock.strike(gon, classic(), 1f, 1f);
+        float lostMain = m0 - main.getHealth(), lostOther = b0 - behind.getHealth();
+        helper.assertTrue(lostMain > 0 && lostOther > 0, "les deux sont touchés (" + lostMain + " / " + lostOther + ")");
+        helper.assertTrue(lostOther < lostMain - 1f, "la cible secondaire prend nettement moins (" + lostOther + " contre " + lostMain + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void jajankenRockPunchToleratesAStepInHeight(GameTestHelper helper) {
+        Zombie gon = helper.spawn(EntityType.ZOMBIE, 4, 1, 1);
+        Husk up = helper.spawn(EntityType.HUSK, 4, 2, 3);
+        up.setNoAi(true);
+        up.setNoGravity(true);
+        float hp = up.getHealth();
+        JajankenRock.strike(gon, classic(), 1f, 1f);
+        helper.assertTrue(up.getHealth() < hp, "une cible un peu plus haute (marche, pente) est quand même touchée");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void chargingJajankenRockLowersProtection(GameTestHelper helper) {
         // des husks : un zombie brûle au soleil, et les dégâts de feu interrompent la charge au hasard
         var holder = helper.spawn(EntityType.HUSK, 2, 1, 2);

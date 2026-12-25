@@ -48,7 +48,9 @@ public final class JajankenRock {
     /** Ticks pendant lesquels l'aura du corps se retire vers le poing (et la protection avec elle). */
     public static final int RETREAT_TICKS = 24;
     /** Surcroît de dégâts reçus quand l'aura est entièrement partie dans le poing. */
-    static final float EXPOSED = 0.6f;
+    static final float EXPOSED = 0.4f;
+    /** Part des dégâts reçue par les cibles secondaires (la cible principale prend le plein tarif). */
+    static final float SECONDARY_SHARE = 0.5f;
 
     private static final ResourceLocation ROOT_SPEED = HxHMod.id("jajanken_root_speed");
     private static final ResourceLocation ROOT_JUMP = HxHMod.id("jajanken_root_jump");
@@ -237,12 +239,14 @@ public final class JajankenRock {
         Vec3 d = flatLook(caster);
         CombatAnimations.play(caster, t.epic ? CombatAnim.JAJANKEN_STRIKE_EPIC : CombatAnim.JAJANKEN_STRIKE);
         float dmg = damage(t, charge) * power;
-        AABB box = caster.getBoundingBox().expandTowards(d.scale(REACH)).inflate(0.55, 0.2, 0.55);
+        AABB box = caster.getBoundingBox().expandTowards(d.scale(REACH)).inflate(0.55, 0.6, 0.55);
         Vec3 impact = caster.position().add(d.scale(REACH)).add(0, caster.getBbHeight() * 0.55, 0);
         LivingEntity first = null;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != caster && e.isAlive() && !e.isSpectator() && !Kinds.isAlly(caster, e) && !(e instanceof com.evandouard.hxh.npc.NpcEntity))) {
-            Kinds.hurt(caster, e, dmg);
+        java.util.List<LivingEntity> hit = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, box,
+                e -> e != caster && e.isAlive() && !e.isSpectator() && !Kinds.isAlly(caster, e) && !(e instanceof com.evandouard.hxh.npc.NpcEntity)));
+        hit.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(caster)));
+        for (LivingEntity e : hit) {
+            Kinds.hurt(caster, e, first == null ? dmg : dmg * SECONDARY_SHARE);
             double k = (0.7 + 1.5 * charge) * (t.epic ? 1.7 : 1.0);
             e.setDeltaMovement(d.x * k, 0.2 + (t.epic ? 0.25 : 0.1), d.z * k);
             e.hurtMarked = true;

@@ -2109,18 +2109,30 @@ public final class NenFxClient {
         float spread = (float) Math.tan(Math.toRadians(35));
         // éclat de la paume
         if (t < 0.4f) billboard(c, RenderType.eyes(GLOW), o, 1.2f * (1f - t / 0.4f) + 0.3f, 0, 0xFFFFFFFF, 1f - t / 0.4f);
-        for (int i = 0; i < 5; i++) {
-            float k = t * 1.6f - i * 0.12f;
+        // un seul front d'onde translucide qui s'élargit (et un écho plus pâle), au lieu de cinq anneaux épais
+        for (int i = 0; i < 2; i++) {
+            float k = t * 1.5f - i * 0.18f;
             if (k <= 0 || k >= 1) continue;
             float d = len * ease(k);
             float r = 0.35f + d * spread;
             Vec3 at = o.add(dir.scale(d));
-            float a = (1f - k) * 0.95f;
-            // onde en 3D : un anneau d'énergie épais (tore) et une bande translucide qui s'évase
+            float a = (1f - k) * (i == 0 ? 0.9f : 0.4f);
             Mesh3D.Ctx m = mesh(c);
-            Mesh3D.torus(m, Mesh3D.glow(m), at, dir, r, 0.06f + r * 0.05f, f.color & 0xFFFFFF, a, 32, 6, false);
-            Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(at.subtract(dir.scale(0.35)), at),
-                    r * 0.85f, r, f.color & 0xFFFFFF, a * 0.35f, 28, false);
+            Mesh3D.torus(m, Mesh3D.glow(m), at, dir, r, 0.02f + r * 0.012f, f.color & 0xFFFFFF, a * 0.8f, 32, 4, false);
+            Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(at.subtract(dir.scale(0.9)), at),
+                    r * 0.7f, r, f.color & 0xFFFFFF, a * 0.45f, 28, false);
+        }
+        // quelques stries d'aura dans l'axe
+        float streak = len * ease(Math.min(1f, t * 1.6f));
+        if (streak > 0.5f && t < 0.9f) {
+            Mesh3D.Ctx m = mesh(c);
+            for (int i = 0; i < 4; i++) {
+                double ang = i * Math.PI / 2 + 0.6;
+                Vec3 side = u.scale(Math.cos(ang)).add(v.scale(Math.sin(ang))).scale(0.12 + 0.1 * (i % 2));
+                Vec3 from = o.add(dir.scale(0.3)).add(side);
+                Vec3 to = o.add(dir.scale(streak)).add(side.scale(1 + streak * 0.35));
+                Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(from, to), 0.015f, 0.03f, f.color & 0xFFFFFF, (1f - t) * 0.6f, 6, false);
+            }
         }
         // cœur : chapelet de lueurs le long de l'axe
         float reach = len * ease(Math.min(1f, t * 1.8f));

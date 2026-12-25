@@ -937,3 +937,8 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Kick : ignore une partie de la résistance au recul (25 déc.)
 - Le coup de pied ignore 60 % de la résistance au recul de la cible (`Combat.KICK_RESIST_IGNORED`) : un Wither (ou tout mob à forte résistance) est bien plus poussé qu'avant, pour le kick fort (projection lointaine) comme le kick faible. La frappe chargée n'est pas modifiée.
 - Test CI : `kickIgnoresPartOfKnockbackResistance`. À valider en jeu sur le Wither ; ajuster 0,6 selon le ressenti.
+
+## Analyse du kit de Gon (25 déc.)
+- [ ] Pierre au poing (nouvelle version) : en chargeant, les coups reçus font au plus ×1,4 (avant ×1,6) ; la cible la plus proche prend le plein dégât, les autres dans le poing la moitié ; une cible sur une marche (un bloc plus haut) est touchée. CI : `jajankenRockMainTargetTakesFullDamageAndOthersHalf`, `jajankenRockPunchToleratesAStepInHeight`.
+- [ ] Papier (et Paume de Netero / charge de Phinks, même rendu) : un seul front d'onde translucide qui s'élargit + un écho pâle + 4 stries d'aura dans l'axe, plus de cinq anneaux épais. À valider à l'œil en jeu (captures `shot` de la séquence Papier).
+- [ ] Texte de Papier : affinité 90 % (et non 80 %).
