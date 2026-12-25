@@ -804,6 +804,7 @@ public final class NenFxClient {
         int rings = 4;
         float[] ringR = new float[rings], ringK = new float[rings];
         Vec3[] ringAt = new Vec3[rings];
+        boolean[] ringDraw = new boolean[rings];
         for (int i = 0; i < rings; i++) {
             float k = t * 1.5f - i * 0.14f;
             ringK[i] = k;
@@ -813,10 +814,7 @@ public final class NenFxClient {
             ringAt[i] = origin.add(dir.scale(dist));
             ringR[i] = size * (0.35f + 0.28f * i) * (0.4f + 0.6f * e);
             float alpha = (1f - k) * 0.95f;
-            // bande blanche épaisse (vue de côté, c'est une ellipse) + voile translucide à l'intérieur
-            Mesh3D.torus(m, glow, ringAt[i], dir, ringR[i], 0.05f + ringR[i] * 0.07f, rgb, alpha, 48, 5, false);
-            Mesh3D.tube(m, glow, java.util.List.of(ringAt[i].subtract(dir.scale(0.05)), ringAt[i].add(dir.scale(0.05))),
-                    ringR[i], ringR[i] * 0.98f, rgb, alpha * 0.28f, 48, false);
+            ringDraw[i] = true;
         }
         // traits de vitesse dans l'axe
         for (int i = 0; i < 6; i++) {
@@ -829,8 +827,12 @@ public final class NenFxClient {
         // hachures noires sur le bord extérieur de chaque disque, et éclats de roche projetés (tampon opaque, après le reste)
         VertexConsumer solid = Mesh3D.solid(m);
         for (int i = 0; i < rings; i++) {
-            if (ringK[i] <= 0 || ringK[i] >= 1) continue;
+            if (!ringDraw[i]) continue;
             float alpha = (1f - ringK[i]);
+            // bande blanche épaisse (vue de côté, c'est une ellipse) et voile translucide : tampon opaque pour rester visible sur ciel clair
+            Mesh3D.torus(m, solid, ringAt[i], dir, ringR[i], 0.05f + ringR[i] * 0.07f, 0xFFFFFF, Math.min(1f, alpha * 1.1f), 48, 5, false);
+            Mesh3D.tube(m, solid, java.util.List.of(ringAt[i].subtract(dir.scale(0.05)), ringAt[i].add(dir.scale(0.05))),
+                    ringR[i], ringR[i] * 0.98f, 0xFFFFFF, alpha * 0.3f, 48, false);
             int n = 26;
             for (int j = 0; j < n; j++) {
                 float ang = (j + swRand(j + i * 40) * 0.8f) / n * Mth.TWO_PI;

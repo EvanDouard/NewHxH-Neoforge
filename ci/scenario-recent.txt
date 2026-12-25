@@ -1559,9 +1559,9 @@ shot 99zzzzKC5_kick_dans_le_vide_sans_camera
 cmd kill @e[type=minecraft:husk]
 cmd hunter nen refill
 cmd hunter stat strength set 100
-cmd tp @s ~ ~ ~ 0 -25
-camera back
-cmd summon minecraft:husk ~ ~ ~2.2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd tp @s ~ ~ ~ 0 -10
+camera front
+cmd summon minecraft:husk ~ ~ ~2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
 wait 20
 cmd hunter strike 1
 wait 2
@@ -1577,6 +1577,7 @@ shot 99zzzzSW5_onde_manga_frappe_regard_leve_05
 wait 30
 cmd kill @e[type=minecraft:husk]
 cmd tp @s ~ ~ ~ 0 0
+camera first
 cmd summon minecraft:husk ~ ~ ~2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
 cmd hunter hatsu select basic_kick
 wait 30
