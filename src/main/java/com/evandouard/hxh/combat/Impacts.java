@@ -260,7 +260,10 @@ public final class Impacts {
                     t.invulnerableTime = 0;
                     t.hurt(t.damageSources().flyIntoWall(), 3f);
                 }
-                if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; rockTraversed += 0.5; }
+                if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; }
+                // la roche est percée jusqu'à 1,2 bloc devant la fenêtre de budget : on compte chaque pas de roche percée
+                // (une fois percée elle est de l'air au tick suivant, donc jamais comptée deux fois)
+                rockTraversed += 0.5;
                 color = here.getMapColor(level, bp).col;
                 lastSolid = p;
             }
