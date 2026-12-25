@@ -129,12 +129,29 @@ public final class Combat {
 
     /** Applique la projection : légère = petit recul, grosse = envol (un peu plus fort avec la Force). */
     private static void project(LivingEntity attacker, LivingEntity target, Projection projection) {
+        project(attacker, target, projection, 0);
+    }
+
+    /** Part de la résistance au recul de la cible que le coup de pied ignore (0,6 : un boss à 0,9 n'en garde que 0,36). */
+    public static final double KICK_RESIST_IGNORED = 0.6;
+
+    /** Résistance au recul qui s'applique vraiment contre un coup de pied (une partie est ignorée). */
+    public static double kickResist(LivingEntity target) {
+        double resist = target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        return Math.max(0, Math.min(1, resist)) * (1.0 - KICK_RESIST_IGNORED);
+    }
+
+    private static void project(LivingEntity attacker, LivingEntity target, Projection projection, double ignored) {
         if (projection == Projection.NONE) return;
         double strength = attacker.hasData(ModAttachments.HUNTER) ? HunterStats.get(attacker).level(Stat.STRENGTH) : 0;
         double push = projection == Projection.HEAVY ? 2.0 + strength * 0.015 : 0.8;
+        double vanilla = Math.max(0, Math.min(1, target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE)));
+        double effective = vanilla * (1.0 - ignored);
+        // knockback() retire déjà la résistance complète : on compense pour n'appliquer que la part non ignorée
+        if (vanilla < 1.0) push *= (1.0 - effective) / (1.0 - vanilla);
         target.knockback(push, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
         if (projection == Projection.HEAVY) {
-            double lift = 0.35 * (1.0 - target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
+            double lift = 0.35 * (1.0 - effective);
             if (lift > 0) target.setDeltaMovement(target.getDeltaMovement().add(0, lift, 0));
         }
         target.hurtMarked = true;
@@ -163,7 +180,7 @@ public final class Combat {
 
     public static void kickFar(LivingEntity attacker, LivingEntity target) {
         double strength = attacker.hasData(ModAttachments.HUNTER) ? HunterStats.get(attacker).level(Stat.STRENGTH) : 0;
-        double resist = target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        double resist = kickResist(target); // le coup de pied ignore une partie de la résistance au recul
         double push = (KICK_FAR_BASE + strength * KICK_FAR_PER_STRENGTH) * Math.max(0.2, 1.0 - resist);
         // La cible part dans la direction visée : viser vers le bas l'enfonce, viser vers le haut l'envoie en l'air
         Vec3 aim = attacker.getLookAngle();
@@ -303,7 +320,7 @@ public final class Combat {
             return target;
         }
         Projection proj = projection(false, Charge.NONE);
-        Impacts.land(attacker, target, Impacts.tierOf(attacker).down(), () -> project(attacker, target, proj));
+        Impacts.land(attacker, target, Impacts.tierOf(attacker).down(), () -> project(attacker, target, proj, KICK_RESIST_IGNORED));
         return target;
     }
 

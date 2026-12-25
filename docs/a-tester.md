@@ -933,3 +933,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - Une cible projetée qui perce de la roche perd **0,75 PV par bloc de roche traversé** (en plus du choc d'entrée de 3 PV) : un tunnel de 10 blocs coûte ≈ 7,5 PV, un long tunnel peut tuer un mob de 20 PV. Constante `Impacts.TUNNEL_DAMAGE_PER_BLOCK`.
 - Test CI : `tunnelCrossingHurtsTheTargetPerBlock`.
 - À vérifier en jeu : un zombie kické à travers une cave ne doit plus ressortir presque intact ; ajuster 0,75 si c'est trop fort/faible.
+
+## Kick : ignore une partie de la résistance au recul (25 déc.)
+- Le coup de pied ignore 60 % de la résistance au recul de la cible (`Combat.KICK_RESIST_IGNORED`) : un Wither (ou tout mob à forte résistance) est bien plus poussé qu'avant, pour le kick fort (projection lointaine) comme le kick faible. La frappe chargée n'est pas modifiée.
+- Test CI : `kickIgnoresPartOfKnockbackResistance`. À valider en jeu sur le Wither ; ajuster 0,6 selon le ressenti.

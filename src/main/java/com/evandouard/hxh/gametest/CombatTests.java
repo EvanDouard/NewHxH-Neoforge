@@ -324,6 +324,19 @@ public final class CombatTests {
         helper.succeed();
     }
 
+    /** Le kick ignore une partie de la résistance au recul : un mob très résistant est tout de même nettement poussé. */
+    @GameTest(template = "empty")
+    public static void kickIgnoresPartOfKnockbackResistance(GameTestHelper helper) {
+        Zombie boss = husk(helper, 1);
+        boss.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.9);
+        double eff = Combat.kickResist(boss);
+        helper.assertTrue(Math.abs(eff - 0.9 * (1 - Combat.KICK_RESIST_IGNORED)) < 1e-6, "Résistance effective réduite : " + eff);
+        helper.assertTrue(eff < 0.9, "Le kick ignore une partie de la résistance");
+        boss.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+        helper.assertTrue(Combat.kickResist(boss) < 1.0, "Même une résistance totale est entamée par le kick");
+        helper.succeed();
+    }
+
     /** Coup de pied dans le vide : raté (aucune cible), mais la recharge est bien consommée (pas de second kick immédiat). */
     @GameTest(template = "empty")
     public static void kickInTheVoidIsAMissAndStillCostsTheCooldown(GameTestHelper helper) {
