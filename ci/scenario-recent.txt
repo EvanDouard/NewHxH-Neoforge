@@ -1898,6 +1898,115 @@ shot 99zzzzH09_pierre_vol_explosion_16
 wait 1
 shot 99zzzzH09_pierre_vol_explosion_17
 wait 30
+# --- Séquences denses en 1re personne (la cible est cachée derrière le joueur en vue de dos) ---
+camera first
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_scissors
+cmd summon minecraft:husk ~ ~ ~6 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+shot 99zzzzI01_ciseaux_1re_personne_00
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_01
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_02
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_03
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_04
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_05
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_06
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_07
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_08
+wait 1
+shot 99zzzzI01_ciseaux_1re_personne_09
+wait 20
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_paper
+cmd summon minecraft:husk ~ ~ ~3 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+cmd summon minecraft:husk ~-1.2 ~ ~5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 20
+cmd hunter hatsu cast
+shot 99zzzzI02_papier_1re_personne_00
+wait 1
+shot 99zzzzI02_papier_1re_personne_01
+wait 1
+shot 99zzzzI02_papier_1re_personne_02
+wait 1
+shot 99zzzzI02_papier_1re_personne_03
+wait 1
+shot 99zzzzI02_papier_1re_personne_04
+wait 1
+shot 99zzzzI02_papier_1re_personne_05
+wait 1
+shot 99zzzzI02_papier_1re_personne_06
+wait 1
+shot 99zzzzI02_papier_1re_personne_07
+wait 1
+shot 99zzzzI02_papier_1re_personne_08
+wait 1
+shot 99zzzzI02_papier_1re_personne_09
+wait 20
+cmd kill @e[type=minecraft:husk]
+cmd hunter nen refill
+cmd tp @s ~ ~ ~ 0 0
+cmd hunter hatsu select gon_rock
+cmd summon minecraft:husk ~ ~ ~9 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 10
+cmd hunter hatsu cast
+wait 3
+shot 99zzzzI03_pierre_charge_1re_personne_00
+wait 12
+shot 99zzzzI03_pierre_charge_1re_personne_01
+wait 12
+shot 99zzzzI03_pierre_charge_1re_personne_02
+wait 12
+shot 99zzzzI03_pierre_charge_1re_personne_03
+wait 12
+shot 99zzzzI03_pierre_charge_1re_personne_04
+cmd hunter hatsu release
+shot 99zzzzI04_pierre_lancee_1re_personne_00
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_01
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_02
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_03
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_04
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_05
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_06
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_07
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_08
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_09
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_10
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_11
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_12
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_13
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_14
+wait 1
+shot 99zzzzI04_pierre_lancee_1re_personne_15
+wait 30
+cmd kill @e[type=minecraft:husk]
+wait 30
 cmd difficulty peaceful
 camera first
 wait 20
