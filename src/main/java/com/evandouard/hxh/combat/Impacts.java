@@ -241,7 +241,15 @@ public final class Impacts {
         int color = -1;
         Vec3 lastSolid = null;
         double rockTraversed = 0; // blocs de roche franchis ce tick (pour les dégâts de traversée)
-        for (double d = base; d <= reach && f.tunnel > 0; d += 0.5) {
+        // Roche présente sur la ligne AVANT tout creusement du tick : chaque pas de creusement retire une grosse boule de
+        // blocs, donc les pas suivants trouveraient déjà de l'air et la traversée serait sous-comptée.
+        boolean[] rockAhead = new boolean[(int) Math.ceil((reach - base) / 0.5) + 2];
+        for (int i = 0; i < rockAhead.length; i++) {
+            BlockState st = level.getBlockState(BlockPos.containing(from.add(dir.scale(base + 0.5 * i))));
+            rockAhead[i] = !st.isAir() && st.getFluidState().isEmpty();
+        }
+        int step = 0;
+        for (double d = base; d <= reach && f.tunnel > 0; d += 0.5, step++) {
             Vec3 p = from.add(dir.scale(d));
             BlockPos bp = BlockPos.containing(p);
             BlockState here = level.getBlockState(bp);
@@ -261,12 +269,10 @@ public final class Impacts {
                     t.hurt(t.damageSources().flyIntoWall(), 3f);
                 }
                 if (d - base <= sp) { f.tunnel -= 0.5; f.tunneled += 0.5; }
-                // la roche est percée jusqu'à 1,2 bloc devant la fenêtre de budget : on compte chaque pas de roche percée
-                // (une fois percée elle est de l'air au tick suivant, donc jamais comptée deux fois)
-                rockTraversed += 0.5;
                 color = here.getMapColor(level, bp).col;
                 lastSolid = p;
             }
+            if (f.entered && step < rockAhead.length && rockAhead[step]) rockTraversed += 0.5;
             if (f.entered) carveRound(level, p, tunnelRadius(f.tunneled), t);
         }
         if (rockTraversed > 0 && t.isAlive()) {
