@@ -810,9 +810,9 @@ public final class NenFxClient {
             ringK[i] = k;
             if (k <= 0 || k >= 1) continue;
             float e = ease(k);
-            float dist = 0.4f + i * 0.9f * size + 1.6f * size * e;
+            float dist = 0.4f + i * 1.3f * size + 1.8f * size * e;
             ringAt[i] = origin.add(dir.scale(dist));
-            ringR[i] = size * (0.35f + 0.28f * i) * (0.4f + 0.6f * e);
+            ringR[i] = size * (0.45f + 0.4f * i) * (0.4f + 0.6f * e);
             float alpha = (1f - k) * 0.95f;
             ringDraw[i] = true;
         }
@@ -830,9 +830,9 @@ public final class NenFxClient {
             if (!ringDraw[i]) continue;
             float alpha = (1f - ringK[i]);
             // bande blanche épaisse (vue de côté, c'est une ellipse) et voile translucide : tampon opaque pour rester visible sur ciel clair
-            Mesh3D.torus(m, solid, ringAt[i], dir, ringR[i], 0.05f + ringR[i] * 0.07f, 0xFFFFFF, Math.min(1f, alpha * 1.1f), 48, 5, false);
+            Mesh3D.torus(m, solid, ringAt[i], dir, ringR[i], 0.08f + ringR[i] * 0.11f, 0xFFFFFF, Math.min(1f, alpha * 1.4f), 48, 6, false);
             Mesh3D.tube(m, solid, java.util.List.of(ringAt[i].subtract(dir.scale(0.05)), ringAt[i].add(dir.scale(0.05))),
-                    ringR[i], ringR[i] * 0.98f, 0xFFFFFF, alpha * 0.3f, 48, false);
+                    ringR[i], ringR[i] * 0.98f, 0xFFFFFF, alpha * 0.12f, 48, false);
             int n = 26;
             for (int j = 0; j < n; j++) {
                 float ang = (j + swRand(j + i * 40) * 0.8f) / n * Mth.TWO_PI;
