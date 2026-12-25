@@ -944,3 +944,4 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Texte de Papier : affinité 90 % (et non 80 %).
 - [ ] Pierre au poing : pendant la charge on peut marcher très lentement (25 % de la vitesse), sans sprint ni saut (test `chargingJajankenRockSlowsButDoesNotFreeze`). À sentir en jeu : est-ce assez lent / trop lent ?
 - [ ] Pierre au poing : l'aura s'enroule en hélice autour du poing et se resserre, plus d'anneaux concentriques (captures `99zzzzW1` à `W6`).
+- [ ] Onde de choc : l'anneau au sol « shockwave » est désactivé partout (rien ne s'active plus sous ou à côté de la cible). Seule reste l'onde manga (disques blancs perpendiculaires au regard, hachures noires, éclats) sur le coup de pied et la frappe chargée, qui suit l'inclinaison du regard (captures `99zzzzSW1` à `SW8`).

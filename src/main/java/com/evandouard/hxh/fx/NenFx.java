@@ -322,7 +322,7 @@ public final class NenFx {
 
     /** Onde de choc frontale du coup : disque perpendiculaire à la direction attaquant → cible (voir {@link Kind#STRIKE_WAVE}). */
     public static void strikeWave(LivingEntity attacker, LivingEntity target, float size, int color) {
-        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, target.getBoundingBox().getCenter(), size, color, 14);
+        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, target.getBoundingBox().getCenter(), size, color, 18);
     }
 
     /** Explosion lumineuse au départ de la boule de Gon (libération de la charge). */

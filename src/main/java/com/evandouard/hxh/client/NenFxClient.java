@@ -777,32 +777,86 @@ public final class NenFxClient {
         Mesh3D.sphere(m, g, at, half * (0.35f + 1.5f * t), rgb, alpha * 0.2f, 8, 12, null, false, true);   // boule de feu qui gonfle
     }
 
+    /** Pseudo-aléa stable (0..1) pour la graine donnée. */
+    private static float swRand(int seed) {
+        float x = Mth.sin(seed * 12.9898f) * 43758.547f;
+        return x - (float) Math.floor(x);
+    }
+
     /**
-     * Onde de choc frontale : disque d'énergie dont la normale est la direction du coup (attaquant → cible), jamais un
-     * anneau posé au sol. Il garde cette orientation et avance vers la cible en s'élargissant. Un anneau épais (le
-     * bord) et un voile cylindrique très fin (la face) : un vrai disque de pression, sans grande surface plate.
+     * Onde de choc de style manga : une série de disques blancs qui s'élargissent en s'éloignant, tous perpendiculaires
+     * à la direction du regard de l'attaquant (pente et inclinaison comprises, jamais posés au sol), hérissés de
+     * hachures noires sur le bord, avec des éclats de roche et quelques traits de vitesse dans l'axe.
      */
     private static void strikeWave(Ctx c, Fx f, float t) {
         if (f.dir == null) {
             Entity a = entity(f.source);
-            Vec3 d = a == null ? Vec3.ZERO : f.at.subtract(a.getEyePosition());
-            f.dir = d.lengthSqr() < 1e-6 ? (a == null ? new Vec3(0, 0, 1) : a.getLookAngle()) : d.normalize();
+            f.dir = a != null ? a.getLookAngle().normalize() : new Vec3(0, 0, 1);
         }
         Vec3 dir = f.dir;
-        float e = ease(t * 1.2f);
-        float radius = Math.max(0.2f, f.size * 1.6f * e);
-        Vec3 center = f.at.add(dir.scale(0.5 + f.size * 1.4f * e));
-        float alpha = 1f - t;
+        Vec3 up = Math.abs(dir.y) < 0.95 ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0);
+        Vec3 u = dir.cross(up).normalize(), v = dir.cross(u).normalize();
+        Vec3 origin = f.at.subtract(dir.scale(0.2));
+        int rgb = AuraOrb3D.mix(f.color & 0xFFFFFF, 0xFFFFFF, 0.8f);
+        float size = Math.max(0.8f, f.size);
         Mesh3D.Ctx m = mesh(c);
-        int rgb = f.color & 0xFFFFFF;
-        Mesh3D.torus(m, Mesh3D.glow(m), center, dir, radius, 0.06f + 0.05f * f.size * (1 - t), rgb, alpha, 44, 6, false);
-        // face du disque : cylindre très court d'axe = direction du coup, translucide
-        Mesh3D.tube(m, Mesh3D.glow(m), java.util.List.of(center.subtract(dir.scale(0.06)), center.add(dir.scale(0.06))),
-                radius, radius * 0.97f, rgb, alpha * 0.35f, 44, false);
+        VertexConsumer glow = Mesh3D.glow(m);
+        int rings = 4;
+        float[] ringR = new float[rings], ringK = new float[rings];
+        Vec3[] ringAt = new Vec3[rings];
+        for (int i = 0; i < rings; i++) {
+            float k = t * 1.5f - i * 0.14f;
+            ringK[i] = k;
+            if (k <= 0 || k >= 1) continue;
+            float e = ease(k);
+            float dist = 0.4f + i * 0.9f * size + 1.6f * size * e;
+            ringAt[i] = origin.add(dir.scale(dist));
+            ringR[i] = size * (0.35f + 0.28f * i) * (0.4f + 0.6f * e);
+            float alpha = (1f - k) * 0.95f;
+            // bande blanche épaisse (vue de côté, c'est une ellipse) + voile translucide à l'intérieur
+            Mesh3D.torus(m, glow, ringAt[i], dir, ringR[i], 0.05f + ringR[i] * 0.07f, rgb, alpha, 48, 5, false);
+            Mesh3D.tube(m, glow, java.util.List.of(ringAt[i].subtract(dir.scale(0.05)), ringAt[i].add(dir.scale(0.05))),
+                    ringR[i], ringR[i] * 0.98f, rgb, alpha * 0.28f, 48, false);
+        }
+        // traits de vitesse dans l'axe
+        for (int i = 0; i < 6; i++) {
+            float ang = swRand(i + 7) * Mth.TWO_PI, rad = (0.15f + 0.8f * swRand(i + 31)) * size;
+            Vec3 off = u.scale(Mth.cos(ang) * rad).add(v.scale(Mth.sin(ang) * rad));
+            float a0 = 0.3f + 2.4f * size * ease(Math.min(1f, t * 1.5f)) * swRand(i + 55);
+            Mesh3D.tube(m, glow, java.util.List.of(origin.add(off).add(dir.scale(a0)), origin.add(off).add(dir.scale(a0 + 1.2f + 2f * size * swRand(i + 5)))),
+                    0.012f, 0.004f, 0xFFFFFF, (1f - t) * 0.7f, 4, false);
+        }
+        // hachures noires sur le bord extérieur de chaque disque, et éclats de roche projetés (tampon opaque, après le reste)
+        VertexConsumer solid = Mesh3D.solid(m);
+        for (int i = 0; i < rings; i++) {
+            if (ringK[i] <= 0 || ringK[i] >= 1) continue;
+            float alpha = (1f - ringK[i]);
+            int n = 26;
+            for (int j = 0; j < n; j++) {
+                float ang = (j + swRand(j + i * 40) * 0.8f) / n * Mth.TWO_PI;
+                Vec3 radial = u.scale(Mth.cos(ang)).add(v.scale(Mth.sin(ang)));
+                float len = ringR[i] * (0.12f + 0.3f * swRand(j * 3 + i));
+                Vec3 p0 = ringAt[i].add(radial.scale(ringR[i] * 1.04f));
+                Vec3 p1 = p0.add(radial.scale(len)).subtract(dir.scale(len * 0.35f));
+                Mesh3D.tube(m, solid, java.util.List.of(p0, p1), 0.014f + 0.01f * size, 0.002f, 0x1A1A1A, alpha * 0.9f, 4, false);
+            }
+        }
+        for (int i = 0; i < 9; i++) {
+            float sp = 1.4f + 2.6f * swRand(i + 90);
+            float ang = swRand(i + 120) * Mth.TWO_PI, spread = (0.1f + 0.5f * swRand(i + 150)) * size;
+            Vec3 pos = origin.add(dir.scale(0.3 + sp * size * ease(Math.min(1f, t * 1.3f))))
+                    .add(u.scale(Mth.cos(ang) * spread * (0.4f + t))).add(v.scale(Mth.sin(ang) * spread * (0.4f + t) - 0.3f * t * t));
+            float sz = (0.05f + 0.1f * swRand(i + 180)) * size;
+            Mesh3D.sphere(m, solid, pos, sz, i % 2 == 0 ? 0x8A8478 : 0x4E4A44, Math.min(1f, (1f - t) * 1.6f), 3, 5, null, false, false);
+        }
     }
+
+    /** Anneau au sol (effet SHOCKWAVE) : désactivé partout pour le moment. */
+    private static final boolean GROUND_SHOCKWAVE = false;
 
     /** Anneau au sol qui s'élargit. */
     private static void shockwave(Ctx c, Fx f, float t) {
+        if (!GROUND_SHOCKWAVE) return; // retiré pour l'instant (anneau au sol / sous la cible : jugé laid)
         Entity src = entity(f.source);
         Vec3 base = (src != null ? src.getPosition(c.pt) : f.at).add(0, 0.08, 0);
         float radius = Math.max(0.2f, f.size * ease(t * 1.2f));
