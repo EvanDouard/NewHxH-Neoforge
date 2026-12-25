@@ -478,3 +478,69 @@ Notation : `body(torsion, inclinaison)`, `nod` = tête baissée, `rArm/lArm(x,y,
 - ⚠ Nouveau plan de caméra du coup de pied et incapacité de 0,6 s : à valider en jeu.
 - Le texte de description de **Papier** parle de « 80 % » pour Gon (en réalité 90 %).
 - Blocage du monde en **création de monde à 100 %** (hors Gon) : non reproduit, en attente des logs.
+
+---
+
+## 13. Annexe : catalogue exhaustif de ce qui apparaît à l'écran et dans les oreilles
+
+Cette annexe liste chaque élément généré par les attaques de Gon. Les durées sont en ticks (20 ticks = 1 s). « t » désigne l'avancement de l'effet de 0 à 1.
+
+### 13.1 Effets dessinés par le mod (rendu 3D côté client, sans texture)
+
+| Effet | Durée | Forme exacte |
+|---|---|---|
+| **Étoile d'impact** (`IMPACT`) | 8 (sur une cible) ou 9 (à un point) | **14 + 2×taille pointes** : fines traînées lumineuses qui jaillissent d'un point (longueur 50 à 100 % de `min(0,8×taille×échelle ; 1,6 + 0,35×taille)`, une sur trois plus claire). Trois sphères translucides : bulle de choc (rayon `0,5×taille×échelle×(0,5 + 0,9 t)`, opacité 0,7), cœur clair qui rétrécit (0,3 × … × (1 − t), opacité 0,85), boule de feu qui gonfle (`(0,35 + 1,5 t)`, opacité 0,2). Échelle : 0,3 → 1,15 en 25 % du temps, puis 1,0. Opacité pleine jusqu'à 60 %, puis fondu. Le clair est la couleur mélangée à 30 % de blanc. |
+| **Croissant** (`SLASH`) | 7 | Arc effilé de 14 segments qui balaie l'espace de −1,4 à +1,4 rad (orientation aléatoire selon la graine), deux tubes : large coloré (opacité 0,8) et fin clair. Utilisé par l'entaille des Ciseaux. |
+| **Onde de choc au sol** (`SHOCKWAVE`) | 12 (sur une entité) ou 14 (à un point) | Anneau épais posé à 0,08 bloc du sol, rayon `taille × ease(1,2 t)`, épaisseur `0,07 + 0,05×taille×(1 − t)`, opacité `1 − t`, plus un **mur bas** (hauteur `0,35 (1 − t) + 0,05`, opacité 0,4 × (1 − t)). |
+| **Disque d'onde de choc** (`STRIKE_WAVE`) | 14 | Disque dont la normale est la direction du coup (jamais posé au sol). Rayon `taille × 1,6 × ease(1,2 t)` ; centre = point d'impact + direction × `(0,5 + taille × 1,4 × ease)`. Anneau d'épaisseur `0,06 + 0,05×taille×(1 − t)` + face translucide (cylindre de 0,12 bloc, opacité 0,35 × (1 − t)). Utilisé par la frappe chargée parfaite (taille 2,5, or). |
+| **Sphère d'éclat** (`BLAST_SPHERE`) | 4 | Flash doré : grossit pendant 2 ticks jusqu'à `taille × 0,8`, puis fond sur 2 ticks. Cœur `0xFFF0B0` (0,55 du rayon, opacité 0,55), coque `0xFFB020` (opacité 0,3), halo plat `0xFFC040` (1,3 × le rayon, opacité 0,35). Si la caméra est dedans : éclat doré de 0,3 pendant 2 ticks (jamais d'écran blanc prolongé). |
+| **Éclats de bloc** (`DEBRIS`) | 26 | `max(4, nombre)` éclats de 3×4 facettes, rayon 0,05 à 0,12 bloc, couleur de la carte du bloc touché (un sur trois assombri de 25 %, les autres éclaircis de 8 %). Vitesse horizontale 0,06 à 0,18, vitesse verticale initiale 0,18 à 0,40, gravité 0,02 par tick², petit rebond au sol, rotation continue, fondu sur les 8 derniers ticks. |
+| **Secousse du sol** (`QUAKE`) | `2 × rayon + 10` | Les blocs de surface (±2 blocs de hauteur) en anneaux de 1, 2, 3… blocs du centre se soulèvent puis retombent : retard de 1,6 tick par bloc de distance, durée 8 ticks, hauteur `sin(...) × (0,45 à 0,75) × (1 − 0,5 × d/(rayon+1))`, inclinés de ±25° × la hauteur. On dessine une copie du vrai bloc par-dessus. |
+| **Image d'impact** (`IMPACT_FRAME`) | 16 | Le ralenti « arrêt sur image » du coup DÉVASTATEUR : attaquant et cible figés 16 ticks (voir 2.3). |
+| **Éclat de libération** (`GON_BURST`) | 8 | Voir 7.3. |
+| **Orbe de charge** (`CHARGE_ORB`) | durée de la charge | Voir 7.1 et 7.2. |
+| **Plan de caméra du kick** (`KICK_CAM`) | 16 (14 + 8 de retour côté client) | Voir 2.2. |
+
+### 13.2 Particules du jeu de base (envoyées par le serveur)
+
+- **Pierre ancienne : explosion de la boule** (`NenProjectile.explode`), en plus des effets 3D :
+  - 35 particules de **bloc** (90 pour l'ultime) à l'impact, dispersion 0,5 / 0,4 / 0,5, vitesse 0,25, du bloc touché (ou du dessous si l'impact est en l'air).
+  - **POOF** : 24 (70 pour l'ultime), étalement horizontal `min(6 ; rayon × 0,6)` (`× 0,9` pour l'ultime), 0,25 en hauteur, vitesse 0,06, à 0,2 bloc au-dessus du point.
+  - **CAMPFIRE_COSY_SMOKE** : le quart du nombre de POOF, étalement × 0,6, hauteur 0,2, vitesse 0,02, à 0,3 bloc au-dessus.
+  - Impact : étoile `min(24 ; 2,5 + puissance/25)` à la couleur du type ; onde de choc au sol de rayon `rayon de souffle × 1,5` posée 0,5 bloc plus bas ; **ultime** : d'abord la sphère d'éclat (rayon = rayon de souffle), puis l'étoile et l'onde **2 ticks plus tard**. Classique : tout au même tick.
+  - Pierre classique : les blocs autour **sautent** (`QUAKE`, rayon = rayon de souffle) mais ne sont pas détruits.
+  - Projection des cibles : recul `min(4 ; 0,6 + puissance/60)`, saut `min(1,5 ; 0,3 + puissance/200)`.
+- **Autres explosions de blocs** : 1 particule de bloc sur 3 détruits (jusqu'à 130), 3 particules par bloc, vitesse 0,12 (obus d'autres techniques, pas de Gon).
+- Le reste des effets de Gon est dessiné par le mod ; aucune autre particule du jeu de base n'est émise par les coups de base, Ciseaux, Papier, la nouvelle Pierre et Kick & Jajanken.
+
+### 13.3 Sons (tous `SoundSource.PLAYERS`, volume ; hauteur)
+
+| Moment | Son | Vol. ; hauteur |
+|---|---|---|
+| Attaque basique : touche | `PLAYER_ATTACK_STRONG` | 0,9 ; 1,1 |
+| Attaque basique : à vide | `PLAYER_ATTACK_NODAMAGE` | 0,9 ; 1,1 |
+| Kick au contact | `PLAYER_ATTACK_KNOCKBACK` | 1 ; 0,8 |
+| Kick dans le vide | `PLAYER_ATTACK_NODAMAGE` | 1 ; 0,8 |
+| Frappe chargée (normale / parfaite) | `PLAYER_ATTACK_STRONG` / `PLAYER_ATTACK_CRIT` | 1 ; 1 |
+| Impact DÉVASTATEUR (kick / frappe) | `GENERIC_EXPLODE` | 0,8 ; 1,4 |
+| Tunnel : entrée dans la roche | `GENERIC_EXPLODE` (1 ; 1,2) + `ANVIL_LAND` (0,7 ; 0,5) | |
+| Tunnel : traversée (un tick sur trois) | `GENERIC_EXPLODE` | 0,5 ; 1,6 |
+| La cible projetée percute un autre mob (étoile 1,8 + onde 1,6) | `PLAYER_ATTACK_KNOCKBACK` (1 ; 0,6) + `GENERIC_EXPLODE` (0,4 ; 1,8) | |
+| Cuvette au sol | `GENERIC_EXPLODE` (0,8 ; 1,2) + `ANVIL_LAND` (0,6 ; 0,5) | |
+| Trou dans un mur | `GENERIC_EXPLODE` (0,7 ; 1,5) + `ANVIL_LAND` (0,5 ; 0,6) | |
+| Début de charge (Pierre/Jajanken) | `BEACON_ACTIVATE` | 0,6 ; 1,6 (classique) ou 0,8 (sans retenue) |
+| Charge Pierre : un carillon toutes les 12 ticks | `NOTE_BLOCK_CHIME` | 0,35 ; `0,6 + 1,2 × charge` |
+| Charge interrompue | `BEACON_DEACTIVATE` | 0,7 ; 1,2 |
+| Boule lancée | `GENERIC_EXPLODE` | 0,8 ; 1,4 |
+| Boule : cible emportée | `PLAYER_ATTACK_STRONG` | 1 ; 0,6 |
+| Nouvelle Pierre, frappe | `PLAYER_ATTACK_STRONG` (1,2 ; 0,6) + `GENERIC_EXPLODE` (0,7 ; 1,3, ultime 1,6 ; 0,7) | |
+| Explosion de la boule (classique / ultime) | `GENERIC_EXPLODE` | 1,4 ; 0,8 |
+| Ciseaux | `PLAYER_ATTACK_SWEEP` | 0,8 ; 1 |
+| Papier | `FIREWORK_ROCKET_BLAST` (1 ; 0,6) + `BREEZE_WIND_CHARGE_BURST` (1 ; 0,8) | |
+| Kick & Jajanken : départ | `PLAYER_ATTACK_SWEEP` | 0,8 ; 0,8 |
+| Kick & Jajanken : début de charge | `BEACON_ACTIVATE` | 0,8 ; 0,8 |
+| Kick & Jajanken : coup de pied | `PLAYER_ATTACK_KNOCKBACK` | 1,2 ; 0,7 |
+| Kick & Jajanken : contact du poing | `PLAYER_ATTACK_STRONG` (1,4 ; 0,55) + `GENERIC_EXPLODE` (1,6 ; 0,7) | |
+| Kick & Jajanken : impact au sol / fin du vol | `GENERIC_EXPLODE` (1,2 ; 1,0) ; cratère : `GENERIC_EXPLODE` (2 ; 0,6) + `ANVIL_LAND` (1 ; 0,5) | |
+
+⚠ Les sons des coups de pied et de la frappe ont été relus dans le code le 25 décembre ; aucun n'a été écouté en jeu par moi.
