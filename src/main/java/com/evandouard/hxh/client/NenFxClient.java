@@ -831,7 +831,7 @@ public final class NenFxClient {
             float ang = swRand(i + 120) * Mth.TWO_PI, spread = (0.2f + 0.9f * swRand(i + 150)) * size * (0.6f + t);
             float along = 1.2f + (1f + 8f * swRand(i + 90)) * size * 0.8f * run;
             Vec3 pos = f.at.add(dir.scale(along)).add(u.scale(Mth.cos(ang) * spread)).add(v.scale(Mth.sin(ang) * spread - 0.5f * t * t));
-            float sz = (0.05f + 0.14f * swRand(i + 180)) * size;
+            float sz = (0.03f + 0.07f * swRand(i + 180)) * size;
             Mesh3D.sphere(m, solid, pos, sz, i % 2 == 0 ? 0x8A8478 : 0x4E4A44, Math.min(1f, (1f - t) * 1.8f), 3, 5, null, false, false);
         }
     }
