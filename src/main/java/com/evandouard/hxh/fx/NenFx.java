@@ -322,7 +322,7 @@ public final class NenFx {
 
     /** Onde de choc manga : file de disques le long du regard de l'attaquant, à partir de ses yeux (voir {@link Kind#STRIKE_WAVE}). */
     public static void strikeWave(LivingEntity attacker, LivingEntity target, float size, int color) {
-        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, attacker.getEyePosition(), size, color, 20);
+        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, attacker.getEyePosition(), size, color, 24);
     }
 
     /** Explosion lumineuse au départ de la boule de Gon (libération de la charge). */
