@@ -305,7 +305,7 @@ public final class Combat {
         target.hurt(meleeSource(attacker), baseAttack(attacker) * 0.7f + 1f);
         AreaScaling.baseSplash(attacker, target, baseAttack(attacker) * 0.7f + 1f, meleeSource(attacker));
         com.evandouard.hxh.fx.NenFx.impactOn(attacker, target, 1.2f, com.evandouard.hxh.fx.NenFx.WHITE);
-        com.evandouard.hxh.fx.NenFx.strikeWave(attacker, target, 1.5f, com.evandouard.hxh.fx.NenFx.WHITE); // onde dans l'axe du regard
+        com.evandouard.hxh.fx.NenFx.strikeWave(attacker, target, 1.4f, com.evandouard.hxh.fx.NenFx.WHITE); // onde dans l'axe du regard
         if (isStrong(attacker)) {
             // Coup de pied fort : la cible part très loin et creuse les murs qu'elle percute
             Vec3 aim = attacker.getLookAngle(); // visée au moment du coup : la ligne de destruction reste droite
@@ -447,7 +447,7 @@ public final class Combat {
         com.evandouard.hxh.fx.NenFx.impactOn(attacker, target, perfect ? 2.4f : 1.6f,
                 perfect ? com.evandouard.hxh.fx.NenFx.GOLD : com.evandouard.hxh.fx.NenFx.WHITE);
         // onde de choc manga, toujours dans l'axe du regard : plus grande et dorée si la frappe est parfaite
-        com.evandouard.hxh.fx.NenFx.strikeWave(attacker, target, perfect ? 2.8f : 2.0f,
+        com.evandouard.hxh.fx.NenFx.strikeWave(attacker, target, perfect ? 2.6f : 1.9f,
                 perfect ? com.evandouard.hxh.fx.NenFx.GOLD : com.evandouard.hxh.fx.NenFx.WHITE);
         // Palier d'impact selon la Force (un de moins si la frappe n'est pas parfaite)
         Projection proj = projection(isStrong(attacker), perfect ? Charge.PERFECT : Charge.GOOD);

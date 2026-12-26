@@ -98,7 +98,7 @@ public class GonUltimeEntity extends CharacterEntity {
         HatsuKit kit = HatsuKits.get(data.kit());
         if (kit != null) {
             int epic = kit.techniques().indexOf(Techniques.GON_ROCK_EPIC.id());
-            if (epic >= 0) data.setSelected(epic);
+            if (epic >= 0) data.setSelected(epic + Techniques.BASE.size());
         }
         setCustomName(Component.translatable("entity.hxh.gon_adulte"));
         if (level() instanceof ServerLevel sl) burst(sl);

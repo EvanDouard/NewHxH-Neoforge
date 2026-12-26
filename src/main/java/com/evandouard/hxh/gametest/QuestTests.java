@@ -1098,7 +1098,7 @@ public final class QuestTests {
         com.evandouard.hxh.family.Families.set(p, "zoldyck");
         helper.assertTrue(d.familyMove().equals("family_zoldyck_claw"), "Zoldyck : Main-griffe donnée (" + d.familyMove() + ")");
         var ids = com.evandouard.hxh.hatsu.Hatsu.techniqueIds(d);
-        helper.assertTrue(ids.indexOf("family_zoldyck_claw") == ids.indexOf("basic_attack") - 1, "Coup secret juste avant les coups de base");
+        helper.assertTrue(ids.indexOf("family_zoldyck_claw") == ids.size() - 1 && ids.indexOf("basic_attack") == 0, "Coups de base en tête, coup secret en dernier");
         helper.assertTrue(!d.nenUnlocked(), "Pas de Nen pour ce test");
         // Main-griffe : une cible devant, 8 blocs
         net.minecraft.world.entity.monster.Zombie z = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK, new net.minecraft.core.BlockPos(5, 1, 1));

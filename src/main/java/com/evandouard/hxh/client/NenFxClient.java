@@ -784,9 +784,11 @@ public final class NenFxClient {
     }
 
     /**
-     * Onde de choc de style manga : une série de disques blancs qui s'élargissent en s'éloignant, tous perpendiculaires
-     * à la direction du regard de l'attaquant (pente et inclinaison comprises, jamais posés au sol), hérissés de
-     * hachures noires sur le bord, avec des éclats de roche et quelques traits de vitesse dans l'axe.
+     * Onde de choc de style manga : une file de vrais disques blancs plantés dans le monde, le long de la visée de
+     * l'attaquant (pente et inclinaison comprises), de plus en plus larges en s'éloignant. Chacun est une bande
+     * blanche épaisse doublée d'un filet intérieur, hérissée de hachures noires sur le bord, et des éclats de roche
+     * volent entre eux. Tout est ancré dans le monde : tout le monde les voit, de n'importe quel côté.
+     * {@code f.at} = point de départ (yeux de l'attaquant), direction = regard de l'attaquant figé à la première image.
      */
     private static void strikeWave(Ctx c, Fx f, float t) {
         if (f.dir == null) {
@@ -796,60 +798,41 @@ public final class NenFxClient {
         Vec3 dir = f.dir;
         Vec3 up = Math.abs(dir.y) < 0.95 ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0);
         Vec3 u = dir.cross(up).normalize(), v = dir.cross(u).normalize();
-        Vec3 origin = f.at.subtract(dir.scale(0.2));
-        int rgb = AuraOrb3D.mix(f.color & 0xFFFFFF, 0xFFFFFF, 0.8f);
         float size = Math.max(0.8f, f.size);
         Mesh3D.Ctx m = mesh(c);
-        VertexConsumer glow = Mesh3D.glow(m);
-        int rings = 4;
-        float[] ringR = new float[rings], ringK = new float[rings];
-        Vec3[] ringAt = new Vec3[rings];
-        boolean[] ringDraw = new boolean[rings];
-        for (int i = 0; i < rings; i++) {
-            float k = t * 1.5f - i * 0.14f;
-            ringK[i] = k;
-            if (k <= 0 || k >= 1) continue;
-            float e = ease(k);
-            float dist = 0.4f + i * 1.3f * size + 1.8f * size * e;
-            ringAt[i] = origin.add(dir.scale(dist));
-            ringR[i] = size * (0.45f + 0.4f * i) * (0.4f + 0.6f * e);
-            float alpha = (1f - k) * 0.95f;
-            ringDraw[i] = true;
-        }
-        // traits de vitesse dans l'axe
-        for (int i = 0; i < 6; i++) {
-            float ang = swRand(i + 7) * Mth.TWO_PI, rad = (0.15f + 0.8f * swRand(i + 31)) * size;
-            Vec3 off = u.scale(Mth.cos(ang) * rad).add(v.scale(Mth.sin(ang) * rad));
-            float a0 = 0.3f + 2.4f * size * ease(Math.min(1f, t * 1.5f)) * swRand(i + 55);
-            Mesh3D.tube(m, glow, java.util.List.of(origin.add(off).add(dir.scale(a0)), origin.add(off).add(dir.scale(a0 + 1.2f + 2f * size * swRand(i + 5)))),
-                    0.012f, 0.004f, 0xFFFFFF, (1f - t) * 0.7f, 4, false);
-        }
-        // hachures noires sur le bord extérieur de chaque disque, et éclats de roche projetés (tampon opaque, après le reste)
         VertexConsumer solid = Mesh3D.solid(m);
+        int rings = 6;
         for (int i = 0; i < rings; i++) {
-            if (!ringDraw[i]) continue;
-            float alpha = (1f - ringK[i]);
-            // bande blanche épaisse (vue de côté, c'est une ellipse) et voile translucide : tampon opaque pour rester visible sur ciel clair
-            Mesh3D.torus(m, solid, ringAt[i], dir, ringR[i], 0.08f + ringR[i] * 0.11f, 0xFFFFFF, Math.min(1f, alpha * 1.4f), 48, 6, false);
-            Mesh3D.tube(m, solid, java.util.List.of(ringAt[i].subtract(dir.scale(0.05)), ringAt[i].add(dir.scale(0.05))),
-                    ringR[i], ringR[i] * 0.98f, 0xFFFFFF, alpha * 0.12f, 48, false);
-            int n = 26;
+            float k = (t - i * 0.06f) / 0.5f;       // 0 = le disque apparaît, 1 = il a disparu
+            if (k <= 0 || k >= 1) continue;
+            float e = ease(Math.min(1f, k * 2f));
+            float dist = 1.5f + i * (1.5f + 0.2f * i) * size * 0.7f + 1.4f * k;
+            float r = size * (0.3f + 0.27f * i) * (0.8f + 0.25f * e);
+            Vec3 at = f.at.add(dir.scale(dist));
+            float alpha = k < 0.55f ? 1f : (1f - k) / 0.45f;
+            float band = 0.05f + r * 0.085f;
+            Mesh3D.torus(m, solid, at, dir, r, band, 0xFFFFFF, alpha, 56, 6, false);
+            Mesh3D.torus(m, solid, at.subtract(dir.scale(0.05)), dir, r * 0.82f, band * 0.4f, 0xE8ECF2, alpha * 0.9f, 48, 4, false);
+            // hachures noires sur le bord extérieur, plus longues sur le dessus
+            int n = 30;
             for (int j = 0; j < n; j++) {
-                float ang = (j + swRand(j + i * 40) * 0.8f) / n * Mth.TWO_PI;
+                float ang = (j + swRand(j + i * 40) * 0.9f) / n * Mth.TWO_PI;
                 Vec3 radial = u.scale(Mth.cos(ang)).add(v.scale(Mth.sin(ang)));
-                float len = ringR[i] * (0.12f + 0.3f * swRand(j * 3 + i));
-                Vec3 p0 = ringAt[i].add(radial.scale(ringR[i] * 1.04f));
-                Vec3 p1 = p0.add(radial.scale(len)).subtract(dir.scale(len * 0.35f));
-                Mesh3D.tube(m, solid, java.util.List.of(p0, p1), 0.014f + 0.01f * size, 0.002f, 0x1A1A1A, alpha * 0.9f, 4, false);
+                float topness = 0.5f + 0.5f * (float) radial.y;
+                float len = r * (0.06f + 0.26f * swRand(j * 3 + i) * (0.4f + topness));
+                Vec3 p0 = at.add(radial.scale(r + band * 0.9f));
+                Vec3 p1 = p0.add(radial.scale(len)).subtract(dir.scale(len * 0.5f));
+                Mesh3D.tube(m, solid, java.util.List.of(p0, p1), 0.012f + 0.01f * size, 0.002f, 0x16161A, alpha, 4, false);
             }
         }
-        for (int i = 0; i < 9; i++) {
-            float sp = 1.4f + 2.6f * swRand(i + 90);
-            float ang = swRand(i + 120) * Mth.TWO_PI, spread = (0.1f + 0.5f * swRand(i + 150)) * size;
-            Vec3 pos = origin.add(dir.scale(0.3 + sp * size * ease(Math.min(1f, t * 1.3f))))
-                    .add(u.scale(Mth.cos(ang) * spread * (0.4f + t))).add(v.scale(Mth.sin(ang) * spread * (0.4f + t) - 0.3f * t * t));
-            float sz = (0.05f + 0.1f * swRand(i + 180)) * size;
-            Mesh3D.sphere(m, solid, pos, sz, i % 2 == 0 ? 0x8A8478 : 0x4E4A44, Math.min(1f, (1f - t) * 1.6f), 3, 5, null, false, false);
+        // éclats de roche emportés par l'onde
+        float run = ease(Math.min(1f, t * 1.2f));
+        for (int i = 0; i < 14; i++) {
+            float ang = swRand(i + 120) * Mth.TWO_PI, spread = (0.2f + 0.9f * swRand(i + 150)) * size * (0.6f + t);
+            float along = 1.2f + (1f + 8f * swRand(i + 90)) * size * 0.8f * run;
+            Vec3 pos = f.at.add(dir.scale(along)).add(u.scale(Mth.cos(ang) * spread)).add(v.scale(Mth.sin(ang) * spread - 0.5f * t * t));
+            float sz = (0.05f + 0.14f * swRand(i + 180)) * size;
+            Mesh3D.sphere(m, solid, pos, sz, i % 2 == 0 ? 0x8A8478 : 0x4E4A44, Math.min(1f, (1f - t) * 1.8f), 3, 5, null, false, false);
         }
     }
 

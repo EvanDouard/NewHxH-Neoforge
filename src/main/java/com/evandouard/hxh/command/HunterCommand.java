@@ -862,7 +862,7 @@ public final class HunterCommand {
             return 0;
         }
         boolean changed = com.evandouard.hxh.hatsu.Characters.gingForget(d, t, ban);
-        d.setSelected(0);
+        d.setSelected(com.evandouard.hxh.hatsu.Techniques.BASE.size());
         ctx.getSource().sendSuccess(() -> Component.translatable(ban ? "command.hxh.ging.forgotten" : "command.hxh.ging.unbanned",
                 Component.translatable(t.translationKey())), false);
         return changed ? 1 : 0;
@@ -886,7 +886,7 @@ public final class HunterCommand {
                 java.util.List<String> ids = Hatsu.techniqueIds(d);
                 d.setSelected(Math.max(0, ids.indexOf(t.id())));
             } else {
-                d.setSelected(0);
+                d.setSelected(com.evandouard.hxh.hatsu.Techniques.BASE.size());
             }
             if (changed) n++;
             Component who = e.getDisplayName();
@@ -914,7 +914,7 @@ public final class HunterCommand {
             if (!d.nenUnlocked()) NenModes.unlock(e);
             d.setNenRevealed(true);
             d.setKit(kit.id());
-            d.setSelected(0); // première technique du personnage
+            d.setSelected(com.evandouard.hxh.hatsu.Techniques.BASE.size()); // première technique du personnage
         });
     }
 

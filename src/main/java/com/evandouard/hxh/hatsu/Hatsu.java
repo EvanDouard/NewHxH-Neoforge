@@ -29,12 +29,12 @@ public final class Hatsu {
         return Techniques.get(ids.get(Math.floorMod(data.selected(), ids.size())));
     }
 
-    /** Menu des pouvoirs : techniques du personnage, puis les coups de base (toujours là, même sans Nen). */
+    /** Menu des pouvoirs : les coups de base en tête, puis les techniques du personnage (toujours là, même sans Nen). */
     public static java.util.List<String> techniqueIds(HunterData data) {
         String held = KiteSlots.heldId(data); // arme de Crazy Slot en main : c'est la seule technique, jusqu'à ce qu'on la lance
         if (held != null) return java.util.List.of(held);
         HatsuKit kit = kitOf(data);
-        java.util.List<String> ids = new java.util.ArrayList<>();
+        java.util.List<String> ids = new java.util.ArrayList<>(Techniques.BASE); // coups de base : toujours en tête (1, 2, 3)
         if (kit != null) ids.addAll(kit.techniques());
         // techniques données par commande (/hunter hatsu give), après celles du personnage
         for (String g : data.givenTechniques()) if (!ids.contains(g) && Techniques.get(g) != null) ids.add(g);
@@ -42,9 +42,8 @@ public final class Hatsu {
         for (Technique copied : Characters.gingCopies(data)) if (!ids.contains(copied.id())) ids.add(copied.id());
         // Chaîne voleuse : techniques empruntées un moment
         for (Technique stolen : Characters.stolenTechniques(data)) if (!ids.contains(stolen.id())) ids.add(stolen.id());
-        // Coup secret de la famille, juste avant les coups de base
+        // Coup secret de la famille, en dernier
         if (!data.familyMove().isEmpty() && Techniques.get(data.familyMove()) != null) ids.add(data.familyMove());
-        ids.addAll(Techniques.BASE);
         return ids;
     }
 
@@ -86,7 +85,7 @@ public final class Hatsu {
             if (!data.nenUnlocked()) NenModes.unlock(entity);
             data.setNenType(kit.type());
             data.setNenRevealed(true);
-            data.setSelected(0);
+            data.setSelected(Techniques.BASE.size());
         }
         data.setKit(kit.id());
         return null;

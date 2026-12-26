@@ -67,7 +67,7 @@ public final class HatsuTests {
         Zombie gon = husk(helper, 0);
         Zombie target = husk(helper, 2);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        d.setSelected(1);
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors"));
         float aura = d.aura();
         float health = target.getHealth();
         helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux aurait dû partir");
@@ -82,7 +82,7 @@ public final class HatsuTests {
         Zombie gon = husk(helper, 0);
         Zombie target = husk(helper, 2);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        d.setSelected(0);
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_rock"));
         float health = target.getHealth();
         helper.assertTrue(Hatsu.cast(gon) == null, "La Pierre commence à charger");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
@@ -111,7 +111,7 @@ public final class HatsuTests {
                 "Plus on charge, plus c'est fort");
         Zombie gon = husk(helper, 0);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        d.setSelected(0);
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_rock"));
         helper.assertTrue(Hatsu.cast(gon) == null, "La Pierre commence à charger");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
         helper.runAfterDelay(10, () -> {

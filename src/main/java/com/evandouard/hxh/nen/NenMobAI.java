@@ -145,7 +145,8 @@ public final class NenMobAI {
         double distance = mob.distanceTo(target);
         int n = kit.techniques().size();
         for (int i = 0; i < n; i++) {
-            int index = (data.selected() + i) % n;
+            int offset = com.evandouard.hxh.hatsu.Techniques.BASE.size(); // les coups de base précèdent le kit dans le menu
+            int index = Math.floorMod(data.selected() - offset + i, n);
             Technique t = Techniques.get(kit.techniques().get(index));
             if (t == null || !t.implemented() || Hatsu.castRefusal(data, t, now) != null
                     || t.entityRefusal(mob) != null) continue;
@@ -153,7 +154,7 @@ public final class NenMobAI {
             if (t.isUltimate() && Hatsu.isCopy(mob, data)) continue;
             boolean useful = t.isHeal() ? mob.getHealth() < mob.getMaxHealth() * 0.7f : distance <= t.aiRange();
             if (!useful) continue;
-            data.setSelected(index);
+            data.setSelected(index + offset);
             face(mob, target);
             Hatsu.cast(mob);
             return true;

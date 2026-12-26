@@ -717,7 +717,8 @@ public final class HunterData implements INBTSerializable<CompoundTag> {
             if (color != -1) setAuraColor(color);
         }
         kit = kitId == null ? "" : kitId;
-        selected = 0;
+        // les coups de base sont en tête du menu : on se place sur la première technique du personnage
+        selected = kit.isEmpty() ? 0 : com.evandouard.hxh.hatsu.Techniques.BASE.size();
         readyAt.clear();
         dirty.add(HATSU);
     }

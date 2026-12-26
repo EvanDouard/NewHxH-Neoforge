@@ -320,9 +320,9 @@ public final class NenFx {
             send(s, Kind.KICK_CAM, attacker, null, attacker.position(), 0f, 0xFFFFFFFF, 16);
     }
 
-    /** Onde de choc frontale du coup : disque perpendiculaire à la direction attaquant → cible (voir {@link Kind#STRIKE_WAVE}). */
+    /** Onde de choc manga : file de disques le long du regard de l'attaquant, à partir de ses yeux (voir {@link Kind#STRIKE_WAVE}). */
     public static void strikeWave(LivingEntity attacker, LivingEntity target, float size, int color) {
-        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, target.getBoundingBox().getCenter(), size, color, 18);
+        if (attacker.level() instanceof ServerLevel s) send(s, Kind.STRIKE_WAVE, attacker, target, attacker.getEyePosition(), size, color, 20);
     }
 
     /** Explosion lumineuse au départ de la boule de Gon (libération de la charge). */

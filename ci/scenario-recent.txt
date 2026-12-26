@@ -1560,7 +1560,7 @@ cmd kill @e[type=minecraft:husk]
 cmd hunter nen refill
 cmd hunter stat strength set 100
 cmd tp @s ~ ~ ~ 0 -10
-camera front
+camera back
 cmd summon minecraft:husk ~ ~ ~2 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
 wait 20
 cmd hunter strike 1
