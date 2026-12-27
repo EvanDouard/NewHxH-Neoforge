@@ -60,6 +60,8 @@ public final class NenFxClient {
         /** Godspeed : images rémanentes (x, y, z, orientation, instant), style Sandevistan. */
         java.util.ArrayDeque<double[]> ghosts;
         boolean impactDone;
+        /** Studio : instant (ticks du Studio) où l'effet démarre ; l'âge vient de l'horloge du Studio, pas du monde. */
+        float studioStart;
 
         Fx(NenFx.Payload p, long start) {
             this.kind = p.kindEnum();
@@ -76,6 +78,21 @@ public final class NenFxClient {
 
     private static final List<Fx> ACTIVE = new ArrayList<>();
     private static final List<Fx> PENDING = new ArrayList<>();
+    /** Effets du Studio (outil de réglage) : dessinés avec l'horloge du Studio, jamais retirés par le jeu. */
+    private static final List<Fx> STUDIO = new ArrayList<>();
+
+    /** Studio : vide les effets du Studio. */
+    public static void studioClear() {
+        STUDIO.clear();
+    }
+
+    /** Studio : ajoute un effet qui démarre à l'instant {@code tStart} (ticks du Studio), dans la direction {@code dir} (ou celle du regard si null). */
+    public static void studioAdd(NenFx.Payload p, Vec3 dir, float tStart) {
+        Fx f = new Fx(p, 0);
+        f.studioStart = tStart;
+        f.dir = dir;
+        STUDIO.add(f);
+    }
 
     private NenFxClient() {}
 
@@ -84,7 +101,7 @@ public final class NenFxClient {
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, NenFxClient::onRender);
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, NenFxClient::onHandPass);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, e -> tick());
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> ACTIVE.clear());
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> { ACTIVE.clear(); STUDIO.clear(); });
         ImpactFrameClient.register();
         TimeSlowClient.register();
         EnDomeClient.register();
@@ -186,6 +203,7 @@ public final class NenFxClient {
         PENDING.clear();
     }
 
+
     // =====================================================================
     // Rendu
     // =====================================================================
@@ -282,6 +300,16 @@ public final class NenFxClient {
                 it.remove();
             } finally {
                 if (edit) c.pose.popPose();
+            }
+        }
+        // effets du Studio : âge = horloge du Studio − départ ; hors de leur durée, ils ne sont simplement pas dessinés
+        for (Fx f : STUDIO) {
+            float age = (float) (Studio.t - f.studioStart);
+            if (age < 0 || age > f.duration) continue;
+            try {
+                draw(c, f, age);
+            } catch (RuntimeException ex) {
+                HxHMod.LOGGER.warn("[HxH] Effet du Studio {} ignoré", f.kind, ex);
             }
         }
         c.buffers.endBatch();

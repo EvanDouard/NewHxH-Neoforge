@@ -41,6 +41,23 @@ public final class CombatAnimClient {
 
     private static final Map<Integer, Playing> PLAYING = new HashMap<>();
 
+    /** Studio (outil de réglage) : animation imposée au joueur local, à l'instant {@code studioT} (ticks depuis son début). */
+    private static CombatAnim studioAnim;
+    private static float studioT;
+    private static Playing studioPlaying;
+
+    public static void studioSet(CombatAnim anim, float t) {
+        studioT = t;
+        if (anim != studioAnim) {
+            studioAnim = anim;
+            studioPlaying = anim == null ? null : new Playing(anim, 0, null);
+        }
+    }
+
+    private static boolean studioFor(LivingEntity e) {
+        return studioPlaying != null && e == Minecraft.getInstance().player;
+    }
+
     private CombatAnimClient() {}
 
     public static void register() {
@@ -69,6 +86,7 @@ public final class CombatAnimClient {
 
     /** Animation en cours d'une entité, ou null. */
     private static Playing current(LivingEntity entity) {
+        if (studioFor(entity)) return studioPlaying;
         int id = entity.getId();
         Playing p = PLAYING.get(id);
         if (p == null) { // sous une apparence empruntée (Illumi en squelette…), le double rendu porte les gestes de l'original
@@ -587,6 +605,7 @@ public final class CombatAnimClient {
     }
 
     private static float time(Playing p, LivingEntity entity, float ageInTicks) {
+        if (studioFor(entity)) return studioT;
         return entity.level().getGameTime() - p.start() + (ageInTicks - entity.tickCount);
     }
 
@@ -690,7 +709,7 @@ public final class CombatAnimClient {
             if (entity.getMainArm() != HumanoidArm.RIGHT) pose = pose.mirror();
             armsOnly = true;
         } else {
-            float t = entity.level().getGameTime() - p.start() + partialTick;
+            float t = studioFor(entity) ? studioT : entity.level().getGameTime() - p.start() + partialTick;
             pose = evaluate(p, entity, t);
             if ((p.anim() == CombatAnim.CHARGE && t > com.evandouard.hxh.combat.Combat.CHARGE_MIN_TICKS + 8f) || ((p.anim() == CombatAnim.JAJANKEN_READY || p.anim() == CombatAnim.JAJANKEN_READY_EPIC || p.anim() == CombatAnim.KICK_JAJANKEN_CHARGE) && t > 8f)) {
                 pose = pose.copy();
@@ -808,7 +827,7 @@ public final class CombatAnimClient {
         Playing p = current(player);
         if (p == null) return;
         event.setCanceled(true);
-        float t = player.level().getGameTime() - p.start() + event.getPartialTick();
+        float t = studioFor(player) ? studioT : player.level().getGameTime() - p.start() + event.getPartialTick();
         HumanoidArm mainSide = player.getMainArm();
         HumanoidArm offSide = mainSide.getOpposite();
         var renderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();

@@ -17,6 +17,7 @@ public final class HxHClient {
         NenClient.register(modEventBus);
         MinimapClient.register(modEventBus);
         PoseEditor.register(modEventBus);
+        Studio.register(modEventBus);
         LevelTagRenderer.register();
         JajankenFx.register();
         KickJajankenClient.register();

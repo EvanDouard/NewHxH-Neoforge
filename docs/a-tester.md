@@ -947,3 +947,11 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Onde de choc : l'anneau au sol « shockwave » est désactivé partout (rien ne s'active plus sous ou à côté de la cible). Seule reste l'onde manga (disques blancs perpendiculaires au regard, hachures noires, éclats) sur le coup de pied et la frappe chargée, qui suit l'inclinaison du regard (captures `99zzzzSW1` à `SW8`).
 - [ ] Menu des techniques : les 3 coups de base sont maintenant en tête (1, 2, 3), les techniques du personnage ensuite, le coup secret de famille en dernier. Une sélection enregistrée avant ce changement peut tomber sur une autre technique une fois.
 - [ ] Onde manga refaite : 6 vrais disques blancs plantés dans le monde le long du regard (de plus en plus larges), hachures noires, éclats ; visibles par tous les joueurs ; plus de voile/dôme.
+
+## Studio VFX (F8)
+- [ ] Ouvrir le Studio : bibliothèque (Effets / Anims / Entités) à gauche, réglages du clip à droite, frise en bas avec les clips d'exemple (coup de pied, impact, onde manga) qui se lisent en boucle.
+- [ ] Lecture ▶/⏸, ■, ⏮, boucle, vitesse ×0,05 à ×2, durée totale, clic ou glisser sur la règle pour aller à un instant (la scène suit : effets ET animation du joueur), ←/→ pour avancer d'un tick, Espace.
+- [ ] Clic sur un élément de la bibliothèque = nouveau clip ; clic sur un clip = sélection, glisser = changer son début ; réglages (début, durée, taille, droite/haut/avant, lacet, tangage, couleur) avec « ‹ › » et « « » ».
+- [ ] Entités : ajoutées à la frise, positionnées (droite/haut/avant, lacet) puis posées par « Poser ent. » (nécessite d'être opérateur, étiquette `hxh_studio`) ; « Effacer » les retire.
+- [ ] Ancrer = fixe le repère des positions sur le joueur ; Sauver / Charger (`hxh_studio.txt`), Copier (presse-papiers), Masquer (H) pour voir la scène seule.
+- [ ] Hatsu : lance la vraie technique sélectionnée pour comparer avec le clip.
