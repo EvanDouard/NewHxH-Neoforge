@@ -187,7 +187,7 @@ public class StudioScreen extends Screen {
         x = btn("−", 14, x, y0, b -> { Studio.speed = speed(-1); });
         x += 44;
         x = btn("+", 14, x, y0, b -> { Studio.speed = speed(1); });
-        x += 52;
+        x += 80;
         x = btn("−", 14, x, y0, b -> { Studio.length = Math.max(10f, Studio.length - 10f); Studio.t = Math.min(Studio.t, Studio.length); });
         x += 30;
         btn("+", 14, x, y0, b -> Studio.length = Math.min(600f, Studio.length + 10f));
@@ -212,7 +212,8 @@ public class StudioScreen extends Screen {
         btn(tr("close").getString(), 40, x, y1, b -> onClose());
     }
 
-    private int btn(String label, int w, int x, int y, Button.OnPress press) {
+    private int btn(String label, int w0, int x, int y, Button.OnPress press) {
+        int w = Math.max(w0, font.width(label) + 8);
         addRenderableWidget(Button.builder(Component.literal(label), press).bounds(x, y, w, 14).build());
         return x + w + 2;
     }
@@ -289,7 +290,7 @@ public class StudioScreen extends Screen {
         g.fill(0, top - 2, width, height, 0xC0000000);
         int y0 = top + 3;
         g.drawString(font, String.format(Locale.ROOT, "×%.2f", Studio.speed), 4 + 18 * 3 + 30 + 6 + 16 + 4, y0 + 3, 0xFFE060, false);
-        g.drawString(font, String.format(Locale.ROOT, "t %.1f / %.0f", Studio.t, Studio.length), 4 + 18 * 3 + 30 + 6 + 16 + 44 + 16 + 4, y0 + 3, 0xFFFFFF, false);
+        g.drawString(font, String.format(Locale.ROOT, "t %.1f / %.0f", Studio.t, Studio.length), 4 + 18 * 3 + 30 + 6 + 16 + 44 + 16 + 6, y0 + 3, 0xFFFFFF, false);
         drawTimeline(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
     }
