@@ -1,0 +1,83 @@
+name: Cache hors-ligne
+
+# À lancer à la main (Actions → « Cache hors-ligne » → Run workflow). Prépare tout ce que Gradle télécharge (Minecraft,
+# NeoForge, Parchment, bibliothèques, assets, wrapper Gradle), l'archive en morceaux de 90 Mo et le publie sur la branche
+# offline-cache, pour travailler sur un poste qui n'accède pas à minecraft.net / maven.neoforged.net.
+# Le dépôt doit rester privé (le cache contient du code Mojang). À supprimer (workflow + branche) une fois la manip finie.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Remplir le cache (compilation, serveur de test, client)
+        run: |
+          ./gradlew build runGameTestServer --stacktrace
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          mkdir -p run-ci-menu
+          printf '%s\n' 'onboardAccessibility:false' 'pauseOnLostFocus:false' 'renderDistance:6' \
+            'tutorialStep:none' 'joinedFirstServer:true' 'skipMultiplayerWarning:true' \
+            'soundCategory_master:0.0' 'lang:fr_fr' > run-ci-menu/options.txt
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runCiMenuClient --stacktrace || true
+          ./gradlew --stop
+
+      - name: Archiver ~/.gradle en morceaux de 90 Mo
+        run: |
+          mkdir -p cache-out
+          tar -C "$HOME" --exclude='.gradle/daemon' --exclude='.gradle/caches/build-cache-1' \
+            --exclude='.gradle/configuration-cache' --exclude='.gradle/caches/*/fileHashes' \
+            --exclude='.gradle/native' --exclude='*.lock' -czf - .gradle | split -b 90M -d -a 3 - cache-out/gradle-home.tar.gz.part
+          ls -la cache-out; du -sh cache-out
+          (cd cache-out && sha256sum gradle-home.tar.gz.part* > SHA256SUMS)
+
+      - name: Vérifier que le cache suffit (Gradle en --offline, dossier utilisateur neuf)
+        id: verify
+        run: |
+          export GRADLE_USER_HOME="$RUNNER_TEMP/gradle-verif"
+          mkdir -p "$RUNNER_TEMP/restore" "$GRADLE_USER_HOME"
+          cat cache-out/gradle-home.tar.gz.part* | tar -C "$RUNNER_TEMP/restore" -xzf -
+          cp -a "$RUNNER_TEMP/restore/.gradle/." "$GRADLE_USER_HOME/"
+          rm -rf build .gradle run-ci-menu
+          ./gradlew --offline build --stacktrace
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" timeout 600 ./gradlew --offline runCiMenuClient --stacktrace || echo "client hors-ligne : échec ou délai"
+
+      - name: Publier sur la branche offline-cache
+        if: always()
+        run: |
+          cat > cache-out/restore.sh <<'EOS'
+          #!/usr/bin/env bash
+          # Recolle les morceaux et extrait dans ~/.gradle (GRADLE_USER_HOME si défini). Puis : ./gradlew --offline build
+          set -e
+          cd "$(dirname "$0")"
+          sha256sum -c SHA256SUMS
+          DEST="${GRADLE_USER_HOME:-$HOME/.gradle}"
+          mkdir -p "$DEST" /tmp/hxh-restore
+          cat gradle-home.tar.gz.part* | tar -C /tmp/hxh-restore -xzf -
+          cp -a /tmp/hxh-restore/.gradle/. "$DEST/"
+          rm -rf /tmp/hxh-restore
+          echo "Cache copié dans $DEST. Lance maintenant : ./gradlew --offline runClient"
+          EOS
+          chmod +x cache-out/restore.sh
+          { echo "Cache hors-ligne HxH — commit ${GITHUB_SHA::7}, run ${GITHUB_RUN_ID}"; echo "Vérification offline : ${{ steps.verify.outcome }}";
+            echo "Étapes : voir la réponse de Claude ; en bref, restore.sh puis ./gradlew --offline runClient."; } > cache-out/README.txt
+          cd cache-out
+          git init -q
+          git checkout -q -b offline-cache
+          git add -A
+          git -c user.name="hxh-ci" -c user.email="hxh-ci@users.noreply.github.com" commit -qm "Cache hors-ligne ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" offline-cache
