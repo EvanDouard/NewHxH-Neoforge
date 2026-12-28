@@ -1629,6 +1629,23 @@ shot 99zzzzST07_studio_masque
 closescreen
 cmd kill @e[tag=hxh_studio]
 wait 5
+# --- Bêtes : la tête ne doit plus tourner en boucle quand la bête marche ---
+cmd difficulty easy
+cmd tp @s ~ ~ ~ 0 0
+camera front
+cmd summon hxh:foxbear ~ ~ ~4 {PersistenceRequired:1b,Silent:1b}
+cmd summon minecraft:husk ~3 ~ ~8 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+wait 40
+clearchat
+shot 99zzzzBH01_bete_marche_tete_1
+wait 40
+clearchat
+shot 99zzzzBH02_bete_marche_tete_2
+wait 60
+clearchat
+shot 99zzzzBH03_bete_marche_tete_3
+cmd kill @e[type=hxh:foxbear]
+cmd kill @e[type=minecraft:husk]
 # --- Dossier Gon (document illustré) : coups de base et Ciseaux/Papier, vue 3e personne, cible devant ---
 cmd gamemode survival
 cmd hunter hatsu set gon

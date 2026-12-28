@@ -955,3 +955,6 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Entités : ajoutées à la frise, positionnées (droite/haut/avant, lacet) puis posées par « Poser ent. » (nécessite d'être opérateur, étiquette `hxh_studio`) ; « Effacer » les retire.
 - [ ] Ancrer = fixe le repère des positions sur le joueur ; Sauver / Charger (`hxh_studio.txt`), Copier (presse-papiers), Masquer (H) pour voir la scène seule.
 - [ ] Hatsu : lance la vraie technique sélectionnée pour comparer avec le clip.
+
+## Têtes des bêtes en marche
+- [ ] Renard-ours, fourmi-chimère, etc. : la tête suit le regard avec un décalage limité (±50°) mais ne tourne plus en boucle quand la bête marche ; l'animation d'attaque (tête) reste normale.
