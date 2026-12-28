@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   cache:
-    runs-on: ubuntu-24.04
+    runs-on: windows-2022
     timeout-minutes: 90
     defaults:
       run:
@@ -25,15 +25,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Remplir le cache (compilation, serveur de test, client)
+      - name: Remplir le cache (compilation, serveur de test, client, assets)
         run: |
           ./gradlew build runGameTestServer --stacktrace
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
-          mkdir -p run-ci-menu
-          printf '%s\n' 'onboardAccessibility:false' 'pauseOnLostFocus:false' 'renderDistance:6' \
-            'tutorialStep:none' 'joinedFirstServer:true' 'skipMultiplayerWarning:true' \
-            'soundCategory_master:0.0' 'lang:fr_fr' > run-ci-menu/options.txt
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runCiMenuClient --stacktrace || true
+          # le client ne peut pas s'afficher sur le runner : on le lance pour que Gradle télécharge assets et natives, puis on l'arrête
+          timeout 420 ./gradlew runClient --stacktrace || echo "runClient arrêté (attendu)"
+          timeout 420 ./gradlew runServer --stacktrace < /dev/null || echo "runServer arrêté (attendu)"
           ./gradlew --stop
 
       - name: Archiver ~/.gradle en morceaux de 90 Mo
@@ -41,7 +38,8 @@ jobs:
           mkdir -p cache-out
           tar -C "$HOME" --exclude='.gradle/daemon' --exclude='.gradle/caches/build-cache-1' \
             --exclude='.gradle/configuration-cache' --exclude='.gradle/caches/*/fileHashes' \
-            --exclude='.gradle/native' --exclude='*.lock' -czf - .gradle | split -b 90M -d -a 3 - cache-out/gradle-home.tar.gz.part
+            --exclude='.gradle/native' --exclude='*.lock' --exclude='.gradle/caches/journal-1' \
+            --exclude='.gradle/caches/[0-9]*' --exclude='.gradle/caches/jars-*' --exclude='.gradle/caches/transforms-*/*.lock' -czf - .gradle | split -b 90M -d -a 3 - cache-out/gradle-home.tar.gz.part
           ls -la cache-out; du -sh cache-out
           (cd cache-out && sha256sum gradle-home.tar.gz.part* > SHA256SUMS)
 
@@ -54,7 +52,8 @@ jobs:
           cp -a "$RUNNER_TEMP/restore/.gradle/." "$GRADLE_USER_HOME/"
           rm -rf build .gradle run-ci-menu
           ./gradlew --offline build --stacktrace
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" timeout 600 ./gradlew --offline runCiMenuClient --stacktrace || echo "client hors-ligne : échec ou délai"
+          ./gradlew --offline runGameTestServer --stacktrace
+          timeout 300 ./gradlew --offline runClient --stacktrace || echo "client hors-ligne arrêté (attendu)"
 
       - name: Publier sur la branche offline-cache
         if: always()
