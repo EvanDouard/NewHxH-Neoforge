@@ -1,0 +1,31 @@
+name: JDK 21 Windows
+
+# À lancer à la main : télécharge Temurin 21 (Windows x64, zip) et le publie en morceaux sur la branche jdk21-windows,
+# pour un poste qui ne peut pas le télécharger. À supprimer (workflow + branche) après usage.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  jdk:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Télécharger Temurin 21 (Windows x64)
+        run: |
+          mkdir -p out
+          curl -fL -o jdk21.zip "https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse"
+          ls -la jdk21.zip
+          unzip -tq jdk21.zip
+          split -b 90M -d -a 2 jdk21.zip out/jdk21-windows.zip.part
+          (cd out && sha256sum jdk21-windows.zip.part* > SHA256SUMS)
+          ls -la out
+      - name: Publier sur la branche jdk21-windows
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b jdk21-windows
+          git add -A
+          git -c user.name="hxh-ci" -c user.email="hxh-ci@users.noreply.github.com" commit -qm "JDK 21 Windows"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" jdk21-windows
