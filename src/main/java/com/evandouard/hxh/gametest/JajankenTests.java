@@ -161,4 +161,18 @@ public final class JajankenTests {
             helper.assertTrue(gon.getX() > helper.absoluteVec(new net.minecraft.world.phys.Vec3(5, 1, 1)).x, "Gon est passé de l'autre côté du mur");
         });
     }
+
+    /** Le fil suit le regard, y compris vers le haut. */
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void scissorsDashFollowsTheLookUpwards(GameTestHelper helper) {
+        openCorridor(helper);
+        var gon = gon(helper, 0);
+        gon.setXRot(-35f); // regarde en l'air
+        HunterData d = HunterStats.get(gon);
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors"));
+        double y0 = gon.getY();
+        helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux démarre");
+        helper.runAfterDelay(20, () -> Hatsu.releaseCast(gon));
+        helper.succeedWhen(() -> helper.assertTrue(gon.getY() > y0 + 1.5, "Gon est monté en suivant le regard (" + (gon.getY() - y0) + ")"));
+    }
 }
