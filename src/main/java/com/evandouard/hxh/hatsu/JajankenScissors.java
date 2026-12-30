@@ -52,7 +52,7 @@ public final class JajankenScissors {
         for (double s = STEP; s <= max + 1e-6; s += STEP) {
             AABB box = base.move(d.x * s, 0, d.z * s);
             if (destroy) carve(level, caster, start.add(d.scale(s)));
-            if (!level.noCollision(caster, box)) break;
+            if (!level.noBlockCollision(caster, box)) break; // les blocs seuls arrêtent le fil : les adversaires se traversent
             travelled = s;
         }
         final double end = travelled;

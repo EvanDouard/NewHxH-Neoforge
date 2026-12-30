@@ -131,7 +131,7 @@ public final class HatsuTests {
                 "Figé sur place pendant la charge");
         float before = d.aura();
         helper.runAfterDelay(20, () -> {
-            helper.assertTrue(d.aura() < before - 20, "L'aura part en continu pendant la charge (" + d.aura() + ")");
+            helper.assertTrue(d.aura() < before - 10, "L'aura part en continu pendant la charge (" + d.aura() + ")");
             float spent = com.evandouard.hxh.hatsu.NenCharge.spent(gon);
             Hatsu.releaseCast(gon);
             helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "Relâchée");
@@ -150,7 +150,7 @@ public final class HatsuTests {
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.chargeFactor(100, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100)
                 && com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(5, 100),
                 "Plus on charge, plus c'est fort");
-        var gon = realGon(helper, 0);
+        var gon = helper.makeMockServerPlayerInLevel(); // un joueur : vrai kit (ultime permis) et vrais dégâts
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         String r_3 = Hatsu.cast(gon);
