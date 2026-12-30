@@ -288,6 +288,8 @@ public final class Combat {
     /** Le coup de pied lui-même (la recharge est gérée par la technique « coup de pied »). @return la cible ou null */
     public static LivingEntity kickNow(LivingEntity attacker) {
         CombatAnimations.play(attacker, CombatAnim.KICK);
+        attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
+                com.evandouard.hxh.sound.ModSounds.KICK_WHOOSH.get(), SoundSource.PLAYERS, 1f, 1f); // le souffle du coup, touché ou non
         LivingEntity target = Targeting.melee(attacker, 3.0, KICK_CONTACT_REACH); // touche aussi un mob au contact quand on regarde sa tête
         if (target == null) {
             // Coup dans le vide : raté et mal timé. Le pied part (pose + souffle de coup raté), la recharge est déjà
@@ -300,6 +302,8 @@ public final class Combat {
         com.evandouard.hxh.fx.NenFx.kickCam(attacker);
         attacker.level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
                 SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1f, 0.8f);
+        attacker.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                com.evandouard.hxh.sound.ModSounds.KICK_HIT.get(), SoundSource.PLAYERS, 1f, 1f); // l'impact, là où le pied touche
         stun(target, KICK_STUN_TICKS); // plus d'esquive ni de technique pendant le coup
         target.invulnerableTime = 0;
         target.hurt(meleeSource(attacker), baseAttack(attacker) * 0.7f + 1f);

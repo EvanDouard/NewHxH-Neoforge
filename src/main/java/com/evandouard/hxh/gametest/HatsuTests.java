@@ -46,6 +46,34 @@ public final class HatsuTests {
         return d;
     }
 
+    /** Plus de restriction de type : un Renforceur peut choisir Killua (c'est seulement « recommandé » d'être Transmuteur). */
+    @GameTest(template = "empty")
+    public static void chooseKitOutsideOwnTypeIsAllowed(GameTestHelper helper) {
+        Zombie z = husk(helper, 1);
+        HunterData d = HunterStats.get(z);
+        d.setNenType(NenType.ENHANCER);
+        NenModes.unlock(z);
+        d.setNenRevealed(true);
+        helper.assertTrue(Hatsu.chooseRefusal(d, HatsuKits.get("killua")) == null, "Killua doit rester au choix pour un Renforceur");
+        helper.assertTrue(Hatsu.choose(z, "killua") == null, "Killua aurait dû être accepté hors de son type");
+        helper.assertTrue(d.kit().equals("killua"), "Le kit doit être Killua");
+        helper.succeed();
+    }
+
+    /** La touche de réinitialisation ramène la sélection à la première technique. */
+    @GameTest(template = "empty")
+    public static void resetSelectionGoesBackToTechniqueOne(GameTestHelper helper) {
+        Zombie z = husk(helper, 1);
+        HunterData d = hunter(z, NenType.ENHANCER, "gon");
+        d.setSelected(Techniques.BASE.size() + 2);
+        helper.assertTrue(d.selected() != 0, "Départ : pas sur la première");
+        Hatsu.resetSelection(z);
+        helper.assertTrue(d.selected() == 0, "Après réinitialisation : la première technique, trouvé " + d.selected());
+        Hatsu.cycle(z);
+        helper.assertTrue(d.selected() == 1, "Puis « suivante » passe à la deuxième");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void chooseKitRules(GameTestHelper helper) {
         Zombie z = husk(helper, 1);
@@ -54,7 +82,6 @@ public final class HatsuTests {
         NenModes.unlock(z);
         helper.assertTrue(Hatsu.choose(z, "gon") != null, "Sans divination : refus");
         d.setNenRevealed(true);
-        helper.assertTrue(Hatsu.choose(z, "killua") != null, "Killua n'est pas Renforcement : refus");
         helper.assertTrue(Hatsu.choose(z, "gon") == null, "Gon aurait dû être accepté");
         helper.assertTrue(d.kit().equals("gon"), "Le kit doit être Gon");
         helper.assertTrue(Hatsu.choose(z, "gon") != null, "Le choix est définitif : second choix refusé");

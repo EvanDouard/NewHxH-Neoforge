@@ -68,8 +68,12 @@ public class HatsuSelectionScreen extends Screen {
             Button choose = Button.builder(Component.translatable("screen.hxh.hatsu.choose_short"), b -> confirm(kit))
                     .bounds(right - 60, y, 60, 20).build();
             choose.active = refusal == null;
+            boolean offType = refusal == null && kit.type() != data().nenType();
             choose.setTooltip(Tooltip.create(refusal == null
-                    ? Component.translatable("screen.hxh.hatsu.choose", Component.translatable(kit.translationKey()))
+                    ? (offType
+                        ? Component.translatable("screen.hxh.hatsu.choose_offtype", Component.translatable(kit.translationKey()),
+                                Component.translatable(kit.type().translationKey()), Component.translatable(data().nenType().translationKey()))
+                        : Component.translatable("screen.hxh.hatsu.choose", Component.translatable(kit.translationKey())))
                     : reason(kit, refusal)));
             addRenderableWidget(choose);
 
@@ -210,6 +214,7 @@ public class HatsuSelectionScreen extends Screen {
 
             MutableComponent sub = Component.translatable(kit.type().translationKey())
                     .withStyle(mine ? ChatFormatting.AQUA : ChatFormatting.GRAY);
+            if (mine) sub.append(Component.translatable("screen.hxh.hatsu.recommended").withStyle(ChatFormatting.GREEN));
             if (!kit.typeConfirmed()) sub.append(Component.translatable("screen.hxh.hatsu.type_guess").withStyle(ChatFormatting.DARK_GRAY));
             if (!kit.implemented()) sub.append(Component.translatable("screen.hxh.hatsu.idea_tag").withStyle(ChatFormatting.LIGHT_PURPLE));
             NenBadge.draw(graphics, font, kit.type(), 18, y + 12);

@@ -1,0 +1,16 @@
+{
+  "kick_whoosh": {
+    "subtitle": "subtitles.hxh.kick_whoosh",
+    "sounds": [
+      { "name": "minecraft:entity.ender_dragon.flap", "type": "event", "volume": 0.55, "pitch": 1.9 },
+      { "name": "minecraft:entity.player.attack.sweep", "type": "event", "volume": 0.6, "pitch": 0.7 }
+    ]
+  },
+  "kick_hit": {
+    "subtitle": "subtitles.hxh.kick_hit",
+    "sounds": [
+      { "name": "minecraft:entity.player.attack.strong", "type": "event", "volume": 1.0, "pitch": 0.6 },
+      { "name": "minecraft:entity.warden.attack_impact", "type": "event", "volume": 0.45, "pitch": 1.5 }
+    ]
+  }
+}

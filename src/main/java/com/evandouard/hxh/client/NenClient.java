@@ -45,6 +45,8 @@ public final class NenClient {
     private static boolean castWasDown;
     public static final KeyMapping CAST = new KeyMapping("key.hxh.cast", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, CATEGORY);
     public static final KeyMapping NEXT_TECHNIQUE = new KeyMapping("key.hxh.next_technique", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_X, CATEGORY);
+    /** Revient à la technique 1 de la liste, quelle que soit celle qui est sélectionnée. */
+    public static final KeyMapping RESET_TECHNIQUE = new KeyMapping("key.hxh.reset_technique", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY);
     /** Menu des techniques : choisir, retirer, ajouter (créatif). */
     public static final KeyMapping TECHNIQUES = new KeyMapping("key.hxh.techniques", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
 
@@ -149,6 +151,7 @@ public final class NenClient {
         event.register(PROFILE);
         event.register(CAST);
         event.register(NEXT_TECHNIQUE);
+        event.register(RESET_TECHNIQUE);
         event.register(TECHNIQUES);
     }
 
@@ -187,6 +190,7 @@ public final class NenClient {
         }
         castWasDown = castDown;
         while (NEXT_TECHNIQUE.consumeClick()) PacketDistributor.sendToServer(new NenActionPayload(NenActionPayload.Action.NEXT_TECHNIQUE, true));
+        while (RESET_TECHNIQUE.consumeClick()) PacketDistributor.sendToServer(new NenActionPayload(NenActionPayload.Action.RESET_TECHNIQUE, true));
         while (TECHNIQUES.consumeClick()) if (mc.screen == null) mc.setScreen(new TechniqueRosterScreen());
         while (PROFILE.consumeClick()) {
             net.neoforged.neoforge.network.PacketDistributor.sendToServer(com.evandouard.hxh.network.RequestProfilePayload.INSTANCE);

@@ -958,3 +958,8 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 
 ## Têtes des bêtes en marche
 - [ ] Renard-ours, fourmi-chimère, etc. : la tête suit le regard avec un décalage limité (±50°) mais ne tourne plus en boucle quand la bête marche ; l'animation d'attaque (tête) reste normale.
+
+## Lot A (coup de pied sonore, touche de réinitialisation, Hatsu au choix)
+- [ ] Coup de pied : un souffle d'air au départ du coup (même dans le vide) et un impact sourd quand il touche. Les sons sont des sons de base de Minecraft décrits dans `assets/hxh/sounds.json` : pour mettre les tiens, dépose le .ogg dans `assets/hxh/sounds/` et remplace l'entrée par `{ "name": "hxh:ton_fichier" }`.
+- [ ] Touche N (réglable dans Contrôles → HxH) : ramène la sélection à la technique 1.
+- [ ] Choix du Hatsu : on peut choisir n'importe quel personnage, quel que soit son type de Nen ; les personnages de son type sont marqués « ✔ recommandé », les autres préviennent d'une efficacité réduite. Les niveaux de Nen requis restent.

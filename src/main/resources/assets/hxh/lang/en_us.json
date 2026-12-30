@@ -2331,5 +2331,10 @@
   "screen.hxh.studio.row.yaw": "Yaw",
   "screen.hxh.studio.row.pitch": "Pitch",
   "screen.hxh.studio.row.color": "Color",
-  "screen.hxh.studio.row.type": "Type"
+  "screen.hxh.studio.row.type": "Type",
+  "key.hxh.reset_technique": "Back to technique 1",
+  "screen.hxh.hatsu.recommended": "  ✔ recommended",
+  "screen.hxh.hatsu.choose_offtype": "Choose %s\n§7This Hatsu is %s type, yours is %s: it stays available, but its techniques are weaker and their area smaller.",
+  "subtitles.hxh.kick_whoosh": "Kick whoosh",
+  "subtitles.hxh.kick_hit": "Kick lands"
 }

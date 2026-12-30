@@ -2331,5 +2331,10 @@
   "screen.hxh.studio.row.yaw": "Lacet",
   "screen.hxh.studio.row.pitch": "Tangage",
   "screen.hxh.studio.row.color": "Couleur",
-  "screen.hxh.studio.row.type": "Type"
+  "screen.hxh.studio.row.type": "Type",
+  "key.hxh.reset_technique": "Revenir à la technique 1",
+  "screen.hxh.hatsu.recommended": "  ✔ recommandé",
+  "screen.hxh.hatsu.choose_offtype": "Choisir %s\n§7Ce Hatsu est de type %s, le tien est %s : il reste au choix, mais ses techniques seront moins puissantes et leur zone plus petite.",
+  "subtitles.hxh.kick_whoosh": "Souffle d'un coup de pied",
+  "subtitles.hxh.kick_hit": "Coup de pied qui touche"
 }

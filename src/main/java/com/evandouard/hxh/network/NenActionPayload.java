@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * Client → serveur : intention d'action liée au Nen (touche pressée ou relâchée).
  */
 public record NenActionPayload(Action action, boolean pressed) implements CustomPacketPayload {
-    public enum Action { HEAL, MEDITATE, OPEN_PORES, CAST, NEXT_TECHNIQUE, KO, GYO, EN, STRIKE }
+    public enum Action { HEAL, MEDITATE, OPEN_PORES, CAST, NEXT_TECHNIQUE, KO, GYO, EN, STRIKE, RESET_TECHNIQUE }
 
     public static final Type<NenActionPayload> TYPE = new Type<>(HxHMod.id("nen_action"));
 
@@ -40,6 +40,7 @@ public record NenActionPayload(Action action, boolean pressed) implements Custom
                     else Hatsu.releaseCast(context.player());
                 }
                 case NEXT_TECHNIQUE -> { if (payload.pressed()) Hatsu.cycle(context.player()); }
+                case RESET_TECHNIQUE -> { if (payload.pressed()) Hatsu.resetSelection(context.player()); }
                 case STRIKE -> {
                     if (payload.pressed()) com.evandouard.hxh.combat.Combat.startStrike(context.player());
                     else com.evandouard.hxh.combat.Combat.releaseStrike(context.player());

@@ -64,7 +64,7 @@ public final class Hatsu {
         if (!data.nenRevealed() || data.nenType() == null) return "message.hxh.hatsu_need_divination";
         if (data.hasKit()) return "message.hxh.hatsu_already_chosen";
         if (!kit.implemented()) return "message.hxh.hatsu_not_available";
-        if (kit.type() != data.nenType()) return "message.hxh.hatsu_wrong_type";
+        // Plus de restriction de type : un Hatsu hors de son type reste au choix (efficacité réduite, voir NenAffinity).
         return null;
     }
 
@@ -148,6 +148,14 @@ public final class Hatsu {
         int before = data.selected();
         data.setSelected((data.selected() + 1) % techniqueIds(data).size());
         if (data.selected() != before) releaseControlled(entity);
+    }
+
+    /** Revient à la première technique de la liste (touche « réinitialiser la sélection »). */
+    public static void resetSelection(LivingEntity entity) {
+        HunterData data = HunterStats.get(entity);
+        if (data.selected() == 0) return;
+        data.setSelected(0);
+        releaseControlled(entity);
     }
 
     /** Changer de technique (joueur) rend la liberté à tout ce que l'on contrôlait. Les mobs choisissent seuls leurs techniques en plein combat : ils gardent leurs marionnettes. */

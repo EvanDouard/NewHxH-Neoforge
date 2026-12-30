@@ -34,6 +34,7 @@ public final class HxHMod {
         ModCreativeTabs.TABS.register(modEventBus);
         ModAttachments.TYPES.register(modEventBus);
         com.evandouard.hxh.effect.ModEffects.EFFECTS.register(modEventBus);
+        com.evandouard.hxh.sound.ModSounds.SOUNDS.register(modEventBus);
         com.evandouard.hxh.registry.ModEntities.ENTITIES.register(modEventBus);
         modEventBus.addListener(com.evandouard.hxh.registry.ModEntities::onAttributes);
         modEventBus.addListener(com.evandouard.hxh.registry.ModEntities::onSpawnPlacements);
