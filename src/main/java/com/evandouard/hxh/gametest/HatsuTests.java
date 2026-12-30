@@ -105,13 +105,13 @@ public final class HatsuTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 160)
-    public static void rockChargesInPlaceThenThrowsOrb(GameTestHelper helper) {
+    public static void paperAllOutChargesInPlaceThenThrowsOrb(GameTestHelper helper) {
         Zombie gon = husk(helper, 0);
         Zombie target = husk(helper, 2);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_rock"));
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         float health = target.getHealth();
-        helper.assertTrue(Hatsu.cast(gon) == null, "La Pierre commence à charger");
+        helper.assertTrue(Hatsu.cast(gon) == null, "Le Papier sans retenue commence à charger");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
         helper.assertTrue(gon.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) <= 1e-6,
                 "Figé sur place pendant la charge");
@@ -121,8 +121,8 @@ public final class HatsuTests {
             float spent = com.evandouard.hxh.hatsu.NenCharge.spent(gon);
             Hatsu.releaseCast(gon);
             helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "Relâchée");
-            helper.assertTrue(spent >= 30, "Aura mise dans le coup : " + spent);
-            helper.assertTrue(d.readyAt("gon_rock") > helper.getLevel().getGameTime(), "Recharge au relâchement");
+            helper.assertTrue(spent >= 20, "Aura mise dans le coup : " + spent);
+            helper.assertTrue(d.readyAt("gon_paper_epic") > helper.getLevel().getGameTime(), "Recharge au relâchement");
             helper.assertTrue(gon.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > 0,
                     "Peut de nouveau bouger");
             helper.assertTrue(!helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class,
@@ -138,8 +138,8 @@ public final class HatsuTests {
                 "Plus on charge, plus c'est fort");
         Zombie gon = husk(helper, 0);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_rock"));
-        helper.assertTrue(Hatsu.cast(gon) == null, "La Pierre commence à charger");
+        d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
+        helper.assertTrue(Hatsu.cast(gon) == null, "Le Papier sans retenue commence à charger");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
         helper.runAfterDelay(10, () -> {
             gon.invulnerableTime = 0;
@@ -148,7 +148,7 @@ public final class HatsuTests {
             helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.evandouard.hxh.hatsu.NenProjectile.class,
                     gon.getBoundingBox().inflate(8)).isEmpty(), "Aucune boule lancée");
             helper.assertTrue(gon.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > 0, "Plus figé");
-            helper.assertTrue(d.readyAt("gon_rock") > helper.getLevel().getGameTime(), "La recharge démarre");
+            helper.assertTrue(d.readyAt("gon_paper_epic") > helper.getLevel().getGameTime(), "La recharge démarre");
             helper.succeed();
         });
     }
@@ -235,9 +235,9 @@ public final class HatsuTests {
         Hatsu.cycle(gon);
         helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_ROCK_EPIC, "4 : Pierre sans retenue");
         Hatsu.cycle(gon);
-        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_ROCK_NEW, "5 : Pierre (nouvelle version)");
+        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_SCISSORS_EPIC, "5 : Ciseaux sans retenue");
         Hatsu.cycle(gon);
-        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_ROCK_NEW_EPIC, "6 : Pierre sans retenue (nouvelle version)");
+        helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_PAPER_EPIC, "6 : Papier sans retenue");
         Hatsu.cycle(gon);
         helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.GON_KICK_JAJANKEN, "7 : Kick & Jajanken");
         Hatsu.cycle(gon);
@@ -397,8 +397,8 @@ public final class HatsuTests {
         helper.assertTrue(com.evandouard.hxh.nen.NenDefense.ryuSpecialFactor(gon) == 1f, "Ryu équilibré : taille normale");
         d.setRyuAttack(100);
         helper.assertTrue(Math.abs(com.evandouard.hxh.nen.NenDefense.ryuSpecialFactor(gon) - 1.5f) < 1e-4, "Ryu 100 % : ×1,5");
-        helper.assertTrue(((Techniques.ChargedOrb) Techniques.GON_ROCK_EPIC).isEpic()
-                && !((Techniques.ChargedOrb) Techniques.GON_ROCK).isEpic(), "Pierre normale et sans retenue");
+        helper.assertTrue(((Techniques.ChargedOrb) Techniques.GON_PAPER_EPIC).isEpic()
+                && !((Techniques.ChargedOrb) com.evandouard.hxh.hatsu.Characters.SILVA_GREAT_ORB).isEpic(), "Boule normale et sans retenue");
         helper.succeed();
     }
 
@@ -417,7 +417,7 @@ public final class HatsuTests {
             helper.assertTrue(hit.contains(a) && hit.contains(b), "Le cône touche les deux cibles devant");
             helper.assertFalse(hit.contains(behind), "Pas la cible sur le côté/derrière");
             float hp = a.getHealth();
-            Techniques.GON_PAPER.perform(gon, 1f);
+            ((Techniques.JajankenPaper) Techniques.GON_PAPER).performNow(gon, 1f);
             helper.assertTrue(a.getHealth() < hp, "Dégâts");
             helper.assertTrue(a.getDeltaMovement().x > 0.5, "Projetée dans la direction du regard");
             helper.succeed();

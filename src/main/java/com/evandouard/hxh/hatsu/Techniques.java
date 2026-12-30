@@ -61,46 +61,50 @@ public final class Techniques {
     }
 
     // ---------- Gon : Jajanken ----------
+    // Tout Jajanken commence pareil (voix « Jajanken », pose de garde, même aura au poing) : l'adversaire ne sait pas
+    // ce qui vient (Pierre, Ciseaux ou Papier) avant le relâchement. Chaque pierre-feuille-ciseaux a sa version « sans
+    // retenue » (all-out), niveau de Nen 60.
     /**
-     * Jajanken : Pierre. On charge sur place (aura consommée en continu, 2/tick, jusqu'à 5 s) ; une boule d'aura
-     * d'une demi-taille de joueur brille dans le poing et change de couleur à chaque palier. Au relâchement elle part
-     * tout droit, creuse sa trace, emporte la cible et explose. Dégâts : 4 + 0,12 par point d'aura chargé (× puissance).
+     * Jajanken : Pierre. Corps à corps sans projectile : on charge en garde (l'aura du corps descend dans le poing, la
+     * protection avec), puis le poing frappe à 2 blocs, d'autant plus fort que la charge a duré (2,5 s au maximum).
+     * Ne détruit rien.
      */
-    public static final Technique GON_ROCK = register(new ChargedOrb("gon_rock", NenType.ENHANCER, 10, 160,
-            2f, 100, 12f, 4f, 0.12f, NenFx.ENHANCER));
+    public static final Technique GON_ROCK = register(new JajankenRock.Tech("gon_rock", Jajanken.Hand.ROCK, NenType.ENHANCER, false, 15, 140, 50, 5f, 20f));
     /**
-     * Jajanken : Pierre sans retenue. La boule enfle une fois jusqu'à deux fois la taille du lanceur, puis se
-     * recondense, minuscule et aveuglante (environ 1 s pour enfler, puis elle brille). Plus chère (40 au départ, au
-     * moins 30 à charger), plus de dégâts, explosion et trace 1,6 fois plus grosses.
-     */
-    public static final Technique GON_ROCK_EPIC = register(new ChargedOrb("gon_rock_epic", NenType.ENHANCER, 40, 400,
-            1.5f, 160, 30f, 10f, 0.25f, NenFx.ENHANCER).epic(1.6f)).requiresNenLevel(60);
-    /**
-     * Jajanken : Pierre (nouvelle version), classique. Corps à corps sans projectile : on charge en garde (l'aura du
-     * corps descend dans le poing, la protection avec), puis le poing frappe à 2 blocs, d'autant plus fort que la
-     * charge a duré (2,5 s au maximum). Ne détruit rien.
-     */
-    public static final Technique GON_ROCK_NEW = register(new JajankenRock.Tech("gon_rock_new", false, 15, 140, 50, 5f, 20f));
-    /**
-     * Jajanken : Pierre (nouvelle version), ultime. Charge plus longue (6,5 s) : la sphère du poing devient blanche et
+     * Jajanken : Pierre sans retenue. Charge plus longue (6,5 s) : la sphère du poing devient blanche et
      * éblouissante. La frappe creuse le sol et tout ce qu'il y a derrière en un long coin, avec ou sans ennemi.
      */
-    public static final Technique GON_ROCK_NEW_EPIC = register(new JajankenRock.Tech("gon_rock_new_epic", true, 45, 400, 130, 16f, 80f)).requiresNenLevel(60);
+    public static final Technique GON_ROCK_EPIC = register(new JajankenRock.Tech("gon_rock_epic", Jajanken.Hand.ROCK, NenType.ENHANCER, true, 45, 400, 130, 16f, 80f)).requiresNenLevel(60);
+    /**
+     * Jajanken : Ciseaux. L'aura se transforme en lame au bout des doigts (même garde que les autres Jajanken). Au
+     * relâchement, Gon file en avant à travers ses adversaires et les tranche au passage : plus la charge a duré, plus il va
+     * loin et plus ça coupe. Ne détruit rien.
+     */
+    public static final Technique GON_SCISSORS = register(new JajankenRock.Tech("gon_scissors", Jajanken.Hand.SCISSORS, NenType.TRANSMUTER, false, 20, 120, 40, 4f, 16f)).requiresNenLevel(5);
+    /**
+     * Jajanken : Ciseaux sans retenue. Une immense lame d'aura : Gon traverse tout d'un seul trait, très loin, et
+     * le trait détruit ce qui l'entoure (sol, murs, arbres), comme une entaille géante.
+     */
+    public static final Technique GON_SCISSORS_EPIC = register(new JajankenRock.Tech("gon_scissors_epic", Jajanken.Hand.SCISSORS, NenType.TRANSMUTER, true, 50, 400, 110, 14f, 60f)).requiresNenLevel(60);
+    /**
+     * Jajanken : Papier. Gon ouvre la main et libère son aura d'un coup, après la même garde que les autres Jajanken :
+     * un cône d'émission (8 blocs, 35°) qui frappe tout ce qui est devant et le repousse loin, sans creuser.
+     */
+    public static final Technique GON_PAPER = register(new JajankenPaper("gon_paper", NenType.EMITTER, 30, 120,
+            8.0, 35.0, 9f, 2.2f, NenFx.EMITTER)).requiresNenLevel(10);
+    /**
+     * Jajanken : Papier sans retenue. On charge sur place (aura consommée en continu), la boule enfle puis se
+     * recondense, aveuglante, et part tout droit en creusant. Plus besoin de charge minimale : on peut la lancer
+     * aussitôt (moins forte, mais toujours sans retenue).
+     */
+    public static final Technique GON_PAPER_EPIC = register(new ChargedOrb("gon_paper_epic", NenType.EMITTER, 40, 400,
+            1.5f, 160, 0f, 10f, 0.25f, NenFx.ENHANCER).epic(1.6f).jajanken()).requiresNenLevel(60);
     /**
      * Kick &amp; Jajanken : Gon adulte envoie sa cible en l'air d'un coup de pied, charge le Jajanken ultime pendant tout
      * son temps de charge, puis la frappe quand elle retombe devant lui : elle est projetée très loin en ligne droite et
      * le décor derrière elle est détruit. Une seule technique (version ultime), cinématique et caméra comprises.
      */
     public static final Technique GON_KICK_JAJANKEN = register(new KickJajanken.Tech("gon_kick_jajanken", true, 140, 600, 130, 8f, 80f)).requiresNenLevel(60);
-    /** Jajanken : Ciseaux. Lame d'aura qui file tout droit (14 blocs) jusqu'à toucher un bloc ou une cible. */
-    public static final Technique GON_SCISSORS = register(new Blade("gon_scissors", NenType.TRANSMUTER, 25, 100,
-            7f, NenFx.TRANSMUTER)).requiresNenLevel(5);
-    /**
-     * Jajanken : Papier. Gon ouvre la main et libère son aura d'un coup : un cône d'émission (8 blocs, 35°) qui
-     * frappe tout ce qui est devant et le repousse loin, sans creuser.
-     */
-    public static final Technique GON_PAPER = register(new PalmWave("gon_paper", NenType.EMITTER, 30, 120,
-            8.0, 35.0, 9f, 2.2f, NenFx.EMITTER)).requiresNenLevel(10);
 
     // ---------- Killua : électricité ----------
     /** Thunderbolt : maintenu, l'électricité frappe en continu ; plus on tient, plus ça coûte (voir {@link ThunderHold}). */
@@ -631,6 +635,8 @@ public final class Techniques {
         boolean epic;
         /** Multiplie la taille de la trace et de l'explosion. */
         float blastScale = 1f;
+        /** Jajanken : même début que les autres (voix, garde). */
+        boolean jajanken;
 
         ChargedOrb(String id, NenType category, int startCost, int cooldown, float drainPerTick, int maxTicks,
                    float minSpent, float baseDamage, float damagePerAura, int color) {
@@ -641,6 +647,11 @@ public final class Techniques {
             this.baseDamage = baseDamage;
             this.damagePerAura = damagePerAura;
             this.color = color;
+        }
+
+        ChargedOrb jajanken() {
+            this.jajanken = true;
+            return this;
         }
 
         ChargedOrb epic(float blastScale) {
@@ -836,7 +847,7 @@ public final class Techniques {
      * Émission en cône depuis la paume (Papier de Gon) : touche toutes les cibles dans le cône et les projette dans
      * la direction du regard.
      */
-    public static final class PalmWave extends Technique {
+    public static class PalmWave extends Technique {
         private final double length, cosHalfAngle, halfAngle;
         private final float damage, push;
         private final int color;
@@ -899,6 +910,38 @@ public final class Techniques {
             caster.level().playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                     SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
             return true; // l'aura part même sans cible
+        }
+    }
+
+    /**
+     * Papier de Gon : même début que tous les Jajanken (voix « Jajanken », garde), puis la paume s'ouvre au bout d'un
+     * court instant. L'adversaire ne voit pas encore que ce sera du Papier.
+     */
+    public static final class JajankenPaper extends PalmWave {
+        /** Ticks entre la garde et la vague (courte, pour rester vive). */
+        public static final int WINDUP = 12;
+
+        JajankenPaper(String id, NenType category, int cost, int cooldown, double length, double halfAngleDeg,
+                      float damage, float push, int color) {
+            super(id, category, cost, cooldown, length, halfAngleDeg, damage, push, color);
+        }
+
+        @Override
+        public boolean perform(LivingEntity caster, float power) {
+            Jajanken.begin(caster, false, WINDUP);
+            NenTasks.later(WINDUP, () -> {
+                if (caster.isAlive()) {
+                    Jajanken.voice(caster, Jajanken.Hand.PAPER);
+                    com.evandouard.hxh.combat.CombatAnimations.play(caster, com.evandouard.hxh.combat.CombatAnim.JAJANKEN_STRIKE);
+                    performNow(caster, power);
+                }
+            });
+            return true;
+        }
+
+        /** La vague elle-même, sans la garde (tests et suite du coup). */
+        public boolean performNow(LivingEntity caster, float power) {
+            return super.perform(caster, power);
         }
     }
 

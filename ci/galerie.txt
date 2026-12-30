@@ -96,15 +96,15 @@ cmd hunter hatsu set gon @e[tag=hxh_gal_c]
 cmd hunter nen refill @e[tag=hxh_gal_c]
 wait 2
 cmd execute as @e[tag=hxh_gal_c] at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[tag=hxh_gal_t,limit=1] eyes
-cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_rock_epic
+cmd execute as @e[tag=hxh_gal_c] run hunter hatsu select gon_paper_epic
 cmd hunter hatsu cast @e[tag=hxh_gal_c]
 clearchat
 wait 3
-shot zg_gon_gon_rock_epic_a
+shot zg_gon_gon_paper_epic_a
 wait 12
 cmd hunter hatsu release @e[tag=hxh_gal_c]
 wait 4
-shot zg_gon_gon_rock_epic_b
+shot zg_gon_gon_paper_epic_b
 wait 4
 cmd tp @e[tag=hxh_gal_c] ~ ~-200 ~
 cmd tp @e[tag=hxh_gal_t] ~ ~-200 ~

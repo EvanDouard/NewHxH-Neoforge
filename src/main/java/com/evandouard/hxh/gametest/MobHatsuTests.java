@@ -107,7 +107,7 @@ public final class MobHatsuTests {
         for (String id : HatsuKits.get("gon").techniques())
             if (!id.equals("gon_rock_epic")) d.setReadyAt(id, helper.getLevel().getGameTime() + 10000);
         NenMobAI.tryCast(z, target);
-        helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(z), "Pas de Jajanken ultime pour un mob");
+        helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(z) && !com.evandouard.hxh.hatsu.JajankenRock.isHolding(z), "Pas de Jajanken ultime pour un mob");
         helper.succeed();
     }
 

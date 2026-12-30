@@ -53,7 +53,11 @@ public final class NenCharge {
         root(entity, true);
         NenFx.chargeOrb(entity, technique.color, technique.maxTicks + 2, technique.epic);
         // le bras recule et reste armé tant qu'on maintient (même pose que la frappe chargée)
-        com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.CHARGE);
+        if (technique.jajanken) {
+            Jajanken.begin(entity, technique.epic, 0); // même début que tous les Jajanken (la boule a son propre éclat)
+        } else {
+            com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.CHARGE);
+        }
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_ACTIVATE,
                 SoundSource.PLAYERS, 0.6f, 1.6f);
     }
@@ -143,6 +147,7 @@ public final class NenCharge {
         HunterData data = HunterStats.get(entity);
         data.setReadyAt(t.id(), entity.level().getGameTime() + t.cooldownTicks());
         com.evandouard.hxh.nen.NenProgress.addNenXp(entity, Math.max(1, Math.round(spent / 5)));
+        if (t.jajanken) Jajanken.voice(entity, Jajanken.Hand.PAPER);
         if (spent < t.minSpent && entity instanceof Player) {
             // Trop court : le poing se relâche sans rien lancer
             if (entity instanceof Player p) p.displayClientMessage(Component.translatable("message.hxh.charge_too_short"), true);

@@ -967,3 +967,11 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 ## Lot B (schéma des affinités)
 - [ ] Carnet (O) → Hatsu : s'ouvre sur l'hexagone des affinités (Renforcement en haut, puis Émission, Manipulation, Spécialisation, Matérialisation, Transformation), ton type entouré d'or avec les pourcentages 100/80/60/40 %.
 - [ ] Clic sur une pastille : liste des Hatsu de cette catégorie (bouton « Schéma » pour revenir). Bouton « Liste » en bas : l'ancienne page, tous les personnages.
+
+## Lot C (Jajanken)
+- [ ] Kit de Gon : Pierre, Ciseaux, Papier, puis leurs trois versions « sans retenue » (Pierre, Ciseaux, Papier), puis Kick & Jajanken. L'ancien Rock (boule) est supprimé : sa version sans retenue est devenue **Papier sans retenue**, sans charge minimale (lancable aussitôt).
+- [ ] Tous les Jajanken démarrent pareil : la même voix (« Jajanken »), la même pose de garde et la même aura au poing ; seul le relâchement dévoile la technique (voix « Guu » / « Choki » / « Paa »). Les sons sont des placeholders de Minecraft : voir `assets/hxh/sounds.json` pour y mettre tes enregistrements (`jajanken_call`, `jajanken_rock`, `jajanken_scissors`, `jajanken_paper`).
+- [ ] Papier : une courte garde (~0,6 s) avant la vague, pour garder le début commun.
+- [ ] Ciseaux : on charge en garde, au relâchement Gon file droit devant (4 à 9 blocs) à travers les adversaires et les tranche tous, sans rien détruire.
+- [ ] Ciseaux sans retenue : charge longue, fil de 10 à 18 blocs qui détruit tout sur son passage (entaille de 5 de large et 4 de haut).
+- [ ] Animations : provisoires (réutilisent la garde et la frappe des Jajanken) : à retoucher avec tes éditeurs.

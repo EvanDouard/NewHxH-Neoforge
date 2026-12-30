@@ -66,12 +66,15 @@ public final class JajankenRock {
     /** La technique (classique ou ultime). */
     public static final class Tech extends Technique {
         final boolean epic;
+        /** Main du Jajanken : Pierre (coup de poing) ou Ciseaux (fil à travers l'adversaire). Même charge pour les deux. */
+        final Jajanken.Hand hand;
         /** Durée de charge complète (ticks), dégâts sans charge et à charge pleine. */
         final int chargeTicks;
         final float minDamage, maxDamage;
 
-        Tech(String id, boolean epic, int cost, int cooldown, int chargeTicks, float minDamage, float maxDamage) {
-            super(id, NenType.ENHANCER, cost, cooldown);
+        Tech(String id, Jajanken.Hand hand, NenType category, boolean epic, int cost, int cooldown, int chargeTicks, float minDamage, float maxDamage) {
+            super(id, category, cost, cooldown);
+            this.hand = hand;
             this.epic = epic;
             this.chargeTicks = chargeTicks;
             this.minDamage = minDamage;
@@ -96,13 +99,21 @@ public final class JajankenRock {
             return true;
         }
 
+        public Jajanken.Hand hand() {
+            return hand;
+        }
+
         @Override
         public double aiRange() {
-            return REACH + 0.6;
+            return hand == Jajanken.Hand.SCISSORS ? 5.0 : REACH + 0.6;
         }
 
         @Override
         public Component conditions() {
+            if (hand == Jajanken.Hand.SCISSORS) {
+                return Component.translatable("technique.hxh.cond.dash", chargeTicks / 20,
+                        (int) JajankenScissors.distance(epic, 0f), (int) JajankenScissors.distance(epic, 1f));
+            }
             return Component.translatable("technique.hxh.cond.fist", chargeTicks / 20, (int) REACH);
         }
 
@@ -137,11 +148,7 @@ public final class JajankenRock {
         if (HOLDING.containsKey(entity)) return;
         HOLDING.put(entity, new Hold(tech, power, entity.level().getGameTime()));
         root(entity, true);
-        CombatAnimations.play(entity, tech.epic ? CombatAnim.JAJANKEN_READY_EPIC : CombatAnim.JAJANKEN_READY);
-        if (entity.level() instanceof ServerLevel level) {
-            NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, entity, null, entity.position(), tech.epic ? 2f : 1f, tech.epic ? 0xFFFFFFFF : NenFx.ENHANCER,
-                    tech.chargeTicks + 40);
-        }
+        Jajanken.begin(entity, tech.epic, tech.chargeTicks + 40); // même début pour tous les Jajanken : voix, garde, aura au poing
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_ACTIVATE,
                 SoundSource.PLAYERS, 0.6f, tech.epic ? 0.8f : 1.5f);
     }
@@ -239,6 +246,11 @@ public final class JajankenRock {
     /** Le poing part : touche ce qui est à {@link #REACH} blocs, et la version ultime creuse, qu'il y ait une cible ou non. */
     public static void strike(LivingEntity caster, Tech t, float power, float charge) {
         if (!(caster.level() instanceof ServerLevel level)) return;
+        if (t.hand == Jajanken.Hand.SCISSORS) {
+            JajankenScissors.dash(level, caster, t, power, charge);
+            return;
+        }
+        Jajanken.voice(caster, Jajanken.Hand.ROCK);
         Vec3 d = flatLook(caster);
         CombatAnimations.play(caster, t.epic ? CombatAnim.JAJANKEN_STRIKE_EPIC : CombatAnim.JAJANKEN_STRIKE);
         float dmg = damage(t, charge) * power;

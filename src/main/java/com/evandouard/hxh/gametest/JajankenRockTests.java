@@ -22,17 +22,17 @@ public final class JajankenRockTests {
     private JajankenRockTests() {}
 
     private static JajankenRock.Tech classic() {
-        return (JajankenRock.Tech) Techniques.GON_ROCK_NEW;
+        return (JajankenRock.Tech) Techniques.GON_ROCK;
     }
 
     private static JajankenRock.Tech epic() {
-        return (JajankenRock.Tech) Techniques.GON_ROCK_NEW_EPIC;
+        return (JajankenRock.Tech) Techniques.GON_ROCK_EPIC;
     }
 
     @GameTest(template = "empty")
     public static void newJajankenRockExistsInTwoVersionsAndTheUltimateChargesLonger(GameTestHelper helper) {
-        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_ROCK_NEW.id()), "la nouvelle Pierre est dans le kit de Gon");
-        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_ROCK_NEW_EPIC.id()), "la version ultime aussi");
+        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_ROCK.id()), "la nouvelle Pierre est dans le kit de Gon");
+        helper.assertTrue(HatsuKits.GON.techniques().contains(Techniques.GON_ROCK_EPIC.id()), "la version ultime aussi");
         helper.assertTrue(!classic().isEpic() && epic().isEpic(), "classique / ultime");
         helper.assertTrue(epic().chargeTicks() > classic().chargeTicks(), "l'ultime charge plus longtemps");
         helper.assertTrue(JajankenRock.REACH == 2.0, "le poing frappe à 2 blocs");

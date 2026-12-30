@@ -19,6 +19,13 @@ public final class ModSounds {
     /** Impact sourd d'un coup de pied qui touche. */
     public static final DeferredHolder<SoundEvent, SoundEvent> KICK_HIT = reg("kick_hit");
 
+    /** « Jajanken ! » : début commun à tous les Jajanken (Pierre, Ciseaux, Papier, normaux ou sans retenue). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> JAJANKEN_CALL = reg("jajanken_call");
+    /** Voix du relâchement : chaque main dit la sienne (« Guu », « Choki », « Paa »). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> JAJANKEN_ROCK = reg("jajanken_rock");
+    public static final DeferredHolder<SoundEvent, SoundEvent> JAJANKEN_SCISSORS = reg("jajanken_scissors");
+    public static final DeferredHolder<SoundEvent, SoundEvent> JAJANKEN_PAPER = reg("jajanken_paper");
+
     private ModSounds() {}
 
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {

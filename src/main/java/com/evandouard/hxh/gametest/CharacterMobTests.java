@@ -540,7 +540,7 @@ public final class CharacterMobTests {
 
     @GameTest(template = "empty")
     public static void ultimateJajankenChargesTwiceAsLong(GameTestHelper helper) {
-        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.GON_ROCK_EPIC instanceof com.evandouard.hxh.hatsu.Techniques.ChargedOrb o
+        helper.assertTrue(com.evandouard.hxh.hatsu.Techniques.GON_PAPER_EPIC instanceof com.evandouard.hxh.hatsu.Techniques.ChargedOrb o
                 && o.cooldownTicks() > 0, "technique ultime présente");
         float half = com.evandouard.hxh.hatsu.NenCharge.chargeFactorEpic(80, 160), full = com.evandouard.hxh.hatsu.NenCharge.chargeFactorEpic(160, 160);
         helper.assertTrue(Math.abs(half - 1.5f) < 1e-3, "à 50 % : l'ancien maximum (x1,5)");
