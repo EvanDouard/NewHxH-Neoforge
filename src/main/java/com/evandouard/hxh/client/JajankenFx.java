@@ -141,8 +141,8 @@ final class JajankenFx {
         if (gate < 0.01f || r < 0.002f) return;
         Vec3 dir = src.getViewVector(c.pt);
         if (!self) dir = new Vec3(dir.x, dir.y * 0.5f, dir.z).normalize();
-        float len = r * (epic ? 5.5f : 6f);
-        float wid = r * (epic ? 0.55f : 0.45f);
+        float len = r * (epic ? 9f : 8f);
+        float wid = r * (epic ? 0.8f : 0.6f);
         float pulse = 1f + 0.05f * Mth.sin(age * 1.7f);
         Vec3 tip = at.add(dir.scale(len * pulse));
         Vec3 mid = at.add(dir.scale(len * 0.22));
