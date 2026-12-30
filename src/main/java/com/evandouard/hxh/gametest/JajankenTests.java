@@ -14,6 +14,7 @@ import com.evandouard.hxh.hatsu.Techniques;
 import com.evandouard.hxh.nen.NenModes;
 import com.evandouard.hxh.stats.HunterStats;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -174,5 +175,24 @@ public final class JajankenTests {
         helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux démarre");
         helper.runAfterDelay(20, () -> Hatsu.releaseCast(gon));
         helper.succeedWhen(() -> helper.assertTrue(gon.getY() > y0 + 1.5, "Gon est monté en suivant le regard (" + (gon.getY() - y0) + ")"));
+    }
+
+    /** Un mob qui recule en combat ne dépasse pas la vitesse d'un joueur qui recule ; aller vers la cible reste libre. */
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void mobBackwardSpeedIsCapped(GameTestHelper helper) {
+        Zombie mob = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(0, 1, 1));
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 1));
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(mob.onGround(), "au sol");
+            Vec3 to = target.position().subtract(mob.position()).multiply(1, 0, 1).normalize();
+            mob.setDeltaMovement(to.scale(-0.8)); // recule à fond
+            com.evandouard.hxh.nen.NenMobAI.limitSideAndBackSpeed(mob, target);
+            double back = -mob.getDeltaMovement().dot(to);
+            helper.assertTrue(back < 0.4, "le recul est plafonné (" + back + ")");
+            mob.setDeltaMovement(to.scale(0.5)); // avance : libre
+            com.evandouard.hxh.nen.NenMobAI.limitSideAndBackSpeed(mob, target);
+            helper.assertTrue(mob.getDeltaMovement().dot(to) > 0.49, "l'avance n'est pas freinée");
+            helper.succeed();
+        });
     }
 }

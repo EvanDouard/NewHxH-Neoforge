@@ -133,7 +133,7 @@ public final class NenMobAI {
      * mouvement (avant, il pouvait reculer et se décaler à pleine vitesse). Aller vers la cible reste libre, et les dashs
      * volontaires (qui coûtent de l'aura) aussi.
      */
-    private static void limitSideAndBackSpeed(Mob mob, LivingEntity target) {
+    public static void limitSideAndBackSpeed(Mob mob, LivingEntity target) {
         if (!mob.onGround() || mob.hurtTime > 0 || mob.level().getGameTime() - mob.getPersistentData().getLong("hxh_dash_t") < DASH_FREE_TICKS) return;
         Vec3 to = target.position().subtract(mob.position()).multiply(1, 0, 1);
         if (to.lengthSqr() < 1e-4) return;
