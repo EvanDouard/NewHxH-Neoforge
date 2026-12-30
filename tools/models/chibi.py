@@ -1,7 +1,7 @@
 """
 Boîte à outils commune aux personnages au style « Minecraft anime » (référence d'Evan pour Gon) : grosse tête
 cubique (~1/3 de la hauteur), corps compact, cheveux en grandes lames triangulaires en escalier, vêtements avec
-reliefs, ombres peintes. Voir docs/Analyse_model.md et docs/apparences-personnages.md.
+reliefs, ombres peintes. Voir la carte Trello « Modèles, apparences et sons ».
 """
 from __future__ import annotations
 

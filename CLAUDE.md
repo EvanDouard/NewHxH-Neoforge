@@ -2,6 +2,7 @@
 
 Mod Minecraft Hunter x Hunter, NeoForge 1.21.1 (Java 21, ModDevGradle, Mojmap + Parchment).
 Mod id `hxh`, package `com.evandouard.hxh`. Feuille de route : doc « HxH Mod — Feuille de route ».
+Suivi (fait / pas fait / à trancher / à tester / guides) : Trello « NewHxH — Fonctionnalités du mod » (il n'y a plus de dossier `docs/`).
 
 ## Règles de conception
 - Les capacités (Nen, techniques) s'appliquent à n'importe quelle `LivingEntity`, jamais au seul joueur :

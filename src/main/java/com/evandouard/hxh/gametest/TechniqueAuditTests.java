@@ -36,7 +36,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Audit de toutes les techniques de tous les personnages jouables (docs/hatsu-et-techniques.md) : chacune est lancée
+ * Audit de toutes les techniques de tous les personnages jouables (cartes personnages du Trello) : chacune est lancée
  * par un mob sur une cible placée devant lui, et doit produire un effet <b>mesurable</b> — dégâts, soin, effet de
  * statut, déplacement, feu, entité apparue (projectile, invocation, statue…), blocs modifiés, ou changement d'état
  * du lanceur (jauge, posture, forme). Les techniques à charger sont maintenues puis relâchées.

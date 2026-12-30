@@ -17,7 +17,7 @@ import java.util.Set;
 
 /**
  * Une quête décrite en JSON ({@code data/<namespace>/quests/<nom>.json}) : une suite d'étapes.
- * Le guide complet est dans {@code docs/creer-une-quete.md}.
+ * Le guide complet est dans la carte « Créer une quête » du Trello (liste Guides) ; éditeur : {@code tools/quetes/editeur-quetes.html}.
  * <p>
  * Types d'étapes : {@code talk} (parler à un PNJ), {@code kill} (tuer {@code count} {@code entity}),
  * {@code follow} (rester à moins de {@code max_distance} blocs du PNJ pendant {@code seconds} s),

@@ -26,7 +26,7 @@ import static com.evandouard.hxh.data.NenType.TRANSMUTER;
 import static com.evandouard.hxh.hatsu.Techniques.register;
 
 /**
- * Techniques de la fiche d'Evan (docs/hatsu-et-techniques.md, mise à jour du 20 nov) qui n'étaient pas encore dans
+ * Techniques de la fiche d'Evan (cartes personnages du Trello, mise à jour du 20 nov) qui n'étaient pas encore dans
  * le jeu : Chaîne du jugement, Marionnette de Pitou, mains de Kannon et prières de Netero, Lance et Monture du dragon
  * de Zeno, Prison de fumée de Morel, Métamorphose de Meruem, techniques de Pouf et formes de Youpi.
  * Les valeurs marquées « ? » dans la fiche sont proposées ici (à corriger par Evan).

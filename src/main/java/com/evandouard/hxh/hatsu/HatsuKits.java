@@ -64,7 +64,7 @@ public final class HatsuKits {
             FicheTechniques.HISOKA_ELASTIC_TRAP, FicheTechniques.HISOKA_PROJECTILE_RETURN);
 
 
-    // ---------- Personnages de la fiche docs/hatsu-et-techniques.md (première version jouable) ----------
+    // ---------- Personnages de la fiche d'Evan (première version jouable) ----------
     public static final HatsuKit PARISTON = playable("pariston", SPECIALIST, List.of(Characters.PARISTON_CHARISMA), Characters.PARISTON_LOVE_DEBT);
     public static final HatsuKit GING = playable("ging", EMITTER, List.of(), // le passif Archéologue (coffre le plus proche) est désactivé (28 nov)
              Characters.GING_COPY); // aucune technique de base : tout vient de Copie

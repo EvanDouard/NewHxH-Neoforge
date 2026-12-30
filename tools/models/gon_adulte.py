@@ -132,7 +132,7 @@ def hair_idle(period=6.0, step=0.25):
     - Pointe : très légère respiration d'étirement vertical (échelle Y 1 → 1,012) : les cheveux semblent
       continuer leur ascension sans que la silhouette change.
     N'anime que les tronçons <mèche>_1…n : hair_growth_root et les couches restent libres pour les animations
-    à venir (voir docs/apparences-personnages.md, « Animations des cheveux »)."""
+    à venir (voir la carte Trello « Animations des cheveux (Gon adulte) »)."""
     import math
     import random
     rnd = random.Random(5)

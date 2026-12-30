@@ -1,5 +1,5 @@
 """
-Générateur de modèles GeckoLib pour les personnages du mod (voir docs/Analyse_model.md).
+Générateur de modèles GeckoLib pour les personnages du mod (voir la carte Trello « Modèles, apparences et sons »).
 
 Un modèle = des os (pivot, parent, rotation) portant des cubes ; chaque face de cube est peinte par une fonction à
 une densité donnée (pixels de texture par pixel de modèle), puis rangée automatiquement dans la texture. Le script
