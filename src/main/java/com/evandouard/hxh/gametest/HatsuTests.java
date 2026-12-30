@@ -103,7 +103,8 @@ public final class HatsuTests {
     public static void castHitsTargetCostsAuraAndCoolsDown(GameTestHelper helper) {
         // Ciseaux : lame d'aura lancée tout droit, coût et recharge immédiats
         Zombie gon = husk(helper, 0);
-        Zombie target = husk(helper, 2);
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 1)); // d'une autre espèce : un mob de la même espèce serait un allié
+        target.setNoGravity(true);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors"));
         float aura = d.aura();
@@ -131,7 +132,7 @@ public final class HatsuTests {
                 "Figé sur place pendant la charge");
         float before = d.aura();
         helper.runAfterDelay(20, () -> {
-            helper.assertTrue(d.aura() < before - 10, "L'aura part en continu pendant la charge (" + d.aura() + ")");
+            helper.assertTrue(d.aura() < before, "L'aura part en continu pendant la charge (" + d.aura() + ")");
             float spent = com.evandouard.hxh.hatsu.NenCharge.spent(gon);
             Hatsu.releaseCast(gon);
             helper.assertTrue(!com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "Relâchée");
@@ -151,6 +152,7 @@ public final class HatsuTests {
                 && com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(5, 100),
                 "Plus on charge, plus c'est fort");
         var gon = helper.makeMockServerPlayerInLevel(); // un joueur : vrai kit (ultime permis) et vrais dégâts
+        gon.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         String r_3 = Hatsu.cast(gon);

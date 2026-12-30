@@ -28,6 +28,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class JajankenTests {
     private JajankenTests() {}
 
+    /** La petite structure « empty » est entourée de barrières : on ouvre un couloir devant le lanceur. */
+    private static void openCorridor(GameTestHelper helper) {
+        for (BlockPos q : BlockPos.betweenClosed(new BlockPos(-1, 1, -1), new BlockPos(30, 7, 5)))
+            if (helper.getBlockState(q).is(Blocks.BARRIER))
+                helper.getLevel().setBlock(helper.absolutePos(q), Blocks.AIR.defaultBlockState(), 2 | 16);
+    }
+
     private static net.minecraft.world.entity.Mob gon(GameTestHelper helper, int x) {
         // vrai Gon (espace de noms hxh) : un mob vanille avec le kit d'un autre n'a droit qu'à une copie, sans ultime
         net.minecraft.world.entity.Mob z = helper.spawn(com.evandouard.hxh.registry.ModEntities.GON.get(), new BlockPos(x, 1, 1));
@@ -107,6 +114,7 @@ public final class JajankenTests {
     /** Ciseaux : Gon file en avant à travers ses adversaires et les tranche tous, sans casser le décor. */
     @GameTest(template = "empty", timeoutTicks = 160)
     public static void scissorsDashesThroughEveryoneInFront(GameTestHelper helper) {
+        openCorridor(helper);
         var gon = gon(helper, 0);
         Zombie a = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 1));
         Zombie b = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 1));
@@ -138,6 +146,7 @@ public final class JajankenTests {
     /** Ciseaux sans retenue : l'entaille détruit les blocs sur le trajet. */
     @GameTest(template = "empty", timeoutTicks = 260)
     public static void scissorsAllOutCutsTheScenery(GameTestHelper helper) {
+        openCorridor(helper);
         var gon = gon(helper, 0);
         BlockPos wall = new BlockPos(4, 1, 1);
         helper.setBlock(wall, Blocks.STONE);
