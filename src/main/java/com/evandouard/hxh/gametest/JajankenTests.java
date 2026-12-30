@@ -31,7 +31,7 @@ public final class JajankenTests {
     /** La petite structure « empty » est entourée de barrières : on ouvre un couloir devant le lanceur. */
     private static void openCorridor(GameTestHelper helper) {
         for (BlockPos q : BlockPos.betweenClosed(new BlockPos(-1, 1, -1), new BlockPos(30, 7, 5)))
-            if (helper.getBlockState(q).is(Blocks.BARRIER))
+            if (!helper.getBlockState(q).isAir())
                 helper.getLevel().setBlock(helper.absolutePos(q), Blocks.AIR.defaultBlockState(), 2 | 16);
     }
 
