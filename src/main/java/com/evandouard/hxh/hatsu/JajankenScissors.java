@@ -56,6 +56,7 @@ public final class JajankenScissors {
             travelled = s;
         }
         final double end = travelled;
+        com.evandouard.hxh.HxHMod.LOGGER.info("JAJANKEN_CISEAUX dash : max {} parcouru {} direction {} depart {}", max, travelled, d, start);
         final float damage = JajankenRock.damage(t, charge) * power;
         final int ticks = Math.max(3, (int) Math.ceil(end / 2.5));
         Jajanken.voice(caster, Jajanken.Hand.SCISSORS);
