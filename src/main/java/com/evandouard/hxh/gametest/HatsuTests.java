@@ -26,6 +26,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class HatsuTests {
 
     /** Husk immobile, regardant vers +X. */
+    /** Vrai Gon (espace de noms hxh) : un mob vanille avec le kit de Gon n'est qu'une copie, sans ultime. */
+    private static net.minecraft.world.entity.Mob realGon(GameTestHelper helper, int x) {
+        net.minecraft.world.entity.Mob z = helper.spawn(com.evandouard.hxh.registry.ModEntities.GON.get(), new BlockPos(x, 1, 1));
+        z.setNoAi(true);
+        z.setNoGravity(true);
+        z.setYRot(-90f);
+        z.setYHeadRot(-90f);
+        z.setXRot(0f);
+        return z;
+    }
+
     private static Zombie husk(GameTestHelper helper, int x) {
         Zombie z = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(x, 1, 1));
         z.setNoGravity(true);
@@ -36,7 +47,7 @@ public final class HatsuTests {
     }
 
     /** Donne le Nen, un type révélé et éventuellement un personnage. */
-    private static HunterData hunter(Zombie z, NenType type, String kit) {
+    private static HunterData hunter(net.minecraft.world.entity.LivingEntity z, NenType type, String kit) {
         HunterData d = HunterStats.get(z);
         d.setNenType(type);
         NenModes.unlock(z);
@@ -100,6 +111,7 @@ public final class HatsuTests {
         String r_1 = Hatsu.cast(gon);
         helper.assertTrue(r_1 == null, "Ciseaux aurait dû partir" + " (refus : " + r_1 + ")");
         helper.assertTrue(Math.abs(d.aura() - (aura - com.evandouard.hxh.nen.NenCost.cost(d, Techniques.GON_SCISSORS))) < 0.01, "Coût retiré");
+        Hatsu.releaseCast(gon); // la recharge part au relâchement
         helper.assertTrue(d.readyAt("gon_scissors") > helper.getLevel().getGameTime(), "La recharge doit démarrer");
         helper.assertTrue("message.hxh.hatsu_cooldown".equals(Hatsu.cast(gon)), "Second lancement : en recharge");
         helper.succeedWhen(() -> helper.assertTrue(target.getHealth() < health, "La lame aurait dû toucher la cible"));
@@ -107,7 +119,7 @@ public final class HatsuTests {
 
     @GameTest(template = "empty", timeoutTicks = 160)
     public static void paperAllOutChargesInPlaceThenThrowsOrb(GameTestHelper helper) {
-        Zombie gon = husk(helper, 0);
+        var gon = realGon(helper, 0);
         Zombie target = husk(helper, 2);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
@@ -138,7 +150,7 @@ public final class HatsuTests {
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.chargeFactor(100, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100)
                 && com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(5, 100),
                 "Plus on charge, plus c'est fort");
-        Zombie gon = husk(helper, 0);
+        var gon = realGon(helper, 0);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         String r_3 = Hatsu.cast(gon);

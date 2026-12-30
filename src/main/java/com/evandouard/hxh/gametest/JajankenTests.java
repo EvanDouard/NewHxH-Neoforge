@@ -28,8 +28,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class JajankenTests {
     private JajankenTests() {}
 
-    private static Zombie gon(GameTestHelper helper, int x) {
-        Zombie z = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(x, 1, 1));
+    private static net.minecraft.world.entity.Mob gon(GameTestHelper helper, int x) {
+        // vrai Gon (espace de noms hxh) : un mob vanille avec le kit d'un autre n'a droit qu'à une copie, sans ultime
+        net.minecraft.world.entity.Mob z = helper.spawn(com.evandouard.hxh.registry.ModEntities.GON.get(), new BlockPos(x, 1, 1));
+        z.setNoAi(true);
         z.setNoGravity(true);
         z.setYRot(-90f);
         z.setYHeadRot(-90f);
@@ -60,7 +62,7 @@ public final class JajankenTests {
     /** Papier sans retenue : plus de charge minimale, on peut la lancer aussitôt. */
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void paperAllOutNeedsNoMinimumCharge(GameTestHelper helper) {
-        Zombie gon = gon(helper, 0);
+        var gon = gon(helper, 0);
         Zombie target = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 1, 1));
         target.setNoGravity(true);
         HunterData d = HunterStats.get(gon);
@@ -78,7 +80,7 @@ public final class JajankenTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void everyJajankenStartsWithTheSameStance(GameTestHelper helper) {
         for (String id : new String[]{"gon_rock", "gon_scissors", "gon_paper"}) {
-            Zombie gon = gon(helper, 0);
+            var gon = gon(helper, 0);
             HunterData d = HunterStats.get(gon);
             d.setSelected(Hatsu.techniqueIds(d).indexOf(id));
             String refus = Hatsu.cast(gon);
@@ -89,7 +91,7 @@ public final class JajankenTests {
             gon.discard();
         }
         for (String id : new String[]{"gon_rock_epic", "gon_scissors_epic", "gon_paper_epic"}) {
-            Zombie gon = gon(helper, 0);
+            var gon = gon(helper, 0);
             HunterData d = HunterStats.get(gon);
             d.setSelected(Hatsu.techniqueIds(d).indexOf(id));
             String refus = Hatsu.cast(gon);
@@ -103,9 +105,9 @@ public final class JajankenTests {
     }
 
     /** Ciseaux : Gon file en avant à travers ses adversaires et les tranche tous, sans casser le décor. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", timeoutTicks = 160)
     public static void scissorsDashesThroughEveryoneInFront(GameTestHelper helper) {
-        Zombie gon = gon(helper, 0);
+        var gon = gon(helper, 0);
         Zombie a = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 1));
         Zombie b = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 1));
         a.setNoGravity(true);
@@ -118,6 +120,7 @@ public final class JajankenTests {
         String r_2 = Hatsu.cast(gon);
         helper.assertTrue(r_2 == null, "Ciseaux démarre (charge)" + " (refus : " + r_2 + ")");
         helper.assertTrue(JajankenRock.isHolding(gon), "en garde, comme Pierre");
+        helper.runAfterDelay(20, () -> Hatsu.releaseCast(gon));
         helper.succeedWhen(() -> {
             helper.assertTrue(a.getHealth() < hpA && b.getHealth() < hpB, "les deux adversaires sur le trajet sont tranchés");
             helper.assertTrue(gon.getX() > x0 + 3.5, "Gon a traversé : il est passé derrière (" + (gon.getX() - x0) + " blocs)");
@@ -135,7 +138,7 @@ public final class JajankenTests {
     /** Ciseaux sans retenue : l'entaille détruit les blocs sur le trajet. */
     @GameTest(template = "empty", timeoutTicks = 260)
     public static void scissorsAllOutCutsTheScenery(GameTestHelper helper) {
-        Zombie gon = gon(helper, 0);
+        var gon = gon(helper, 0);
         BlockPos wall = new BlockPos(4, 1, 1);
         helper.setBlock(wall, Blocks.STONE);
         helper.setBlock(wall.above(), Blocks.STONE);
@@ -143,6 +146,7 @@ public final class JajankenTests {
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors_epic"));
         String r_3 = Hatsu.cast(gon);
         helper.assertTrue(r_3 == null, "Ciseaux sans retenue démarre" + " (refus : " + r_3 + ")");
+        helper.runAfterDelay(30, () -> Hatsu.releaseCast(gon));
         helper.succeedWhen(() -> {
             helper.assertTrue(helper.getBlockState(wall).isAir() && helper.getBlockState(wall.above()).isAir(), "le mur sur le trajet est détruit");
             helper.assertTrue(gon.getX() > helper.absoluteVec(new net.minecraft.world.phys.Vec3(5, 1, 1)).x, "Gon est passé de l'autre côté du mur");
