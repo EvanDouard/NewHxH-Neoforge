@@ -117,9 +117,33 @@ public final class NenMobAI {
         if (fighting && data.mode() == NenMode.NONE && NenModes.trySetMode(mob, NenMode.TEN) == null) AUTO_TEN.add(mob);
         if (!fighting && data.mode() == NenMode.TEN && AUTO_TEN.remove(mob)) NenModes.trySetMode(mob, NenMode.NONE);
 
+        if (fighting) limitSideAndBackSpeed(mob, target);
         float ratio = mob.getHealth() / mob.getMaxHealth();
         if (!data.healing() && ratio < 0.5f && data.aura() > 20) NenHealing.setHealing(mob, true);
         if (data.healing() && ratio >= 0.9f) NenHealing.setHealing(mob, false);
+    }
+
+    /** Ticks pendant lesquels un dash volontaire échappe à la limite de vitesse (aller-retour compris). */
+    private static final long DASH_FREE_TICKS = 8;
+    /** Comme pour un joueur, qui va moins vite de côté et en arrière qu'en avant (marche contre sprint : environ 77 %). */
+    private static final double SIDE_BACK_RATIO = 0.77;
+
+    /**
+     * Combat équilibré : un mob qui recule ou se déplace sur le côté ne dépasse pas la vitesse d'un joueur dans ce même
+     * mouvement (avant, il pouvait reculer et se décaler à pleine vitesse). Aller vers la cible reste libre, et les dashs
+     * volontaires (qui coûtent de l'aura) aussi.
+     */
+    private static void limitSideAndBackSpeed(Mob mob, LivingEntity target) {
+        if (!mob.onGround() || mob.hurtTime > 0 || mob.level().getGameTime() - mob.getPersistentData().getLong("hxh_dash_t") < DASH_FREE_TICKS) return;
+        Vec3 to = target.position().subtract(mob.position()).multiply(1, 0, 1);
+        if (to.lengthSqr() < 1e-4) return;
+        Vec3 fwd = to.normalize(), side = new Vec3(-fwd.z, 0, fwd.x);
+        Vec3 v = mob.getDeltaMovement();
+        double cf = v.x * fwd.x + v.z * fwd.z, cs = v.x * side.x + v.z * side.z;
+        double cap = mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * 2.16 * SIDE_BACK_RATIO;
+        double ncf = Math.max(cf, -cap), ncs = Mth.clamp(cs, -cap, cap);
+        if (ncf == cf && ncs == cs) return;
+        mob.setDeltaMovement(fwd.x * ncf + side.x * ncs, v.y, fwd.z * ncf + side.z * ncs);
     }
 
     /** Tourne le mob face à sa cible (les techniques visent dans la direction du regard). */
@@ -360,6 +384,7 @@ public final class NenMobAI {
     /** Dash : un bond rasant dans la direction donnée, avec des traits de vitesse là où il était. */
     public static void dash(Mob mob, Vec3 dir, double strength) {
         if (com.evandouard.hxh.control.ChainGrip.isHeld(mob)) return;
+        mob.getPersistentData().putLong("hxh_dash_t", mob.level().getGameTime());
         mob.setDeltaMovement(dir.x * strength, 0.25, dir.z * strength);
         mob.hurtMarked = true;
         mob.getNavigation().stop();

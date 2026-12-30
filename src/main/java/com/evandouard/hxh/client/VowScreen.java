@@ -73,15 +73,27 @@ public class VowScreen extends Screen {
         boolean sealed = Vows.sealed(d, now);
         Vows.Vow current = Vows.of(d);
         Vows.Vow[] vows = shown(d);
-        int bw = buttonW(vows.length), cw = cellW(vows.length);
+        var others = otherCharacterVows(d);
+        int total = vows.length + others.size();
+        int bw = buttonW(total), cw = cellW(total);
         for (int i = 0; i < vows.length; i++) {
             Vows.Vow v = vows[i];
             int y = cellY(i);
             Button take = Button.builder(Component.translatable(current == v ? "screen.hxh.vow.current" : "screen.hxh.vow.take"),
-                    b -> confirmTake(v)).bounds(cellX(i, vows.length) + cw - bw, y + 1, bw, 18).build();
+                    b -> confirmTake(v)).bounds(cellX(i, total) + cw - bw, y + 1, bw, 18).build();
             take.active = current == null && !sealed && d.hasKit();
             take.setTooltip(Tooltip.create(description(d, v)));
             addRenderableWidget(take);
+        }
+        // serments des autres personnages : visibles mais grisés, impossibles à prendre
+        for (int j = 0; j < others.size(); j++) {
+            int i = vows.length + j;
+            Button locked = Button.builder(Component.translatable("screen.hxh.vow.locked"), b -> { })
+                    .bounds(cellX(i, total) + cw - bw, cellY(i) + 1, bw, 18).build();
+            locked.active = false;
+            locked.setTooltip(Tooltip.create(Component.translatable(others.get(j).descriptionKey()).append("\n")
+                    .append(Component.translatable("screen.hxh.vow.only_for", Component.translatable("kit.hxh." + others.get(j).kit())))));
+            addRenderableWidget(locked);
         }
         int bottom = height - 26;
         Button renounce = Button.builder(Component.translatable("screen.hxh.vow.renounce"), b -> confirmRenounce())
@@ -104,6 +116,11 @@ public class VowScreen extends Screen {
     private static Vows.Vow[] shown(HunterData d) {
         boolean own = com.evandouard.hxh.hatsu.CharacterVows.forKit(d.kit()) != null;
         return java.util.Arrays.stream(Vows.Vow.values()).filter(v -> v != Vows.Vow.CHARACTER || own).toArray(Vows.Vow[]::new);
+    }
+
+    /** Serments propres aux autres personnages (affichés grisés). */
+    private static java.util.List<com.evandouard.hxh.hatsu.CharacterVows.Def> otherCharacterVows(HunterData d) {
+        return com.evandouard.hxh.hatsu.CharacterVows.ALL.stream().filter(def -> !def.kit().equals(d.kit())).toList();
     }
 
     private static Component description(HunterData d, Vows.Vow v) {
@@ -155,12 +172,25 @@ public class VowScreen extends Screen {
 
         hovered = -1;
         Vows.Vow[] vows = shown(d);
-        int count = vows.length, cw = cellW(count), bw = buttonW(count);
+        var others = otherCharacterVows(d);
+        int count = vows.length + others.size(), cw = cellW(count), bw = buttonW(count);
         for (int i = 0; i < count; i++) {
-            Vows.Vow v = vows[i];
             int x = cellX(i, count), y = cellY(i);
             boolean over = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY < y + ROW - 2;
             if (over) hovered = i;
+            if (i >= vows.length) {
+                var def = others.get(i - vows.length);
+                g.fill(x, y, x + cw, y + ROW - 2, 0x30000000);
+                String mult = "×" + def.power();
+                int multX = x + cw - bw - 6 - font.width(mult);
+                String name = Component.translatable(def.translationKey()).getString();
+                int maxW = multX - x - 10;
+                if (font.width(name) > maxW) name = font.plainSubstrByWidth(name, maxW - font.width("…")).stripTrailing() + "…";
+                g.drawString(font, Component.literal(name).withStyle(ChatFormatting.DARK_GRAY), x + 6, y + 6, 0xFFFFFF);
+                g.drawString(font, Component.literal(mult).withStyle(ChatFormatting.DARK_GRAY), multX, y + 6, 0xFFFFFF);
+                continue;
+            }
+            Vows.Vow v = vows[i];
             boolean mine = Vows.of(d) == v;
             g.fill(x, y, x + cw, y + ROW - 2, mine ? 0x80604010 : over ? 0x60303050 : 0x40000000);
             String mult = v == Vows.Vow.OVERTIME ? "☀0.7 ☾1.3" : v == Vows.Vow.DAY_SHIFT ? "☀1.3 ☾0.7" : "×" + power(d, v);
@@ -174,7 +204,10 @@ public class VowScreen extends Screen {
         }
         if (hovered >= 0) {
             int left = width / 2 - 150;
-            List<FormattedCharSequence> lines = font.split(description(d, vows[hovered]).copy().withStyle(ChatFormatting.GRAY), 300);
+            Component desc = hovered < vows.length ? description(d, vows[hovered])
+                    : Component.translatable(others.get(hovered - vows.length).descriptionKey()).append(" ")
+                    .append(Component.translatable("screen.hxh.vow.only_for", Component.translatable("kit.hxh." + others.get(hovered - vows.length).kit())));
+            List<FormattedCharSequence> lines = font.split(desc.copy().withStyle(ChatFormatting.GRAY), 300);
             int y = TOP + Math.min(count, perColumn()) * ROW + 2;
             for (FormattedCharSequence l : lines) {
                 if (y > height - 56) break;

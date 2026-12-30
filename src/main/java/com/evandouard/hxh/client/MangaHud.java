@@ -215,18 +215,19 @@ public final class MangaHud {
         if (nenRight + 6 + font.width(value) <= x + barW + 4) {
             outlined(g, value, x + barW - font.width(value), tabY + 2, PAPER, 1f);
         }
-        renderKitBars(g, data, x, tabY - 4, barW);
+        renderKitBars(g, data, x, 30, barW); // en haut à gauche : en bas, le chat les cachait
         g.pose().popPose();
     }
 
-    /** Jauges propres au personnage (Prière de Netero, Douleur de Feitan…), empilées au-dessus de l'onglet. */
+    /** Jauges propres au personnage (Prière de Netero, Douleur de Feitan…), empilées vers le bas en haut à gauche (le chat cache le bas). */
     private static void renderKitBars(GuiGraphics g, HunterData data, int x, int top, int barW) {
         var bars = com.evandouard.hxh.hatsu.KitBars.of(data.kit());
         int y = top;
         for (var bar : bars) {
             float ratio = Mth.clamp(data.kitValue(bar.key()) / bar.max(), 0f, 1f);
             int h = 5, w = Math.round(barW * 0.8f);
-            int by = y - h;
+            int by = y;
+            y = by + h; // les jauges s'empilent vers le bas depuis le haut de l'écran
             g.pose().pushPose();
             shear(g, x, y, -0.35f);
             g.fill(x - 1, by - 1, x + w + 1, y + 1, INK);
@@ -237,7 +238,7 @@ public final class MangaHud {
             g.pose().popPose();
             Component label = manga(Component.translatable(bar.label()).getString().toUpperCase(Locale.ROOT));
             outlined(g, label, x + w + 6, by - 2, bar.color(), 0.75f);
-            y = by - 5;
+            y = by + h + 9;
         }
     }
 

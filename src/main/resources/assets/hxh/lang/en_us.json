@@ -1177,6 +1177,8 @@
   "profile.hxh.family_move": "  Secret move: %s (powers menu)",
   "screen.hxh.vow.title": "Vows and Limitations",
   "screen.hxh.vow.open": "Vows",
+  "screen.hxh.vow.locked": "Locked",
+  "screen.hxh.vow.only_for": "Only available to %s.",
   "screen.hxh.vow.take": "Swear",
   "screen.hxh.vow.current": "Active",
   "screen.hxh.vow.renounce": "Renounce (break)",

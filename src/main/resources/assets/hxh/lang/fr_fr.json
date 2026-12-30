@@ -1177,6 +1177,8 @@
   "profile.hxh.family_move": "  Coup secret : %s (menu des pouvoirs)",
   "screen.hxh.vow.title": "Serments et restrictions",
   "screen.hxh.vow.open": "Serments",
+  "screen.hxh.vow.locked": "Verrouillé",
+  "screen.hxh.vow.only_for": "Disponible uniquement pour %s.",
   "screen.hxh.vow.take": "Prêter",
   "screen.hxh.vow.current": "En cours",
   "screen.hxh.vow.renounce": "Renoncer (rompre)",
