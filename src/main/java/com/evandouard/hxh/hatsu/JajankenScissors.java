@@ -41,7 +41,11 @@ public final class JajankenScissors {
 
     /** Lance le fil : calcule le trajet tout de suite (blocs, cibles), puis le déroule sur quelques ticks. */
     public static void dash(ServerLevel level, LivingEntity caster, JajankenRock.Tech t, float power, float charge) {
-        Vec3 d = JajankenRock.flatLook(caster);
+        // direction du regard, en 3D (on peut viser en l'air) ; vers le sol on reste à plat pour ne pas buter sur le sol aussitôt
+        Vec3 look = caster.getLookAngle();
+        Vec3 d = new Vec3(look.x, Math.max(look.y, -0.2), look.z);
+        d = d.lengthSqr() < 1e-6 ? JajankenRock.flatLook(caster) : d.normalize();
+        final Vec3 dir = d;
         boolean epic = t.isEpic();
         double max = distance(epic, charge);
         boolean destroy = epic && HxHGameRules.canDestroy(level);
@@ -50,8 +54,8 @@ public final class JajankenScissors {
         double travelled = 0;
         AABB base = caster.getBoundingBox();
         for (double s = STEP; s <= max + 1e-6; s += STEP) {
-            AABB box = base.move(d.x * s, 0, d.z * s);
-            if (destroy) carve(level, caster, start.add(d.scale(s)));
+            AABB box = base.move(dir.x * s, dir.y * s, dir.z * s);
+            if (destroy) carve(level, caster, start.add(dir.scale(s)));
             if (!level.noBlockCollision(caster, box)) { // les blocs seuls arrêtent le fil : les adversaires se traversent
                 break;
             }
@@ -70,22 +74,22 @@ public final class JajankenScissors {
             final double s = end * i / ticks, prev = end * (i - 1) / ticks;
             NenTasks.later(i, () -> {
                 if (!caster.isAlive()) return;
-                Vec3 p = start.add(d.scale(s));
+                Vec3 p = start.add(dir.scale(s));
                 caster.teleportTo(p.x, p.y, p.z);
                 caster.setDeltaMovement(0, Math.min(0, caster.getDeltaMovement().y), 0);
                 caster.hurtMarked = true;
                 // tout ce qui est entre le point précédent et celui-ci se fait trancher (une seule fois)
                 double w = epic ? 1.6 : 0.9;
-                AABB zone = new AABB(start.add(d.scale(prev)), start.add(d.scale(s)))
+                AABB zone = new AABB(start.add(dir.scale(prev)), start.add(dir.scale(s)))
                         .inflate(w, caster.getBbHeight() * 0.5, w).move(0, caster.getBbHeight() * 0.4, 0);
-                Vec3 side = new Vec3(-d.z, 0, d.x);
+                Vec3 side = new Vec3(-dir.z, 0, dir.x);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, zone,
                         e -> e != caster && e.isAlive() && !e.isSpectator() && !Kinds.isAlly(caster, e)
                                 && !(e instanceof com.evandouard.hxh.npc.NpcEntity))) {
                     if (!cut.add(e.getId())) continue;
                     Kinds.hurt(caster, e, damage);
                     double sgn = Math.signum(e.position().subtract(p).dot(side));
-                    e.setDeltaMovement(side.x * sgn * 0.5 + d.x * 0.3, 0.3, side.z * sgn * 0.5 + d.z * 0.3);
+                    e.setDeltaMovement(side.x * sgn * 0.5 + dir.x * 0.3, 0.3, side.z * sgn * 0.5 + dir.z * 0.3);
                     e.hurtMarked = true;
                     NenFx.impactOn(caster, e, epic ? 1.6f : 1.1f, color);
                 }
@@ -104,7 +108,7 @@ public final class JajankenScissors {
 
     /** Détruit les blocs autour d'un point du trajet (entaille géante) : 5 de large, 4 de haut, un peu sous les pieds. */
     private static void carve(ServerLevel level, LivingEntity caster, Vec3 at) {
-        int cx = (int) Math.floor(at.x), cz = (int) Math.floor(at.z), y0 = caster.blockPosition().getY();
+        int cx = (int) Math.floor(at.x), cz = (int) Math.floor(at.z), y0 = (int) Math.floor(at.y);
         BlockState sample = null;
         int broken = 0;
         for (int dx = -2; dx <= 2; dx++) {

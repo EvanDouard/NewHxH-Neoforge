@@ -1734,7 +1734,6 @@ public final class NenFxClient {
         }
         // boule d'aura en 3D dans le poing (mêmes couches que la boule lancée)
         float peak = Mth.clamp((age - (f.duration - 16f)) / 14f, 0f, 1f); // dernier instant avant le départ automatique
-        if (epic && self) ImpactFrameClient.dim(0.12f + 0.13f * power); // ambiance plus lourde pendant la charge ultime
         if (gon) {
             // Gon : aura organique (flammes, rubans, fragments) ; la charge passe de la concentration à la compression
             float conc, comp;

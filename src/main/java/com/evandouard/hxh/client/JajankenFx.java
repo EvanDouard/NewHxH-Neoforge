@@ -93,7 +93,7 @@ final class JajankenFx {
         r *= 1f - 0.5f * smooth((age - (total - 3f)) / 3f);
         Mesh3D.Ctx mm = NenFxClient.mesh(c);
         if (blade) {
-            bladeAura(c, mm, src, at, r, age, cg, gate, self, epic);
+            bladeAura(c, mm, src, at, r, age, cg, gate, self, epic, f.source);
             return;
         }
         if (epic) {
@@ -131,16 +131,32 @@ final class JajankenFx {
     }
 
 
+    /** Rotation de Rodrigues du vecteur v autour de l'axe unitaire k. */
+    private static Vec3 rotate(Vec3 v, Vec3 k, float a) {
+        double cos = Math.cos(a), sin = Math.sin(a);
+        return v.scale(cos).add(k.cross(v).scale(sin)).add(k.scale(k.dot(v) * (1 - cos)));
+    }
+
     /**
      * Ciseaux : l'aura se transforme en lame au bout des doigts. Une lame effilée (losange) prolonge la main vers
      * l'avant, cœur presque blanc et bords dorés, avec des étincelles le long du tranchant. Plus la charge dure,
      * plus elle s'allonge ; en version sans retenue c'est une immense épée.
      */
     private static void bladeAura(NenFxClient.Ctx c, Mesh3D.Ctx mm, Entity src, Vec3 at, float r, float age, float cg,
-                                  float gate, boolean self, boolean epic) {
+                                  float gate, boolean self, boolean epic, int sourceId) {
         if (gate < 0.01f || r < 0.002f) return;
         Vec3 dir = src.getViewVector(c.pt);
         if (!self) dir = new Vec3(dir.x, dir.y * 0.5f, dir.z).normalize();
+        // réglage à la main (menu de pose, onglet « Lame ») : décalage dans le repère de la vue et orientation de la lame
+        float[] adj = PoseEditor.bladeAdjust(sourceId);
+        if (adj != null) {
+            Vec3 right = dir.cross(new Vec3(0, 1, 0));
+            right = right.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : right.normalize();
+            Vec3 up = right.cross(dir).normalize();
+            double k = self ? NenFxClient.handScale(c) : 1.0;
+            at = at.add(right.scale(adj[3] * k)).add(up.scale(adj[4] * k)).add(dir.scale(adj[5] * k));
+            dir = rotate(rotate(dir, right, adj[0] * Mth.DEG_TO_RAD), up, adj[1] * Mth.DEG_TO_RAD).normalize();
+        }
         float len = r * (epic ? 9f : 8f);
         float wid = r * (epic ? 0.8f : 0.6f);
         float pulse = 1f + 0.05f * Mth.sin(age * 1.7f);

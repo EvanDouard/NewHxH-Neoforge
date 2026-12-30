@@ -33,8 +33,8 @@ import java.util.Locale;
 public final class PoseEditor {
     public static final KeyMapping KEY = new KeyMapping("key.hxh.pose_editor", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_BRACKET, "key.categories.hxh");
 
-    /** Onglets : 0-5 = parties du corps (tête, buste, bras D/G, jambes D/G), 6 = arme 3e personne, 7 = arme 1re personne, 8 = effets (FX). */
-    public static final String[] TABS = {"head", "body", "rarm", "larm", "rleg", "lleg", "item3", "item1", "fx"};
+    /** Onglets : 0-5 = parties du corps (tête, buste, bras D/G, jambes D/G), 6 = arme 3e personne, 7 = arme 1re personne, 8 = effets (FX), 9 = lame des Ciseaux (position et orientation par rapport à la main). */
+    public static final String[] TABS = {"head", "body", "rarm", "larm", "rleg", "lleg", "item3", "item1", "fx", "blade"};
     /** Par onglet : rotation X, Y, Z (degrés) puis position X, Y, Z (pixels du modèle ; blocs pour l'arme). */
     public static final float[][] V = new float[TABS.length][6];
     /** Dernière rotation ABSOLUE (degrés) de chaque partie du corps après application, pour l'export. */
@@ -62,6 +62,35 @@ public final class PoseEditor {
             }
         }
         return fxEntries;
+    }
+
+    // ---------- Choix par personnage / technique (onglet FX) ----------
+    public static int kitIndex = 0;
+    public static int techIndex = 0;
+
+    public static com.evandouard.hxh.hatsu.HatsuKit kit() {
+        var all = com.evandouard.hxh.hatsu.HatsuKits.all();
+        kitIndex = Math.floorMod(kitIndex, all.size());
+        return all.get(kitIndex);
+    }
+
+    public static String technique() {
+        var l = kit().techniques();
+        if (l.isEmpty()) return "";
+        techIndex = Math.floorMod(techIndex, l.size());
+        return l.get(techIndex);
+    }
+
+    /** Sélectionne dans la liste des effets celui qui porte ce nom. */
+    public static void selectFx(String kindName) {
+        List<FxEntry> l = fxEntries();
+        for (int i = 0; i < l.size(); i++) if (l.get(i).name().equals(kindName)) fxIndex = i;
+    }
+
+    /** Réglage de la lame des Ciseaux pour le joueur local (sinon null). */
+    public static float[] bladeAdjust(int sourceId) {
+        var p = Minecraft.getInstance().player;
+        return p != null && p.getId() == sourceId ? V[9] : null;
     }
 
     public static FxEntry fxCurrent() {
@@ -204,7 +233,7 @@ public final class PoseEditor {
         int idx = heldIndex();
         s.append("arme tenue : ").append(idx < 0 ? "aucune" : "n°" + (idx + 1)).append("\n");
         s.append("# DELTAS à ajouter à la pose actuelle du code ; « absolu » = rotation finale de la partie (convention Minecraft, comme rArm(x,y,z) en radians)\n");
-        String[] names = {"tête", "buste", "bras droit", "bras gauche", "jambe droite", "jambe gauche", "arme 3e personne (repère main : x extérieur, y avant, z épaule)", "arme 1re personne", "effets FX (repère joueur : x droite, y haut, z avant ; rotation autour du centre du corps ; effets lancés par toi seulement)"};
+        String[] names = {"tête", "buste", "bras droit", "bras gauche", "jambe droite", "jambe gauche", "arme 3e personne (repère main : x extérieur, y avant, z épaule)", "arme 1re personne", "effets FX (repère joueur : x droite, y haut, z avant ; rotation autour du centre du corps ; effets lancés par toi seulement)", "lame des Ciseaux (repère de la vue : x droite, y haut, z avant ; position en blocs, rotation = tangage X / lacet Y)"};
         for (int i = 0; i < TABS.length; i++) {
             float[] v = V[i];
             boolean zero = true;

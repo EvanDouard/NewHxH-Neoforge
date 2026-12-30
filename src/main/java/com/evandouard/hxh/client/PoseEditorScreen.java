@@ -35,11 +35,11 @@ public class PoseEditorScreen extends Screen {
         // onglets : 4 par ligne, puis FX en pleine largeur
         for (int i = 0; i < PoseEditor.TABS.length; i++) {
             final int t = i;
-            boolean fx = i == FX_TAB;
+            boolean fx = i >= FX_TAB; // FX et Lame : deux boutons larges sur la dernière ligne
             Button b = Button.builder(Component.translatable("screen.hxh.pose.tab." + PoseEditor.TABS[i]), x -> {
                 tab = t;
                 rebuildWidgets();
-            }).bounds(fx ? 6 : 6 + (i % 4) * 47, 18 + (fx ? 2 : i / 4) * 16, fx ? 184 : 46, 15).build();
+            }).bounds(fx ? 6 + (i - FX_TAB) * 94 : 6 + (i % 4) * 47, 18 + (fx ? 2 : i / 4) * 16, fx ? 90 : 46, 15).build();
             b.active = i != tab;
             addRenderableWidget(b);
         }
@@ -47,7 +47,7 @@ public class PoseEditorScreen extends Screen {
         boolean item = tab >= 6;
         for (int r = 0; r < 6; r++) {
             final int row = r;
-            float fine = r < 3 ? 1f : tab == FX_TAB ? 0.05f : item ? 0.01f : 0.5f;
+            float fine = r < 3 ? 1f : tab == FX_TAB ? 0.05f : item ? 0.01f : 0.5f; // la lame (onglet 9) : 1 cm
             float coarse = fine * 10f;
             int y = rowY(r);
             addRenderableWidget(Button.builder(Component.literal("«"), b -> add(row, -coarse)).bounds(60, y, 22, 14).build());
@@ -67,6 +67,17 @@ public class PoseEditorScreen extends Screen {
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(100, y + 32, 90, 15).build());
 
         if (tab == FX_TAB) {
+            // à gauche du panneau FX : personnage, technique, et les effets qu'elle utilise (un clic = on le sélectionne)
+            int kx = width - 290;
+            addRenderableWidget(Button.builder(Component.literal("◄"), b -> { PoseEditor.kitIndex--; PoseEditor.techIndex = 0; rebuildWidgets(); }).bounds(kx, 24, 20, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("►"), b -> { PoseEditor.kitIndex++; PoseEditor.techIndex = 0; rebuildWidgets(); }).bounds(kx + 116, 24, 20, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("◄"), b -> { PoseEditor.techIndex--; rebuildWidgets(); }).bounds(kx, 44, 20, 16).build());
+            addRenderableWidget(Button.builder(Component.literal("►"), b -> { PoseEditor.techIndex++; rebuildWidgets(); }).bounds(kx + 116, 44, 20, 16).build());
+            int ry = 68;
+            for (String kind : FxCatalog.kinds(PoseEditor.technique())) {
+                addRenderableWidget(Button.builder(Component.literal(kind), b -> { PoseEditor.selectFx(kind); PoseEditor.spawnFx(); }).bounds(kx, ry, 136, 15).build());
+                ry += 17;
+            }
             int x = width - 142;
             addRenderableWidget(Button.builder(Component.literal("◄"), b -> PoseEditor.fxIndex--).bounds(x, 24, 20, 16).build());
             addRenderableWidget(Button.builder(Component.literal("►"), b -> PoseEditor.fxIndex++).bounds(x + 116, 24, 20, 16).build());
@@ -150,6 +161,13 @@ public class PoseEditorScreen extends Screen {
             g.drawString(font, Component.translatable("screen.hxh.pose.fx"), x, 10, 0xFFFFFF, true);
             g.drawCenteredString(font, PoseEditor.fxCurrent().name(), x + 68, 28, 0xFFE060);
             g.drawCenteredString(font, Component.translatable("screen.hxh.pose.fx_size", String.format(Locale.ROOT, "%.1f", PoseEditor.fxSize)), x + 68, 48, 0xE0E0E0);
+            int kx = width - 290;
+            g.fill(kx - 4, 4, kx + 140, 164, 0xB0000000);
+            g.drawString(font, Component.translatable("screen.hxh.pose.fx_by_tech"), kx, 10, 0xFFFFFF, true);
+            g.drawCenteredString(font, Component.translatable(PoseEditor.kit().translationKey()), kx + 68, 28, 0xFFE060);
+            String tid = PoseEditor.technique();
+            g.drawCenteredString(font, tid.isEmpty() ? Component.literal("-") : Component.translatable("technique.hxh." + tid), kx + 68, 48, 0xE0E0E0);
+            if (FxCatalog.kinds(tid).isEmpty()) g.drawString(font, Component.translatable("screen.hxh.pose.fx_unknown"), kx, 70, 0xA0A0A0, false);
             g.drawCenteredString(font, Component.translatable("screen.hxh.pose.fx_speed", String.format(Locale.ROOT, "%.2f", NenFxClient.timeScale)), x + 68, 148, NenFxClient.paused ? 0xFF8080 : 0xE0E0E0);
         }
         super.render(g, mouseX, mouseY, partial);
