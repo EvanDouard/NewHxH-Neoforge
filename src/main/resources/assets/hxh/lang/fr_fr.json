@@ -2336,5 +2336,14 @@
   "screen.hxh.hatsu.recommended": "  ✔ recommandé",
   "screen.hxh.hatsu.choose_offtype": "Choisir %s\n§7Ce Hatsu est de type %s, le tien est %s : il reste au choix, mais ses techniques seront moins puissantes et leur zone plus petite.",
   "subtitles.hxh.kick_whoosh": "Souffle d'un coup de pied",
-  "subtitles.hxh.kick_hit": "Coup de pied qui touche"
+  "subtitles.hxh.kick_hit": "Coup de pied qui touche",
+  "screen.hxh.chart.title": "Schéma des affinités de Nen",
+  "screen.hxh.chart.sub": "Ton type de Nen : %s. Clique sur une catégorie pour voir ses Hatsu.",
+  "screen.hxh.chart.list": "Liste",
+  "screen.hxh.chart.back": "« Schéma",
+  "screen.hxh.chart.efficiency": "Efficacité pour toi : %s %%",
+  "screen.hxh.chart.count": "%s personnages",
+  "screen.hxh.chart.click": "Clic : voir les Hatsu de cette catégorie",
+  "screen.hxh.chart.center": "Plus c'est proche,",
+  "screen.hxh.chart.center2": "plus c'est efficace"
 }

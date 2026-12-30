@@ -35,8 +35,18 @@ public class HatsuSelectionScreen extends Screen {
     @org.jetbrains.annotations.Nullable
     private com.evandouard.hxh.data.NenType typeFilter = null;
 
+    /** Vrai si l'écran a été ouvert depuis le schéma des affinités : un bouton y ramène. */
+    private final boolean fromChart;
+
     public HatsuSelectionScreen() {
+        this(null, false);
+    }
+
+    /** Liste déjà triée sur une catégorie (clic sur une pastille du schéma). */
+    public HatsuSelectionScreen(@org.jetbrains.annotations.Nullable com.evandouard.hxh.data.NenType filter, boolean fromChart) {
         super(Component.translatable("screen.hxh.hatsu.title"));
+        this.typeFilter = filter;
+        this.fromChart = fromChart;
     }
 
     private static HunterData data() {
@@ -106,6 +116,11 @@ public class HatsuSelectionScreen extends Screen {
                 rebuildWidgets();
             }));
             bx += TypeButton.SIZE + 2;
+        }
+        // Retour au schéma des affinités (page d'accueil du choix)
+        if (fromChart) {
+            addRenderableWidget(Button.builder(Component.translatable("screen.hxh.chart.back"), b -> minecraft.setScreen(new NenChartScreen()))
+                    .bounds(16, 6, 80, 14).build());
         }
         // Serments et restrictions (une fois le personnage choisi)
         Button vows = Button.builder(Component.translatable("screen.hxh.vow.open"), b -> minecraft.setScreen(new VowScreen(this)))

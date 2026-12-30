@@ -1646,6 +1646,23 @@ clearchat
 shot 99zzzzBH03_bete_marche_tete_3
 cmd kill @e[type=hxh:foxbear]
 cmd kill @e[type=minecraft:husk]
+# --- Schéma des affinités de Nen (choix du Hatsu) : hexagone, clic sur une catégorie, bouton Liste ---
+cmd gamemode creative
+key key.hxh.profile
+wait 20
+click Hatsu
+wait 8
+clearchat
+shot 99zzzzCH01_schema_affinites
+click Renforcement
+wait 8
+shot 99zzzzCH02_liste_renforcement_depuis_schema
+click Schéma
+wait 8
+click Liste
+wait 8
+shot 99zzzzCH03_ancienne_liste
+closescreen
 # --- Dossier Gon (document illustré) : coups de base et Ciseaux/Papier, vue 3e personne, cible devant ---
 cmd gamemode survival
 cmd hunter hatsu set gon

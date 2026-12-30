@@ -238,7 +238,7 @@ public final class NenClient {
         HunterData data = mc.player.getData(ModAttachments.HUNTER);
         HatsuKit kit = Hatsu.kitOf(data);
         if (mc.player.isCreative()) {
-            mc.setScreen(new HatsuSelectionScreen()); // créatif : on peut changer de personnage librement
+            mc.setScreen(new NenChartScreen()); // créatif : on peut changer de personnage librement
         } else if (kit != null) {
             mc.setScreen(new TechniqueListScreen(kit, null)); // déjà choisi : on consulte sa fiche
         } else if (!data.nenUnlocked()) {
@@ -246,7 +246,7 @@ public final class NenClient {
         } else if (!data.nenRevealed()) {
             mc.player.displayClientMessage(Component.translatable("message.hxh.hatsu_need_divination"), true);
         } else {
-            mc.setScreen(new HatsuSelectionScreen());
+            mc.setScreen(new NenChartScreen());
         }
     }
 

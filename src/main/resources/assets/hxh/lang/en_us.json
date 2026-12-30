@@ -2336,5 +2336,14 @@
   "screen.hxh.hatsu.recommended": "  ✔ recommended",
   "screen.hxh.hatsu.choose_offtype": "Choose %s\n§7This Hatsu is %s type, yours is %s: it stays available, but its techniques are weaker and their area smaller.",
   "subtitles.hxh.kick_whoosh": "Kick whoosh",
-  "subtitles.hxh.kick_hit": "Kick lands"
+  "subtitles.hxh.kick_hit": "Kick lands",
+  "screen.hxh.chart.title": "Nen affinity chart",
+  "screen.hxh.chart.sub": "Your Nen type: %s. Click a category to see its Hatsu.",
+  "screen.hxh.chart.list": "List",
+  "screen.hxh.chart.back": "« Chart",
+  "screen.hxh.chart.efficiency": "Efficiency for you: %s%%",
+  "screen.hxh.chart.count": "%s characters",
+  "screen.hxh.chart.click": "Click: show this category's Hatsu",
+  "screen.hxh.chart.center": "The closer it is,",
+  "screen.hxh.chart.center2": "the stronger it is"
 }

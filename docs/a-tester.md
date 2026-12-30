@@ -963,3 +963,7 @@ Cause : les réglages de bruit du monde avaient `aquifers_enabled: false`. Sans 
 - [ ] Coup de pied : un souffle d'air au départ du coup (même dans le vide) et un impact sourd quand il touche. Les sons sont des sons de base de Minecraft décrits dans `assets/hxh/sounds.json` : pour mettre les tiens, dépose le .ogg dans `assets/hxh/sounds/` et remplace l'entrée par `{ "name": "hxh:ton_fichier" }`.
 - [ ] Touche N (réglable dans Contrôles → HxH) : ramène la sélection à la technique 1.
 - [ ] Choix du Hatsu : on peut choisir n'importe quel personnage, quel que soit son type de Nen ; les personnages de son type sont marqués « ✔ recommandé », les autres préviennent d'une efficacité réduite. Les niveaux de Nen requis restent.
+
+## Lot B (schéma des affinités)
+- [ ] Carnet (O) → Hatsu : s'ouvre sur l'hexagone des affinités (Renforcement en haut, puis Émission, Manipulation, Spécialisation, Matérialisation, Transformation), ton type entouré d'or avec les pourcentages 100/80/60/40 %.
+- [ ] Clic sur une pastille : liste des Hatsu de cette catégorie (bouton « Schéma » pour revenir). Bouton « Liste » en bas : l'ancienne page, tous les personnages.
