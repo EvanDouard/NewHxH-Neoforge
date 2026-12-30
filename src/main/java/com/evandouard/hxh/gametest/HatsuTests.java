@@ -120,9 +120,10 @@ public final class HatsuTests {
 
     @GameTest(template = "empty", timeoutTicks = 160)
     public static void paperAllOutChargesInPlaceThenThrowsOrb(GameTestHelper helper) {
-        var gon = realGon(helper, 0);
+        Zombie gon = husk(helper, 0);
         Zombie target = husk(helper, 2);
-        HunterData d = hunter(gon, NenType.ENHANCER, "gon");
+        HunterData d = hunter(gon, NenType.ENHANCER, "mob_husk"); // espèce propre : pas une copie, donc l'ultime est permis
+        d.giveTechnique("gon_paper_epic");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         float health = target.getHealth();
         String r_2 = Hatsu.cast(gon);
@@ -151,9 +152,9 @@ public final class HatsuTests {
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.chargeFactor(100, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100)
                 && com.evandouard.hxh.hatsu.NenCharge.chargeFactor(50, 100) > com.evandouard.hxh.hatsu.NenCharge.chargeFactor(5, 100),
                 "Plus on charge, plus c'est fort");
-        var gon = helper.makeMockServerPlayerInLevel(); // un joueur : vrai kit (ultime permis) et vrais dégâts
-        gon.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-        HunterData d = hunter(gon, NenType.ENHANCER, "gon");
+        Zombie gon = husk(helper, 0);
+        HunterData d = hunter(gon, NenType.ENHANCER, "mob_husk"); // espèce propre : pas une copie, donc l'ultime est permis
+        d.giveTechnique("gon_paper_epic");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         String r_3 = Hatsu.cast(gon);
         helper.assertTrue(r_3 == null, "Le Papier sans retenue commence à charger" + " (refus : " + r_3 + ")");
