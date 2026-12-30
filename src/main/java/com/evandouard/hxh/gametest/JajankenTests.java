@@ -180,9 +180,10 @@ public final class JajankenTests {
     /** Un mob qui recule en combat ne dépasse pas la vitesse d'un joueur qui recule ; aller vers la cible reste libre. */
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void mobBackwardSpeedIsCapped(GameTestHelper helper) {
+        for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE); // un sol
         Zombie mob = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(0, 1, 1));
         Zombie target = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 1));
-        helper.runAfterDelay(5, () -> {
+        helper.runAfterDelay(12, () -> {
             helper.assertTrue(mob.onGround(), "au sol");
             Vec3 to = target.position().subtract(mob.position()).multiply(1, 0, 1).normalize();
             mob.setDeltaMovement(to.scale(-0.8)); // recule à fond
