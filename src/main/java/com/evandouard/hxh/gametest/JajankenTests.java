@@ -66,7 +66,8 @@ public final class JajankenTests {
         HunterData d = HunterStats.get(gon);
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         float hp = target.getHealth();
-        helper.assertTrue(Hatsu.cast(gon) == null, "le Papier sans retenue démarre");
+        String r_1 = Hatsu.cast(gon);
+        helper.assertTrue(r_1 == null, "le Papier sans retenue démarre" + " (refus : " + r_1 + ")");
         Hatsu.releaseCast(gon); // relâchée aussitôt
         helper.assertTrue(d.readyAt("gon_paper_epic") > helper.getLevel().getGameTime(), "recharge lancée : la technique est partie");
         helper.succeedWhen(() -> helper.assertTrue(target.getHealth() < hp || !helper.getLevel().getEntitiesOfClass(
@@ -80,7 +81,8 @@ public final class JajankenTests {
             Zombie gon = gon(helper, 0);
             HunterData d = HunterStats.get(gon);
             d.setSelected(Hatsu.techniqueIds(d).indexOf(id));
-            helper.assertTrue(Hatsu.cast(gon) == null, id + " démarre");
+            String refus = Hatsu.cast(gon);
+            helper.assertTrue(refus == null, id + " démarre (refus : " + refus + ", aura " + d.aura() + ", niveau " + d.nenLevel() + ")");
             helper.assertTrue(CombatAnimations.last(gon) == CombatAnim.JAJANKEN_READY, id + " : même pose de garde, trouvé " + CombatAnimations.last(gon));
             Hatsu.releaseCast(gon);
             NenTasks.flushForTests();
@@ -90,7 +92,8 @@ public final class JajankenTests {
             Zombie gon = gon(helper, 0);
             HunterData d = HunterStats.get(gon);
             d.setSelected(Hatsu.techniqueIds(d).indexOf(id));
-            helper.assertTrue(Hatsu.cast(gon) == null, id + " démarre");
+            String refus = Hatsu.cast(gon);
+            helper.assertTrue(refus == null, id + " démarre (refus : " + refus + ", aura " + d.aura() + ", niveau " + d.nenLevel() + ")");
             helper.assertTrue(CombatAnimations.last(gon) == CombatAnim.JAJANKEN_READY_EPIC, id + " : même pose de garde ultime, trouvé " + CombatAnimations.last(gon));
             Hatsu.releaseCast(gon);
             NenTasks.flushForTests();
@@ -112,7 +115,8 @@ public final class JajankenTests {
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors"));
         float hpA = a.getHealth(), hpB = b.getHealth();
         double x0 = gon.getX();
-        helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux démarre (charge)");
+        String r_2 = Hatsu.cast(gon);
+        helper.assertTrue(r_2 == null, "Ciseaux démarre (charge)" + " (refus : " + r_2 + ")");
         helper.assertTrue(JajankenRock.isHolding(gon), "en garde, comme Pierre");
         helper.succeedWhen(() -> {
             helper.assertTrue(a.getHealth() < hpA && b.getHealth() < hpB, "les deux adversaires sur le trajet sont tranchés");
@@ -137,7 +141,8 @@ public final class JajankenTests {
         helper.setBlock(wall.above(), Blocks.STONE);
         HunterData d = HunterStats.get(gon);
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors_epic"));
-        helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux sans retenue démarre");
+        String r_3 = Hatsu.cast(gon);
+        helper.assertTrue(r_3 == null, "Ciseaux sans retenue démarre" + " (refus : " + r_3 + ")");
         helper.succeedWhen(() -> {
             helper.assertTrue(helper.getBlockState(wall).isAir() && helper.getBlockState(wall.above()).isAir(), "le mur sur le trajet est détruit");
             helper.assertTrue(gon.getX() > helper.absoluteVec(new net.minecraft.world.phys.Vec3(5, 1, 1)).x, "Gon est passé de l'autre côté du mur");

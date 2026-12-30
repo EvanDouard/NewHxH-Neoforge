@@ -97,7 +97,8 @@ public final class HatsuTests {
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_scissors"));
         float aura = d.aura();
         float health = target.getHealth();
-        helper.assertTrue(Hatsu.cast(gon) == null, "Ciseaux aurait dû partir");
+        String r_1 = Hatsu.cast(gon);
+        helper.assertTrue(r_1 == null, "Ciseaux aurait dû partir" + " (refus : " + r_1 + ")");
         helper.assertTrue(Math.abs(d.aura() - (aura - com.evandouard.hxh.nen.NenCost.cost(d, Techniques.GON_SCISSORS))) < 0.01, "Coût retiré");
         helper.assertTrue(d.readyAt("gon_scissors") > helper.getLevel().getGameTime(), "La recharge doit démarrer");
         helper.assertTrue("message.hxh.hatsu_cooldown".equals(Hatsu.cast(gon)), "Second lancement : en recharge");
@@ -111,7 +112,8 @@ public final class HatsuTests {
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
         float health = target.getHealth();
-        helper.assertTrue(Hatsu.cast(gon) == null, "Le Papier sans retenue commence à charger");
+        String r_2 = Hatsu.cast(gon);
+        helper.assertTrue(r_2 == null, "Le Papier sans retenue commence à charger" + " (refus : " + r_2 + ")");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
         helper.assertTrue(gon.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) <= 1e-6,
                 "Figé sur place pendant la charge");
@@ -139,7 +141,8 @@ public final class HatsuTests {
         Zombie gon = husk(helper, 0);
         HunterData d = hunter(gon, NenType.ENHANCER, "gon");
         d.setSelected(Hatsu.techniqueIds(d).indexOf("gon_paper_epic"));
-        helper.assertTrue(Hatsu.cast(gon) == null, "Le Papier sans retenue commence à charger");
+        String r_3 = Hatsu.cast(gon);
+        helper.assertTrue(r_3 == null, "Le Papier sans retenue commence à charger" + " (refus : " + r_3 + ")");
         helper.assertTrue(com.evandouard.hxh.hatsu.NenCharge.isCharging(gon), "En charge");
         helper.runAfterDelay(10, () -> {
             gon.invulnerableTime = 0;
@@ -358,7 +361,8 @@ public final class HatsuTests {
         NenModes.trySetMode(killua, NenMode.ZETSU);
         helper.assertTrue("message.hxh.hatsu_zetsu".equals(Hatsu.cast(killua)), "En Zetsu : refus");
         NenModes.trySetMode(killua, NenMode.NONE);
-        helper.assertTrue(Hatsu.cast(killua) == null, "Hors Zetsu, Godspeed doit partir");
+        String r_4 = Hatsu.cast(killua);
+        helper.assertTrue(r_4 == null, "Hors Zetsu, Godspeed doit partir" + " (refus : " + r_4 + ")");
         helper.assertTrue(killua.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED), "Godspeed donne de la vitesse");
         helper.succeed();
     }
@@ -371,7 +375,8 @@ public final class HatsuTests {
         helper.assertTrue(Hatsu.techniqueIds(d).equals(Techniques.BASE), "Sans personnage : seulement les coups de base");
         helper.assertTrue(Hatsu.selectedTechnique(d) == Techniques.BASIC_ATTACK, "Attaque basique sélectionnée");
         float health = target.getHealth();
-        helper.assertTrue(Hatsu.cast(fighter) == null, "Attaque basique lancée sans Nen");
+        String r_5 = Hatsu.cast(fighter);
+        helper.assertTrue(r_5 == null, "Attaque basique lancée sans Nen" + " (refus : " + r_5 + ")");
         helper.assertTrue(target.getHealth() < health, "La cible prend le coup");
         helper.assertTrue("message.hxh.hatsu_cooldown".equals(Hatsu.cast(fighter)), "Puis en recharge");
         int slow = Techniques.BASIC_KICK.cooldownFor(d);
