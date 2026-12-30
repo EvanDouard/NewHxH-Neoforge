@@ -53,15 +53,11 @@ public final class JajankenScissors {
             AABB box = base.move(d.x * s, 0, d.z * s);
             if (destroy) carve(level, caster, start.add(d.scale(s)));
             if (!level.noBlockCollision(caster, box)) { // les blocs seuls arrêtent le fil : les adversaires se traversent
-                final double at = s;
-                level.getBlockStates(box).filter(bs -> !bs.isAir()).findFirst().ifPresent(bs ->
-                        com.evandouard.hxh.HxHMod.LOGGER.info("JAJANKEN_CISEAUX bloque a s={} par {}", at, bs));
                 break;
             }
             travelled = s;
         }
         final double end = travelled;
-        com.evandouard.hxh.HxHMod.LOGGER.info("JAJANKEN_CISEAUX dash : max {} parcouru {} direction {} depart {}", max, travelled, d, start);
         final float damage = JajankenRock.damage(t, charge) * power;
         final int ticks = Math.max(3, (int) Math.ceil(end / 2.5));
         Jajanken.voice(caster, Jajanken.Hand.SCISSORS);

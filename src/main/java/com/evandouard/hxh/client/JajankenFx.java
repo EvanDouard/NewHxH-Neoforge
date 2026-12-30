@@ -69,7 +69,8 @@ final class JajankenFx {
     static void charge(NenFxClient.Ctx c, NenFxClient.Fx f, float age) {
         Entity src = entity(f.source);
         if (src == null) return;
-        boolean epic = f.size > 1.5f;
+        boolean blade = f.size < 0f; // Ciseaux : une lame au bout des doigts, pas de boule
+        boolean epic = f.size > 1.5f || f.size < -1.5f;
         boolean self = NenFxClient.firstPerson(src);
         float total = Math.max(1f, f.duration - 40f);
         float cg = Mth.clamp(age / total, 0f, 1f);
@@ -91,6 +92,10 @@ final class JajankenFx {
         // le coup part : tout se resserre d'un coup sur le poing (avant l'éclat de la frappe)
         r *= 1f - 0.5f * smooth((age - (total - 3f)) / 3f);
         Mesh3D.Ctx mm = NenFxClient.mesh(c);
+        if (blade) {
+            bladeAura(c, mm, src, at, r, age, cg, gate, self, epic);
+            return;
+        }
         if (epic) {
             // ultime : masse irrégulière + rafales d'aura très brèves (rien de lisse, rien de permanent)
             VertexConsumer glow = Mesh3D.glow(mm);
@@ -125,6 +130,36 @@ final class JajankenFx {
         }
     }
 
+
+    /**
+     * Ciseaux : l'aura se transforme en lame au bout des doigts. Une lame effilée (losange) prolonge la main vers
+     * l'avant, cœur presque blanc et bords dorés, avec des étincelles le long du tranchant. Plus la charge dure,
+     * plus elle s'allonge ; en version sans retenue c'est une immense épée.
+     */
+    private static void bladeAura(NenFxClient.Ctx c, Mesh3D.Ctx mm, Entity src, Vec3 at, float r, float age, float cg,
+                                  float gate, boolean self, boolean epic) {
+        if (gate < 0.01f || r < 0.002f) return;
+        Vec3 dir = src.getViewVector(c.pt);
+        if (!self) dir = new Vec3(dir.x, dir.y * 0.5f, dir.z).normalize();
+        float len = r * (epic ? 5.5f : 6f);
+        float wid = r * (epic ? 0.55f : 0.45f);
+        float pulse = 1f + 0.05f * Mth.sin(age * 1.7f);
+        Vec3 tip = at.add(dir.scale(len * pulse));
+        Vec3 mid = at.add(dir.scale(len * 0.22));
+        Vec3 back = at.subtract(dir.scale(len * 0.08));
+        VertexConsumer glow = Mesh3D.glow(mm);
+        if (!self && age < 38f) absorb(mm, glow, src, at, age, 0xFFD24A);
+        int core = epic ? 0xFFFFFF : 0xF2FBFF, edge = epic ? 0xFFE9A0 : 0xFFD24A, halo = 0xFF9A20;
+        // halo doré, puis lame, puis fil blanc du tranchant
+        Mesh3D.cone(mm, glow, mid, tip, wid * 1.9f, halo, 0.30f, 4, false);
+        Mesh3D.cone(mm, glow, mid, back, wid * 1.9f, halo, 0.30f, 4, false);
+        Mesh3D.cone(mm, glow, mid, tip, wid * 1.15f, edge, 0.65f, 4, false);
+        Mesh3D.cone(mm, glow, mid, back, wid * 1.15f, edge, 0.65f, 4, false);
+        Mesh3D.cone(mm, glow, mid, tip, wid * 0.5f, core, 0.95f, 4, false);
+        Mesh3D.cone(mm, glow, mid, back, wid * 0.5f, core, 0.95f, 4, false);
+        sparks(mm, glow, at.add(dir.scale(len * 0.6)), r * 1.4f, age, epic ? 12 : 7, 0xFFFFFF, gate);
+        crackle(mm, glow, at.add(dir.scale(len * 0.3)), r, age, 5, halo, gate);
+    }
 
     /** Trois filets d'aura en hélice autour du poing : ils s'enroulent, se resserrent d'un coup, puis recommencent. */
     private static void wrap(Mesh3D.Ctx mm, VertexConsumer glow, Vec3 at, Vec3 axisIn, float r, float age, int rgb, float gate) {

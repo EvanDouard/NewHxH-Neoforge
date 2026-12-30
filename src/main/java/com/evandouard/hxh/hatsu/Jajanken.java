@@ -34,12 +34,14 @@ public final class Jajanken {
      * Début commun : voix « Jajanken », pose de garde (JAJANKEN_READY, ou sa version ultime) et, si {@code fxTicks > 0},
      * l'aura de garde au poing pendant ce temps.
      */
-    public static void begin(LivingEntity entity, boolean epic, int fxTicks) {
+    public static void begin(LivingEntity entity, Hand hand, boolean epic, int fxTicks) {
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.JAJANKEN_CALL.get(),
                 SoundSource.PLAYERS, 1f, 1f);
         CombatAnimations.play(entity, epic ? CombatAnim.JAJANKEN_READY_EPIC : CombatAnim.JAJANKEN_READY);
         if (fxTicks > 0 && entity.level() instanceof ServerLevel level) {
-            NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, entity, null, entity.position(), epic ? 2f : 1f,
+            // Ciseaux : l'aura prend la forme d'une lame au bout des doigts (taille négative), les autres : une boule au poing
+            float size = hand == Hand.SCISSORS ? (epic ? -2f : -1f) : (epic ? 2f : 1f);
+            NenFx.send(level, NenFx.Kind.JAJANKEN_CHARGE, entity, null, entity.position(), size,
                     epic ? 0xFFFFFFFF : NenFx.ENHANCER, fxTicks);
         }
     }

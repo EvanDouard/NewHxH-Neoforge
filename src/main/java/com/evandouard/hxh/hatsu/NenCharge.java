@@ -54,7 +54,7 @@ public final class NenCharge {
         NenFx.chargeOrb(entity, technique.color, technique.maxTicks + 2, technique.epic);
         // le bras recule et reste armé tant qu'on maintient (même pose que la frappe chargée)
         if (technique.jajanken) {
-            Jajanken.begin(entity, technique.epic, 0); // même début que tous les Jajanken (la boule a son propre éclat)
+            Jajanken.begin(entity, Jajanken.Hand.PAPER, technique.epic, 0); // même début que tous les Jajanken (la boule a son propre éclat)
         } else {
             com.evandouard.hxh.combat.CombatAnimations.play(entity, com.evandouard.hxh.combat.CombatAnim.CHARGE);
         }

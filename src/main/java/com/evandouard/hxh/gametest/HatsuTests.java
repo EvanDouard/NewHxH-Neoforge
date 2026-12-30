@@ -422,26 +422,14 @@ public final class HatsuTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
-    public static void paperConeHitsAllInFront(GameTestHelper helper) {
-        Zombie gon = husk(helper, 0);
-        HunterData d = hunter(gon, NenType.ENHANCER, "gon");
-        Zombie a = husk(helper, 2);
-        Zombie b = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(2, 1, 2));
-        b.setNoGravity(true);
-        Zombie behind = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(0, 1, 0));
-        behind.setNoGravity(true);
-        helper.runAfterDelay(3, () -> {
-            java.util.List<net.minecraft.world.entity.LivingEntity> hit =
-                    ((Techniques.PalmWave) Techniques.GON_PAPER).targets(gon);
-            helper.assertTrue(hit.contains(a) && hit.contains(b), "Le cône touche les deux cibles devant");
-            helper.assertFalse(hit.contains(behind), "Pas la cible sur le côté/derrière");
-            float hp = a.getHealth();
-            ((Techniques.JajankenPaper) Techniques.GON_PAPER).performNow(gon, 1f);
-            helper.assertTrue(a.getHealth() < hp, "Dégâts");
-            helper.assertTrue(a.getDeltaMovement().x > 0.5, "Projetée dans la direction du regard");
-            helper.succeed();
-        });
+    /** Papier normal : la version casual de la boule (même technique que le Papier sans retenue, en plus petit). */
+    @GameTest(template = "empty")
+    public static void paperIsASmallerOrbThanPaperAllOut(GameTestHelper helper) {
+        helper.assertTrue(Techniques.GON_PAPER instanceof Techniques.ChargedOrb p && !p.isEpic(), "Papier : une boule, pas sans retenue");
+        var p = (Techniques.ChargedOrb) Techniques.GON_PAPER;
+        var e = (Techniques.ChargedOrb) Techniques.GON_PAPER_EPIC;
+        helper.assertTrue(p.auraCost() < e.auraCost() && p.cooldownTicks() < e.cooldownTicks(), "moins cher et plus rapide que le sans retenue");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 60)

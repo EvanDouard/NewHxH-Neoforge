@@ -87,11 +87,12 @@ public final class Techniques {
      */
     public static final Technique GON_SCISSORS_EPIC = register(new JajankenRock.Tech("gon_scissors_epic", Jajanken.Hand.SCISSORS, NenType.TRANSMUTER, true, 50, 400, 110, 14f, 60f)).requiresNenLevel(60);
     /**
-     * Jajanken : Papier. Gon ouvre la main et libère son aura d'un coup, après la même garde que les autres Jajanken :
-     * un cône d'émission (8 blocs, 35°) qui frappe tout ce qui est devant et le repousse loin, sans creuser.
+     * Jajanken : Papier. Gon projette une boule d'aura depuis sa paume : c'est son attaque à distance, moins
+     * puissante que Pierre (l'Émission n'est pas son affinité naturelle). C'est la version « casual » du Papier sans
+     * retenue : même boule, bien plus petite, charge courte, sans cratère.
      */
-    public static final Technique GON_PAPER = register(new JajankenPaper("gon_paper", NenType.EMITTER, 30, 120,
-            8.0, 35.0, 9f, 2.2f, NenFx.EMITTER)).requiresNenLevel(10);
+    public static final Technique GON_PAPER = register(new ChargedOrb("gon_paper", NenType.EMITTER, 18, 120,
+            1.2f, 50, 0f, 3f, 0.09f, NenFx.EMITTER).jajanken()).requiresNenLevel(10);
     /**
      * Jajanken : Papier sans retenue. On charge sur place (aura consommée en continu), la boule enfle puis se
      * recondense, aveuglante, et part tout droit en creusant. Plus besoin de charge minimale : on peut la lancer
@@ -910,38 +911,6 @@ public final class Techniques {
             caster.level().playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                     SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
             return true; // l'aura part même sans cible
-        }
-    }
-
-    /**
-     * Papier de Gon : même début que tous les Jajanken (voix « Jajanken », garde), puis la paume s'ouvre au bout d'un
-     * court instant. L'adversaire ne voit pas encore que ce sera du Papier.
-     */
-    public static final class JajankenPaper extends PalmWave {
-        /** Ticks entre la garde et la vague (courte, pour rester vive). */
-        public static final int WINDUP = 12;
-
-        JajankenPaper(String id, NenType category, int cost, int cooldown, double length, double halfAngleDeg,
-                      float damage, float push, int color) {
-            super(id, category, cost, cooldown, length, halfAngleDeg, damage, push, color);
-        }
-
-        @Override
-        public boolean perform(LivingEntity caster, float power) {
-            Jajanken.begin(caster, false, WINDUP);
-            NenTasks.later(WINDUP, () -> {
-                if (caster.isAlive()) {
-                    Jajanken.voice(caster, Jajanken.Hand.PAPER);
-                    com.evandouard.hxh.combat.CombatAnimations.play(caster, com.evandouard.hxh.combat.CombatAnim.JAJANKEN_STRIKE);
-                    performNow(caster, power);
-                }
-            });
-            return true;
-        }
-
-        /** La vague elle-même, sans la garde (tests et suite du coup). */
-        public boolean performNow(LivingEntity caster, float power) {
-            return super.perform(caster, power);
         }
     }
 

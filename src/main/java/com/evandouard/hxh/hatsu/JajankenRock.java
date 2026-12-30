@@ -148,7 +148,7 @@ public final class JajankenRock {
         if (HOLDING.containsKey(entity)) return;
         HOLDING.put(entity, new Hold(tech, power, entity.level().getGameTime()));
         root(entity, true);
-        Jajanken.begin(entity, tech.epic, tech.chargeTicks + 40); // même début pour tous les Jajanken : voix, garde, aura au poing
+        Jajanken.begin(entity, tech.hand(), tech.epic, tech.chargeTicks + 40); // même début pour tous les Jajanken : voix, garde, aura au poing
         entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_ACTIVATE,
                 SoundSource.PLAYERS, 0.6f, tech.epic ? 0.8f : 1.5f);
     }
