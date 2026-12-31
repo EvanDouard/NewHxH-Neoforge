@@ -40,7 +40,8 @@ public final class NenFxClient {
     static final ResourceLocation CARD = tex("card");
     static final ResourceLocation IMPACT = tex("impact"), SLASH = tex("slash"), RING = tex("ring"), ORB = tex("orb"),
             GLOW = tex("glow"), CHAIN = tex("chain_link"), CROSS = tex("cross"), CLAW = tex("claw"),
-            NEEDLE = tex("needle"), WHITE = tex("white"), GLOW_HQ = tex("glow_hq"), STAR_HQ = tex("star_hq");
+            NEEDLE = tex("needle"), GLOW_HQ = tex("glow_hq"), STAR_HQ = tex("star_hq");
+    public static final ResourceLocation WHITE = tex("white");
     private static final int LIGHT = 0xF000F0;
     private static final int INK = 0xFF111111;
 

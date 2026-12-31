@@ -99,6 +99,16 @@ clearchat
 wait 60
 shot 99zzw_gyo_50_sur_gon
 key key.hxh.gyo
+# --- Aura visible sur les personnages à modèle (Gon, Hisoka) : lueur sur le corps, comme chez les joueurs ---
+cmd kill @e[type=hxh:gon]
+cmd summon hxh:gon ~ ~ ~3 {NoAI:1b,Rotation:[180f,0f]}
+cmd summon hxh:hisoka ~2 ~ ~3 {NoAI:1b,Rotation:[180f,0f]}
+look 0 0
+clearchat
+wait 80
+shot 99zzx_aura_gon_hisoka
+cmd kill @e[type=hxh:gon]
+cmd kill @e[type=hxh:hisoka]
 # --- Lancer de chaîne : balayage de gauche à droite (zone), puis tir droit (un seul ennemi) ---
 cmd kill @e[type=hxh:gon]
 cmd hunter hatsu set kurapika

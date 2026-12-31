@@ -45,17 +45,23 @@ public class AuraLayer<T extends LivingEntity, M extends EntityModel<T>> extends
         AuraClient.Look look = AuraClient.look(entity);
         if (look == null) return;
         HunterData data = entity.getData(ModAttachments.HUNTER);
+        for (float[] sh : shells(look, data, ageInTicks)) shell(poseStack, buffers, look.color(), sh[0], sh[1]);
+    }
+
+    /** Les deux couches de lueur (intensité, échelle) selon le style et le mode ; partagé avec les modèles GeckoLib. */
+    public static float[][] shells(AuraClient.Look look, HunterData data, float ageInTicks) {
         float pulse = Mth.sin(ageInTicks * 0.15f) * 0.5f + 0.5f;
         float body = look.bodyVisibility();
         if (look.flames()) {
             float big = Math.max(0f, look.strength() - 1f); // Ren : enveloppe plus large
-            shell(poseStack, buffers, look.color(), (0.22f + 0.08f * pulse + 0.14f * big) * Math.min(1f, look.strength()) * body, 1.06f + 0.1f * big);
-            shell(poseStack, buffers, look.color(), 0.12f * Math.min(1f, look.strength()) * body, 1.14f + 0.25f * big + 0.02f * pulse);
-        } else {
-            float k = data.mode() == NenMode.TEN ? 1f : 0.6f;
-            shell(poseStack, buffers, look.color(), (0.10f + 0.04f * pulse) * k * body, 1.08f);
-            shell(poseStack, buffers, look.color(), (0.07f + 0.03f * pulse) * k * body, 1.16f + 0.02f * pulse);
+            return new float[][]{
+                    {(0.22f + 0.08f * pulse + 0.14f * big) * Math.min(1f, look.strength()) * body, 1.06f + 0.1f * big},
+                    {0.12f * Math.min(1f, look.strength()) * body, 1.14f + 0.25f * big + 0.02f * pulse}};
         }
+        float k = data.mode() == NenMode.TEN ? 1f : 0.6f;
+        return new float[][]{
+                {(0.10f + 0.04f * pulse) * k * body, 1.08f},
+                {(0.07f + 0.03f * pulse) * k * body, 1.16f + 0.02f * pulse}};
     }
 
     private void shell(PoseStack poseStack, MultiBufferSource buffers, int rgb, float intensity, float scale) {

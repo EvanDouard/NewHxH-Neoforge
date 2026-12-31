@@ -73,7 +73,7 @@ public class SummonGeoRenderer extends GeoEntityRenderer<NenSummonEntity> {
     }
 
     /** Multiplie la couleur de chaque sommet (teinte d'aura et fondu), sans dépendre de l'API de couleur de GeckoLib. */
-    private record Tint(VertexConsumer to, float r, float g, float b, float a) implements VertexConsumer {
+    record Tint(VertexConsumer to, float r, float g, float b, float a) implements VertexConsumer {
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {
             to.addVertex(x, y, z);

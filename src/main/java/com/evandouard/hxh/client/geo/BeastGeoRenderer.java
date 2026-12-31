@@ -35,13 +35,35 @@ public class BeastGeoRenderer<T extends LivingEntity & GeoAnimatable> extends Ge
         float s = modelScale * (entity.isBaby() ? 0.5f : 1f);
         if (s == 1f) {
             super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            auraPass(entity, entityYaw, partialTick, poseStack, bufferSource);
         } else {
             poseStack.pushPose();
             poseStack.scale(s, s, s);
             super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            auraPass(entity, entityYaw, partialTick, poseStack, bufferSource);
             poseStack.popPose();
         }
         // GeckoLib ne publie pas l'évènement vanilla : chiffres de dégâts et de soin dessinés ici
         com.evandouard.hxh.client.DamageNumberRenderer.render(entity, poseStack, bufferSource, partialTick);
+    }
+
+    /** Lueur d'aura (voir {@link GeoAura}) : seconde passe sans ombre ni nom. */
+    private void auraPass(T e, float yaw, float pt, com.mojang.blaze3d.vertex.PoseStack ps,
+                          net.minecraft.client.renderer.MultiBufferSource src) {
+        float sh = this.shadowRadius;
+        this.shadowRadius = 0f;
+        GeoAura.render(e, pt, ps, src, buf -> super.render(e, yaw, pt, ps, buf, GeoAura.light()));
+        this.shadowRadius = sh;
+    }
+
+    @Override
+    public net.minecraft.client.renderer.RenderType getRenderType(T a, net.minecraft.resources.ResourceLocation tex,
+            @org.jetbrains.annotations.Nullable net.minecraft.client.renderer.MultiBufferSource b, float pt) {
+        return GeoAura.inPass() ? GeoAura.glowType() : super.getRenderType(a, tex, b, pt);
+    }
+
+    @Override
+    protected boolean shouldShowName(T e) {
+        return !GeoAura.inPass() && super.shouldShowName(e);
     }
 }

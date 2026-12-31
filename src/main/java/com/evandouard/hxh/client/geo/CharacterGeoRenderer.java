@@ -16,8 +16,29 @@ public class CharacterGeoRenderer extends GeoEntityRenderer<CharacterEntity> {
     public void render(CharacterEntity entity, float entityYaw, float partialTick, com.mojang.blaze3d.vertex.PoseStack poseStack,
                        net.minecraft.client.renderer.MultiBufferSource bufferSource, int packedLight) {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        auraPass(entity, entityYaw, partialTick, poseStack, bufferSource);
         com.evandouard.hxh.client.LevelTagRenderer.render(entity, poseStack, bufferSource, packedLight);
         // GeckoLib ne publie pas l'évènement vanilla : sans cet appel, aucun chiffre (-N rouge, +N vert) sur les personnages
         com.evandouard.hxh.client.DamageNumberRenderer.render(entity, poseStack, bufferSource, partialTick);
+    }
+
+    /** Lueur d'aura (voir {@link GeoAura}) : seconde passe sans ombre ni nom. */
+    private void auraPass(CharacterEntity e, float yaw, float pt, com.mojang.blaze3d.vertex.PoseStack ps,
+                          net.minecraft.client.renderer.MultiBufferSource src) {
+        float sh = this.shadowRadius;
+        this.shadowRadius = 0f;
+        GeoAura.render(e, pt, ps, src, buf -> super.render(e, yaw, pt, ps, buf, GeoAura.light()));
+        this.shadowRadius = sh;
+    }
+
+    @Override
+    public net.minecraft.client.renderer.RenderType getRenderType(CharacterEntity a, net.minecraft.resources.ResourceLocation tex,
+            @org.jetbrains.annotations.Nullable net.minecraft.client.renderer.MultiBufferSource b, float pt) {
+        return GeoAura.inPass() ? GeoAura.glowType() : super.getRenderType(a, tex, b, pt);
+    }
+
+    @Override
+    protected boolean shouldShowName(CharacterEntity e) {
+        return !GeoAura.inPass() && super.shouldShowName(e);
     }
 }
