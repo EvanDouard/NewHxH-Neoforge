@@ -24,6 +24,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.Vec3;
 
+import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
@@ -44,7 +45,6 @@ public final class NenMobAI {
     public static final int MOB_MAX_LEVEL = 90;
     private static final Set<Mob> EQUIPPED = Collections.newSetFromMap(new WeakHashMap<>());
     /** Mobs passés en Ten automatiquement pour un combat (on ne touche pas à un Ten réglé à la main). */
-    private static final Set<Mob> AUTO_TEN = Collections.newSetFromMap(new WeakHashMap<>());
 
     private NenMobAI() {}
 
@@ -114,13 +114,57 @@ public final class NenMobAI {
         if (mob.isNoAi()) return; // un mob figé (sans IA) garde son kit mais ne lance rien
         LivingEntity target = mob.getTarget();
         boolean fighting = target != null && target.isAlive();
-        if (fighting && data.mode() == NenMode.NONE && NenModes.trySetMode(mob, NenMode.TEN) == null) AUTO_TEN.add(mob);
-        if (!fighting && data.mode() == NenMode.TEN && AUTO_TEN.remove(mob)) NenModes.trySetMode(mob, NenMode.NONE);
+        modeStrategy(mob, data, target, fighting);
 
         if (fighting) limitSideAndBackSpeed(mob, target);
         float ratio = mob.getHealth() / mob.getMaxHealth();
         if (!data.healing() && ratio < 0.5f && data.aura() > 20) NenHealing.setHealing(mob, true);
         if (data.healing() && ratio >= 0.9f) NenHealing.setHealing(mob, false);
+    }
+
+    /** Dernier mode choisi par l'IA (mode, tick du choix) : un mode posé par autre chose (preset, prison, joueur) n'est jamais touché. */
+    private record AutoMode(NenMode mode, long since) {}
+    private static final java.util.Map<Mob, AutoMode> AUTO = new WeakHashMap<>();
+    /** Un mob ne change pas de posture plus d'une fois par seconde et demie : on lit son intention à l'écran. */
+    static final long MODE_HOLD_TICKS = 30;
+
+    /**
+     * Posture de Nen du mob : au calme il se cache en Zetsu pour regagner son aura, en combat il garde le Ten, et au
+     * corps à corps il passe en Ken tant qu'il lui reste de l'aura. Les modes imposés (preset, prison, etc.) sont laissés.
+     */
+    static void modeStrategy(Mob mob, HunterData data, @Nullable LivingEntity target, boolean fighting) {
+        long now = mob.level().getGameTime();
+        AutoMode last = AUTO.get(mob);
+        NenMode cur = data.mode();
+        if (last == null ? cur != NenMode.NONE : last.mode() != cur) { // posé par autre chose : on adopte, sans toucher
+            if (last != null) AUTO.remove(mob);
+            if (cur != NenMode.NONE) return;
+        }
+        if (last != null && now - last.since() < MODE_HOLD_TICKS) return;
+        float ratio = data.auraMax() <= 0 ? 1f : data.aura() / data.auraMax();
+        NenMode want;
+        if (fighting) {
+            boolean close = mob.distanceTo(target) <= 4.0;
+            want = close && ratio > 0.5f && NenModes.kenAvailable(mob) ? NenMode.KEN
+                    : cur == NenMode.KEN && close && ratio > 0.3f ? NenMode.KEN : NenMode.TEN;
+        } else if (cur == NenMode.ZETSU) {
+            want = ratio >= 0.98f ? NenMode.NONE : NenMode.ZETSU; // reste caché jusqu'à être rechargé
+        } else {
+            want = ratio < 0.7f && !data.healing() && NenModes.zetsuUnlocked(mob) ? NenMode.ZETSU : NenMode.NONE;
+        }
+        if (want == cur) {
+            if (want != NenMode.NONE && last == null) AUTO.put(mob, new AutoMode(want, now));
+            else if (want == NenMode.NONE) AUTO.remove(mob);
+            return;
+        }
+        if (NenModes.trySetMode(mob, want) != null) return;
+        if (want == NenMode.ZETSU) {
+            data.setHealing(false);
+            data.setGyo(false);
+            data.setEn(false);
+        }
+        if (want == NenMode.NONE) AUTO.remove(mob);
+        else AUTO.put(mob, new AutoMode(want, now));
     }
 
     /** Ticks pendant lesquels un dash volontaire échappe à la limite de vitesse (aller-retour compris). */

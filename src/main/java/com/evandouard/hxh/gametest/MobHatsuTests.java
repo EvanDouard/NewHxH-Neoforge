@@ -233,4 +233,32 @@ public final class MobHatsuTests {
         helper.assertTrue(Techniques.GON_ROCK_EPIC.isUltimate() && !Techniques.GON_ROCK.isUltimate(), "Seule la Pierre épique est ultime");
         helper.succeed();
     }
+
+    /** Au calme et à court d'aura le mob se cache en Zetsu ; en combat il passe au Ten puis au Ken au corps à corps ; pas de va-et-vient. */
+    @GameTest(template = "empty", timeoutTicks = 120)
+    public static void mobChoosesItsNenStance(GameTestHelper helper) {
+        Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        z.setNoAi(false);
+        HunterData d = awaken(z);
+        d.setMasteryLevel(com.evandouard.hxh.data.Mastery.IN, 100);
+        d.setAura(d.auraMax() * 0.3f);
+        NenMobAI.tick(z);
+        helper.assertTrue(d.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "à court d'aura et au calme : Zetsu (" + d.mode() + ")");
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 1));
+        d.setAura(d.auraMax());
+        z.setTarget(target);
+        NenMobAI.tick(z);
+        helper.assertTrue(d.mode() == com.evandouard.hxh.data.NenMode.ZETSU, "pas de changement de posture avant 1,5 s");
+        helper.runAfterDelay(35, () -> {
+            NenMobAI.tick(z);
+            helper.assertTrue(d.mode() != com.evandouard.hxh.data.NenMode.ZETSU && d.mode() != com.evandouard.hxh.data.NenMode.NONE,
+                    "en combat : Ten ou Ken (" + d.mode() + ")");
+            d.setMode(com.evandouard.hxh.data.NenMode.REN); // posé par autre chose : l'IA n'y touche pas
+            helper.runAfterDelay(35, () -> {
+                NenMobAI.tick(z);
+                helper.assertTrue(d.mode() == com.evandouard.hxh.data.NenMode.REN, "un mode imposé est respecté");
+                helper.succeed();
+            });
+        });
+    }
 }

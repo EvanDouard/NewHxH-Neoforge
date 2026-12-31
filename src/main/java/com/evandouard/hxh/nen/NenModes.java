@@ -65,7 +65,7 @@ public final class NenModes {
     public static final float REN_SURGE_DECAY = 0.5f;
 
     /** Le Ken peut être pris maintenant (appris, assez d'aura) : sinon la touche du Ten arrête tout. */
-    static boolean kenAvailable(LivingEntity entity) {
+    public static boolean kenAvailable(LivingEntity entity) {
         HunterData data = HunterStats.get(entity);
         NenLearning.Ability ability = NenLearning.forMode(NenMode.KEN);
         if (ability != null && NenLearning.refusal(entity, ability) != null) return false;
