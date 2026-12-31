@@ -641,4 +641,13 @@ public final class HatsuTests {
         d.setSealedUntil(0);
         helper.succeed();
     }
+
+    /** L'attaque basique n'est jamais plus lente qu'un poing normal (5 ticks), même sans Endurance. */
+    @GameTest(template = "empty")
+    public static void basicAttackIsNotSlowerThanAPlainFist(GameTestHelper helper) {
+        var d = new com.evandouard.hxh.data.HunterData();
+        helper.assertTrue(Techniques.BASIC_ATTACK.cooldownFor(d) <= 5, "recharge <= poing normal : " + Techniques.BASIC_ATTACK.cooldownFor(d));
+        helper.assertTrue(com.evandouard.hxh.combat.Combat.BASIC_PUNCH_BONUS > 1f, "et frappe plus fort");
+        helper.succeed();
+    }
 }

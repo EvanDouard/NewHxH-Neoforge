@@ -567,7 +567,10 @@ public final class Techniques {
     /** Identifiants des coups de base, dans l'ordre du menu. */
     public static final List<String> BASE = List.of("basic_attack", "basic_kick", "basic_charged");
 
-    public static final Technique BASIC_ATTACK = register(new BaseMove("basic_attack", 12, 4, 0.08f) {
+    /** Recharge de base de l'attaque basique : celle d'un poing normal (5 ticks), jamais plus lente, pour qu'elle serve à quelque chose. */
+    public static final int BASIC_FIST_COOLDOWN = 5;
+
+    public static final Technique BASIC_ATTACK = register(new BaseMove("basic_attack", BASIC_FIST_COOLDOWN, 2, 0.03f) {
         @Override
         public boolean perform(LivingEntity caster, float power) {
             com.evandouard.hxh.combat.Combat.resetHeldWeapon(caster);

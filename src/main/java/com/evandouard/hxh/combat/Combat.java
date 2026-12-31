@@ -329,6 +329,9 @@ public final class Combat {
         return target;
     }
 
+    /** L'attaque basique frappe un peu plus fort qu'un poing normal (même recharge, plus de dégâts : de quoi la préférer). */
+    public static final float BASIC_PUNCH_BONUS = 1.25f;
+
     /** Attaque basique : un poing (droit puis gauche) sur ce qui est devant. @return la cible ou null */
     public static LivingEntity basicPunch(LivingEntity attacker) {
         CombatAnim anim = CombatAnimations.punchAnyway(attacker);
@@ -337,7 +340,7 @@ public final class Combat {
                 target != null ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 0.9f, 1.1f);
         if (target == null) return null;
         target.invulnerableTime = 0;
-        target.hurt(meleeSource(attacker), baseAttack(attacker));
+        target.hurt(meleeSource(attacker), baseAttack(attacker) * BASIC_PUNCH_BONUS);
         AreaScaling.baseSplash(attacker, target, baseAttack(attacker), meleeSource(attacker));
         com.evandouard.hxh.fx.NenFx.impactOn(attacker, target, 0.8f, com.evandouard.hxh.fx.NenFx.WHITE);
         Impacts.land(attacker, target, Impacts.tierOf(attacker).atMost(Impacts.Tier.MEDIUM),
