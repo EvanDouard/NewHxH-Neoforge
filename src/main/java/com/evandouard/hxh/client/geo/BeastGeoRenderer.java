@@ -63,7 +63,7 @@ public class BeastGeoRenderer<T extends LivingEntity & GeoAnimatable> extends Ge
     }
 
     @Override
-    protected boolean shouldShowName(T e) {
+    public boolean shouldShowName(T e) {
         return !GeoAura.inPass() && super.shouldShowName(e);
     }
 }

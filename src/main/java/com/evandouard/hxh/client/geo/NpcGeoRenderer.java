@@ -34,7 +34,7 @@ public class NpcGeoRenderer extends GeoEntityRenderer<NpcEntity> {
     }
 
     @Override
-    protected boolean shouldShowName(NpcEntity e) {
+    public boolean shouldShowName(NpcEntity e) {
         return !GeoAura.inPass() && super.shouldShowName(e);
     }
 }

@@ -38,7 +38,7 @@ public class CharacterGeoRenderer extends GeoEntityRenderer<CharacterEntity> {
     }
 
     @Override
-    protected boolean shouldShowName(CharacterEntity e) {
+    public boolean shouldShowName(CharacterEntity e) {
         return !GeoAura.inPass() && super.shouldShowName(e);
     }
 }
